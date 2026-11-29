@@ -30,6 +30,19 @@ def repo_path(path):
     return Path(path).resolve().relative_to(ROOT).as_posix()
 
 
+def team_releases_for_date(root, day):
+    """Find issued team releases by manifest date, including manual releases."""
+    releases = []
+    for folder in root.glob('team_context_*'):
+        manifest_path = folder / 'manifest.json'
+        if not manifest_path.is_file():
+            continue
+        manifest = json.loads(manifest_path.read_text())
+        if manifest.get('date') == day and (folder / 'team_win_probabilities.csv').is_file():
+            releases.append((pd.Timestamp(manifest['created_at_utc']), folder))
+    return [folder for _, folder in sorted(releases)]
+
+
 def check_files(folder, manifest):
     for name, expected in manifest.get('files', {}).items():
         path = folder / name
@@ -173,10 +186,11 @@ def main():
                                       on=['game_id', 'player_id'], how='left').appeared.isna().sum())))
 
         # Direct team probabilities were issued only on dates with a separate team release.
-        team_dirs = sorted((ROOT / 'outputs/per_game_forecast').glob(f'team_context_daily_{day}_*'))
+        team_dirs = team_releases_for_date(ROOT / 'outputs/per_game_forecast', day)
         if not team_dirs:
             continue
         team_dir = team_dirs[-1]
+        check_files(team_dir, json.loads((team_dir / 'manifest.json').read_text()))
         team_hash = sha(team_dir / 'manifest.json')
         source_hashes[-1]['team_release'] = repo_path(team_dir)
         source_hashes[-1]['team_manifest_sha256'] = team_hash
@@ -447,7 +461,7 @@ The PP-opportunity trial did not improve PP-point MAE ({pp_opportunity.mae.iloc[
 
 ## Population and provenance
 
-Only pregame forecasts are scored. Conditional player predictions are scored for positive-TOI participants; nonparticipants remain unscored. When a date has multiple frozen releases, this review uses the latest pregame release. On {latest_date}, {summary['latest_pregame_games']} games had {summary['latest_player_games']} matched player appearances; {int(coverage_rows[-1]['unmodeled_actual_participants'])} actual skaters were missing forecasts. Late-issued SEA–CAR is excluded. Earlier Nov. 8 late scenarios are likewise excluded. Team win probabilities appear only on dates with a separately frozen direct-team release.
+Only pregame forecasts are scored. Conditional player predictions are scored for positive-TOI participants; nonparticipants remain unscored. When a date has multiple frozen releases, this review uses the latest pregame release. On {latest_date}, {summary['latest_pregame_games']} games had {summary['latest_player_games']} matched player appearances; {int(coverage_rows[-1]['unmodeled_actual_participants'])} actual skaters were missing forecasts. Late-issued game scenarios are excluded. Team win probabilities appear only on dates with a separately frozen direct-team release.
 
 For {latest_date}, calibrated-opponent SOG MAE was {summary['latest_calibrated_shots_mae']:.3f} vs. {summary['latest_default_shots_mae']:.3f} default. Usage-only TOI MAE was {summary['latest_usage_toi_mae']:.3f} vs. {summary['latest_default_toi_mae']:.3f} minutes. Goalie count scores use actual starters with consistent boxscore counts and compare frozen full-start scenarios against actual duration; starter probabilities are scored as team-level multiclass outcomes. See [goalie metrics](goalie_metrics.csv), [starter scores](goalie_starter_scores.csv), and [starter summary](goalie_starter_metrics.csv).
 

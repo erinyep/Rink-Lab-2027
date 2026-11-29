@@ -1,5 +1,14 @@
 # PuckSignal
 
+## November 29 — results through November 28 and today’s forecasts
+
+Updated 42 recent finals (Nov. 25, 27, 28) and official history to 427 games. Published both Nov. 29 games pregame, with 637 player-model rows and 20 goalie scenarios. ESPN report publication succeeded with 4/4 skaters and 2/2 goalies matched. All 111 tests pass. Model coefficients and selections are unchanged.
+
+[Today’s outlook](docs/games/) · [Recent results and actuals](docs/history/results_through_2026-11-28/) · [November accuracy review](docs/history/november_model_review_2026-11-29/) · [Release details](docs/history/pregame-2026-11-29/).
+
+November 28 has no preserved full-slate release; record actuals only, without reconstructing forecasts. The team-release review now includes manually named releases by manifest date. Next: extend scheduled publication to preserve full-slate forecasts and refresh game/results pages; it currently publishes only the fantasy report. The older standalone `evaluate_public_daily.py` requires policy effective-date fields omitted by legacy public exports; this update uses the hash-verified November reviewer instead.
+
+
 Finding the signal in hockey performance.
 
 A hockey analytics research project using R and Python to explore player talent,

@@ -1,0 +1,5 @@
+game_id,team,status,source_url
+2026020428,MIN,projected_lineup_available,https://www.nhl.com/news/minnesota-wild-chicago-blackhawks-game-preview-november-29-2026
+2026020428,CHI,projected_lineup_available,https://www.nhl.com/news/minnesota-wild-chicago-blackhawks-game-preview-november-29-2026
+2026020429,VAN,ambiguous_player_names_or_statuses,https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-preview-november-29-2026
+2026020429,BOS,projected_lineup_available,https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-preview-november-29-2026

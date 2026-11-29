@@ -1,19 +1,19 @@
 {
-  "date": "2026-11-27",
-  "view_created_utc": "2026-11-27T17:39:33.738925+00:00",
-  "forecast_issued_utc": "2026-11-27T17:39:27.561085+00:00",
-  "frozen_bundle_manifest_sha256": "0cb9297d347507deaf21ce8c6caf048e6e04094dacd4bd060a7c8941c4a5408a",
-  "source_schedule_sha256": "c997db6c76ad72b94f1d30d1ce4a38260bad321fd262225c682cb18e8a2cca39",
+  "date": "2026-11-29",
+  "view_created_utc": "2026-11-29T16:19:09.132426+00:00",
+  "forecast_issued_utc": "2026-11-29T16:18:02.292891+00:00",
+  "frozen_bundle_manifest_sha256": "c947b28bb8220e4e9e038583dd29140323ab70947ce7c41c5acd61dd112f6e68",
+  "source_schedule_sha256": "42b96a3a6370ae8f48d0279ba5d72bd44eaa8e42da4a63cf096941f4dd358e87",
   "model_status": "frozen_all_player_sog_and_conditional_toi_selections",
   "primary_sog_model": "calibrated_opponent_sog_trial",
   "primary_toi_model": "usage_toi_only_trial",
-  "model_review_manifest_sha256": "78015a7dfd054fc5e8fc66500f7b8c91055d1367c316a2974afbced17805bb2f",
-  "kalshi_benchmark_manifest_sha256": "2e7d3d8032f888626967f4be5ecdcd386dc949a26b06ec2354c39d8ac19a53fa",
+  "model_review_manifest_sha256": "fa5c363920a080f3da6149f5d8d947d6ecf9a394e7bf32d48d6339d968a4f93a",
+  "kalshi_benchmark_manifest_sha256": "a7a189ba7f2a8a270ef76a8c93b422cb3a1373485bc5afc5181650c085a66115",
   "kalshi_benchmark": {
-    "games": 15,
-    "contracts": 30,
-    "median_minutes_after_model_issue": 0.6302715583333334,
-    "minimum_minutes_before_game": 28.198744516666668,
+    "games": 2,
+    "contracts": 4,
+    "median_minutes_after_model_issue": 0.4858858916666667,
+    "minimum_minutes_before_game": 163.44963289999998,
     "median_spread": 0.01,
     "market_status": "read_only_benchmark_not_model_input"
   },
@@ -28,11 +28,11 @@
     "scripts/map_kalshi_winner_benchmark.py": "d8eff59094ab2df1ff29f35996536c2cbddfb96c7f2049fb55e9f494ff6481f5"
   },
   "files": {
-    "team_predictions.csv": "66fdca0a4a4686a093060a959b0193bdc96bb2c144495736e85468b366ac9e97",
-    "index.html": "08eecb9f5526f62e9257a5dbe95a2fc43ae44acfd9e17166da61c4a69b096665",
-    "goalie_scenarios.csv": "79ac9ec0f5d41c2068f8db8e89a5a0f5370d7803f2ac398797796529ca538081",
-    "game_predictions.csv": "a8e62de6908c041ea1b68055431a18465005efc13a6a190c7fef811c9a627b7b",
-    "README.md": "97ff2d2219ac7616afd7fee614522a81ae4384209f195cdbe428b9209857de7e",
-    "outlook.json": "e3ad63fb4c0f86bf7da60662529062448ddf3b0964674b2323566ccf2e057927"
+    "team_predictions.csv": "6972fbe0c179c501ed4d3d34d8e4afe586a4db047949980b68474c030b87458c",
+    "index.html": "7f01311f8690f3d1b3ce41351634036af43f4c126ea25a9db9933adfd254797c",
+    "goalie_scenarios.csv": "3caeccb26031f2ffc3bc05d01b9b1e7d8a94af0314c26f71e0bab54173600755",
+    "game_predictions.csv": "95ae68a25e7b04998e03f6badafa3be9432178c8fa65cee8e371bb5d5ece59d0",
+    "README.md": "5a92057df80e99c89b9793370259a0911593871b95d70ce1f8fea39dc3b73704",
+    "outlook.json": "b06b37e6505ea60ce6253055124257e9d26544360d44cdd3fac71f9c4bd12f56"
   }
 }

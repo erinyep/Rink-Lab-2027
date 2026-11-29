@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-29",
+  "released_at_utc": "2026-11-29T16:18:37.064538+00:00",
+  "statistical_history_last_game_date": "2026-11-28",
+  "games": 2,
+  "pregame_games": 2,
+  "late_games": [],
+  "models": [
+    "default",
+    "candidate",
+    "opponent_form_sog_trial",
+    "calibrated_opponent_sog_trial",
+    "usage_shot_context_trial",
+    "usage_toi_only_trial",
+    "pp_opportunity_trial"
+  ],
+  "primary_sog_model": "calibrated_opponent_sog_trial",
+  "primary_toi_model": "usage_toi_only_trial",
+  "availability": "disabled_public_data_only",
+  "injuries_as_of_utc": null,
+  "moneypuck_latest_game_date": "2026-11-28",
+  "moneypuck_retrieved_at_utc": "2026-11-29T16:13:30.250211+00:00",
+  "moneypuck_context_lag_explicitly_accepted": false,
+  "source_bundle_manifest_sha256": "c947b28bb8220e4e9e038583dd29140323ab70947ce7c41c5acd61dd112f6e68",
+  "source_files_sha256": {
+    "player_projections.csv": "014f6c663cb4cace0462396661a13b46262562150904fc328192c77dd09a11a7",
+    "team_projections.csv": "d40189d05f381a0db32f5d33dd623fc682d83fcd26e19a9cfe0d58c56bc66b8a",
+    "goalie_projections.csv": "01d3449332a84eff1a7b6cf14a3a123b36514e813e777d341897dc3aa546df0c",
+    "game_team_coverage.csv": "3b591c36806f79c65fcae8584cce96ebad59ec448dc044958c037ce1cd6a5072"
+  },
+  "privacy_note": "Public projection files omit fantasy-team names and ESPN player IDs. Raw snapshots, credentials and league ownership remain local.",
+  "rows": {
+    "player_projections.csv": 637,
+    "team_projections.csv": 28,
+    "goalie_projections.csv": 20,
+    "game_team_coverage.csv": 4
+  },
+  "files": {
+    "player_projections.csv": "cda0271c857f2b1ce5455cb6cbd3e65ca554eda91d5f13ce1e973b803b13f436",
+    "game_team_coverage.csv": "3b591c36806f79c65fcae8584cce96ebad59ec448dc044958c037ce1cd6a5072",
+    "README.md": "3261d85e7031d14a3bcd60c6f388b83dc39f51246f2804427122cac8cfd8b6da",
+    "team_projections.csv": "1ad5eefc37de15583994043e23500220ab45fe9dea34299da413f6a520706d31",
+    "goalie_projections.csv": "a0158d6cbdd4a77684092b6d7a54e28657c84f279d7866fd254e179e831b977b"
+  }
+}

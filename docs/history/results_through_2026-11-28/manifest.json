@@ -1,0 +1,18 @@
+{
+  "created_at_utc": "2026-11-29T16:19:48.029270+00:00",
+  "through": "2026-11-28",
+  "from_date": "2026-11-25",
+  "games": 42,
+  "actuals": "data/processed/forecasts/fantasy_game_details_20261129T161529Z",
+  "actuals_manifest_sha256": "3b04af50d41607473976cd5bd60a6e858ee0f6ad7493661499608ff81b243c3b",
+  "boxscores_metadata_sha256": "de68d1ec08bd8eb668597c6cb491c1327c9fb0771e7a0d87e438bb8ed4bce10b",
+  "review": "docs/history/november_model_review_2026-11-29",
+  "review_manifest_sha256": "fa5c363920a080f3da6149f5d8d947d6ecf9a394e7bf32d48d6339d968a4f93a",
+  "files": {
+    "game_results.csv": "be47fdcaf8be2642fba93d619a8692e8b329c02314d0d9d5471b02d8a5b7e168",
+    "goalie_game_stats.csv": "c96260d8ed7cbd4d4500a41ab25640cdf9d476c42c22fb8c2e2eb165a30002d9",
+    "skater_game_stats.csv": "cc19ed111d69f4dcd3698147b2686247641f1bb24030f46754b4408639d9b58b",
+    "index.html": "fddc7b9644557d4d2209bbd4b5c7569078fad4f2019f8b448a2973f257d7abeb",
+    "README.md": "22ad8f72136240a9f0e4d8de09150cef407ee10258dff6f4ff5b3be49e4a1b9f"
+  }
+}

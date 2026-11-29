@@ -25,6 +25,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--boxscores', type=Path, required=True)
     ap.add_argument('--raw-snapshot', type=Path, help='Reprocess a preserved acquisition offline')
+    ap.add_argument('--workers', type=int, default=4, choices=range(1, 17),
+                    help='Concurrent NHL requests (default 4)')
     a = ap.parse_args()
     bm = json.loads((a.boxscores/'metadata.json').read_text())
     sources = [s for s in bm['sources'] if s['file'].startswith('boxscore_')]
@@ -57,7 +59,7 @@ def main():
         game = json.loads(p.read_text())
         require(game['id'] == gid and game['season'] == bm['season_id'], 'Wrong PBP game/season')
         return dict(file=p.name, url=url, sha256=sha(p)), parse_game(game)
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=a.workers) as pool:
         results = list(pool.map(fetch, sorted(boxes)))
     if not a.raw_snapshot:
         (raw/'metadata.json').write_text(json.dumps(dict(retrieved_at_utc=datetime.now(timezone.utc).isoformat(),

@@ -65,7 +65,10 @@ def main():
     late_matchups = ', '.join(f"{g['away']} at {g['home']}" for g in late_games) or 'none'
     mp = json.loads((Path(source['moneypuck_snapshot']) / 'metadata.json').read_text())
     boxscores = json.loads((Path(source['boxscore_history']) / 'metadata.json').read_text())
-    mp_last = mp['latest_game_date_by_season'].get('2026') or mp['latest_game_date_by_season'].get(2026)
+    season_dates = mp.get('latest_game_date_by_season', {})
+    mp_last = season_dates.get('2026') or season_dates.get(2026)
+    if not mp_last and mp.get('season_start_year') == 2026:
+        mp_last = max(mp.get('latest_game_by_team', {}).values(), default=None)
     if mp_last:
         mp_last = str(mp_last)
         mp_last = f'{mp_last[:4]}-{mp_last[4:6]}-{mp_last[6:8]}'

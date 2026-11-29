@@ -1,0 +1,5 @@
+game_id,date,team,opponent,start_time_utc,official_roster_skaters,modeled_candidates,prior_game_additions,position_prior_players,selected_skaters,missing_lineup_slots,selected_prior_game_only,goalie_candidates,issued_at_utc,issue_timing
+2026020428,2026-11-29,CHI,MIN,2026-11-29T19:00:00Z,24,24,0,0,18,0,0,2,2026-11-29T16:18:02.292891+00:00,pregame
+2026020428,2026-11-29,MIN,CHI,2026-11-29T19:00:00Z,21,21,0,0,18,0,0,3,2026-11-29T16:18:02.292891+00:00,pregame
+2026020429,2026-11-29,BOS,VAN,2026-11-29T22:00:00Z,22,22,0,0,18,0,0,2,2026-11-29T16:18:02.292891+00:00,pregame
+2026020429,2026-11-29,VAN,BOS,2026-11-29T22:00:00Z,24,24,0,1,18,0,0,3,2026-11-29T16:18:02.292891+00:00,pregame

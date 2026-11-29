@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-29",
+  "retrieved_at_utc": "2026-11-29T16:14:03.185873+00:00",
+  "raw_snapshot": "data/raw/nhl/snapshots/projected_lineups_20261129T161346Z",
+  "sources": [
+    {
+      "file": "schedule.json",
+      "url": "https://api-web.nhle.com/v1/schedule/2026-11-29",
+      "retrieved_at_utc": "2026-11-29T16:13:49.970256+00:00",
+      "sha256": "42b96a3a6370ae8f48d0279ba5d72bd44eaa8e42da4a63cf096941f4dd358e87"
+    },
+    {
+      "file": "lineup_2026020428.html",
+      "url": "https://www.nhl.com/news/minnesota-wild-chicago-blackhawks-game-preview-november-29-2026",
+      "retrieved_at_utc": "2026-11-29T16:13:52.690243+00:00",
+      "sha256": "c2ad1a9d9c413e7a385a5bcfde396d8223d677aeb114904085f9d14cd05854fd"
+    },
+    {
+      "file": "roster_MIN.json",
+      "url": "https://api-web.nhle.com/v1/roster/MIN/current",
+      "retrieved_at_utc": "2026-11-29T16:13:57.511126+00:00",
+      "sha256": "5cd157c51689567b6d540d68fa5ecc6e5d74383363bec0220989019061b20f76"
+    },
+    {
+      "file": "roster_CHI.json",
+      "url": "https://api-web.nhle.com/v1/roster/CHI/current",
+      "retrieved_at_utc": "2026-11-29T16:14:03.178328+00:00",
+      "sha256": "4b7c45a950dd4a739df208b0b4a3d90fdaafde02d606ade7e6519fda5964e36c"
+    },
+    {
+      "file": "lineup_2026020429.html",
+      "url": "https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-preview-november-29-2026",
+      "retrieved_at_utc": "2026-11-29T16:13:52.662872+00:00",
+      "sha256": "3d52abbfe5a79747eeec168bb32b80392803b8a626bc40da2b739e9d27133027"
+    },
+    {
+      "file": "roster_BOS.json",
+      "url": "https://api-web.nhle.com/v1/roster/BOS/current",
+      "retrieved_at_utc": "2026-11-29T16:13:57.510388+00:00",
+      "sha256": "558aeb92094ff646f9e4537094279a39d70d6b3e940aba2323c192995dd58957"
+    }
+  ],
+  "interpretation": "Published projected lineups. First-listed goalies are projected, including any game-time decisions; ordering does not establish confirmation.",
+  "files": {
+    "projected_lineups.csv": "66c8dcea779aca50734363bc3816126a8679cd0ddf44c171500d4714d234695f",
+    "coverage.csv": "34847fd5cce2cf67926181b402dffc6f511aee0676399fc4d8271ed8d209aae9"
+  }
+}

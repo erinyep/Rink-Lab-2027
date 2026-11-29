@@ -1,0 +1,138 @@
+{
+  "through": "2026-11-28",
+  "forecast_dates": [
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-14",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-25",
+    "2026-11-27"
+  ],
+  "prospective_games": 125,
+  "player_games": 4484,
+  "selected_shots_model": "calibrated_opponent_sog_trial",
+  "selected_shots_mae": 0.9991960288108019,
+  "default_shots_mae": 1.0164484727150231,
+  "selected_minus_default_shots_mae": -0.017252443904221204,
+  "selected_shots_relative_improvement_pct": 1.697325970507724,
+  "selected_shots_paired_game_bootstrap": {
+    "model": "calibrated_opponent_sog_trial",
+    "category": "shots",
+    "paired_rows": 4484,
+    "games": 125,
+    "mae_delta_vs_default": -0.017252443904221263,
+    "lower_95": -0.020715716788404722,
+    "upper_95": -0.013567024936450204,
+    "games_lower_mae": 102,
+    "games_equal_or_higher": 23,
+    "bootstrap_draws": 10000
+  },
+  "usage_toi_mae": 2.080783653561237,
+  "default_toi_mae": 2.223457414130487,
+  "usage_toi_relative_improvement_pct": 6.416752561237813,
+  "usage_toi_improved_dates": 16,
+  "usage_toi_paired_game_bootstrap": {
+    "model": "usage_shot_context_trial",
+    "category": "toi_minutes",
+    "paired_rows": 4484,
+    "games": 125,
+    "mae_delta_vs_default": -0.14267376056924969,
+    "lower_95": -0.16051774562115628,
+    "upper_95": -0.1251234915717569,
+    "games_lower_mae": 115,
+    "games_equal_or_higher": 10,
+    "bootstrap_draws": 10000
+  },
+  "isolated_usage_toi_mae": 2.0865398025237534,
+  "isolated_usage_toi_games": 96,
+  "isolated_usage_toi_paired_game_bootstrap": {
+    "model": "usage_toi_only_trial",
+    "category": "toi_minutes",
+    "paired_rows": 3443,
+    "games": 96,
+    "mae_delta_vs_default": -0.1430815692079675,
+    "lower_95": -0.1640818814262113,
+    "upper_95": -0.12288592050854091,
+    "games_lower_mae": 90,
+    "games_equal_or_higher": 6,
+    "bootstrap_draws": 10000
+  },
+  "latest_date": "2026-11-27",
+  "latest_pregame_games": 15,
+  "latest_player_games": 538,
+  "latest_default_shots_mae": 1.0523268591031085,
+  "latest_calibrated_shots_mae": 1.032765516238083,
+  "latest_default_toi_mae": 2.3278589854994243,
+  "latest_usage_toi_mae": 2.1643910896180314,
+  "latest_winner_metrics": [
+    {
+      "model": "calibrated_team_trial",
+      "games": 15,
+      "brier": 0.2658437641921734,
+      "favorite_accuracy": 0.4,
+      "goal_mae": 1.3211151865259108
+    },
+    {
+      "model": "direct_team",
+      "games": 15,
+      "brier": 0.2716690700835328,
+      "favorite_accuracy": 0.13333333333333333,
+      "goal_mae": 1.3211151865259108
+    },
+    {
+      "model": "goal_history_baseline",
+      "games": 15,
+      "brier": 0.2691696081522908,
+      "favorite_accuracy": 0.4,
+      "goal_mae": 1.3121951219512193
+    },
+    {
+      "model": "original_player_sum",
+      "games": 15,
+      "brier": 0.27022760837357723,
+      "favorite_accuracy": 0.4,
+      "goal_mae": 1.362706765902515
+    }
+  ],
+  "goalie_starter_metrics": [
+    {
+      "model": "goalie_history_baseline",
+      "team_games": 125,
+      "teams": 250,
+      "multiclass_brier": 0.5014283928892657,
+      "uniform_candidate_brier": 0.5533333333333333,
+      "finite_log_loss": 0.7263500415756066,
+      "zero_probability_starters": 2,
+      "starter_coverage": 1.0
+    },
+    {
+      "model": "goalie_opponent_context_trial",
+      "team_games": 125,
+      "teams": 250,
+      "multiclass_brier": 0.5014283928892657,
+      "uniform_candidate_brier": 0.5533333333333333,
+      "finite_log_loss": 0.7263500415756066,
+      "zero_probability_starters": 2,
+      "starter_coverage": 1.0
+    }
+  ],
+  "fantasy_usage_toi": null,
+  "fantasy_evaluation_sources": [],
+  "recommendation": "Retain calibrated-opponent SOG for NHL-wide all-player shots, default fantasy shots, and the existing isolated usage-aware TOI selection. Keep direct-team probabilities and goal-history baselines side by side without calibration. Retain goalie opponent context and PP opportunity as challengers; do not refit.",
+  "missing_early_november_releases": [
+    "2026-11-01",
+    "2026-11-02",
+    "2026-11-03"
+  ],
+  "winner_probability_games": 114
+}

@@ -1,0 +1,20 @@
+{
+  "created_at_utc": "2026-11-29T16:16:59.991169+00:00",
+  "snapshot": "data/processed/forecasts/hockey_20261129T161628575030Z",
+  "snapshot_sha256": "56c11608514c0932744e80ab743d1a8fe1ae94d74ca48bec0f779bc8b3da0cd1",
+  "probabilities": "outputs/per_game_forecast/team_context_daily_2026-11-29_20261129T161700Z",
+  "probabilities_sha256": "a9380e3cff41507dd96c7835623e712e081d2bc0dc434f814f4baa5b5cf47b07",
+  "market_status": "read_only_benchmark_not_model_input",
+  "median_minutes_after_model_issue": 0.4858858916666667,
+  "minimum_minutes_before_game": 163.44963289999998,
+  "median_spread": 0.01,
+  "code_sha256": {
+    "scripts/map_kalshi_winner_benchmark.py": "d8eff59094ab2df1ff29f35996536c2cbddfb96c7f2049fb55e9f494ff6481f5",
+    "scripts/evaluate_daily_forecasts.py": "f0a81e638e854e247c9842dcea9d1c7226449366d6786ab1813c161146c051ce"
+  },
+  "files": {
+    "winner_benchmark.csv": "9d2468419ed654b6cbd87494ed7a84cb0b12bac36060ebccf631590a00c2150b",
+    "index.html": "d3c56af13fa9e3063054e8871c6fd02df4d03d62ed7fc7d87be167482e56ed11",
+    "README.md": "d5aa2ae3a691be2a80e66d6322a886a955a43f05091a808bf8e46ae8db93c063"
+  }
+}
