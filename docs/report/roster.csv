@@ -1,13 +1,13 @@
 player_name,lineup_slot,injury_status,decision_state,start_local,is_goalie,has_game,locked,blocked,expected_pp_points_if_plays,expected_toi_minutes_if_plays,expected_goals_if_plays,expected_shots_if_plays,expected_assists_if_plays,expected_plus_minus_if_plays,expected_hits_if_plays,expected_penalty_minutes_if_plays
-Quinn Hughes,IR,INJURY_RESERVE,injury exclusion,2:00 PM,False,True,False,True,0.4655737705,26.702797233,0.1786885246,2.5950819672,0.9426229508,0.1409836066,0.1754098361,0.4196721311
+Quinn Hughes,IR,INJURY_RESERVE,game locked,2:00 PM,False,True,True,True,0.4655737705,26.702797233,0.1786885246,2.5950819672,0.9426229508,0.1409836066,0.1754098361,0.4196721311
 Tage Thompson,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Kirill Kaprizov,Forward,ACTIVE,upcoming,2:00 PM,False,True,False,False,0.4423407917,22.483326226,0.6058519793,3.3786574871,0.7022375215,0.3253012048,0.5972461274,0.3648881239
+Kirill Kaprizov,Forward,ACTIVE,game locked,2:00 PM,False,True,True,False,0.4423407917,22.483326226,0.6058519793,3.3786574871,0.7022375215,0.3253012048,0.5972461274,0.3648881239
 Alex Tuch,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Jesper Wallstedt,Goalie,ACTIVE,starter unconfirmed,2:00 PM,True,True,False,False,,,,,,,,
+Jesper Wallstedt,Goalie,ACTIVE,game locked,2:00 PM,True,True,True,False,,,,,,,,
 Beckett Sennecke,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Luke Hughes,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Logan Cooley,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Joel Eriksson Ek,Forward,ACTIVE,upcoming,2:00 PM,False,True,False,False,0.2513368984,19.9621752042,0.3244206774,3.0142602496,0.4563279857,0.3493761141,1.6185383244,0.5846702317
+Joel Eriksson Ek,Forward,ACTIVE,game locked,2:00 PM,False,True,True,False,0.2513368984,19.9621752042,0.3244206774,3.0142602496,0.4563279857,0.3493761141,1.6185383244,0.5846702317
 Matvei Michkov,Bench,DAY_TO_DAY,no game today,,False,False,False,False,,,,,,,,
 Logan Stankoven,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Cole Hutson,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
@@ -20,4 +20,5 @@ Shane Pinto,Util,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Neal Pionk,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Devon Levi,Bench,ACTIVE,no game today,,True,False,False,False,,,,,,,,
 Philip Broberg,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Filip Gustavsson,Goalie,ACTIVE,starter unconfirmed,2:00 PM,True,True,False,False,,,,,,,,
+Filip Gustavsson,Goalie,ACTIVE,game locked,2:00 PM,True,True,True,False,,,,,,,,
+Trevor Connelly,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
