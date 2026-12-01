@@ -54,7 +54,10 @@ def main():
         sys.path.insert(0, str(ROOT))
         from src.fantasy.espn_client import ESPNConfig
         ESPNConfig.from_env()
-        espn = new_output('refresh_espn_snapshot.py', Path('data/raw/espn/snapshots'), 'espn_*')
+        identity = new_output('acquire_nhl_roster_identity.py', Path('data/processed/nhl'),
+                              'roster_identity_*', '--date', args.date)
+        espn = new_output('refresh_espn_snapshot.py', Path('data/raw/espn/snapshots'), 'espn_*',
+                          '--nhl-identity-source', identity / 'identity.csv')
         benchmark = Path('data/processed/espn') / espn.name / 'projection_benchmark.csv'
         run('export_espn_projection_benchmark.py', '--espn-snapshot', espn, '--out', benchmark)
     else:

@@ -1,8 +1,8 @@
-# NHL game outlook — 2026-11-29
+# NHL game outlook — 2026-12-01
 
 [Interactive matchups](index.html) · [Game predictions CSV](game_predictions.csv)
 
-There are 2 games: 2 pregame forecasts and 0 late-issued.
+There are 9 games: 9 pregame forecasts and 0 late-issued.
 The goal numbers are projected means, not exact final scores. The side with the
 higher goal mean is the model scoring lean; no calibrated win odds are supplied.
 Simulation ranges and goalie start shares remain provisional. All saved
@@ -10,7 +10,7 @@ models can be compared without changing the frozen forecasts. Selected models
 are calibrated_opponent_sog_trial for all-player SOG and usage_toi_only_trial for
 conditional ATOI; fantasy category selection remains separate.
 This page also summarizes the November model review and links the scored evidence.
-Kalshi winner prices are shown as a separate read-only benchmark; they were sampled after the direct-team forecast was issued and were not model inputs. See the [mapped market report](../history/kalshi_benchmark_2026-11-29_1616/README.md).
+
 
 Start by comparing each matchup's goal means and shot volume. Expand a card for
 assumed shot leaders and goalie full-start scenarios. Use the table to scan all

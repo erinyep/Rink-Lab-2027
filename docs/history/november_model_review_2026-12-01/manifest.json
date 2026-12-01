@@ -1,0 +1,143 @@
+{
+  "created_at_utc": "2026-12-01T20:03:28.603052+00:00",
+  "through": "2026-11-30",
+  "actuals": "data/processed/forecasts/fantasy_game_details_20261201T200129Z",
+  "actuals_manifest_sha256": "f3d24c661ad4d61c3102688fdb5e9ad3ee942010b0f507e62167057396e9fdc0",
+  "boxscores": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z",
+  "boxscore_metadata_sha256": "10b375dc9f518c7e8d22456842f64d7acdb14ef43f39b22a3b2adfc946a750ef",
+  "frozen_releases": [
+    {
+      "date": "2026-11-04",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-04_20261104T153917Z",
+      "manifest_sha256": "e9993ad3b2a009147ed35c6d0e85f9c28afad1a36772fd4e842990403a7f21db",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-04_20261104T160000Z",
+      "team_manifest_sha256": "158ab125d4e7ce24d149fe099a92e1268bd8289c7c133af648485f4a667b73c8"
+    },
+    {
+      "date": "2026-11-05",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-05_20261105T204849Z",
+      "manifest_sha256": "1820abeaca9c2e9491584a026c8b8f3fb1488b81f35e4b9388ca8b13ddcc6d0d"
+    },
+    {
+      "date": "2026-11-06",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-06_20261106T213538Z",
+      "manifest_sha256": "701ff30c43ffb92e3fb7f0c2fb1052971c05d0ea36a2b9e5e9b25956ca5a6a9a",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-06_20261106T213538Z",
+      "team_manifest_sha256": "cdc14e3bb64d2880edd9db3c1a9ed266daaff4f101bf1a845a7e934f5d484a9a"
+    },
+    {
+      "date": "2026-11-07",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-07_20261107T174425Z",
+      "manifest_sha256": "bba9369f99fd6407151149adc9d0472d0a0be2c24d7c8dda9da75251e9e836e8",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-07_20261107T174829Z",
+      "team_manifest_sha256": "179c423ad14d50bbc95d453a9e7d882e18a3f32b49eca5158354a0e3d86bca2a"
+    },
+    {
+      "date": "2026-11-08",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-08_20261109T003435Z",
+      "manifest_sha256": "859f69e16924663b0d0329efab44925fbea1391af6bbcdd4377a269a30a95c49",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-08_20261109T003435Z",
+      "team_manifest_sha256": "54cec1191a6dc31e257b08703cde10122363bfc876ac64170a845d44811500df"
+    },
+    {
+      "date": "2026-11-09",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-09_20261110T000527Z",
+      "manifest_sha256": "828c1accbcb1d402bb115f2f7275f3b90f00ae1ca38a7981b22818607a02b096",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-09_20261110T000527Z",
+      "team_manifest_sha256": "0fe722c028323c3a55ad0031574ba9aa69979d934fd8980fa0704ea9819fd15c"
+    },
+    {
+      "date": "2026-11-10",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-10_20261110T131201Z",
+      "manifest_sha256": "8d407666757cc9dca62b6ce852dea759426f2b89bd62f43e3abb0138f43a2b4f",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-10_20261110T131201Z",
+      "team_manifest_sha256": "b83d93d2fc7c420cb9d097e363638b14253812ad9075fd771218851d62d5041b"
+    },
+    {
+      "date": "2026-11-11",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-11_20261111T192535Z",
+      "manifest_sha256": "aab217fd51dfb8e134deebf661c699688787ae5d4513597909e6535a2796ab3d",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-11_20261111T192535Z",
+      "team_manifest_sha256": "20be90e9155885be0b3e7367c53cde2589475b749a7c1f73e10c32e000cac041"
+    },
+    {
+      "date": "2026-11-12",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-12_20261112T184820Z",
+      "manifest_sha256": "4d38fdec2c2d4150597c4447c5c69ca01a426903d731b6ff9bd8394afe11c580",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-12_20261112T184820Z",
+      "team_manifest_sha256": "f5d359213e8b95dd7c362f6024757b81b1cbbf630bb02c06889038c84532abd1"
+    },
+    {
+      "date": "2026-11-14",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-14_20261114T221920Z",
+      "manifest_sha256": "39353d2acb11ef9189810b79d19acbfa53648e5ecb7796fe4c3efcbaeda9cd93",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-14_evening",
+      "team_manifest_sha256": "bc335a08b75f1bbc7b1bd181117a40eb120ed2c0399b4fc5cb68424a3cae963b"
+    },
+    {
+      "date": "2026-11-16",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-16_20261116T142904Z",
+      "manifest_sha256": "55bb9d9b941656d5d76fddca3e2151b286da31764c06ad822874efe707b1d597",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-16_20261116T142904Z",
+      "team_manifest_sha256": "38884950b6e3b54a712910baf6aab4faa1382e2f388182e1ef79adcc14ae5608"
+    },
+    {
+      "date": "2026-11-17",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-17_20261117T201012Z",
+      "manifest_sha256": "0af0775ed08982d0d926ac1afd70dd81627ab9d664021d8b6d2db2d85f4df248",
+      "team_release": "outputs/per_game_forecast/team_context_2026-11-17_2009",
+      "team_manifest_sha256": "040e6eaa56516ee411fcb2114473390411c6758165a5a5edbda8b46044c31fa7"
+    },
+    {
+      "date": "2026-11-18",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-18_20261118T155931Z",
+      "manifest_sha256": "64ed97d35ec78fa1f355bbdb9fb2f3edcfe64cd4ddd34e0c255379a71cab01d2",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-18_20261118T155931Z",
+      "team_manifest_sha256": "f32329050253ec4a1c59130dbca5de5892d1aa89e3887c02d16d7e2f1d11a3d5"
+    },
+    {
+      "date": "2026-11-19",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-19_20261119T183339Z",
+      "manifest_sha256": "6539103f68a0c6f5fd304482a2ef1e619f1b774ada35abae788077c1aeed7270",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-19_20261119T183339Z",
+      "team_manifest_sha256": "b44e565c9949fb7e8d6be027a5cd4d3c2c38c0d5bb5ec60a98c38b5b5da75cc7"
+    },
+    {
+      "date": "2026-11-25",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-25_20261125T161021Z",
+      "manifest_sha256": "27ce0e0ac340488599a343a235963ec515826fe2986fb868cf6c4dd3b1bd2daf",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-25_20261125T161021Z",
+      "team_manifest_sha256": "22c9b3ef23ff0cbc91f9e0039786f4aed2aea583abc0a1a276277ac860711546"
+    },
+    {
+      "date": "2026-11-27",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-27_20261127T173735Z",
+      "manifest_sha256": "0cfa2357367fce985b2b690f5361373e8930fa454b024b3f7d72553a5c1b165d",
+      "team_release": "outputs/per_game_forecast/team_context_2026-11-27_1731",
+      "team_manifest_sha256": "e69470e01ded440390f1da7db9d5a0232ea93cbf832faaef12c19294393a25b3"
+    },
+    {
+      "date": "2026-11-29",
+      "bundle": "outputs/per_game_forecast/frozen/daily_2026-11-29_20261129T161742Z",
+      "manifest_sha256": "14593672d3a7a2bf1286fd31b8689785a543391c7a9ce5f35859ce38683b2f08",
+      "team_release": "outputs/per_game_forecast/team_context_daily_2026-11-29_20261129T161700Z",
+      "team_manifest_sha256": "a9380e3cff41507dd96c7835623e712e081d2bc0dc434f814f4baa5b5cf47b07"
+    }
+  ],
+  "files": {
+    "goalie_starter_scores.csv": "bcb372dd5bc87ef533f5a268b838a485de45a9b9015d1574f9acf565c3cacf92",
+    "summary.json": "d4ac9a884beb1d95efc4bd71a6b15b0f74ad4f58d66f84e6ba0c0a9cdc3fc35e",
+    "coverage_by_date.csv": "aaa246b563491921e9c278c3b67fce1258c8dfe05f676ad643948e79743a1a96",
+    "index.html": "ed059ba2385996582f9a6510c63cbc84107d594527512d6cc45c5d161639b0b1",
+    "player_metrics.csv": "96f47cc6879b304dd106a95299124695df5287470ceaf1ded657c8e339778026",
+    "winner_scores.csv": "ec45bf9bdcb3ad7bd3c1793db248ea32f687c05d4beea5753a96749ef3eeea5e",
+    "goalie_starter_metrics.csv": "87c66fdfcccaafe00b3a0b8a8c9f225b9e31c8a19358d9cffa67f7975216647d",
+    "README.md": "124a07ef4f0eb5ee58a8e4f973942cdb106d241ef491381da5ddc94c973ed791",
+    "winner_metrics.csv": "a8be001296124d02d5e301457464ba76fb5e4f06840918be31df6164eaa6e9c2",
+    "unmodeled_actual_skaters.csv": "4f1a5a1a7d8a5328eaaf2195bbbab6abf7359c19bc7e3c6aa3ea3d86d03ee80a",
+    "goalie_metrics.csv": "9a811868770c7b913be1c8d7baf6dc8d4eb9451ae4ff5f3159b37bc506b1d7d1",
+    "player_metrics_by_date.csv": "569c0524aba44de09153d6efe2eaf763d9c84b381f108a40e9fc7d2c59b32ef6",
+    "team_games.csv": "a248ed0c575c885dc7cbae8d09a9f8a6f191370189465c35891c16183df010a3",
+    "paired_shots_vs_default.csv": "92df12646510425aa9ea92ce4a1ef6d32dd3b49702678c4f5f9b8bc5bfcfe5d0"
+  }
+}
