@@ -1,8 +1,12 @@
 # NHL model evidence and history
 
-## Current prospective evidence
+## December 1 — current NHL release
 
-[November 25 NHL outlook](../games/) records today's 14-game public pregame release. The [updated season-to-date review through November 24](../../outputs/per_game_forecast/season_through_2026-11-24/README.md) audits 385 official finals and scores saved daily forecasts across 142 pregame games and 5,094 matched positive-TOI player-games. Calibrated-opponent SOG MAE is 1.021 versus 1.038 for default; the paired game-cluster 95% interval for error change is −0.021 to −0.014, with lower error in 108/142 games. The [November model review through November 19](november_model_review_2026-11-20/) documents the original selection checks for calibrated-opponent SOG and usage-only conditional ATOI; no coefficients or policy were changed in the current refresh.
+The [public NHL outlook](../games/) and [direct team model](../team-model/) cover all nine Dec. 1 games, issued before puck drop from official history through Nov. 30. Projected lineups are incomplete or ambiguous for three teams and are left unresolved. The [November accuracy review](november_model_review_2026-12-01/) scores 127 saved prospective games: calibrated-opponent SOG and usage-only TOI retain their current selections; direct-team win probabilities and goalie variants remain challengers. The private ESPN report was refreshed locally and is not part of this public release.
+
+## Prior November prospective evidence
+
+The November 25 public issue covered 14 games. The [season-to-date review through November 24](../../outputs/per_game_forecast/season_through_2026-11-24/README.md) audits 385 official finals and scores saved daily forecasts across 142 pregame games and 5,094 matched positive-TOI player-games. Calibrated-opponent SOG MAE is 1.021 versus 1.038 for default; the paired game-cluster 95% interval for error change is −0.021 to −0.014, with lower error in 108/142 games. The [November model review through November 19](november_model_review_2026-11-20/) documents the earlier selection checks for calibrated-opponent SOG and usage-only conditional ATOI.
 
 [November 21 Kalshi benchmark](kalshi_benchmark_2026-11-21_1655/) maps 28 two-sided winner contracts to all 14 games. Its quotes were collected after forecast issuance and remain an independent, read-only comparison; they were not model inputs. Results are pending game settlement.
 
