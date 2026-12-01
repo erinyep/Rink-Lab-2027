@@ -1,24 +1,23 @@
 player_name,lineup_slot,injury_status,decision_state,start_local,is_goalie,has_game,locked,blocked,expected_pp_points_if_plays,expected_toi_minutes_if_plays,expected_goals_if_plays,expected_shots_if_plays,expected_assists_if_plays,expected_plus_minus_if_plays,expected_hits_if_plays,expected_penalty_minutes_if_plays
-Quinn Hughes,IR,INJURY_RESERVE,game locked,2:00 PM,False,True,True,True,0.4655737705,26.702797233,0.1786885246,2.5950819672,0.9426229508,0.1409836066,0.1754098361,0.4196721311
+Quinn Hughes,IR,INJURY_RESERVE,no game today,,False,False,False,True,,,,,,,,
 Tage Thompson,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Kirill Kaprizov,Forward,ACTIVE,game locked,2:00 PM,False,True,True,False,0.4423407917,22.483326226,0.6058519793,3.3786574871,0.7022375215,0.3253012048,0.5972461274,0.3648881239
-Alex Tuch,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Jesper Wallstedt,Goalie,ACTIVE,game locked,2:00 PM,True,True,True,False,,,,,,,,
+Kirill Kaprizov,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+Alex Tuch,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+Jesper Wallstedt,Goalie,ACTIVE,no game today,,True,False,False,False,,,,,,,,
 Beckett Sennecke,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Luke Hughes,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Logan Cooley,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Joel Eriksson Ek,Forward,ACTIVE,game locked,2:00 PM,False,True,True,False,0.2513368984,19.9621752042,0.3244206774,3.0142602496,0.4563279857,0.3493761141,1.6185383244,0.5846702317
-Matvei Michkov,Bench,DAY_TO_DAY,no game today,,False,False,False,False,,,,,,,,
-Logan Stankoven,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+Logan Cooley,Bench,OUT,injury exclusion,9:30 PM,False,True,False,True,0.2791970803,17.8252232143,0.4124087591,1.9105839416,0.4452554745,-0.0127737226,0.9708029197,0.4635036496
+Joel Eriksson Ek,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+Logan Stankoven,Bench,OUT,game locked,7:00 PM,False,True,True,True,0.1085526316,15.7002557319,0.2664473684,2.3009868421,0.3289473684,0.2434210526,0.625,0.2434210526
 Cole Hutson,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Pyotr Kochetkov,Bench,ACTIVE,no game today,,True,False,False,False,,,,,,,,
-Alexander Nikishin,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+Pyotr Kochetkov,Goalie,ACTIVE,game locked,7:00 PM,True,True,True,False,,,,,,,,
+Alexander Nikishin,Defense,ACTIVE,game locked,7:00 PM,False,True,True,False,0.125,17.4495747599,0.1590909091,1.5113636364,0.2840909091,0.2613636364,1.5909090909,0.4772727273
 Mikael Granlund,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-JJ Peterka,Forward,ACTIVE,upcoming,5:00 PM,False,True,False,False,0.1069277108,17.2950866824,0.3102409639,2.1325301205,0.3493975904,0.0903614458,0.311746988,0.3373493976
-Fraser Minten,Forward,ACTIVE,upcoming,5:00 PM,False,True,False,False,0.0464135021,15.2720558526,0.2320675105,1.5084388186,0.2109704641,0.1983122363,1.6877637131,0.3839662447
-Shane Pinto,Util,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Neal Pionk,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+JJ Peterka,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+Fraser Minten,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+Shane Pinto,Util,ACTIVE,game locked,1:00 PM,False,True,True,False,0.0722891566,19.3162615494,0.321858864,2.0929432014,0.2994836489,0.0774526678,1.2822719449,0.5060240964
+Neal Pionk,Defense,ACTIVE,upcoming,7:30 PM,False,True,False,False,0.0895522388,22.1575052411,0.098880597,1.8731343284,0.302238806,0.0876865672,2.151119403,0.6623134328
 Devon Levi,Bench,ACTIVE,no game today,,True,False,False,False,,,,,,,,
 Philip Broberg,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Filip Gustavsson,Goalie,ACTIVE,game locked,2:00 PM,True,True,True,False,,,,,,,,
-Trevor Connelly,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+Filip Gustavsson,Bench,ACTIVE,no game today,,True,False,False,False,,,,,,,,
+Trevor Connelly,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,

@@ -1,16 +1,16 @@
 {
-  "date": "2026-11-29",
-  "report_created_at": "Nov 29, 2:23 PM ET",
-  "source_report_sha256": "13f98bbaf7de09bab5140783b84117d5dfb7117a33c59cc90a9fb0bd2f02651d",
+  "date": "2026-11-30",
+  "report_created_at": "Nov 30, 7:10 PM ET",
+  "source_report_sha256": "dede33b3e8b9263186fc6eeee658c50f23e8513188cce9864e2e6ad2931fbc4b",
   "scope": "Displayed fantasy report fields only; no credentials, raw API snapshots or local filesystem paths.",
   "files": {
-    "streamer_watchlist.csv": "012d40846b7fc9517d138cb028622be3ce2d5931981e084780de1bf1ca1bf3c7",
-    "goalies.csv": "89d523b620fa0fae7fd5b08b9cf9947f3c06caf13875606ccff1fbe418941d05",
-    "index.html": "b532fedee07907f818b0cab85d0fb18512d362506d2b0d45783eba31c221d37f",
-    "roster_schedule.csv": "a12581e38fbf20071a78ea916833421ae0c609d928ad2b911e717e95b72c9c38",
-    "roster.csv": "7a2092a40562fdfde4eccc344bafe151ea05b14066885289e57290cc74031a7f",
-    "category_gaps.csv": "170b064fc84e8d5cce8dc682a10598c538b60e629898b19da9b5799d3066b0ba",
-    "report.json": "5bf69dfb78fbfa7e572359dab959157d851d63f368f9f6c4a50dcb8035ed47d1",
-    "category-gaps.svg": "6535f4aeda9d324fac8640e9b4c33d42f0d5d7d3b443f670f554b5015dac9898"
+    "streamer_watchlist.csv": "2e6ea7d9520f72dee26f2e86b316a489fd1469e1cb5fa8f97098a46045fd7b81",
+    "goalies.csv": "a131a084947755e616aae0e96c379fae74e98ecaea3b43f0966c309c88ef091c",
+    "index.html": "57e89976a7b3d6e295a866be267af4a21fd6bbe98ab1361df5f9148e8f487d1c",
+    "roster_schedule.csv": "b3f0213aa7f0b0d7f0ef43c18787762e52b7c19d2b12497bf3dcf202a068adfe",
+    "roster.csv": "ade79e7f12efd040f8d0404eb6b5ec2481f22a5519994f3448df5b9e01b1f54f",
+    "category_gaps.csv": "34d039bff422876e97c0c0409d199d6b8ff9b45c15bd51c4c58609ede8f22b11",
+    "report.json": "178213337a9fa1483fa85b6a8276d57efd6fcc499bcf71491b00645d73f9a82e",
+    "category-gaps.svg": "ccd45d4e91436f5b34c961c27869a313afcf5c119c1b3ec2c5186dc66f713b48"
   }
 }
