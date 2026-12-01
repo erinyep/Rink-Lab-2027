@@ -1,0 +1,6 @@
+assists,games_played,games_started,goalie_full_name,goals,goals_against,goals_against_average,last_name,losses,ot_losses,penalty_minutes,player_id,points,save_pct,saves,season_id,shoots_catches,shots_against,shutouts,team_abbrevs,ties,time_on_ice,wins,source_snapshot,save_identity_ok,eligible_for_valuation,source_count_residual
+0,12,12,Tristan Jarry,0,32,2.61675,Jarry,2,4,2,8477465,0,0.90662,301,20262027,L,332,2,EDM,NA,44024,6,data/raw/nhl/snapshots/fantasy_20262027_20261201T195935Z,FALSE,FALSE,1
+2,15,15,Dan Vladar,0,48,3.19101,Vladar,6,4,0,8478435,2,0.87979,344,20262027,L,391,0,PHI,NA,54152,5,data/raw/nhl/snapshots/fantasy_20262027_20261201T195935Z,FALSE,FALSE,1
+1,19,18,Karel Vejmelka,0,56,3.04265,Vejmelka,7,2,10,8478872,1,0.87668,391,20262027,R,446,3,UTA,NA,66258,9,data/raw/nhl/snapshots/fantasy_20262027_20261201T195935Z,FALSE,FALSE,1
+0,10,8,Kevin Lankinen,0,45,5.69059,Lankinen,8,0,0,8480947,0,0.81512,194,20262027,L,238,0,VAN,NA,28468,1,data/raw/nhl/snapshots/fantasy_20262027_20261201T195935Z,FALSE,FALSE,1
+1,15,15,Devon Levi,0,43,2.86841,Levi,4,0,0,8482221,1,0.89312,351,20262027,L,393,1,EDM,NA,53967,11,data/raw/nhl/snapshots/fantasy_20262027_20261201T195935Z,FALSE,FALSE,1

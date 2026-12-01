@@ -1,0 +1,136 @@
+espn_player_id,player_name,primary_position,eligible_slots,lineup_slot,nhl_team,injury_status,injured,acquisition_type,fantasy_team_id,fantasy_team_name,availability_status,roster_entry_status,pool_status,pool_on_team_id
+5206628,Macklin Celebrini,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,San Jose Sharks,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+4233563,Cale Makar,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Colorado Avalanche,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+3899972,Zach Werenski,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Columbus Blue Jackets,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+4294163,Rasmus Dahlin,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Buffalo Sabres,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+5080230,Lane Hutson,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Montréal Canadiens,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+3149843,Darren Raddysh,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Toronto Maple Leafs,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+4874740,Wyatt Johnston,Center,"['Forward', 'Center', 'Right Wing', 'Util', 'Bench', 'IR']",Bench,Dallas Stars,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+3042083,Jake Guentzel,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Tampa Bay Lightning,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+2562632,Mark Scheifele,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Winnipeg Jets,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+4697384,Tim Stutzle,Center,"['Forward', 'Center', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Ottawa Senators,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+2563036,Vincent Trocheck,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Utah Hockey Club,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+3042002,Bo Horvat,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Util,New York Islanders,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+3904177,Mackenzie Blackwood,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,Colorado Avalanche,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+4697385,Lucas Raymond,Left Wing,"['Forward', 'Left Wing', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Detroit Red Wings,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+5149153,Leo Carlsson,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",IR,Anaheim Ducks,INJURY_RESERVE,True,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+4587909,Joel Hofer,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,St. Louis Blues,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+3891952,Artemi Panarin,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Bench,Los Angeles Kings,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+4587996,Kirill Marchenko,Left Wing,"['Forward', 'Left Wing', 'Right Wing', 'Util', 'Bench', 'IR']",Bench,Toronto Maple Leafs,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+5080145,Cutter Gauthier,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Anaheim Ducks,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+3042109,Juuse Saros,Goalie,"['Goalie', 'Bench', 'IR']",Bench,Nashville Predators,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+2976844,Tomas Hertl,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Vegas Golden Knights,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+3114741,Nikolaj Ehlers,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Bench,Carolina Hurricanes,DAY_TO_DAY,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+3151187,Brayden Point,Center,"['Forward', 'Center', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Tampa Bay Lightning,ACTIVE,False,,1,Bedardians of the Galaxy,ROSTERED,NORMAL,ONTEAM,1
+2563060,Nikita Kucherov,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Tampa Bay Lightning,OUT,True,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+3114778,David Pastrnak,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",IR,Boston Bruins,INJURY_RESERVE,True,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+4565236,Cole Caufield,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Montréal Canadiens,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+2968772,Filip Forsberg,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Nashville Predators,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+3899952,Kyle Connor,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Winnipeg Jets,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+4233586,Martin Necas,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Colorado Avalanche,OUT,True,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+3042269,MacKenzie Weegar,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Utah Hockey Club,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+4024857,Clayton Keller,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Utah Hockey Club,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+3899937,Mitch Marner,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Util,Vegas Golden Knights,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+3899938,Mikko Rantanen,Right Wing,"['Forward', 'Left Wing', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Dallas Stars,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+4233536,Miro Heiskanen,Defense,"['Defense', 'Util', 'Bench', 'IR']",Bench,Dallas Stars,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+3020225,Connor Hellebuyck,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,New Jersey Devils,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+3041992,Seth Jones,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Florida Panthers,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+4712036,Jeremy Swayman,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,Boston Bruins,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+3096249,Devon Toews,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Colorado Avalanche,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+5545,Mark Stone,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Bench,Vegas Golden Knights,DAY_TO_DAY,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+3042050,Artturi Lehkonen,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Colorado Avalanche,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+4565239,Thomas Harley,Defense,"['Defense', 'Util', 'Bench', 'IR']",Bench,Dallas Stars,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+3114732,Sam Bennett,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Bench,Florida Panthers,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+5208,Ryan O'Reilly,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Bench,Nashville Predators,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+4565231,Vasily Podkolzin,Right Wing,"['Forward', 'Left Wing', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Edmonton Oilers,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+2558631,Mattias Ekholm,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Edmonton Oilers,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+4063607,Filip Hronek,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Vancouver Canucks,ACTIVE,False,,2,Le Tang Clan,ROSTERED,NORMAL,ONTEAM,2
+3041969,Nathan MacKinnon,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Colorado Avalanche,INJURY_RESERVE,True,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4565233,Matt Boldy,Left Wing,"['Forward', 'Left Wing', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Minnesota Wild,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+3114727,Leon Draisaitl,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Edmonton Oilers,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4565227,Moritz Seider,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Detroit Red Wings,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4319858,Brady Tkachuk,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Florida Panthers,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4196914,Jake Oettinger,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,Dallas Stars,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4024854,Matthew Tkachuk,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Florida Panthers,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4697386,Jake Sanderson,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Ottawa Senators,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+3904186,Rasmus Andersson,Defense,"['Defense', 'Util', 'Bench', 'IR']",Bench,Vegas Golden Knights,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4565222,Jack Hughes,Center,"['Forward', 'Center', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,New Jersey Devils,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+3101,Alex Ovechkin,Left Wing,"['Forward', 'Left Wing', 'Right Wing', 'Util', 'Bench', 'IR']",Bench,Washington Capitals,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+3114722,Sam Reinhart,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Florida Panthers,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4024868,Mikhail Sergachev,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Utah Hockey Club,INJURY_RESERVE,True,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4065019,Brandon Hagel,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Tampa Bay Lightning,OUT,True,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+5037,Steven Stamkos,Center,"['Forward', 'Center', 'Left Wing', 'Right Wing', 'Util', 'Bench', 'IR']",Bench,Nashville Predators,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+5136617,Adam Fantilli,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Bench,Columbus Blue Jackets,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4352683,Andrei Svechnikov,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Carolina Hurricanes,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4233889,Ukko-Pekka Luukkonen,Goalie,"['Goalie', 'Bench', 'IR']",Bench,Buffalo Sabres,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4565262,Jackson LaCombe,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Anaheim Ducks,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4874722,Brandt Clarke,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Los Angeles Kings,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+5798,Brock Nelson,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Util,Colorado Avalanche,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+3942065,Karel Vejmelka,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,Utah Hockey Club,ACTIVE,False,,3,Parker's Perfect Team,ROSTERED,NORMAL,ONTEAM,3
+4233875,Jason Robertson,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Dallas Stars,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+4024123,Auston Matthews,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Toronto Maple Leafs,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+4352722,Evan Bouchard,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Edmonton Oilers,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+4063433,Alex DeBrincat,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Detroit Red Wings,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+3648002,Jack Eichel,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Vegas Golden Knights,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+2562637,Mika Zibanejad,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Bench,New York Rangers,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+5436,Roman Josi,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Nashville Predators,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+4024950,Jakob Chychrun,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Washington Capitals,INJURY_RESERVE,True,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+4272888,Logan Thompson,Goalie,"['Goalie', 'Bench', 'IR']",Bench,Washington Capitals,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+3114,Sidney Crosby,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Pittsburgh Penguins,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+5509,Zach Hyman,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Bench,Edmonton Oilers,OUT,True,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+3114802,Adrian Kempe,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Los Angeles Kings,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+4697449,Brock Faber,Defense,"['Defense', 'Util', 'Bench', 'IR']",Bench,Minnesota Wild,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+5164,Erik Karlsson,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Pittsburgh Penguins,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+4233566,Elias Pettersson,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Bench,Vancouver Canucks,INJURY_RESERVE,True,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+3114770,Nick Schmaltz,Center,"['Forward', 'Center', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Utah Hockey Club,INJURY_RESERVE,True,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+4271734,Drake Batherson,Right Wing,"['Forward', 'Left Wing', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Ottawa Senators,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+4268466,Morgan Geekie,Right Wing,"['Forward', 'Left Wing', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Boston Bruins,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+3988803,Charlie McAvoy,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Boston Bruins,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+4268771,Jesper Bratt,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Util,New Jersey Devils,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+3069285,Linus Ullmark,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,Ottawa Senators,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+5188437,Jacob Fowler,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,Montréal Canadiens,ACTIVE,False,,4,Geekie Squad,ROSTERED,NORMAL,ONTEAM,4
+4320548,Quinn Hughes,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Minnesota Wild,INJURY_RESERVE,True,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4024988,Tage Thompson,Center,"['Forward', 'Center', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Buffalo Sabres,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+3942335,Kirill Kaprizov,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Minnesota Wild,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+3114766,Alex Tuch,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Util,Washington Capitals,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4874737,Jesper Wallstedt,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,Minnesota Wild,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+5216858,Beckett Sennecke,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Anaheim Ducks,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4874719,Luke Hughes,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,New Jersey Devils,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+5080143,Logan Cooley,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",IR,Utah Hockey Club,DAY_TO_DAY,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+3904091,Joel Eriksson Ek,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Minnesota Wild,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4874899,Logan Stankoven,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Carolina Hurricanes,DAY_TO_DAY,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+5216918,Cole Hutson,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Washington Capitals,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4565259,Pyotr Kochetkov,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,Carolina Hurricanes,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4915850,Alexander Nikishin,Defense,"['', 'Defense', 'Util', 'Bench', 'IR']",Bench,Carolina Hurricanes,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+5831,Mikael Granlund,Center,"['Forward', 'Center', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,Anaheim Ducks,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4697438,JJ Peterka,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Bench,Boston Bruins,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+5080207,Fraser Minten,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Boston Bruins,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4565255,Shane Pinto,Center,"['Forward', 'Center', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Ottawa Senators,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4565229,Philip Broberg,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,St. Louis Blues,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4272674,Filip Gustavsson,Goalie,"['Goalie', 'Bench', 'IR']",Bench,Minnesota Wild,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+5216887,Trevor Connelly,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Bench,Vegas Golden Knights,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+5080173,Sam Rinzel,Defense,"['Defense', 'Util', 'Bench', 'IR']",Bench,Chicago Blackhawks,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4996097,Brandon Bussi,Goalie,"['Goalie', 'Bench', 'IR']",Bench,Carolina Hurricanes,ACTIVE,False,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+4874720,Simon Edvinsson,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Detroit Red Wings,INJURY_RESERVE,True,,5,Quinn Short for Quinnificent,ROSTERED,NORMAL,ONTEAM,5
+3895074,Connor McDavid,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Edmonton Oilers,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+4233594,Nick Suzuki,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Montréal Canadiens,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+2976847,Andrei Vasilevskiy,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,Tampa Bay Lightning,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+5291933,Matthew Schaefer,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,New York Islanders,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+4233555,Nico Hischier,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,New Jersey Devils,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+3904173,Sebastian Aho,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Carolina Hurricanes,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+4697396,Seth Jarvis,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Bench,Carolina Hurricanes,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+4197146,Adam Fox,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,New York Rangers,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+3151981,Ilya Sorokin,Goalie,"['Goalie', 'Bench', 'IR']",Bench,New York Islanders,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+3025662,Shayne Gostisbehere,Defense,"['Defense', 'Util', 'Bench', 'IR']",Util,Carolina Hurricanes,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+4697389,Jack Quinn,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Buffalo Sabres,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+5118,John Carlson,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Tampa Bay Lightning,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+4697382,Alexis Lafreniere,Left Wing,"['Forward', 'Left Wing', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,New York Rangers,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+3900219,Thomas Chabot,Defense,"['Defense', 'Util', 'Bench', 'IR']",Bench,Ottawa Senators,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+4268767,Stuart Skinner,Goalie,"['Goalie', 'Bench', 'IR']",Goalie,Winnipeg Jets,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+3115032,Brandon Montour,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Seattle Kraken,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+5080157,Frank Nazar,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Bench,Chicago Blackhawks,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+3114755,Dylan Larkin,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Forward,Montréal Canadiens,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+3041970,Aleksander Barkov,Center,"['Forward', 'Center', 'Util', 'Bench', 'IR']",Bench,Florida Panthers,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+3899978,Timo Meier,Left Wing,"['Forward', 'Left Wing', 'Util', 'Bench', 'IR']",Forward,New Jersey Devils,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+5149172,Ryan Leonard,Right Wing,"['Forward', 'Right Wing', 'Util', 'Bench', 'IR']",Forward,Washington Capitals,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6
+3042016,Josh Morrissey,Defense,"['Defense', 'Util', 'Bench', 'IR']",Defense,Winnipeg Jets,ACTIVE,False,,6,"Judge, Juraj and Executioner",ROSTERED,NORMAL,ONTEAM,6

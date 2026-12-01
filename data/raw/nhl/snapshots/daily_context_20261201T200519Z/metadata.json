@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-01",
+  "sources": [
+    {
+      "file": "schedule.json",
+      "url": "https://api-web.nhle.com/v1/schedule/2026-12-01",
+      "sha256": "e8ed49ace48feb07665f4134a18521b34b144068dee6f5be8ad9d513f2c0b661"
+    },
+    {
+      "file": "roster_ANA.json",
+      "url": "https://api-web.nhle.com/v1/roster/ANA/current",
+      "sha256": "76af610e6eaf4a06d302f00ea720d6a8e3a115a4d7156790761236a6b4e076a7"
+    },
+    {
+      "file": "roster_BOS.json",
+      "url": "https://api-web.nhle.com/v1/roster/BOS/current",
+      "sha256": "a79071711e3e0cc292c1aabd9e4c87ae70b194db71cfbf30802c158e3f058352"
+    },
+    {
+      "file": "roster_BUF.json",
+      "url": "https://api-web.nhle.com/v1/roster/BUF/current",
+      "sha256": "2308271d022fae4f31050d3566aea9adbd96f54473e7730bb07f96c87da78312"
+    },
+    {
+      "file": "roster_CGY.json",
+      "url": "https://api-web.nhle.com/v1/roster/CGY/current",
+      "sha256": "98189262a58e91a047155417aa0fe13fadfd316afc7309f956d727f1f3deb9d7"
+    },
+    {
+      "file": "roster_COL.json",
+      "url": "https://api-web.nhle.com/v1/roster/COL/current",
+      "sha256": "bc280830a38661721da6c8bb6be6eb7bd472db1157af52598c672d7ce6a26197"
+    },
+    {
+      "file": "roster_DAL.json",
+      "url": "https://api-web.nhle.com/v1/roster/DAL/current",
+      "sha256": "f62c54fbaf010d3aab7539757b234e2ac85ef58c1b50d65256908f1967f86a52"
+    },
+    {
+      "file": "roster_DET.json",
+      "url": "https://api-web.nhle.com/v1/roster/DET/current",
+      "sha256": "e6d2da4c98032fba759ee62f468a1c3916c33a4d93ed44ac3f11337091ed00dd"
+    },
+    {
+      "file": "roster_EDM.json",
+      "url": "https://api-web.nhle.com/v1/roster/EDM/current",
+      "sha256": "09c32cc5c7f8a5cfe70292ddf39732e464f343d3f6ebdbf9fc11f04560ccf942"
+    },
+    {
+      "file": "roster_FLA.json",
+      "url": "https://api-web.nhle.com/v1/roster/FLA/current",
+      "sha256": "395b47cb2eb4d8db38c168ec0af2a6efb2044c5a62a18c2f64fe808ce12132a4"
+    },
+    {
+      "file": "roster_LAK.json",
+      "url": "https://api-web.nhle.com/v1/roster/LAK/current",
+      "sha256": "1764dd80b09149e2398143c2d9d184076e0d587807f1adc034a1e9bc3106f5ac"
+    },
+    {
+      "file": "roster_MIN.json",
+      "url": "https://api-web.nhle.com/v1/roster/MIN/current",
+      "sha256": "40752c170aa2a5feb1e662edb8837f0c6fe0293af604c3aeb2fb1d4c3f903669"
+    },
+    {
+      "file": "roster_NJD.json",
+      "url": "https://api-web.nhle.com/v1/roster/NJD/current",
+      "sha256": "6f79818ecc31904ab3e0f9212c43ea895db2a11e3ef5ecd18b97c0d58879e935"
+    },
+    {
+      "file": "roster_NYI.json",
+      "url": "https://api-web.nhle.com/v1/roster/NYI/current",
+      "sha256": "fbf71c613b75a323ab6f949d78098d81c4239ad0cdbbba3cc023701fe0d3aad9"
+    },
+    {
+      "file": "roster_SEA.json",
+      "url": "https://api-web.nhle.com/v1/roster/SEA/current",
+      "sha256": "79961fa758c484de2c5e4a6884cf2f84ce06edf847e7c69b2b0570d991648e91"
+    },
+    {
+      "file": "roster_SJS.json",
+      "url": "https://api-web.nhle.com/v1/roster/SJS/current",
+      "sha256": "4359e48f8dcc5259c4bd757329e5b8ef56526127760469acc2859cec5fb291a8"
+    },
+    {
+      "file": "roster_VAN.json",
+      "url": "https://api-web.nhle.com/v1/roster/VAN/current",
+      "sha256": "a9c94ed730d3a97cb7d1022f2bb205af22c33bd1f8d5473d2bf6bdcf7020ebf1"
+    },
+    {
+      "file": "roster_VGK.json",
+      "url": "https://api-web.nhle.com/v1/roster/VGK/current",
+      "sha256": "87fdae074813718a8bffbe05201e2891485a779e9de50855155036292d2a282c"
+    },
+    {
+      "file": "roster_WSH.json",
+      "url": "https://api-web.nhle.com/v1/roster/WSH/current",
+      "sha256": "fc6bb50cc48973bb25a947b615aebd05dcc246d2c1c77bff0eb0699e58521cf8"
+    }
+  ],
+  "retrieved_at_utc": "2026-12-01T20:05:21.365779+00:00"
+}

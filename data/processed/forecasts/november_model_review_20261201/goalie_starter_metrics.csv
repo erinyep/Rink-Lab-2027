@@ -1,0 +1,3 @@
+model,team_games,teams,multiclass_brier,uniform_candidate_brier,finite_log_loss,zero_probability_starters,starter_coverage
+goalie_history_baseline,127,254,0.5048304466081444,0.5538057742782153,0.7330771638072789,2,1.0
+goalie_opponent_context_trial,127,254,0.5048304466081444,0.5538057742782153,0.7330771638072789,2,1.0

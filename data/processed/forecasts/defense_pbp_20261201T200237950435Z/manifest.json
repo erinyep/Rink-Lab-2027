@@ -1,0 +1,23 @@
+{
+  "raw_snapshot": "data/raw/nhl/snapshots/defense_pbp_20261201T200237950435Z",
+  "boxscores": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z",
+  "games": 435,
+  "events": 49431,
+  "unique_shooters": 800,
+  "missing_position": 0,
+  "missing_coordinates": 0,
+  "sog_disagreement_team_games": 6,
+  "latest_game_date": "2026-11-30",
+  "files": {
+    "source_audit.csv": "83a5d819e031338c151d943949093dfb23bd51918011e3fd6ab0d9d18b9a35ff",
+    "defense_team_games.csv": "897d9a74add7edbd53cb9de267d26a642d4b88dca6a483288a2c90cc929af938",
+    "shot_attempt_events.csv": "6949e4106110e606a516622e76df77138d971712d200bee8e37a94432cbb38e4"
+  },
+  "limitations": [
+    "Corrected final PBP; not historical as-of data.",
+    "10s continuations are temporal associations, not passes or possession chains.",
+    "Near-net means within 25 feet of attacking net, not an xG or high-danger model.",
+    "5v5 labels condition on attempt state; continuation anchor may be in another state.",
+    "No on-ice pair attribution or exposure rates without shift data."
+  ]
+}

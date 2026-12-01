@@ -1,0 +1,4 @@
+matchup_number,matchup_period,home_team_id,home_team_name,away_team_id,away_team_name,winner,home_category_score,away_category_score,home_total_points,away_total_points
+1,10,6,"Judge, Juraj and Executioner",3,Parker's Perfect Team,UNDECIDED,7.5,3.5,0.0,0.0
+2,10,4,Geekie Squad,5,Quinn Short for Quinnificent,UNDECIDED,7.0,4.0,0.0,0.0
+3,10,2,Le Tang Clan,1,Bedardians of the Galaxy,UNDECIDED,2.5,8.5,0.0,0.0

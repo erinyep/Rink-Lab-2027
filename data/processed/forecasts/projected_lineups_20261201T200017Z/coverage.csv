@@ -1,0 +1,19 @@
+game_id,team,status,source_url,detail
+2026020436,CGY,projected_lineup_available,https://www.nhl.com/news/calgary-flames-detroit-red-wings-game-preview-december-1-2026,
+2026020436,DET,projected_lineup_available,https://www.nhl.com/news/calgary-flames-detroit-red-wings-game-preview-december-1-2026,
+2026020438,FLA,projected_lineup_available,https://www.nhl.com/news/florida-panthers-new-york-islanders-game-preview-december-1-2026,
+2026020438,NYI,projected_lineup_available,https://www.nhl.com/news/florida-panthers-new-york-islanders-game-preview-december-1-2026,
+2026020439,VAN,ambiguous_player_names_or_statuses,https://www.nhl.com/news/vancouver-canucks-washington-capitals-game-preview-december-1-2026,
+2026020439,WSH,projected_lineup_available,https://www.nhl.com/news/vancouver-canucks-washington-capitals-game-preview-december-1-2026,
+2026020437,SJS,projected_lineup_available,https://www.nhl.com/news/san-jose-sharks-new-jersey-devils-game-preview-december-1-2026,
+2026020437,NJD,projected_lineup_available,https://www.nhl.com/news/san-jose-sharks-new-jersey-devils-game-preview-december-1-2026,
+2026020440,COL,projected_lineup_available,https://www.nhl.com/news/colorado-avalanche-boston-bruins-game-preview-december-1-2026,
+2026020440,BOS,projected_lineup_available,https://www.nhl.com/news/colorado-avalanche-boston-bruins-game-preview-december-1-2026,
+2026020441,BUF,projected_lineup_available,https://www.nhl.com/news/buffalo-sabres-edmonton-oilers-game-preview-december-1-2026,
+2026020441,EDM,projected_lineup_available,https://www.nhl.com/news/buffalo-sabres-edmonton-oilers-game-preview-december-1-2026,
+2026020442,DAL,projected_lineup_available,https://www.nhl.com/news/dallas-stars-seattle-kraken-game-preview-december-1-2026,
+2026020442,SEA,projected_lineup_available,https://www.nhl.com/news/dallas-stars-seattle-kraken-game-preview-december-1-2026,
+2026020443,MIN,source_unavailable,https://www.nhl.com/news/minnesota-wild-anaheim-ducks-game-preview-december-1-2026,Incomplete article lineup coverage
+2026020443,ANA,source_unavailable,https://www.nhl.com/news/minnesota-wild-anaheim-ducks-game-preview-december-1-2026,Incomplete article lineup coverage
+2026020444,VGK,projected_lineup_available,https://www.nhl.com/news/vegas-golden-knights-los-angeles-kings-game-preview-december-1-2026,
+2026020444,LAK,projected_lineup_available,https://www.nhl.com/news/vegas-golden-knights-los-angeles-kings-game-preview-december-1-2026,

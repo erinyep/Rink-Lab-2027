@@ -1,0 +1,50 @@
+{
+  "source": "https://api.nhle.com/stats/rest/en/goalie/summary",
+  "method": "Direct NHL Stats API via httr2; JSON parsed by jsonlite",
+  "season_id": "20262027",
+  "game_type": 2,
+  "report_type": "summary",
+  "population": "goalie",
+  "isAggregate": false,
+  "isGame": false,
+  "sort": "playerId ASC",
+  "started_at_utc": "2026-12-01 19:59:35 UTC",
+  "completed_at_utc": "2026-12-01 19:59:35 UTC",
+  "page_size": 100,
+  "pages": [
+    {
+      "start": 0,
+      "rows": 79,
+      "total": 79
+    }
+  ],
+  "api_total": 79,
+  "rows": 79,
+  "unique_players": 79,
+  "completion": "Retrieved API total with stable total and strictly increasing unique IDs",
+  "r_version": "R version 4.5.1 (2025-06-13)",
+  "packages": [
+    {
+      "package": "httr2",
+      "version": "1.2.1"
+    },
+    {
+      "package": "jsonlite",
+      "version": "2.0.0"
+    },
+    {
+      "package": "janitor",
+      "version": "2.2.1"
+    },
+    {
+      "package": "dplyr",
+      "version": "1.1.4"
+    },
+    {
+      "package": "readr",
+      "version": "2.1.5"
+    }
+  ],
+  "file": "nhl_goalies_2026_27.csv",
+  "md5": "c26034453d61915801f85b59d1230656"
+}

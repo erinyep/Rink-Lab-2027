@@ -1,0 +1,18 @@
+{
+  "method": "espn-api authenticated GET; normalized projected numeric fields only",
+  "missing_requested_espn_ids": [],
+  "privacy": "Authentication cookies and private owner/team metadata omitted",
+  "projection_definition": "seasonId matches; statSourceId=1; statSplitTypeId=0; scoringPeriodId=0",
+  "request_limit": 5000,
+  "requested_player_count": 1728,
+  "retrieval_completed_at_utc": "2026-12-01T20:00:57.041901+00:00",
+  "retrieval_started_at_utc": "2026-12-01T20:00:55.831504+00:00",
+  "returned_pool_count": 1728,
+  "returned_requested_player_count": 1728,
+  "season_id": 2027,
+  "sha256": {
+    "season_projections.json": "3068505b326fde9d4dc4e04ea1ac120e2e2127b7d914cc64f743c12557dd0741"
+  },
+  "source": "ESPN Fantasy Hockey read-only kona_player_info view",
+  "source_url": "https://lm-api-reads.fantasy.espn.com/apis/v3/games/fhl/"
+}

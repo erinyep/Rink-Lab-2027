@@ -1,0 +1,99 @@
+{
+  "available_limit_reached": false,
+  "available_player_count": 1593,
+  "available_player_limit": 2000,
+  "crosswalk_nhl_source_hashes": {
+    "data/processed/fantasy/fantasy_20212022_20261006T230706Z/historical_goalies.csv": "4fe5dcf3df0c18b7022f7eceb2dfa94a709c0990a0b4115d79bc4db290bc5828",
+    "data/processed/fantasy/fantasy_20212022_20261006T230706Z/historical_skaters.csv": "96258b59cc5566c7cef4c35d8fbbe634d80f9c5c8c809934e6dddf055ddeac44",
+    "data/processed/fantasy/fantasy_20222023_20261006T233642Z/historical_goalies.csv": "55779292b40a2950dfa1ac32e3b48e4b1669694547f10fadec1f790363c9f115",
+    "data/processed/fantasy/fantasy_20222023_20261006T233642Z/historical_skaters.csv": "8c291576fdb39254386bb763ce49661f02c1354cbd93378d946976eca56d5d12",
+    "data/processed/fantasy/fantasy_20232024_20261006T233715Z/historical_goalies.csv": "4b60749efcfebc7052245aa71deac55fd6f7f474012557cc4a95222d26ad0853",
+    "data/processed/fantasy/fantasy_20232024_20261006T233715Z/historical_skaters.csv": "48b48f0144e49068959ce3769283d3739b186f870abaa96ff38b294a01ebb5dd",
+    "data/processed/fantasy/fantasy_20242025_20261006T233849Z/historical_goalies.csv": "4a8115ccd81761b3f5a040567141a0a9a9852969f3274caf48218fedf297cc09",
+    "data/processed/fantasy/fantasy_20242025_20261006T233849Z/historical_skaters.csv": "b67e9742e58e8a603b9c3072f6dffaf6fa68f0d600a105d9f2df4163b5efc7d6",
+    "data/processed/fantasy/fantasy_20252026_20261006T230637Z/historical_goalies.csv": "163ae6139a2f490af5328401007d48e00a3bb8461a7f2ed3544d646b8022afa2",
+    "data/processed/fantasy/fantasy_20252026_20261006T230637Z/historical_skaters.csv": "47e57d1029e237e2ec84ec1269f4e64c01f499279214414eef6df5f01618f0d2",
+    "data/processed/fantasy/fantasy_20262027_20261201T195935Z/historical_goalies.csv": "40eef22dc4c698cf115356e9dfb6ed6e4f459e29f54d0a4385ce6a3a52eaae5a",
+    "data/processed/fantasy/fantasy_20262027_20261201T195935Z/historical_skaters.csv": "704cdde0d044ac8c147d0d228f82c9255f5e0b350d32e6b6418a7e7d330b596b",
+    "data/processed/nhl/roster_identity_2026-12-01_20261201T200354Z/identity.csv": "c9b3f22519fd387a2e2e78c2b800ed0dce10f23f0953e2e83224aa098c831d5e"
+  },
+  "crosswalk_nhl_sources": [
+    "data/processed/fantasy/fantasy_20262027_20261201T195935Z/historical_skaters.csv",
+    "data/processed/fantasy/fantasy_20262027_20261201T195935Z/historical_goalies.csv",
+    "data/processed/fantasy/fantasy_20252026_20261006T230637Z/historical_skaters.csv",
+    "data/processed/fantasy/fantasy_20252026_20261006T230637Z/historical_goalies.csv",
+    "data/processed/fantasy/fantasy_20242025_20261006T233849Z/historical_skaters.csv",
+    "data/processed/fantasy/fantasy_20242025_20261006T233849Z/historical_goalies.csv",
+    "data/processed/fantasy/fantasy_20232024_20261006T233715Z/historical_skaters.csv",
+    "data/processed/fantasy/fantasy_20232024_20261006T233715Z/historical_goalies.csv",
+    "data/processed/fantasy/fantasy_20222023_20261006T233642Z/historical_skaters.csv",
+    "data/processed/fantasy/fantasy_20222023_20261006T233642Z/historical_goalies.csv",
+    "data/processed/fantasy/fantasy_20212022_20261006T230706Z/historical_skaters.csv",
+    "data/processed/fantasy/fantasy_20212022_20261006T230706Z/historical_goalies.csv",
+    "data/processed/nhl/roster_identity_2026-12-01_20261201T200354Z/identity.csv"
+  ],
+  "crosswalk_status_counts": {
+    "ambiguous": 2,
+    "matched": 1368,
+    "unmatched": 358
+  },
+  "current_matchup_period": 10,
+  "current_scoring_period": 64,
+  "files": {
+    "available_players.csv": {
+      "rows": 1593,
+      "sha256": "657a43e1b7c913b4713088de381cb4108a904e592ba8880185dc39e84b352987"
+    },
+    "data/processed/espn/espn_2027_20261201T200356Z/espn_nhl_crosswalk.csv": {
+      "rows": 1728,
+      "sha256": "a6a3db747ec3bde17a0f1a99d3eb56153012681fb820d2c23282700339c3ce82"
+    },
+    "matchup_categories.csv": {
+      "rows": 108,
+      "sha256": "6209602f32f644f7fc9bb1eb50b8488d3277ddac1a76a82087a5d1b9af3060ce"
+    },
+    "matchups.csv": {
+      "rows": 3,
+      "sha256": "ffdc9d8b765a47a13641da08ce4d8df601be32f203ccbfbe0f4421a54135d0a4"
+    },
+    "rosters.csv": {
+      "rows": 135,
+      "sha256": "18a5e5de3fc0043703021ed237534510f15d17f4de814beb64fc609a26f249ca"
+    },
+    "teams.csv": {
+      "rows": 6,
+      "sha256": "a7e1068d607a21fd765452a2c1d7584fe87057f99c5e1b4ee56d822c771b6907"
+    }
+  },
+  "league_id": 745879168,
+  "league_name": "Micro League",
+  "matchup_category_rows": 108,
+  "matchup_count": 3,
+  "pending_drop_overlap_ids": [],
+  "privacy": {
+    "authentication_cookies_persisted": false,
+    "owner_metadata_persisted": false,
+    "raw_api_response_persisted": false
+  },
+  "retrieval_completed_at_utc": "2026-12-01T20:03:57.964216+00:00",
+  "retrieval_started_at_utc": "2026-12-01T20:03:56.018770+00:00",
+  "rostered_player_count": 135,
+  "season_id": 2027,
+  "software": {
+    "espn-api": "1.0.0",
+    "python": "3.14.0",
+    "python-dotenv": "1.2.4",
+    "truststore": "0.10.4"
+  },
+  "source": "ESPN Fantasy Hockey private league API via espn-api",
+  "team_count": 6,
+  "validation": {
+    "available_player_ids_present": true,
+    "available_player_ids_unique": true,
+    "roster_available_overlap_explained": true,
+    "roster_player_ids_present": true,
+    "roster_player_ids_unique": true,
+    "team_count_positive": true,
+    "team_ids_unique": true
+  }
+}

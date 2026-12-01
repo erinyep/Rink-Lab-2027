@@ -1,0 +1,274 @@
+{
+  "created_at_utc": "2026-12-01T20:04:18.191768+00:00",
+  "date": "2026-12-01",
+  "games": 9,
+  "forecast": "data/processed/forecasts/daily_2026-12-01_20261201T200400Z/inputs",
+  "raw_context": "data/raw/nhl/snapshots/daily_context_20261201T200400Z",
+  "sources": [
+    {
+      "file": "schedule.json",
+      "url": "https://api-web.nhle.com/v1/schedule/2026-12-01",
+      "sha256": "43f7e2cf2403a88c73c2fef7840fde8098e91386037486428a8aa78f93040a66"
+    },
+    {
+      "file": "roster_ANA.json",
+      "url": "https://api-web.nhle.com/v1/roster/ANA/current",
+      "sha256": "76af610e6eaf4a06d302f00ea720d6a8e3a115a4d7156790761236a6b4e076a7"
+    },
+    {
+      "file": "roster_BOS.json",
+      "url": "https://api-web.nhle.com/v1/roster/BOS/current",
+      "sha256": "a79071711e3e0cc292c1aabd9e4c87ae70b194db71cfbf30802c158e3f058352"
+    },
+    {
+      "file": "roster_BUF.json",
+      "url": "https://api-web.nhle.com/v1/roster/BUF/current",
+      "sha256": "2308271d022fae4f31050d3566aea9adbd96f54473e7730bb07f96c87da78312"
+    },
+    {
+      "file": "roster_CGY.json",
+      "url": "https://api-web.nhle.com/v1/roster/CGY/current",
+      "sha256": "98189262a58e91a047155417aa0fe13fadfd316afc7309f956d727f1f3deb9d7"
+    },
+    {
+      "file": "roster_COL.json",
+      "url": "https://api-web.nhle.com/v1/roster/COL/current",
+      "sha256": "bc280830a38661721da6c8bb6be6eb7bd472db1157af52598c672d7ce6a26197"
+    },
+    {
+      "file": "roster_DAL.json",
+      "url": "https://api-web.nhle.com/v1/roster/DAL/current",
+      "sha256": "f62c54fbaf010d3aab7539757b234e2ac85ef58c1b50d65256908f1967f86a52"
+    },
+    {
+      "file": "roster_DET.json",
+      "url": "https://api-web.nhle.com/v1/roster/DET/current",
+      "sha256": "e6d2da4c98032fba759ee62f468a1c3916c33a4d93ed44ac3f11337091ed00dd"
+    },
+    {
+      "file": "roster_EDM.json",
+      "url": "https://api-web.nhle.com/v1/roster/EDM/current",
+      "sha256": "09c32cc5c7f8a5cfe70292ddf39732e464f343d3f6ebdbf9fc11f04560ccf942"
+    },
+    {
+      "file": "roster_FLA.json",
+      "url": "https://api-web.nhle.com/v1/roster/FLA/current",
+      "sha256": "395b47cb2eb4d8db38c168ec0af2a6efb2044c5a62a18c2f64fe808ce12132a4"
+    },
+    {
+      "file": "roster_LAK.json",
+      "url": "https://api-web.nhle.com/v1/roster/LAK/current",
+      "sha256": "1764dd80b09149e2398143c2d9d184076e0d587807f1adc034a1e9bc3106f5ac"
+    },
+    {
+      "file": "roster_MIN.json",
+      "url": "https://api-web.nhle.com/v1/roster/MIN/current",
+      "sha256": "40752c170aa2a5feb1e662edb8837f0c6fe0293af604c3aeb2fb1d4c3f903669"
+    },
+    {
+      "file": "roster_NJD.json",
+      "url": "https://api-web.nhle.com/v1/roster/NJD/current",
+      "sha256": "6f79818ecc31904ab3e0f9212c43ea895db2a11e3ef5ecd18b97c0d58879e935"
+    },
+    {
+      "file": "roster_NYI.json",
+      "url": "https://api-web.nhle.com/v1/roster/NYI/current",
+      "sha256": "fbf71c613b75a323ab6f949d78098d81c4239ad0cdbbba3cc023701fe0d3aad9"
+    },
+    {
+      "file": "roster_SEA.json",
+      "url": "https://api-web.nhle.com/v1/roster/SEA/current",
+      "sha256": "79961fa758c484de2c5e4a6884cf2f84ce06edf847e7c69b2b0570d991648e91"
+    },
+    {
+      "file": "roster_SJS.json",
+      "url": "https://api-web.nhle.com/v1/roster/SJS/current",
+      "sha256": "4359e48f8dcc5259c4bd757329e5b8ef56526127760469acc2859cec5fb291a8"
+    },
+    {
+      "file": "roster_VAN.json",
+      "url": "https://api-web.nhle.com/v1/roster/VAN/current",
+      "sha256": "a9c94ed730d3a97cb7d1022f2bb205af22c33bd1f8d5473d2bf6bdcf7020ebf1"
+    },
+    {
+      "file": "roster_VGK.json",
+      "url": "https://api-web.nhle.com/v1/roster/VGK/current",
+      "sha256": "87fdae074813718a8bffbe05201e2891485a779e9de50855155036292d2a282c"
+    },
+    {
+      "file": "roster_WSH.json",
+      "url": "https://api-web.nhle.com/v1/roster/WSH/current",
+      "sha256": "fc6bb50cc48973bb25a947b615aebd05dcc246d2c1c77bff0eb0699e58521cf8"
+    }
+  ],
+  "seed": 20261201,
+  "draws": 10000,
+  "config": {
+    "version": "daily_usage_context_v3_selected_toi",
+    "models": [
+      "default",
+      "candidate",
+      "opponent_form_sog_trial",
+      "calibrated_opponent_sog_trial",
+      "usage_shot_context_trial",
+      "usage_toi_only_trial",
+      "pp_opportunity_trial"
+    ],
+    "draws": 10000,
+    "recent_window_games": 5,
+    "toi_prior_games": 10,
+    "rate_prior_minutes": 200,
+    "team_prior_games": 20,
+    "pp_exposure_prior_games": 10,
+    "pp_rate_prior_minutes": 120,
+    "status": "calibrated_sog_and_isolated_usage_toi_selected; other_challengers_retained",
+    "challenger_evidence": "outputs/per_game_forecast/model_challengers_2026-11-08",
+    "new_model_scope": "Existing models unchanged. usage_toi_only_trial retains calibrated SOG and changes only conditional TOI. pp_opportunity_trial additionally changes PPP using prior-season event rates and recent pre-date PP exposure; no participation or opponent PP coefficient.",
+    "primary_sog_model": "calibrated_opponent_sog_trial",
+    "primary_sog_effective_from": "2026-11-04",
+    "primary_toi_model": "usage_toi_only_trial",
+    "primary_toi_effective_from": "2026-11-14",
+    "promotion": "calibrated_opponent_sog_trial_primary_for_all_player_sog_from_2026-11-04; usage_toi_only_trial_primary_for_nhl_wide_conditional_toi_from_2026-11-14; fantasy_shots_remain_default"
+  },
+  "calibration": {
+    "version": "pooled_calibration_v1_experimental",
+    "calibration_dates": [
+      "2026-10-06",
+      "2026-10-07"
+    ],
+    "factors": {
+      "shots": {
+        "multiplier": 0.9258805675244984,
+        "predicted_events": 351.9070363105759,
+        "observed_events": 311.0,
+        "player_games": 213,
+        "prior_expected_events": 200
+      },
+      "assists": {
+        "multiplier": 0.9622877492662557,
+        "predicted_events": 66.03269156777684,
+        "observed_events": 56.0,
+        "player_games": 213,
+        "prior_expected_events": 200
+      }
+    },
+    "prior_rationale": "Fixed conservative 200 pseudo expected events anchored at ratio 1; not tuned.",
+    "untouched_categories": [
+      "goals",
+      "hits",
+      "penalty_minutes",
+      "pp_points",
+      "plus_minus",
+      "toi_minutes"
+    ],
+    "evaluation_date": "2026-10-08",
+    "status": "frozen_before_inspecting_october_8_results",
+    "limitations": [
+      "Six games share team/game context; 213 appearances are not independent games.",
+      "Corrections fit on October 6\u20137 are not out-of-sample improvements.",
+      "October 8 candidate is reconstructed retrospectively from saved pregame features, not issued pregame.",
+      "Multipliers calibrate marginal means; no coherent joint goals/shots distribution is fitted."
+    ]
+  },
+  "game_history": "data/processed/forecasts/fantasy_game_details_20261201T200129Z",
+  "boxscore_history": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z",
+  "moneypuck_snapshot": "data/raw/moneypuck/snapshots/team_games_20261201T200224860184Z",
+  "moneypuck_sha256": "8a65879312b36716bcdafb16429702df552c96b5aafe3f87b4b4480536921c07",
+  "injuries_as_of_utc": "2026-12-01T20:03:57.964216+00:00",
+  "additional_sources": {
+    "data/processed/nhl/game_toi_20262027_20261201T200223Z/player_game_toi.csv": "6853ddfb1ad26a94d220056be31ff8b23032a2bb525cb32851d6075aa9ca3918",
+    "data/processed/espn/espn_2027_20261201T200356Z/projection_benchmark.csv": "da591b70189ac3b1b815f01ccbfb26ae51c0708249b05b24c1f8eb5e7da27285",
+    "data/processed/forecasts/projected_lineups_20261201T200017Z/manifest.json": "43cebb4f52f7a6762d5433609745ee69b03750fccdf801b978f46a291c60cbec",
+    "data/processed/forecasts/projected_lineups_20261201T200017Z/projected_lineups.csv": "dc3a1904025105b0852532d436bee1e18800e90631fa7fda013e7ce80e20ee7b"
+  },
+  "projected_lineup_source": "data/processed/forecasts/projected_lineups_20261201T200017Z",
+  "availability_status": "timestamped_espn_labels_not_confirmed_lineups",
+  "defense_pbp_source": "data/processed/forecasts/defense_pbp_20261201T200237950435Z",
+  "defense_pbp_manifest_sha256": "feeab1e5b7b715050fe43fa60b6c20284da4a3d64061d34f0e8ea7ebae123765",
+  "moneypuck_shots_source": "data/processed/forecasts/moneypuck_shots_20261201T200318017964Z",
+  "moneypuck_shots_manifest_sha256": "d5e7883c6e564885120a52665a2a75345268c5fa2bb2fda21fc8ff294fc0881b",
+  "game_issue_timing": [
+    {
+      "game_id": 2026020436,
+      "issue_timing": "pregame"
+    },
+    {
+      "game_id": 2026020438,
+      "issue_timing": "pregame"
+    },
+    {
+      "game_id": 2026020439,
+      "issue_timing": "pregame"
+    },
+    {
+      "game_id": 2026020437,
+      "issue_timing": "pregame"
+    },
+    {
+      "game_id": 2026020440,
+      "issue_timing": "pregame"
+    },
+    {
+      "game_id": 2026020441,
+      "issue_timing": "pregame"
+    },
+    {
+      "game_id": 2026020442,
+      "issue_timing": "pregame"
+    },
+    {
+      "game_id": 2026020443,
+      "issue_timing": "pregame"
+    },
+    {
+      "game_id": 2026020444,
+      "issue_timing": "pregame"
+    }
+  ],
+  "limitations": [
+    "Current statistical inputs end before target day. Current rosters/injuries are retrieved at issuance; late rows are not historical pregame forecasts.",
+    "The issue-time config records selected SOG and conditional TOI models; shot-context and PP-opportunity challengers remain experimental.",
+    "Lineups and goalie starts are provisional; conditional forecasts are not participation forecasts.",
+    "PP opportunity uses fixed recent-minute and event-rate shrinkage in a separate challenger; unidentified replacements retain position priors. No fitted opponent PP or schedule/rest coefficient.",
+    "Poisson intervals assume conditional independence across players and are not calibrated."
+  ],
+  "files": {
+    "defense_shot_quality_context.csv": "827e68ea4a2a86399e2c71457cf1c0b921f6c4b7dbcb49e848ec1a56bfb96186",
+    "team_context.csv": "3a2e84686f011dbd3ca6a93eb4413abf7229dc31e250a2d365eb388586a09883",
+    "team_projections.csv": "6d5f3956830a80c35522efe43657001ca953ff5abe206b1d4c0ad55df19b9ca7",
+    "defense_opportunity_context.csv": "34da4fb4f8058c7ac0f3f9ca811c1f22f7a9dbf8eefb02cf4f17346e441ad659",
+    "player_context.csv": "97b01ac91608b06739efe3610f5f69188622c0d3bd5b8ea8460685f5e9ec481b",
+    "zero_toi_history_audit.csv": "1c728842c752b487a8575793f20faf25aaac9cc8d250fa36c49801492f47ddc4",
+    "player_projections.csv": "68de8679c47e6a5d30f94d6346ac56900b606e9bb4d8366785c325f8f097280e",
+    "simulation_summary.csv": "db61ef8729445e2f9cad9a16a4f9736d5751063547f77167ea7e67e52dae8526",
+    "team_projected_vs_actual.csv": "b3668efa95adf85247b0041a632d9825a55d4b015f4efbd8c20243241d704056",
+    "defense_pbp_context.csv": "66733657bf46d8ae00927de7b841ec844ed30ee30bb0d8981cde1c3c17099ffb",
+    "goalie_projections.csv": "22691d730cb68f9bc7ef5abae66d14249c0ef4e14586f74717a04f9493b91031",
+    "game_team_coverage.csv": "8e82d4c7eb88b521ff4c56c5bbcd9b7e96598c4281aaf0f340406016d184ec67",
+    "published_lineup_context.csv": "dc3a1904025105b0852532d436bee1e18800e90631fa7fda013e7ce80e20ee7b"
+  },
+  "input_manifest_sha256": "3464a6bee3d121c45293b2fbf4c3f334cb346e2a033484bde093b46936f964c5",
+  "code_sha256": {
+    "/Users/eyepis/Documents/GitHub_Old/Rink-Lab-2027/scripts/build_daily_forecasts.py": "10182780f7c7eb59f81964896ec7cfa22e6993b2310ab8fd04c6920611eba9b2",
+    "src/fantasy/daily.py": "d59c838ea84b49de3f94ed5449edf6e30eb7cb1d6f25a485b3aac6f010d9ccac",
+    "src/fantasy/opportunity.py": "9156a724b9cfa33a3d5c562b47f0069f7518c59bc2d9efce4eb7e97d032607ee",
+    "src/fantasy/diagnostics.py": "ebe31b628735e502893b9c52f02ca51a8659a552db99e78b0aff6a5a85109d31",
+    "src/fantasy/play_by_play.py": "5f1f07c005a2c0f000aba684cb084736713278d87cac4c910ca4a493a6f3143e",
+    "src/fantasy/shot_context.py": "8c75e4181347f58b05b8d941d688fc676be12cca89c6c1c12c1d5c49284e0f95",
+    "config/daily_forecast_trial.json": "1b50548fd83d4fbc595d57d844764e26098f1522f48978e0bbfb15f48ec2e069"
+  },
+  "finalized_at_utc": "2026-12-01T20:04:20.898769+00:00",
+  "release_validation": {
+    "validated_at_utc": "2026-12-01T20:04:20.679785+00:00",
+    "games": 9,
+    "pregame_games": 9,
+    "late_games": 0,
+    "teams": 18,
+    "injury_max_age_hours": 6,
+    "minimum_lead_minutes": 10,
+    "context_lag_explicitly_accepted": false
+  },
+  "statistical_history_last_game_date": "2026-11-30",
+  "goalie_source": "data/processed/forecasts/daily_2026-12-01_20261201T200400Z/inputs/goalies_2026-12-01_20261201T200419Z",
+  "goalie_manifest_sha256": "7f8283562433ad420826e9b45f081bf4ddb120dcb2ffcdf21c9b47ade81867fb"
+}

@@ -1,0 +1,1594 @@
+espn_player_id,player_name,primary_position,eligible_slots,nhl_team,injury_status,injured,acquisition_type,availability_status,percent_owned,percent_started,percent_change
+3114736,William Nylander,Right Wing,Forward|Right Wing|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,WAIVERS,98.51,69.73,-0.11
+4874723,Dylan Guenther,Right Wing,Forward|Right Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,88.85,49.14,0.07
+4915349,Juraj Slafkovsky,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,88.7,46.2,-0.18
+4352732,Noah Dobson,Defense,Defense|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,82.41,54.97,-0.39
+4272905,Sean Walker,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,82.4,71.15,0.13
+4697397,Dylan Holloway,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,82.32,55.43,0.41
+3899979,Brock Boeser,Right Wing,Forward|Right Wing|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,81.26,67.92,0.18
+3042088,Carter Verhaeghe,Left Wing,Forward|Left Wing|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,79.28,65.89,0.14
+2590852,J.T. Miller,Center,Forward|Center|Left Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,78.21,44.5,-0.37
+3904183,Roope Hintz,Center,Forward|Center|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,77.35,63.16,-0.2
+5149125,Connor Bedard,Center,Forward|Center|Right Wing|Util|Bench|IR,Chicago Blackhawks,INJURY_RESERVE,true,,FREEAGENT,76.63,25.57,-1.04
+2976839,Jacob Trouba,Defense,Defense|Util|Bench|IR,San Jose Sharks,DAY_TO_DAY,false,,FREEAGENT,76.37,59.0,-0.47
+3904189,Vince Dunn,Defense,Defense|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,75.56,71.52,0.2
+5160,John Tavares,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,75.15,41.25,-0.37
+4565228,Dylan Cozens,Center,Forward|Center|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,75.12,43.01,-0.14
+5349,Nazem Kadri,Center,Forward|Center|Left Wing|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,73.9,59.15,-0.05
+5103645,Jackson Blake,Right Wing,Forward|Right Wing|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,72.77,42.1,0.2
+4587588,Pavel Dorofeyev,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,71.85,30.93,-0.39
+4697392,Cole Perfetti,Left Wing,Forward|Left Wing|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,71.48,38.26,-0.14
+5149155,Will Smith,Right Wing,Forward|Right Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,71.21,57.79,-0.17
+4697725,Alex Laferriere,Right Wing,Forward|Center|Right Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,70.89,56.67,1.61
+2562605,Dougie Hamilton,Defense,Defense|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,70.43,66.75,0.52
+3114757,Travis Sanheim,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,70.12,49.68,-0.3
+3900169,Travis Konecny,Right Wing,Forward|Right Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,69.04,43.52,0.62
+4378656,Mattias Samuelsson,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,67.96,60.81,0.62
+5149170,Matvei Michkov,Right Wing,Forward|Right Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,67.86,30.35,-0.09
+2976833,Morgan Rielly,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,67.81,49.92,-0.2
+4233637,Robert Thomas,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,67.24,38.19,0.81
+4352750,Joel Farabee,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,66.37,61.01,0.57
+2562624,Ryan Nugent-Hopkins,Center,Forward|Center|Left Wing|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,65.41,50.46,0.11
+2563026,Blake Coleman,Right Wing,Forward|Right Wing|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,64.89,49.2,0.97
+3124,Evgeni Malkin,Center,Forward|Center|Left Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,64.85,35.61,0.47
+3852,Brad Marchand,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,64.76,41.83,0.53
+5342529,Gavin McKenna,Left Wing,Forward|Left Wing|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,63.37,25.24,0.12
+5746,Justin Faulk,Defense,Defense|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,63.24,58.68,-0.04
+3899946,Mathew Barzal,Center,Forward|Center|Right Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,62.33,39.46,-0.17
+3899933,Dylan Strome,Center,Forward|Center|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,62.19,50.03,-0.05
+2562629,Rickard Rakell,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,61.23,31.46,-0.27
+4064582,Carter Hart,Goalie,Goalie|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,60.65,45.69,0.31
+3900240,Jake DeBrusk,Right Wing,Forward|Right Wing|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,60.6,46.08,-0.02
+3735,Patrick Kane,Right Wing,Forward|Right Wing|Util|Bench|IR,Chicago Blackhawks,INJURY_RESERVE,true,,FREEAGENT,60.54,27.4,-0.6
+2976851,Mike Matheson,Defense,Defense|Util|Bench|IR,Montréal Canadiens,INJURY_RESERVE,true,,FREEAGENT,59.99,32.21,-0.3
+2970615,Tom Wilson,Right Wing,Forward|Right Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,59.83,46.98,-0.31
+5622,Scott Wedgewood,Goalie,Goalie|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,58.35,44.55,-0.4
+3041997,Darnell Nurse,Defense,Defense|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,57.94,51.85,-0.07
+2591155,Bryan Rust,Right Wing,Forward|Right Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,57.25,25.15,0.8
+4894487,Devon Levi,Goalie,Goalie|Bench|IR,Edmonton Oilers,ACTIVE,false,,WAIVERS,57.2,49.12,0.75
+3069341,Colton Parayko,Defense,Defense|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,56.95,39.61,-0.27
+4392072,Owen Tippett,Right Wing,Forward|Right Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,56.74,31.33,-0.28
+5216860,Ivan Demidov,Right Wing,Forward|Right Wing|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,56.4,15.8,1.34
+4697468,Will Cuylle,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,54.94,24.48,-0.49
+4233583,Gabriel Vilardi,Right Wing,Forward|Right Wing|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,54.86,27.66,0.33
+3988847,Neal Pionk,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,WAIVERS,54.0,33.74,-0.55
+5452,Jacob Markstrom,Goalie,Goalie|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,53.83,40.73,0.79
+5157,Victor Hedman,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,OUT,true,,FREEAGENT,52.83,28.76,-0.81
+4062251,Jordan Kyrou,Right Wing,Forward|Right Wing|Util|Bench|IR,Washington Capitals,INJURY_RESERVE,true,,FREEAGENT,52.8,24.8,-0.6
+4781553,Kent Johnson,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,52.68,27.79,-0.28
+4565225,Bowen Byram,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,INJURY_RESERVE,true,,FREEAGENT,52.4,27.57,-0.58
+3041994,Elias Lindholm,Center,Forward|Center|Util|Bench|IR,Boston Bruins,INJURY_RESERVE,true,,WAIVERS,52.2,27.12,-5.95
+3652964,Noah Hanifin,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,INJURY_RESERVE,true,,FREEAGENT,52.02,33.87,-0.39
+2610321,Darcy Kuemper,Goalie,Goalie|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,51.54,34.09,0.8
+3539,Kris Letang,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,51.21,39.2,-0.02
+3899949,Pavel Zacha,Center,Forward|Center|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,50.99,39.84,0.45
+5149231,Roman Kantserov,Right Wing,Forward|Right Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,50.53,23.3,1.19
+3042055,Shea Theodore,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,50.4,42.58,0.17
+3904098,Jack Roslovic,Center,Forward|Center|Right Wing|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,49.79,23.49,0.03
+5149211,Easton Cowan,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,49.54,20.79,-0.88
+4874919,Matthew Knies,Left Wing,Forward|Left Wing|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,49.32,19.83,-0.26
+4565230,Trevor Zegras,Center,Forward|Center|Left Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,48.61,22.47,-0.91
+5032,Jordan Eberle,Right Wing,Forward|Right Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,47.96,38.66,0.6
+3114743,Kevin Fiala,Left Wing,Forward|Left Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,47.76,24.76,0.23
+4565234,Spencer Knight,Goalie,Goalie|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,47.48,21.06,0.58
+3942292,Vladislav Gavrikov,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,46.73,32.6,-0.59
+4697446,Luke Evangelista,Right Wing,Forward|Right Wing|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,46.07,29.86,-0.29
+4697705,Dylan Garand,Goalie,Goalie|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,45.79,22.39,-1.07
+2590824,John Gibson,Goalie,Goalie|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,45.45,29.52,-0.1
+4588175,Charle-Edouard D'Astous,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,44.95,26.53,-1.07
+2555315,Charlie Coyle,Center,Forward|Center|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,44.66,19.9,0.0
+4781556,Owen Power,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,44.15,38.14,-0.06
+5188366,Sergei Murashov,Goalie,Goalie|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,43.85,30.95,-0.29
+2300,Brent Burns,Defense,Defense|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,43.24,37.22,-0.02
+5550,Tyler Toffoli,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,42.83,23.96,-0.03
+5080171,Jimmy Snuggerud,Right Wing,Forward|Right Wing|Util|Bench|IR,St. Louis Blues,INJURY_RESERVE,true,,FREEAGENT,42.77,12.2,-0.62
+3114777,Jared McCann,Left Wing,Forward|Left Wing|Util|Bench|IR,Seattle Kraken,INJURY_RESERVE,true,,FREEAGENT,42.0,13.21,-0.24
+5571,Sergei Bobrovsky,Goalie,Goalie|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,41.71,17.48,-0.43
+3151096,Victor Olofsson,Right Wing,Forward|Right Wing|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,40.82,38.27,0.71
+5161,Matt Duchene,Center,Forward|Center|Left Wing|Util|Bench|IR,Dallas Stars,INJURY_RESERVE,true,,FREEAGENT,39.94,9.8,-0.17
+4697686,Jakub Dobes,Goalie,Goalie|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,39.33,19.02,-0.41
+4697387,Jamie Drysdale,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,39.24,24.65,0.14
+4915855,Arseny Gritsyuk,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,38.69,34.87,1.06
+3942459,Dan Vladar,Goalie,Goalie|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,38.13,18.25,-0.23
+4781552,Matty Beniers,Center,Forward|Center|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,38.08,23.52,0.53
+4697383,Quinton Byfield,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,37.81,20.52,0.03
+5079,Jared Spurgeon,Defense,Defense|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,WAIVERS,37.79,34.88,-0.47
+5361709,Ivar Stenberg,Left Wing,Forward|Left Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,37.53,30.52,0.89
+3899939,Ivan Provorov,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,36.68,25.46,-0.17
+3042003,Valeri Nichushkin,Right Wing,Forward|Right Wing|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,36.38,10.13,-0.2
+3120307,Viktor Arvidsson,Right Wing,Forward|Right Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,35.94,30.35,0.06
+4391255,Kiefer Sherwood,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,San Jose Sharks,INJURY_RESERVE,true,,FREEAGENT,34.12,9.38,-0.27
+5149186,Zach Benson,Left Wing,Forward|Left Wing|Util|Bench|IR,Buffalo Sabres,OUT,true,,FREEAGENT,33.71,18.45,-1.28
+4894366,Jet Greaves,Goalie,Goalie|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,33.65,10.92,-0.22
+2976856,Brady Skjei,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,33.63,28.67,0.07
+5793,Anders Lee,Left Wing,Forward|Left Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,33.09,9.19,-0.09
+3042020,Tristan Jarry,Goalie,Goalie|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,33.0,22.94,-0.61
+3042056,Tyler Bertuzzi,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,DAY_TO_DAY,false,,FREEAGENT,32.78,11.4,-0.48
+3069352,Esa Lindell,Defense,Defense|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,32.72,26.33,-0.01
+3114985,Ivan Barbashev,Left Wing,Forward|Left Wing|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,32.18,25.57,-0.06
+4697409,Jake Neighbours,Left Wing,Forward|Left Wing|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,32.15,13.98,0.96
+4874718,Mason McTavish,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,30.42,10.71,-0.4
+3939714,Adin Hill,Goalie,Goalie|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,30.23,21.09,-0.2
+3042063,Ryan Hartman,Center,Forward|Center|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,30.11,16.01,-0.16
+4874730,Matt Coronato,Right Wing,Forward|Right Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,29.79,17.28,0.44
+3020803,Jake McCabe,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,29.72,18.16,-0.03
+2562609,Gabriel Landeskog,Left Wing,Forward|Left Wing|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,29.66,25.31,0.42
+5646,Dmitry Orlov,Defense,Defense|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,29.36,27.39,0.96
+2967072,Jonathan Marchessault,Right Wing,Forward|Right Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,29.03,6.89,-0.16
+4233720,Eeli Tolvanen,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,28.56,8.62,-0.19
+2562610,Adam Larsson,Defense,Defense|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,28.14,23.87,-0.08
+5219,Brayden Schenn,Center,Forward|Center|Left Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,27.79,23.58,0.59
+5275337,James Hagens,Center,Forward|Center|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,27.64,20.06,1.26
+3942073,Joey Daccord,Goalie,Goalie|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,27.45,13.4,0.28
+4697448,Tyler Kleven,Defense,Defense|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,26.34,14.87,-0.75
+3654006,Alex Lyon,Goalie,Goalie|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,26.24,7.1,-0.03
+3067313,Anthony Stolarz,Goalie,Goalie|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,25.95,14.26,0.01
+5048894,Bobby McMann,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Seattle Kraken,INJURY_RESERVE,true,,FREEAGENT,25.42,10.31,-0.69
+4378677,Martin Fehervary,Defense,Defense|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,25.25,22.43,0.02
+5080220,Tristan Luneau,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,25.15,23.14,1.59
+4697391,Marco Rossi,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,24.45,15.11,-0.07
+4352770,K'Andre Miller,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,24.11,15.73,-0.12
+3036851,Anton Forsberg,Goalie,Goalie|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,23.51,7.25,-0.07
+4874721,William Eklund,Left Wing,Forward|Left Wing|Util|Bench|IR,Ottawa Senators,INJURY_RESERVE,true,,FREEAGENT,23.23,2.79,-0.13
+3042021,Nikita Zadorov,Defense,Defense|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,21.37,19.45,-0.1
+4587994,Daniil Tarasov,Goalie,Goalie|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,21.17,19.14,3.06
+4874748,Logan Mailloux,Defense,Defense|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,21.11,13.41,-0.37
+3069836,Jaccob Slavin,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,21.11,12.75,-0.18
+4587952,Dustin Wolf,Goalie,Goalie|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,21.08,10.55,0.24
+2562600,Jonas Brodin,Defense,Defense|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,20.95,19.9,1.84
+3941973,Anthony Cirelli,Center,Forward|Center|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,20.69,7.51,-0.17
+5238086,Elias N. Pettersson,Defense,Defense|Util|Bench|IR,Vancouver Canucks,DAY_TO_DAY,false,,FREEAGENT,20.57,18.14,-0.97
+3042081,Pavel Buchnevich,Right Wing,Forward|Right Wing|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,18.74,4.92,0.29
+4565244,Simon Holmstrom,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,18.72,16.51,-0.57
+3151297,Igor Shesterkin,Goalie,Goalie|Bench|IR,New York Rangers,INJURY_RESERVE,true,,FREEAGENT,18.56,10.91,-0.14
+2564164,Nick Seeler,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,17.59,9.98,-0.63
+5833,Chris Kreider,Left Wing,Forward|Left Wing|Util|Bench|IR,Montréal Canadiens,INJURY_RESERVE,true,,FREEAGENT,17.53,3.18,-0.13
+5291941,Porter Martone,Right Wing,Forward|Right Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,17.51,6.73,-0.24
+4392765,Michael DiPietro,Goalie,Goalie|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,17.14,12.39,-2.24
+4697395,Anton Lundell,Center,Forward|Center|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,16.42,13.5,0.22
+3942061,Tommy Novak,Center,Forward|Center|Left Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,16.33,7.12,-0.25
+4894222,Adam Edstrom,Left Wing,Forward|Left Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,16.11,5.92,-0.46
+5202,Brayden McNabb,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,15.87,13.95,0.12
+4588165,Lukas Dostal,Goalie,Goalie|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,15.74,9.98,-0.18
+5136735,Sam Malinski,Defense,Defense|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,15.67,14.11,0.03
+4697394,Yaroslav Askarov,Goalie,Goalie|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,15.6,11.52,0.15
+5111,Jake Allen,Goalie,Goalie|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,15.59,7.02,-0.16
+3151784,Gustav Forsling,Defense,Defense|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,15.04,12.61,-0.08
+4319911,Devin Cooley,Goalie,Goalie|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,14.82,10.37,-0.14
+4576894,Arturs Silovs,Goalie,Goalie|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,14.76,6.84,-0.33
+5302535,Maxim Shabanov,Right Wing,Forward|Right Wing|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,14.68,12.96,-0.63
+3069266,Joonas Korpisalo,Goalie,Goalie|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,14.64,7.99,-0.74
+4331579,Paul Cotter,Left Wing,Forward|Left Wing|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,14.3,11.74,-0.31
+3899951,Lawson Crouse,Right Wing,Forward|Right Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,14.21,4.8,-0.06
+5188599,Emmitt Finnie,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,14.2,12.12,0.41
+5103825,Declan Carlile,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,14.09,8.29,-0.2
+5080159,Jonathan Lekkerimaki,Right Wing,Forward|Right Wing|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,13.42,11.84,-0.58
+3042095,Oliver Bjorkstrand,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Rangers,INJURY_RESERVE,true,,FREEAGENT,13.27,2.89,-0.12
+4024833,Pierre-Luc Dubois,Center,Forward|Center|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,13.03,11.54,0.69
+3114775,Kasperi Kapanen,Right Wing,Forward|Right Wing|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,12.72,11.1,-0.15
+4997137,Ian Moore,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,11.92,11.31,1.87
+4697399,Kaiden Guhle,Defense,Defense|Util|Bench|IR,Montréal Canadiens,DAY_TO_DAY,false,,FREEAGENT,11.84,4.69,-0.85
+2563054,Boone Jenner,Center,Forward|Center|Left Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,11.41,9.87,0.62
+5149204,Gabe Perreault,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Rangers,INJURY_RESERVE,true,,FREEAGENT,11.38,2.68,-0.59
+5734,Cam Talbot,Goalie,Goalie|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,11.35,5.43,-0.1
+5216883,Michael Brandsegg-Nygard,Right Wing,Forward|Right Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,11.01,9.95,0.13
+5291952,Victor Eklund,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,10.57,9.52,0.13
+4233884,Mario Ferraro,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,10.42,6.58,-0.09
+2563057,William Karlsson,Center,Forward|Center|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,10.39,9.04,2.33
+5560,Mats Zuccarello,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,10.07,4.46,0.06
+4915344,Simon Nemec,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,10.04,9.22,1.02
+5216878,Zayne Parekh,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,10.01,8.66,0.05
+3067951,Connor Brown,Right Wing,Forward|Right Wing|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,9.95,9.24,1.12
+2976849,Mark Jankowski,Center,Forward|Center|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,9.88,3.78,0.05
+4271575,Joseph Woll,Goalie,Goalie|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,9.79,4.44,-0.15
+4874864,Ryker Evans,Defense,Defense|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,9.69,9.09,0.48
+3114717,Aaron Ekblad,Defense,Defense|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,9.36,7.77,-0.02
+5216877,Berkly Catton,Left Wing,Forward|Center|Left Wing|Util|Bench|IR,Seattle Kraken,INJURY_RESERVE,true,,FREEAGENT,9.19,4.93,-1.16
+3995,Drew Doughty,Defense,Defense|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,9.18,8.0,0.41
+3942924,Matt Roy,Defense,Defense|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,9.12,8.77,3.3
+4233648,Kailer Yamamoto,Right Wing,Forward|Right Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,8.84,3.43,-0.58
+5080176,Jiri Kulich,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,8.8,8.21,3.59
+3942905,Troy Terry,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,8.76,4.91,-0.21
+5291935,Anton Frondell,Center,Forward|Center|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,8.69,3.11,-0.2
+3775,Claude Giroux,Center,Forward|Center|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,8.61,3.38,-0.05
+3042037,Anthony Mantha,Right Wing,Forward|Right Wing|Util|Bench|IR,New Jersey Devils,INJURY_RESERVE,true,,FREEAGENT,8.58,2.26,-0.09
+4587943,Aliaksei Protas,Left Wing,Forward|Left Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,8.53,5.05,-0.02
+2590829,Josh Manson,Defense,Defense|Util|Bench|IR,Colorado Avalanche,INJURY_RESERVE,true,,FREEAGENT,8.46,3.0,-0.11
+3149649,Frederick Gaudreau,Center,Forward|Center|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,8.46,7.07,-0.11
+5212753,Maxim Tsyplakov,Right Wing,Forward|Right Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,8.16,2.96,0.01
+5291947,Ben Kindel,Center,Forward|Center|Right Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,8.05,3.24,-0.12
+5428,Taylor Hall,Left Wing,Forward|Left Wing|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,8.04,3.06,0.19
+4697408,Justin Barron,Defense,Defense|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,7.61,4.37,-0.18
+5136616,T.J. Hughes,Right Wing,Forward|Right Wing|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,7.51,6.85,2.74
+4272192,Mason Marchment,Left Wing,Forward|Left Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,7.49,5.66,0.06
+5657,Philipp Grubauer,Goalie,Goalie|Bench|IR,Seattle Kraken,INJURY_RESERVE,true,,FREEAGENT,7.45,2.85,-0.43
+5291934,Michael Misa,Center,Forward|Center|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,7.44,5.63,0.08
+5206642,Zeev Buium,Defense,Defense|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,7.39,6.32,0.11
+4588750,Tye Kartye,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,7.3,2.29,-0.46
+3042048,Michael McCarron,Center,Forward|Center|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,7.21,6.73,-0.09
+3904185,Jeremy Lauzon,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,7.12,6.72,0.17
+3042017,Alexander Wennberg,Center,Forward|Center|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,6.93,3.51,-0.02
+3942064,Alexandre Carrier,Defense,Defense|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,6.51,3.49,-0.14
+4697406,Tyson Foerster,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,6.5,2.36,0.38
+4392883,Martin Pospisil,Left Wing,Forward|Left Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,6.35,5.43,0.32
+4316970,Morgan Barron,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,6.21,2.25,-0.14
+4697401,Dawson Mercer,Right Wing,Forward|Center|Right Wing|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,6.18,2.21,-0.11
+4233878,Dylan Samberg,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,5.96,3.37,-0.12
+5495,Cam Fowler,Defense,Defense|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,5.91,3.77,-0.03
+3069687,Josh Anderson,Right Wing,Forward|Right Wing|Util|Bench|IR,Montréal Canadiens,INJURY_RESERVE,true,,FREEAGENT,5.86,0.99,-0.05
+3096186,Trevor Moore,Left Wing,Forward|Left Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,5.68,2.57,0.01
+4233685,Morgan Frost,Center,Forward|Center|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,5.65,3.93,-0.01
+4996085,Tim Washe,Center,Forward|Center|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,5.63,5.11,0.07
+4341584,Kevin Lankinen,Goalie,Goalie|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,5.51,2.33,-0.01
+5835,Jaden Schwartz,Left Wing,Forward|Left Wing|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,5.42,4.26,-0.02
+4233575,Casey Mittelstadt,Left Wing,Forward|Left Wing|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,5.4,4.64,-0.51
+5188591,Luca Cagnoni,Defense,Defense|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,5.28,3.87,-0.04
+4874870,Josh Doan,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,5.22,3.36,0.03
+3068087,Damon Severson,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,5.1,3.19,0.0
+4587837,Fabian Zetterlund,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,5.01,1.91,-0.03
+3042019,Ryan Pulock,Defense,Defense|Util|Bench|IR,New York Islanders,OUT,true,,FREEAGENT,4.91,3.2,-0.03
+5488,Oliver Ekman-Larsson,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,4.91,2.91,-0.04
+4874734,Zack Bolduc,Left Wing,Forward|Left Wing|Util|Bench|IR,Montréal Canadiens,DAY_TO_DAY,false,,FREEAGENT,4.91,1.74,-0.25
+3067858,Chandler Stephenson,Center,Forward|Center|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,4.9,3.81,-0.03
+4024968,Logan Stanley,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,4.84,4.2,0.06
+3941946,Will Borgen,Defense,Defense|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,4.7,4.33,-0.15
+3115035,Christian Dvorak,Center,Forward|Center|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,4.48,1.83,-0.09
+4587843,Yegor Sharangovich,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,4.36,2.5,0.03
+3149829,Michael Amadio,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,4.36,1.7,-0.01
+2562618,Connor Murphy,Defense,Defense|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,4.29,3.84,0.1
+5517,Kyle Palmieri,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Islanders,INJURY_RESERVE,true,,FREEAGENT,4.25,1.47,-0.1
+4874741,Mackie Samoskevich,Left Wing,Forward|Left Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,4.25,3.75,-0.11
+3025535,Brett Pesce,Defense,Defense|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,4.17,3.84,0.19
+3114994,Alex Nedeljkovic,Goalie,Goalie|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,4.14,2.41,-0.09
+4565237,Alex Newhook,Center,Forward|Center|Left Wing|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,4.14,1.81,-0.12
+4697447,Emil Heineman,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,4.1,2.99,0.01
+4587845,Akira Schmid,Goalie,Goalie|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,4.1,2.52,-0.14
+2562606,Jonathan Huberdeau,Left Wing,Forward|Left Wing|Util|Bench|IR,Calgary Flames,INJURY_RESERVE,true,,FREEAGENT,4.08,0.79,-0.05
+5080154,Pavel Mintyukov,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,4.08,3.7,-0.02
+3541,Jordan Staal,Center,Forward|Center|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,3.92,1.58,0.04
+4565275,Nick Robertson,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,INJURY_RESERVE,true,,FREEAGENT,3.8,0.94,-0.06
+5080172,Danila Yurov,Center,Forward|Center|Util|Bench|IR,Minnesota Wild,OUT,true,,FREEAGENT,3.76,2.16,-0.71
+2590874,Jordan Binnington,Goalie,Goalie|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,3.75,1.59,-0.07
+4565246,Connor McMichael,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,3.71,1.06,-0.03
+4392309,Parker Kelly,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,3.71,2.65,0.0
+5216897,Matvei Gridin,Right Wing,Forward|Right Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,3.68,2.85,-0.14
+4565264,Kaedan Korczak,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,3.58,2.14,-0.05
+5837,Vladimir Tarasenko,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,3.55,0.56,-0.04
+4712021,Artem Zub,Defense,Defense|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,3.55,2.22,0.05
+2562625,Jamie Oleksiak,Defense,Defense|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,3.54,3.18,-0.09
+5073306,Adam Klapka,Right Wing,Forward|Right Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,3.52,3.27,0.09
+3942033,Ryan Shea,Defense,Defense|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,3.43,2.91,0.0
+3115033,Ryan Donato,Right Wing,Forward|Center|Left Wing|Right Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,3.42,1.47,-0.17
+3904188,Yakov Trenin,Left Wing,Forward|Left Wing|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,3.39,2.82,-0.04
+3797,Mikael Backlund,Center,Forward|Center|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,3.38,2.04,0.04
+4894703,Leevi Merilainen,Goalie,Goalie|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,3.3,2.57,-0.14
+4755695,Jack McBain,Center,Forward|Center|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,3.26,1.37,-0.02
+4893969,Arber Xhekaj,Defense,Defense|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,3.13,1.97,0.04
+4697404,Egor Chinakhov,Right Wing,Forward|Right Wing|Util|Bench|IR,Pittsburgh Penguins,INJURY_RESERVE,true,,FREEAGENT,3.12,0.82,-0.03
+2517899,Frederik Andersen,Goalie,Goalie|Bench|IR,Edmonton Oilers,INJURY_RESERVE,true,,FREEAGENT,3.11,0.35,-0.02
+4755684,Judd Caulfield,Right Wing,Forward|Right Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,3.06,2.77,0.1
+2593131,Jean-Gabriel Pageau,Center,Forward|Center|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,3.05,2.5,0.0
+5080153,Matt Savoie,Right Wing,Forward|Right Wing|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,3.03,1.14,-0.03
+3114769,Tony DeAngelo,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,3.03,2.59,-0.01
+4565223,Kaapo Kakko,Right Wing,Forward|Right Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,3.02,2.46,0.15
+5080156,Denton Mateychuk,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,DAY_TO_DAY,false,,FREEAGENT,3.01,1.05,-0.16
+3041996,Sean Monahan,Center,Forward|Center|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,2.99,0.87,-0.01
+4064936,Andrew Peeke,Defense,Defense|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,2.99,1.57,0.06
+2593311,Erik Haula,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,2.9,2.1,0.25
+5216891,Stian Solberg,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,2.75,2.59,1.06
+4378683,Sean Durzi,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,2.65,1.16,-0.06
+4024989,Brett Howden,Center,Forward|Center|Left Wing|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,2.62,2.07,-0.05
+3941974,John Marino,Defense,Defense|Util|Bench|IR,Utah Hockey Club,INJURY_RESERVE,true,,FREEAGENT,2.56,0.87,-0.04
+2968818,Hampus Lindholm,Defense,Defense|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,2.49,2.11,-0.06
+2593315,Jason Zucker,Left Wing,Forward|Left Wing|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,2.47,1.18,0.0
+4588190,Jordan Spence,Defense,Defense|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,2.45,1.6,0.0
+5430,Tyler Seguin,Center,Forward|Center|Right Wing|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,2.43,1.7,0.01
+4697461,Mason Lohrei,Defense,Defense|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,2.43,2.15,-0.02
+5251,Evander Kane,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,2.4,0.46,-0.01
+3042054,William Carrier,Left Wing,Forward|Left Wing|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,2.39,0.83,-0.05
+4587985,Mark Kastelic,Center,Forward|Center|Right Wing|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,2.34,1.99,-0.05
+2592095,Teuvo Teravainen,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,2.32,1.05,-0.01
+4063401,Samuel Girard,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,2.24,1.28,-0.03
+4352699,Barrett Hayton,Center,Forward|Center|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,2.22,0.73,-0.1
+4064781,Mathieu Olivier,Right Wing,Forward|Right Wing|Util|Bench|IR,Columbus Blue Jackets,INJURY_RESERVE,true,,FREEAGENT,2.14,0.41,-0.05
+3041999,Rasmus Ristolainen,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,2.13,1.22,-0.11
+3998,Jamie Benn,Left Wing,Forward|Left Wing|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,2.1,1.45,0.0
+3648008,Evan Rodrigues,Center,Forward|Center|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,2.05,1.38,0.02
+4874732,Sebastian Cossa,Goalie,Goalie|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,2.0,0.74,-0.16
+4697411,Ridly Greig,Center,Forward|Center|Left Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,1.96,0.82,-0.03
+4874725,Cole Sillinger,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,1.94,0.71,-0.03
+4233627,Josh Norris,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,1.94,1.38,0.12
+4392471,Ross Colton,Left Wing,Forward|Left Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,1.94,0.67,-0.04
+4419682,Noah Cates,Center,Forward|Center|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,1.82,0.7,-0.02
+5216907,Igor Chernyshov,Left Wing,Forward|Left Wing|Util|Bench|IR,San Jose Sharks,INJURY_RESERVE,true,,FREEAGENT,1.82,0.29,-0.01
+4378669,Ryan McLeod,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,1.8,1.03,-0.01
+5216880,Sam Dickinson,Defense,Defense|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,1.76,1.33,0.0
+3042114,Andrew Copp,Center,Forward|Center|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,1.73,1.29,0.05
+4874863,Olen Zellweger,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,1.71,1.32,-0.02
+2563066,Adam Lowry,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,1.63,0.67,-0.01
+5149158,Dmitri Simashev,Defense,Defense|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,1.62,0.81,0.25
+3096217,Thatcher Demko,Goalie,Goalie|Bench|IR,Vancouver Canucks,INJURY_RESERVE,true,,FREEAGENT,1.61,0.25,-0.01
+4565257,Bobby Brink,Right Wing,Forward|Right Wing|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,1.6,1.22,-0.06
+4352803,Rasmus Sandin,Defense,Defense|Util|Bench|IR,Washington Capitals,INJURY_RESERVE,true,,FREEAGENT,1.58,0.67,0.01
+4697413,Mavrik Bourque,Center,Forward|Center|Right Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,1.53,0.48,0.03
+3025540,Casey DeSmith,Goalie,Goalie|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,1.52,0.89,-0.02
+5136607,Collin Graf,Left Wing,Forward|Left Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,1.49,0.94,0.01
+2989376,Jordan Martinook,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,1.47,0.63,0.0
+3149603,Michael Bunting,Left Wing,Forward|Left Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,1.45,0.49,-0.01
+4697683,Nico Daws,Goalie,Goalie|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,1.42,0.58,-0.03
+5080160,Noah Ostlund,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,INJURY_RESERVE,true,,FREEAGENT,1.41,0.43,-0.07
+4565266,Alex Vlasic,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,1.4,0.7,-0.15
+4233877,Eetu Luostarinen,Left Wing,Forward|Left Wing|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,1.39,0.91,0.01
+4587580,Matias Maccelli,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,1.39,1.01,0.0
+5149245,Lenni Hameenaho,Right Wing,Forward|Right Wing|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,1.39,1.24,-0.04
+4697402,Braden Schneider,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,1.39,0.81,-0.04
+2562601,Sean Couturier,Center,Forward|Center|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,1.38,0.52,-0.01
+3939718,Conor Garland,Right Wing,Forward|Right Wing|Util|Bench|IR,Columbus Blue Jackets,INJURY_RESERVE,true,,FREEAGENT,1.36,0.29,-0.01
+3904178,Erik Cernak,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,OUT,true,,FREEAGENT,1.34,0.53,-0.04
+4874943,Oliver Kapanen,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,1.29,0.42,-0.01
+3648015,A.J. Greer,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Anaheim Ducks,INJURY_RESERVE,true,,FREEAGENT,1.28,0.25,-0.02
+3025608,Nick Jensen,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,1.24,1.18,-0.01
+4587713,Linus Karlsson,Right Wing,Forward|Right Wing|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,1.21,0.97,-0.05
+4233868,Conor Timmins,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,1.21,1.17,0.25
+4064780,Tanner Jeannot,Left Wing,Forward|Left Wing|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,1.2,1.05,-0.06
+4565238,Peyton Krebs,Center,Forward|Center|Left Wing|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,1.19,0.83,0.03
+5361711,Viggo Bjorck,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,1.19,0.4,-0.02
+4915856,Dmitri Voronkov,Left Wing,Forward|Left Wing|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,1.11,0.35,-0.01
+5209793,Arttu Hyry,Center,Forward|Center|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,1.09,0.97,0.03
+5080163,Liam Ohgren,Left Wing,Forward|Left Wing|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,1.08,0.91,0.02
+4968,Alex Killorn,Right Wing,Forward|Right Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,1.06,0.59,0.02
+5174160,Dennis Hildeby,Goalie,Goalie|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,1.04,0.45,-0.04
+4712146,Drew O'Connor,Left Wing,Forward|Left Wing|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,1.03,0.66,0.0
+4565235,Cam York,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,1.0,0.57,-0.02
+4588205,Pontus Holmberg,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Tampa Bay Lightning,INJURY_RESERVE,true,,FREEAGENT,0.98,0.14,-0.07
+3943996,Nicolas Roy,Center,Forward|Center|Right Wing|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.96,0.67,0.0
+2968829,Zemgus Girgensons,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.96,0.41,0.0
+3652598,Alex Iafallo,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.95,0.36,-0.01
+5092,Luke Schenn,Defense,Defense|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.95,0.87,-0.01
+4393049,Jake Evans,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.95,0.44,-0.01
+5173105,Denver Barkey,Left Wing,Forward|Left Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.94,0.39,-0.03
+5229146,Ilya Protas,Left Wing,Forward|Left Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.93,0.6,0.02
+4312877,Zach Whitecloud,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.92,0.85,0.06
+5502,Radko Gudas,Defense,Defense|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.92,0.69,-0.01
+4233668,Ryan Poehling,Center,Forward|Center|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.91,0.41,0.01
+5206648,Artyom Levshunov,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.91,0.5,-0.03
+4565269,Jayden Struble,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.91,0.54,0.0
+5246,Ben Chiarot,Defense,Defense|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.89,0.67,0.02
+2562602,Phillip Danault,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.89,0.37,-0.02
+3026526,Laurent Brossoit,Goalie,Goalie|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.87,0.5,-0.1
+4422415,Ilya Mikheyev,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.86,0.31,-0.01
+3942714,Sam Montembeault,Goalie,Goalie|Bench|IR,Detroit Red Wings,INJURY_RESERVE,true,,FREEAGENT,0.86,0.22,-0.01
+3095975,Charlie Lindgren,Goalie,Goalie|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.82,0.45,-0.03
+3941965,Mathieu Joseph,Left Wing,Forward|Left Wing|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.79,0.68,0.0
+3941546,Keegan Kolesar,Right Wing,Forward|Right Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.78,0.45,-0.01
+3149633,Garnet Hathaway,Right Wing,Forward|Right Wing|Util|Bench|IR,Florida Panthers,OUT,true,,FREEAGENT,0.78,0.27,-0.04
+3571762,Ben Hutton,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.78,0.74,0.04
+4874940,Colton Dach,Center,Forward|Center|Left Wing|Right Wing|Util|Bench|IR,Edmonton Oilers,OUT,true,,FREEAGENT,0.78,0.44,-0.06
+4736758,Colten Ellis,Goalie,Goalie|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.78,0.5,0.13
+4874929,JJ Moser,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.76,0.38,0.0
+5080144,Shane Wright,Center,Forward|Center|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.76,0.26,-0.02
+3151136,Jake Walman,Defense,Defense|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.74,0.53,-0.01
+4271732,Pius Suter,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.73,0.25,0.0
+4587815,Samuel Ersson,Goalie,Goalie|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.73,0.23,-0.02
+4233643,Filip Chytil,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,INJURY_RESERVE,true,,FREEAGENT,0.73,0.26,-0.14
+5216882,Konsta Helenius,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.73,0.25,0.02
+4588004,Connor Dewar,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.72,0.31,0.01
+3068665,Brett Kulak,Defense,Defense|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.72,0.57,-0.01
+4063449,Jalen Chatfield,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.71,0.42,-0.01
+2265,Josh Gorges,Defense,Defense|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.71,0.66,0.0
+2346,Marc-Andre Fleury,Goalie,Goalie|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.7,0.33,0.0
+2273,Corey Perry,Right Wing,Forward|Right Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.69,0.31,0.0
+5291946,Roger McQueen,Center,Forward|Center|Util|Bench|IR,Anaheim Ducks,OUT,true,,FREEAGENT,0.69,0.45,0.0
+4588178,Mikey Anderson,Defense,Defense|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.69,0.63,0.08
+5592,Chris Tanev,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,INJURY_RESERVE,true,,FREEAGENT,0.69,0.29,-0.01
+4063522,Connor Ingram,Goalie,Goalie|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.68,0.33,0.0
+3096102,Troy Stecher,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.67,0.4,-0.01
+4697820,Matt Rempe,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.65,0.32,-0.01
+5216868,Carter Yakemchuk,Defense,Defense|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.64,0.25,-0.01
+3891922,Erik Gustafsson,Defense,Defense|Util|Bench|IR,Los Angeles Kings,INJURY_RESERVE,true,,FREEAGENT,0.62,0.11,-0.04
+4697783,Justin Sourdif,Center,Forward|Center|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.61,0.3,-0.01
+5361653,Chase Reid,Defense,Defense|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.59,0.29,0.0
+5136706,Stephen Halliday,Center,Forward|Center|Left Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.59,0.2,-0.03
+5172,Marcus Foligno,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.59,0.42,-0.01
+4565263,Nils Hoglander,Left Wing,Forward|Left Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.59,0.23,-0.01
+3942354,Niko Mikkola,Defense,Defense|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.57,0.5,0.0
+5149199,Oliver Bonk,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.56,0.33,-0.02
+3006,Mark Giordano,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.56,0.49,0.0
+2993474,Colton Sissons,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.56,0.24,-0.01
+4233880,Alexandre Texier,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.55,0.28,-0.01
+3094261,Yanni Gourde,Center,Forward|Center|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.54,0.16,-0.01
+3149839,Jake Middleton,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.53,0.43,0.0
+4392260,Vincent Desharnais,Defense,Defense|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.53,0.37,-0.01
+5188457,Florian Xhekaj,Left Wing,Forward|Left Wing|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.53,0.29,0.02
+4781635,Zac Jones,Defense,Defense|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.52,0.25,0.06
+4565224,Kirby Dach,Center,Forward|Center|Right Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.52,0.36,0.0
+3017,Dennis Wideman,Defense,Defense|Util|Bench|IR,Calgary Flames,,false,,FREEAGENT,0.52,0.48,0.0
+4031645,Michael Carcone,Right Wing,Forward|Right Wing|Util|Bench|IR,Utah Hockey Club,INJURY_RESERVE,true,,FREEAGENT,0.51,0.11,0.0
+5080162,Lian Bichsel,Defense,Defense|Util|Bench|IR,Dallas Stars,INJURY_RESERVE,true,,FREEAGENT,0.51,0.19,-0.01
+5334662,Alberts Smits,Defense,Defense|Util|Bench|IR,New York Rangers,INJURY_RESERVE,true,,FREEAGENT,0.5,0.14,0.0
+3114995,Marcus Pettersson,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.5,0.29,-0.02
+5188370,Noah Laba,Center,Forward|Center|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.5,0.23,-0.01
+4063605,Justin Brazeau,Right Wing,Forward|Right Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.49,0.15,-0.01
+3042014,Max Domi,Center,Forward|Center|Right Wing|Util|Bench|IR,Toronto Maple Leafs,OUT,true,,FREEAGENT,0.49,0.08,-0.01
+4063240,Beck Malenstyn,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.49,0.41,0.02
+5080155,Conor Geekie,Center,Forward|Center|Left Wing|Util|Bench|IR,Tampa Bay Lightning,INJURY_RESERVE,true,,FREEAGENT,0.49,0.13,-0.01
+4024998,Sam Steel,Center,Forward|Center|Left Wing|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.48,0.27,0.0
+3759,Semyon Varlamov,Goalie,Goalie|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.48,0.26,-0.01
+5103599,Sandis Vilmanis,Left Wing,Forward|Left Wing|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.48,0.4,0.0
+3042111,Nick Paul,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.48,0.26,0.0
+3047,Ryan Suter,Defense,Defense|Util|Bench|IR,St. Louis Blues,,false,,FREEAGENT,0.48,0.41,0.0
+5364138,Wiggo Sorensson,Center,Forward|Center|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.46,0.15,-0.01
+4697442,Marat Khusnutdinov,Left Wing,Forward|Left Wing|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.46,0.34,0.0
+4697450,Drew Commesso,Goalie,Goalie|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.46,0.21,-0.02
+4697717,Wyatt Kaiser,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,SUSPENSION,false,,FREEAGENT,0.45,0.28,0.07
+4233872,Jesper Boqvist,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.45,0.37,0.0
+3082,Kyle Quincey,Defense,Defense|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.45,0.43,0.0
+3151038,Elvis Merzlikins,Goalie,Goalie|Bench|IR,Toronto Maple Leafs,INJURY_RESERVE,true,,FREEAGENT,0.44,0.08,0.0
+3904191,Kevin Stenlund,Center,Forward|Center|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.44,0.23,0.01
+5080221,Matthew Poitras,Center,Forward|Center|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.44,0.33,0.01
+5229176,Justin Hryckowian,Center,Forward|Center|Left Wing|Right Wing|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.44,0.35,0.01
+4378671,Jack Drury,Center,Forward|Center|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.43,0.18,0.0
+5080210,Noah Warren,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.43,0.34,-0.02
+3025524,Trevor van Riemsdyk,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.43,0.25,0.0
+3535,Nick Foligno,Left Wing,Forward|Center|Left Wing|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.42,0.24,0.0
+4895214,Jeff Malott,Left Wing,Forward|Left Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.42,0.38,0.02
+5149189,Matthew Wood,Right Wing,Forward|Right Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.42,0.29,0.01
+5361656,Caleb Malhotra,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.41,0.16,0.0
+5149192,Axel Sandin-Pellikka,Defense,Defense|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.41,0.24,-0.01
+5080152,Marco Kasper,Center,Forward|Center|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.41,0.24,0.0
+3069621,Adam Pelech,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.41,0.35,0.01
+4393408,Justus Annunen,Goalie,Goalie|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.41,0.17,-0.02
+5149194,Oliver Moore,Center,Forward|Center|Left Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.4,0.2,-0.03
+4331604,Michael Kesselring,Defense,Defense|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.4,0.3,0.01
+5216901,Sam O'Reilly,Right Wing,Forward|Right Wing|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.4,0.12,0.03
+2563027,Nick Cousins,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.4,0.19,-0.01
+2976848,Scott Laughton,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.4,0.32,0.0
+4991,Ian Cole,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.39,0.22,-0.04
+2590861,Dylan DeMelo,Defense,Defense|Util|Bench|IR,Winnipeg Jets,INJURY_RESERVE,true,,FREEAGENT,0.39,0.08,-0.02
+4954,Ryan McDonagh,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.38,0.22,-0.01
+4352692,Jesperi Kotkaniemi,Center,Forward|Center|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.38,0.17,0.01
+5149178,Dalibor Dvorsky,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.37,0.13,-0.01
+4874736,Fedor Svechkov,Center,Forward|Center|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.37,0.28,0.0
+5188651,Eric Pohlkamp,Defense,Defense|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.37,0.31,-0.03
+3096237,Noel Acciari,Center,Forward|Center|Right Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.36,0.15,-0.01
+3149619,Andrew Mangiapane,Right Wing,Forward|Right Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.36,0.13,0.0
+4319879,Eric Robinson,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.36,0.17,0.0
+3042191,Connor Clifton,Defense,Defense|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.36,0.27,-0.01
+5188608,Jonathan Castagna,Center,Forward|Center|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.36,0.32,0.11
+5714,Marcus Johansson,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.35,0.18,-0.01
+4697765,Adam Wilsby,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.35,0.19,-0.01
+4002,Zach Bogosian,Defense,Defense|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.35,0.31,0.0
+5361655,Daxon Rudolph,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.35,0.17,0.0
+5103647,Frederic Brunet,Defense,Defense|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.34,0.27,-0.01
+4233568,Cody Glass,Center,Forward|Center|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.34,0.26,0.01
+3256,Mark Streit,Defense,Defense|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.34,0.29,0.0
+3313,Andy Greene,Defense,Defense|Util|Bench|IR,New York Islanders,,false,,FREEAGENT,0.33,0.3,0.0
+4197130,Cole Smith,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.32,0.11,-0.07
+4352800,Nils Lundkvist,Defense,Defense|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.32,0.28,0.0
+4697405,Hendrix Lapierre,Center,Forward|Center|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.32,0.15,0.0
+5149180,Tom Willander,Defense,Defense|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.31,0.23,0.0
+3371,Marc-Edouard Vlasic,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.31,0.26,0.0
+3946,Lars Eller,Center,Forward|Center|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.3,0.21,-0.01
+5080158,Rutger McGroarty,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.3,0.11,0.01
+4697436,William Wallinder,Defense,Defense|Util|Bench|IR,Detroit Red Wings,OUT,true,,FREEAGENT,0.3,0.17,-0.01
+5074,Adam Henrique,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.29,0.05,0.0
+5342440,Keaton Verhoeff,Defense,Defense|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.29,0.14,0.0
+3151137,Ville Husso,Goalie,Goalie|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.29,0.15,-0.01
+5216889,Michael Hage,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.29,0.04,0.0
+5229186,Tij Iginla,Center,Forward|Center|Util|Bench|IR,Utah Hockey Club,,false,,FREEAGENT,0.29,0.04,0.0
+2554903,Brenden Dillon,Defense,Defense|Util|Bench|IR,New Jersey Devils,SUSPENSION,false,,FREEAGENT,0.29,0.18,0.0
+3634,Jonathan Quick,Goalie,Goalie|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.28,0.13,0.0
+4755729,Ben Meyers,Center,Forward|Center|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.28,0.21,0.0
+2562596,Joel Armia,Right Wing,Forward|Right Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.28,0.22,-0.01
+3041971,Jonathan Drouin,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.27,0.06,0.0
+4874911,Ville Koivunen,Right Wing,Forward|Right Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.27,0.13,0.0
+4233882,Alex Formenton,Left Wing,Forward|Left Wing|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.27,0.2,0.0
+3422,Cody Franson,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.27,0.24,0.0
+4697648,Tyrel Bauer,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.26,0.15,0.01
+5149157,David Reinbacher,Defense,Defense|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.26,0.11,0.01
+5149210,Calum Ritchie,Center,Forward|Center|Right Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.26,0.12,0.0
+4588331,Filip Hallander,Center,Forward|Center|Right Wing|Util|Bench|IR,Edmonton Oilers,INJURY_RESERVE,true,,FREEAGENT,0.26,0.12,-0.01
+3942638,Parker Wotherspoon,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.26,0.14,-0.01
+5188613,Aydar Suniev,Left Wing,Forward|Left Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.26,0.2,0.0
+3183,Anze Kopitar,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.26,0.11,0.0
+3583,Jack Johnson,Defense,Defense|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.25,0.22,0.0
+4316983,Blake Lizotte,Center,Forward|Center|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.25,0.13,0.0
+5103547,Marc Gatcomb,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.25,0.19,-0.01
+3024798,Nate Schmidt,Defense,Defense|Util|Bench|IR,Utah Hockey Club,INJURY_RESERVE,true,,FREEAGENT,0.25,0.08,-0.01
+4197009,Brandon Duhaime,Left Wing,Forward|Left Wing|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.25,0.12,-0.01
+3042086,Anthony Duclair,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Islanders,INJURY_RESERVE,true,,FREEAGENT,0.25,0.14,-0.01
+5188534,Nikita Tolopilo,Goalie,Goalie|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.25,0.15,-0.04
+3423,Dan Girardi,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,,false,,FREEAGENT,0.25,0.21,0.0
+4419778,Marshall Rifai,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,INJURY_RESERVE,true,,FREEAGENT,0.24,0.06,0.01
+3904190,Jonas Siegenthaler,Defense,Defense|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.24,0.18,0.01
+3904175,Brandon Carlo,Defense,Defense|Util|Bench|IR,St. Louis Blues,INJURY_RESERVE,true,,FREEAGENT,0.24,0.1,0.0
+5104602,Clay Stevenson,Goalie,Goalie|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.24,0.12,0.0
+5052,Tyler Myers,Defense,Defense|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.24,0.16,0.0
+5080179,Isaac Howard,Left Wing,Forward|Left Wing|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.24,0.11,0.0
+5080227,Ryan Greene,Center,Forward|Center|Right Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.24,0.12,-0.01
+4233611,Juuso Valimaki,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.24,0.16,0.0
+3649,Erik Johnson,Defense,Defense|Util|Bench|IR,Colorado Avalanche,,false,,FREEAGENT,0.23,0.2,0.0
+5291976,Alexander Zharovsky,Right Wing,Forward|Right Wing|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.23,0.08,0.0
+5524,Calvin Pickard,Goalie,Goalie|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.23,0.13,0.0
+4565274,Vladislav Kolyachonok,Defense,Defense|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.23,0.21,0.01
+4996099,Max Sasson,Center,Forward|Center|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.23,0.12,-0.01
+5361654,Carson Carels,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.22,0.08,0.0
+4063569,Zack MacEwen,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.22,0.09,-0.01
+5080168,Ivan Miroshnichenko,Left Wing,Forward|Left Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.22,0.17,0.03
+5193,Nicolas Deslauriers,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.22,0.12,0.02
+4233618,Timothy Liljegren,Defense,Defense|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.22,0.18,0.0
+4352747,Ty Dellandrea,Center,Forward|Center|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.22,0.18,0.01
+2976850,Olli Maatta,Defense,Defense|Util|Bench|IR,Minnesota Wild,INJURY_RESERVE,true,,FREEAGENT,0.22,0.09,0.0
+4697681,Louis Crevier,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.21,0.15,0.0
+3939856,Bokondji Imama,Left Wing,Forward|Left Wing|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.21,0.16,-0.01
+3669,Jonathan Toews,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,,false,,FREEAGENT,0.21,0.08,0.0
+4894747,Jacob Melanson,Right Wing,Forward|Right Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.21,0.17,0.03
+4378660,Jonatan Berggren,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.21,0.07,0.02
+4588638,Dakota Joshua,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.21,0.09,-0.01
+4392642,Simon Benoit,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.21,0.12,0.0
+3197,Jeff Glass,Goalie,Goalie|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.21,0.09,0.0
+3822,James van Riemsdyk,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.2,0.09,0.0
+5291936,Caleb Desnoyers,Center,Forward|Center|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.2,0.04,0.0
+3150468,Liam O'Brien,Left Wing,Forward|Left Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.2,0.11,0.0
+5206840,Owen Michaels,Center,Forward|Center|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.2,0.15,0.0
+5080148,Kevin Korchinski,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.2,0.1,0.0
+5614,Brendan Gallagher,Right Wing,Forward|Right Wing|Util|Bench|IR,Vancouver Canucks,INJURY_RESERVE,true,,FREEAGENT,0.2,0.1,0.0
+3041995,J.T. Compher,Center,Forward|Center|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.2,0.17,0.01
+3988782,Logan O'Connor,Right Wing,Forward|Right Wing|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.2,0.11,0.0
+4697403,Shakir Mukhamadullin,Defense,Defense|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.2,0.15,0.0
+3683,Ryan Reaves,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.19,0.06,0.0
+5275403,Viking Gustafsson Nyberg,Defense,Defense|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.19,0.14,0.0
+4997080,Taylor Makar,Left Wing,Forward|Left Wing|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.19,0.11,0.0
+5173765,Nick Lardis,Right Wing,Forward|Right Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.19,0.09,0.0
+4874881,Zack Ostapchuk,Center,Forward|Center|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.19,0.13,0.0
+3024916,Teddy Blueger,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.19,0.09,0.0
+2101,P.A. Parenteau,Right Wing,Forward|Right Wing|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.19,0.05,0.0
+2179,Chris Kunitz,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.19,0.05,0.0
+5077308,Andrei Kuzmenko,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.19,0.06,-0.01
+5188341,Cole Knuble,Right Wing,Forward|Right Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.19,0.1,0.0
+3904107,Anthony Beauvillier,Right Wing,Forward|Right Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.18,0.11,0.0
+5149228,Trey Augustine,Goalie,Goalie|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.18,0.06,0.0
+5272307,Braeden Bowman,Right Wing,Forward|Right Wing|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.18,0.13,0.0
+5763,Justin Holl,Defense,Defense|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.18,0.14,0.0
+4270247,Michael Eyssimont,Right Wing,Forward|Right Wing|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.18,0.14,0.0
+3774,David Schlemko,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,,false,,FREEAGENT,0.17,0.15,0.0
+5361658,Nikita Klepov,Right Wing,Forward|Right Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.17,0.06,0.0
+4755690,Jack St. Ivany,Defense,Defense|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.17,0.13,0.0
+4587854,Alexander Romanov,Defense,Defense|Util|Bench|IR,New York Islanders,INJURY_RESERVE,true,,FREEAGENT,0.17,0.06,0.0
+4565270,Drew Helleson,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.17,0.15,-0.01
+4024861,Alexander Nylander,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.17,0.07,0.0
+2562636,Ryan Strome,Center,Forward|Center|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.17,0.14,0.01
+3025616,Nic Dowd,Center,Forward|Center|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.17,0.12,0.0
+3042062,Jason Dickinson,Center,Forward|Center|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.17,0.12,0.0
+3884,Nick Holden,Defense,Defense|Util|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.16,0.13,0.0
+4894928,Ryan Winterton,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.16,0.13,0.0
+5149183,Daniil But,Right Wing,Forward|Right Wing|Util|Bench|IR,Utah Hockey Club,DAY_TO_DAY,false,,FREEAGENT,0.16,0.06,0.0
+5262,Casey Cizikas,Center,Forward|Center|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.16,0.09,0.0
+2180,Brooks Laich,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,,false,,FREEAGENT,0.16,0.05,0.0
+5216884,Adam Jiricek,Defense,Defense|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.16,0.07,0.0
+4024997,Trent Frederic,Left Wing,Forward|Left Wing|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.16,0.12,0.0
+3389,Danny Taylor,Goalie,Goalie|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.16,0.05,0.0
+3792,David Perron,Right Wing,Forward|Right Wing|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.15,0.06,0.0
+5136660,Quinn Hutson,Right Wing,Forward|Right Wing|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.15,0.09,0.0
+5149213,Bradly Nadeau,Center,Forward|Center|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.15,0.06,0.01
+3900260,Jordan Greenway,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.15,0.07,0.0
+5503,Erik Gudbranson,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.15,0.07,0.0
+4024820,Patrik Laine,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.15,0.04,0.0
+5216888,Cole Eiserman,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.15,0.05,0.0
+2704,Joel Ward,Right Wing,Forward|Right Wing|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.15,0.05,0.0
+5188356,Alex Bump,Left Wing,Forward|Left Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.15,0.07,0.0
+4233870,Nicolas Hague,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.15,0.08,0.0
+4697470,Gage Goncalves,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.15,0.07,0.0
+4697407,Connor Zary,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.15,0.08,0.01
+3927,Alec Martinez,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.14,0.12,0.0
+5291937,Brady Martin,Center,Forward|Center|Right Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.14,0.03,0.0
+4874749,Nolan Allan,Defense,Defense|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.14,0.11,0.0
+4392308,Jonathan Aspirot,Defense,Defense|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.14,0.1,0.0
+4781550,Nick Blankenburg,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.14,0.05,0.0
+2563034,Joel Edmundson,Defense,Defense|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.14,0.11,0.01
+3259,Alex Burrows,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.14,0.03,0.0
+3870,James Reimer,Goalie,Goalie|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.13,0.04,0.0
+3993,Ben Lovejoy,Defense,Defense|Util|Bench|IR,Dallas Stars,,false,,FREEAGENT,0.13,0.11,0.0
+4013,Alex Pietrangelo,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,INJURY_RESERVE,true,,FREEAGENT,0.13,0.07,0.0
+5291953,Kashawn Aitcheson,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.13,0.05,0.0
+5075840,Elmer Soderblom,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,INJURY_RESERVE,true,,FREEAGENT,0.13,0.03,0.0
+5080147,David Jiricek,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.13,0.07,0.0
+3069411,Barclay Goodrow,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.13,0.08,0.0
+5738,Brian Dumoulin,Defense,Defense|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.13,0.08,0.0
+4799741,Matt Kiersted,Defense,Defense|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.13,0.12,-0.01
+5361662,Wyatt Cullen,Left Wing,Forward|Right Wing|Util|Bench|IR|Left Wing,Nashville Predators,ACTIVE,false,,FREEAGENT,0.12,0.02,0.0
+5361669,Liam Ruck,Right Wing,Forward|Right Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.12,0.04,0.0
+4894726,Ethan Del Mastro,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.12,0.08,0.0
+5291944,Jake O'Brien,Center,Forward|Center|Util|Bench|IR,Seattle Kraken,INJURY_RESERVE,true,,FREEAGENT,0.12,0.01,0.0
+4419696,Zach Metsa,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.12,0.07,0.0
+4419638,Nick Perbix,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.12,0.04,0.0
+5149188,Brayden Yager,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.12,0.04,0.0
+4588188,Jeffrey Viel,Left Wing,Forward|Left Wing|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.12,0.05,0.0
+4874912,Aatu Raty,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.12,0.04,-0.01
+5080202,Owen Beck,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.12,0.08,0.0
+5328,Dmitry Kulikov,Defense,Defense|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.12,0.09,0.0
+5080211,Luca Del Bel Belluz,Center,Forward|Center|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.12,0.05,0.02
+5511,Nino Niederreiter,Left Wing,Forward|Left Wing|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.12,0.06,0.0
+2590389,Ondrej Palat,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.12,0.08,0.0
+4565249,Ryan Suzuki,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.12,0.05,0.0
+4565245,Philip Tomasino,Center,Forward|Center|Left Wing|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.12,0.05,0.01
+5188450,Adam Engstrom,Defense,Defense|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.12,0.07,0.0
+4352804,Joe Veleno,Center,Forward|Center|Left Wing|Util|Bench|IR,New York Rangers,INJURY_RESERVE,true,,FREEAGENT,0.12,0.02,0.0
+5188493,Ryan Ufko,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.12,0.04,0.0
+3345,Michael Blunden,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.12,0.03,0.0
+3454,Trevor Lewis,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.12,0.01,0.0
+3530,Cody McLeod,Left Wing,Forward|Left Wing|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.11,0.02,0.0
+3067822,Ross Johnston,Left Wing,Forward|Left Wing|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.11,0.04,0.0
+2564154,Sean Kuraly,Center,Forward|Center|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.11,0.06,0.0
+5136614,Gavin Brindley,Right Wing,Forward|Right Wing|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.11,0.04,0.0
+3527554,Frank Vatrano,Left Wing,Forward|Left Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.11,0.06,0.0
+5104716,Max Crozier,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.11,0.07,0.0
+5266,Calvin de Haan,Defense,Defense|Util|Bench|IR,New York Rangers,,false,,FREEAGENT,0.11,0.09,0.0
+5142461,Uvis Balinskis,Defense,Defense|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.11,0.07,0.0
+4233576,Michael Rasmussen,Center,Forward|Center|Left Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.11,0.09,0.0
+5302578,Michal Postava,Goalie,Goalie|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.11,0.05,0.0
+4319927,Connor Mackey,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.11,0.09,0.0
+5188582,Anton Johansson,Defense,Defense|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.11,0.09,-0.01
+3626,Mark  Letestu,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,,false,,FREEAGENT,0.1,0.02,0.0
+4697711,Daemon Hunt,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.1,0.05,0.0
+4697719,Matthew Kessel,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.1,0.07,0.0
+3640,Jared Boll,Right Wing,Forward|Right Wing|Util|Bench|IR,Anaheim Ducks,,false,,FREEAGENT,0.1,0.04,0.0
+3641,Derek Dorsett,Right Wing,Forward|Right Wing|Util|Bench|IR,Vancouver Canucks,,false,,FREEAGENT,0.1,0.03,0.0
+4894398,Oskar Back,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.1,0.04,0.0
+3937,Antti Niemi,Goalie,Goalie|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.1,0.04,0.0
+5361672,Markus Ruck,Center,Forward|Center|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.1,0.04,0.0
+4894729,Arvid Soderblom,Goalie,Goalie|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.1,0.05,0.0
+5291949,Carter Bear,Left Wing,Forward|Left Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.1,0.04,0.0
+5291951,Braeden Cootes,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.1,0.04,0.0
+5291958,Bill Zonnon,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.1,0.07,0.0
+5103725,Hunter McDonald,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.1,0.07,0.0
+2335062,Luke Glendening,Center,Forward|Center|Right Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.1,0.06,0.01
+5149227,Andrew Cristall,Left Wing,Forward|Left Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.1,0.03,0.0
+4874893,William Stromgren,Right Wing,Forward|Right Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.1,0.07,0.0
+4010739,Nikita Zaitsev,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.1,0.06,0.0
+3900505,Ilya Samsonov,Goalie,Goalie|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.1,0.03,0.0
+4392268,Egor Zamula,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.1,0.08,0.0
+3114997,Andreas Englund,Defense,Defense|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.1,0.08,0.0
+4393055,Cale Fleury,Defense,Defense|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.1,0.08,0.0
+2590751,John Klingberg,Defense,Defense|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.1,0.06,0.0
+4565272,Matthew Robertson,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.1,0.06,0.0
+3942868,Adam Gaudette,Center,Forward|Center|Right Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.1,0.07,0.0
+3115546,Jonas Johansson,Goalie,Goalie|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.1,0.04,0.0
+5216879,Anton Silaev,Defense,Defense|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.1,0.07,0.01
+5216924,Mikhail Yegorov,Goalie,Goalie|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.1,0.07,0.0
+2976842,Radek Faksa,Center,Forward|Center|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.1,0.07,0.0
+2976843,Cody Ceci,Defense,Defense|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.1,0.06,0.0
+5103536,Arshdeep Bains,Left Wing,Forward|Left Wing|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.09,0.06,0.0
+4378686,Kevin Bahl,Defense,Defense|Util|Bench|IR,Calgary Flames,INJURY_RESERVE,true,,FREEAGENT,0.09,0.04,0.0
+4063502,Taylor Raddysh,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.09,0.04,0.0
+4587910,Joel Kiviranta,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.09,0.06,0.0
+4874744,Zachary L'Heureux,Left Wing,Forward|Left Wing|Util|Bench|IR,Colorado Avalanche,INJURY_RESERVE,true,,FREEAGENT,0.09,0.01,0.0
+4916,Robert Bortuzzo,Defense,Defense|Util|Bench|IR,Utah Hockey Club,,false,,FREEAGENT,0.09,0.07,0.0
+3900504,Noah Juulsen,Defense,Defense|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.09,0.07,0.0
+5080212,Seamus Casey,Defense,Defense|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.09,0.02,0.0
+5474,Sam Carrick,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.09,0.05,0.0
+3069394,Alexander Kerfoot,Center,Forward|Center|Left Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.09,0.04,0.0
+3942352,Glenn Gawdin,Center,Forward|Center|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.09,0.04,0.0
+3942461,Cameron Hughes,Center,Forward|Center|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.09,0.05,0.0
+2590857,Colin Blackwell,Center,Forward|Center|Right Wing|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.09,0.05,0.0
+4565226,Alex Turcotte,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.09,0.04,0.0
+4393406,Spencer Stastney,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.09,0.05,0.0
+5216859,Cayden Lindstrom,Center,Forward|Center|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.09,0.02,0.0
+5216913,Ilya Nabokov,Goalie,Goalie|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.09,0.04,0.0
+3042122,Ryan Graves,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,INJURY_RESERVE,true,,FREEAGENT,0.09,0.04,0.0
+5188544,Kirill Kudryavtsev,Defense,Defense|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.09,0.07,0.0
+5188640,Ty Mueller,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.09,0.08,0.0
+4320625,Nico Sturm,Center,Forward|Center|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.09,0.05,0.0
+4697577,Artur Akhtyamov,Goalie,Goalie|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.08,0.03,0.0
+4697824,Mikael Pyyhtia,Left Wing,Forward|Left Wing|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.08,0.03,-0.01
+3809,Pierre-Cedric Labrie,Left Wing,Forward|Left Wing|Util|Bench|IR,Tampa Bay Lightning,,false,,FREEAGENT,0.08,0.02,0.0
+3853,Pat Maroon,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.08,0.02,0.0
+4271998,Ryan Lindgren,Defense,Defense|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.08,0.04,0.0
+4005,Max Pacioretty,Left Wing,Forward|Left Wing|Util|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.08,0.02,0.0
+4997033,Dominic James,Center,Forward|Center|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.08,0.03,0.0
+5291968,Joshua Ravensbergen,Goalie,Goalie|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.08,0.02,0.0
+5291950,Jackson Smith,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,,false,,FREEAGENT,0.08,0.02,0.0
+5103714,Ivan Ivan,Center,Forward|Center|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.08,0.05,0.0
+5361716,Gleb Pugachyov,Right Wing,Forward|Right Wing|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.08,0.03,0.0
+4755696,Nikita Nesterenko,Left Wing,Forward|Left Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.08,0.05,0.0
+5173500,Amadeus Lombardi,Center,Forward|Center|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.08,0.04,0.0
+5149175,Nate Danielson,Center,Forward|Center|Right Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.08,0.04,0.0
+4587919,Artyom Zagidulin,Goalie,Goalie|Bench|IR,Calgary Flames,,false,,FREEAGENT,0.08,0.06,0.0
+4587929,Declan Chisholm,Defense,Defense|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.08,0.06,0.01
+4874882,Scott Morrow,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.08,0.05,0.0
+5149209,Quentin Musty,Left Wing,Forward|Left Wing|Util|Bench|IR,San Jose Sharks,INJURY_RESERVE,true,,FREEAGENT,0.08,0.02,0.0
+5162,TJ Brodie,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.08,0.05,0.0
+3069614,Matt Tomkins,Goalie,Goalie|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.08,0.05,0.0
+3114996,Vitek Vanecek,Goalie,Goalie|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.08,0.05,0.0
+5122414,Danny Zhilkin,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.08,0.07,0.0
+5188348,Jaroslav Chmelar,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.08,0.06,0.0
+3042044,Andre Burakovsky,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.08,0.03,0.0
+2563069,Scott Mayfield,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.08,0.04,0.0
+5188510,Aleksanteri Kaskimaki,Left Wing,Forward|Left Wing|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.08,0.04,0.01
+2563077,Mike Reilly,Defense,Defense|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.08,0.06,0.0
+4697457,Emil Andrae,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.08,0.04,0.0
+4697453,Yan Kuznetsov,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.08,0.07,0.0
+5172806,Avery Hayes,Right Wing,Forward|Right Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.07,0.04,0.0
+4697784,Ilya Solovyov,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.07,0.04,0.0
+3879,Jay Beagle,Center,Forward|Center|Util|Bench|IR,Utah Hockey Club,,false,,FREEAGENT,0.07,0.01,0.0
+5361665,Ryan Lin,Defense,Defense|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.07,0.02,0.0
+4894702,Cole Reinhardt,Left Wing,Forward|Left Wing|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.07,0.05,0.0
+5361657,Tynan Lawrence,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.07,0.01,0.0
+5291945,Radim Mrtka,Defense,Defense|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.07,0.03,0.0
+5291955,Justin Carbonneau,Right Wing,Forward|Right Wing|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.07,0.01,0.0
+5103702,Tyson Hinds,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.07,0.05,0.0
+4419668,Wyatt Aamodt,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.07,0.03,0.0
+4342107,Ilya Lyubushkin,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.07,0.03,0.0
+4063606,Dylan Coghlan,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.07,0.05,0.0
+4874724,Tyler Boucher,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.07,0.04,0.0
+2970689,Matt Dumba,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.07,0.03,0.0
+3151036,Warren Foegele,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Ottawa Senators,INJURY_RESERVE,true,,FREEAGENT,0.07,0.01,0.0
+4711949,Radim Zohorna,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.07,0.06,0.0
+4392782,Jake Christiansen,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.07,0.05,0.0
+5146599,Emil Lilleberg,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.07,0.03,0.0
+4565282,Albert Johansson,Defense,Defense|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.07,0.05,0.0
+5216886,Sacha Boisvert,Center,Forward|Center|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.07,0.03,0.0
+5216881,Jett Luchanko,Center,Forward|Center|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.07,0.02,0.0
+5216895,Liam Greentree,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.07,0.01,0.0
+5188334,Victor Mancini,Defense,Defense|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.07,0.04,0.0
+5216919,Harrison Brunicke,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.07,0.04,0.0
+3042110,Miles Wood,Left Wing,Forward|Left Wing|Util|Bench|IR,Toronto Maple Leafs,INJURY_RESERVE,true,,FREEAGENT,0.07,0.02,0.0
+4996093,Ethen Frank,Right Wing,Forward|Right Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.07,0.03,0.0
+3939716,Kyle Capobianco,Defense,Defense|Util|Bench|IR,Dallas Stars,INJURY_RESERVE,true,,FREEAGENT,0.07,0.02,0.0
+3149612,Joel Hanley,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.06,0.05,0.0
+4316979,Jack Ahcan,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.06,0.03,0.0
+3067840,Scott Sabourin,Right Wing,Forward|Right Wing|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.06,0.04,0.0
+5361659,Ethan Belchetz,Left Wing,Forward|Left Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.06,0.01,0.0
+5361667,Xavier Villeneuve,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.06,0.02,0.0
+4997026,Carter Mazur,Left Wing,Forward|Left Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.06,0.03,0.0
+3067860,Nathan Walker,Left Wing,Forward|Center|Left Wing|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.06,0.03,0.0
+5291954,Cole Reschny,Center,Forward|Center|Util|Bench|IR,Calgary Flames,,false,,FREEAGENT,0.06,0.02,0.0
+4997056,Jacob Quillan,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.06,0.05,0.0
+4419662,Matt Murray,Goalie,Goalie|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.06,0.04,0.0
+5361740,Tobias Trejbal,Goalie,Goalie|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.06,0.01,0.0
+4419679,Cole Koepke,Left Wing,Forward|Left Wing|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.06,0.03,0.0
+5361678,Jaxon Cover,Left Wing,Forward|Left Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.06,0.02,0.0
+4378663,Jesse Ylonen,Right Wing,Forward|Right Wing|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.06,0.04,0.0
+4587566,Ty Emberson,Defense,Defense|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.06,0.04,0.0
+5136605,Charles Alexis Legault,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.06,0.05,0.0
+4587904,Tyler Tucker,Defense,Defense|Util|Bench|IR,St. Louis Blues,INJURY_RESERVE,true,,FREEAGENT,0.06,0.02,0.0
+4063504,Joshua Mahura,Defense,Defense|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.06,0.05,0.0
+4587918,Alexander Yelesin,Defense,Defense|Util|Bench|IR,Calgary Flames,,false,,FREEAGENT,0.06,0.03,0.0
+4587933,Johnathan Kovacevic,Defense,Defense|Util|Bench|IR,New Jersey Devils,INJURY_RESERVE,true,,FREEAGENT,0.06,0.02,0.0
+4895164,Billy Sweezey,Defense,Defense|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.06,0.05,0.0
+5149225,Michael Hrabal,Goalie,Goalie|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.06,0.01,0.0
+4917,Chris DiDomenico,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.06,0.01,0.0
+4969,Evgenii Dadonov,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.06,0.01,0.0
+4973,Brendan Smith,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.06,0.03,0.0
+4990,Paul Postma,Defense,Defense|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.06,0.03,0.0
+5073,Travis Hamonic,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.06,0.02,0.0
+4297649,Egor Yakovlev,Defense,Defense|Util|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.06,0.03,0.0
+5080180,Reid Schaefer,Left Wing,Forward|Left Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.06,0.03,0.0
+5080223,Elias Salomonsson,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.06,0.02,0.0
+4392454,Alexey Toropchenko,Right Wing,Forward|Right Wing|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.06,0.02,0.0
+3069448,Matt Grzelcyk,Defense,Defense|Util|Bench|IR,Buffalo Sabres,INJURY_RESERVE,true,,FREEAGENT,0.06,0.02,0.0
+3942043,Mason Appleton,Right Wing,Forward|Right Wing|Util|Bench|IR,Detroit Red Wings,OUT,true,,FREEAGENT,0.06,0.03,0.0
+4331586,Curtis Douglas,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.06,0.03,0.0
+3942548,Ryan Lomberg,Left Wing,Forward|Left Wing|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.06,0.02,0.0
+3942809,Dominic Toninato,Center,Forward|Center|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.06,0.02,0.0
+4233619,Urho Vaakanainen,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.06,0.04,0.0
+2562623,Stefan Noesen,Right Wing,Forward|Right Wing|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.06,0.04,0.0
+4024959,Dante Fabbro,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.06,0.03,0.0
+5216932,Carter George,Goalie,Goalie|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.06,0.02,0.0
+4271565,Carl Grundstrom,Left Wing,Forward|Left Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+3096236,Brandon Tanev,Left Wing,Forward|Left Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+4697776,Jack Thompson,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.05,0.03,0.0
+5361666,Tommy Bleyl,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+4058,Stephen Gionta,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Islanders,,false,,FREEAGENT,0.05,0.02,0.0
+5103533,David Spacek,Defense,Defense|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.05,0.04,0.0
+4997131,Andre Lee,Left Wing,Forward|Left Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.05,0.04,0.0
+4419724,Jordan Harris,Defense,Defense|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.05,0.03,0.0
+4587855,Cayden Primeau,Goalie,Goalie|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.05,0.03,0.0
+4587871,Josiah Slavin,Left Wing,Forward|Left Wing|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+4239677,Alexandar Georgiev,Goalie,Goalie|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+4874731,Isak Rosen,Left Wing,Forward|Left Wing|Util|Bench|IR,Winnipeg Jets,INJURY_RESERVE,true,,FREEAGENT,0.05,0.01,0.0
+5149191,Samuel Honzek,Left Wing,Forward|Left Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.05,0.01,0.0
+5149208,Otto Stenberg,Left Wing,Forward|Left Wing|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+5149196,Charlie Stramel,Center,Forward|Center|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+5149238,Carson Bjarnason,Goalie,Goalie|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+4588184,Danil  Yurtaykin,Left Wing,Forward|Left Wing|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.05,0.04,0.0
+5174232,Nikolas Matinpalo,Defense,Defense|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.05,0.03,0.0
+5050,Matt Martin,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Islanders,,false,,FREEAGENT,0.05,0.02,0.0
+5206956,Cooper Black,Goalie,Goalie|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+5080169,Owen Pickering,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.05,0.03,0.0
+5080178,Brad Lambert,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+5080177,Maveric Lamoureux,Defense,Defense|Util|Bench|IR,Utah Hockey Club,INJURY_RESERVE,true,,FREEAGENT,0.05,0.01,0.0
+5337,Garrett Wilson,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+5080225,Nikke Kokko,Goalie,Goalie|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+5526,Tyler Pitlick,Right Wing,Forward|Right Wing|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+4565241,Ville Heinola,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.05,0.03,0.0
+5171570,Isaiah George,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+4233653,Pierre-Olivier Joseph,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.05,0.03,0.0
+2562622,Vladislav Namestnikov,Center,Forward|Center|Right Wing|Util|Bench|IR,Winnipeg Jets,INJURY_RESERVE,true,,FREEAGENT,0.05,0.01,0.0
+5216893,Dean Letourneau,Center,Forward|Center|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.05,0.02,0.0
+3042057,Eric Comrie,Goalie,Goalie|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+5188581,Carl Lindbom,Goalie,Goalie|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+4697441,Sam Colangelo,Right Wing,Forward|Right Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.05,0.03,0.0
+4697455,Joel Blomqvist,Goalie,Goalie|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.05,0.02,0.0
+4697400,Lukas Reichel,Left Wing,Forward|Center|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.05,0.01,0.0
+4894323,Zachary Hayes,Defense,Defense|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.04,0.03,0.0
+2952877,J.T.  Brown,Right Wing,Forward|Right Wing|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.04,0.02,0.0
+5291998,Jack Ivankovic,Goalie,Goalie|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.04,0.01,0.0
+5361664,Maddox Dagenais,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.04,0.0,0.0
+5361663,Adam Novotny,Left Wing,Forward|Left Wing|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.04,0.01,0.0
+3149827,Conor Sheary,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+4272040,Lucas Carlsson,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.04,0.03,0.0
+3067862,Matt Murray,Goalie,Goalie|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+5291975,Simon Wang,Defense,Defense|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.04,0.03,0.0
+5291978,Blake Fiddler,Defense,Defense|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+5291948,Jack Nesbitt,Center,Forward|Center|Util|Bench|IR,Philadelphia Flyers,,false,,FREEAGENT,0.04,0.01,0.0
+5291956,Pyotr Andreyanov,Goalie,Goalie|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+4063288,David Rittich,Goalie,Goalie|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+4378685,Bo Groulx,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.04,0.01,0.0
+5361714,Malte Gustafsson,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+5361718,Alexander Command,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.04,0.01,0.0
+5136696,Cole McWard,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,INJURY_RESERVE,true,,FREEAGENT,0.04,0.03,0.0
+4874733,Brennan Othmann,Left Wing,Forward|Left Wing|Util|Bench|IR,Calgary Flames,OUT,true,,FREEAGENT,0.04,0.01,0.0
+5149212,Theo Lindstein,Defense,Defense|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+5149249,Felix Unger Sorum,Right Wing,Forward|Right Wing|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.04,0.01,0.0
+4874923,Samuel Helenius,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+4895527,Tyson Kozak,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,INJURY_RESERVE,true,,FREEAGENT,0.04,0.02,0.0
+5082,David Desharnais,Center,Forward|Center|Util|Bench|IR,New York Rangers,,false,,FREEAGENT,0.04,0.01,0.0
+5181,Tyson Barrie,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+5080217,Jani Nyman,Right Wing,Forward|Right Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+5427,David Savard,Defense,Defense|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.04,0.02,0.0
+5461,Jordie Benn,Defense,Defense|Util|Bench|IR,Dallas Stars,,false,,FREEAGENT,0.04,0.02,0.0
+5342690,Oscar Hemming,Left Wing,Forward|Left Wing|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+5619,Petr Mrazek,Goalie,Goalie|Bench|IR,Anaheim Ducks,OUT,true,,FREEAGENT,0.04,0.02,0.0
+5346852,Vitali Pinchuk,Center,Forward|Center|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.04,0.01,0.0
+3942030,Dennis Gilbert,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.04,0.03,0.0
+3114735,Haydn Fleury,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.04,0.03,0.0
+4294800,Alexander Barabanov,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+5278080,Josh Samanski,Center,Forward|Center|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+3942685,Ivan Fedotov,Goalie,Goalie|Bench|IR,Columbus Blue Jackets,,false,,FREEAGENT,0.04,0.02,0.0
+5364136,Tomas Galvas,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.04,0.03,0.0
+5364137,Yuri Ivanov,Goalie,Goalie|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+4196959,Nick DeSimone,Defense,Defense|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+4393595,Skyler Brind'Amour,Center,Forward|Center|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.04,0.01,0.0
+4024980,Max Jones,Left Wing,Forward|Left Wing|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+3025651,Troy Grosenick,Goalie,Goalie|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.04,0.03,0.0
+5188490,Nikita Grebenkin,Right Wing,Forward|Right Wing|Util|Bench|IR,Philadelphia Flyers,INJURY_RESERVE,true,,FREEAGENT,0.04,0.01,0.0
+4352782,Filip Johansson,Defense,Defense|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.04,0.03,0.0
+4352798,Jacob Bernard-Docker,Defense,Defense|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.04,0.03,0.0
+4352805,Alexander Alexeyev,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.04,0.03,0.0
+3042198,Carson Soucy,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.04,0.03,0.0
+3042255,Kyle Burroughs,Defense,Defense|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+5188554,Hunter Brzustewicz,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+4271212,Jiri Patera,Goalie,Goalie|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+5090524,Dillon Boucher,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+5238047,Connor Clattenburg,Left Wing,Forward|Left Wing|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+4697414,Ozzy Wiesblatt,Right Wing,Forward|Right Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.04,0.02,0.0
+4271557,Keaton Middleton,Defense,Defense|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4894309,Zach Sawchenko,Goalie,Goalie|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4697654,Brett Berard,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+4894355,Justin Danforth,Right Wing,Forward|Center|Right Wing|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+4697771,Ryan Tverberg,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+3149659,Justin Kirkland,Center,Forward|Center|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5291980,Carter Amico,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,,false,,FREEAGENT,0.03,0.01,0.0
+5291989,Alexei Medvedev,Goalie,Goalie|Bench|IR,Vancouver Canucks,,false,,FREEAGENT,0.03,0.02,0.0
+5291993,Cole McKinney,Center,Forward|Center|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.03,0.02,0.0
+5361660,Ilia Morozov,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5361661,JP Hurlbert,Left Wing,Forward|Left Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5275543,Will Horcoff,Center,Forward|Center|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.03,0.0,0.0
+5291964,Ryker Lee,Right Wing,Forward|Right Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5291965,Lynden Lakovic,Left Wing,Forward|Left Wing|Util|Bench|IR,Washington Capitals,,false,,FREEAGENT,0.03,0.01,0.0
+5291957,Cameron Reid,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5291959,Logan Hensler,Defense,Defense|Util|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.03,0.01,0.0
+4894820,Daniil Miromanov,Defense,Defense|Util|Bench|IR,Calgary Flames,,false,,FREEAGENT,0.03,0.02,0.0
+4063279,Nathan Bastian,Right Wing,Forward|Right Wing|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5361677,Ryan Roobroeck,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5361680,Jakub Vanecek,Defense,Defense|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4587571,Cameron Crotty,Defense,Defense|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4419646,Mitchell Chaffee,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5361710,Oliver Suvanto,Center,Forward|Center|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5361712,Elton Hermansson,Right Wing,Forward|Right Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+4419658,John Leonard,Left Wing,Forward|Left Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4755691,Marshall Warren,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5103811,Ville Ottavainen,Defense,Defense|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5357746,Benjamin Rautiainen,Left Wing,Forward|Left Wing|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5173614,Travis Mitchell,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4587836,Trent Miner,Goalie,Goalie|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5149193,Colby Barlow,Left Wing,Forward|Left Wing|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+4588038,Magnus Chrona,Goalie,Goalie|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5206630,Jake Livanavage,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5149222,Adam Gajan,Goalie,Goalie|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+3150455,Vladimir Tkachev,Left Wing,Forward|Left Wing|Util|Bench|IR,Los Angeles Kings,,false,,FREEAGENT,0.03,0.02,0.0
+5149229,Andrew Gibson,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5104200,Jared Wright,Left Wing,Forward|Left Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5149251,Riley Heidt,Center,Forward|Center|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5149247,Damian Clara,Goalie,Goalie|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5104190,Kenny Connors,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+3150479,Hayden Hodgson,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+2486993,Darren Archibald,Left Wing,Forward|Left Wing|Util|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.03,0.02,0.0
+3941140,Philippe Myers,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+4272909,Matt Villalta,Goalie,Goalie|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4195214,Gavin Bayreuther,Defense,Defense|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.03,0.02,0.0
+5084,Jason Garrison,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.03,0.01,0.0
+5086,Micheal Haley,Center,Forward|Center|Util|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.03,0.01,0.0
+5096,Martin Jones,Goalie,Goalie|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5080161,Joakim Kemell,Right Wing,Forward|Right Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5080175,Filip Bystedt,Center,Forward|Center|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5227,Tomas Tatar,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5080232,Adam Sykora,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Rangers,INJURY_RESERVE,true,,FREEAGENT,0.03,0.0,0.0
+5382,Dustin Tokarski,Goalie,Goalie|Bench|IR,Carolina Hurricanes,,false,,FREEAGENT,0.03,0.01,0.0
+5393,Andrew Agozzino,Left Wing,Forward|Center|Left Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5407,Jeff Petry,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+3069273,Dakota Mermis,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5540,Jeff Skinner,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5588,Eddie Lack,Goalie,Goalie|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.03,0.02,0.0
+3069449,Matt Benning,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.03,0.02,0.0
+3151341,Kaapo Kahkonen,Goalie,Goalie|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4781650,Taylor Ward,Right Wing,Forward|Right Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4294165,Par  Lindholm,Center,Forward|Center|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.03,0.02,0.0
+3941970,Caleb Jones,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5767,Kevin Hayes,Center,Forward|Center|Left Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5828,Nick Bjugstad,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,INJURY_RESERVE,true,,FREEAGENT,0.03,0.01,0.0
+3151741,Danton Heinen,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+3151763,Pierre Engvall,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.03,0.01,0.01
+3115014,Nicolas Aube-Kubel,Right Wing,Forward|Right Wing|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+2529256,Dylan McIlrath,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+3115036,Brandon Halverson,Goalie,Goalie|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4393199,Kyle MacLean,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+4565251,John Beecher,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+4565260,Mads Sogaard,Goalie,Goalie|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+2500990,Reilly Smith,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+3942747,Kenneth Appleby,Goalie,Goalie|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5302584,Trey Taylor,Defense,Defense|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4233705,Henri Jokiharju,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5216890,Yegor Surin,Center,Forward|Center|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.03,0.01,0.0
+5216900,Ben Danford,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5216892,Cole Beaudoin,Center,Forward|Center|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+4024916,Jake Bean,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5216922,Max Plante,Left Wing,Forward|Left Wing|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.03,0.01,0.0
+5216908,Dominik Badinka,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+3042069,Spencer Martin,Goalie,Goalie|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.03,0.02,-0.01
+5188462,Charles-Alexis Legault,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,,false,,FREEAGENT,0.03,0.02,0.0
+3042085,Mattias Janmark,Right Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Edmonton Oilers,INJURY_RESERVE,true,,FREEAGENT,0.03,0.01,0.0
+5188394,Drew Fortescue,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+3042228,Joshua Brown,Defense,Defense|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+4996077,Ronnie Attard,Defense,Defense|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.03,0.02,0.0
+5188656,Thomas Milic,Goalie,Goalie|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5238000,Kevin He,Left Wing,Forward|Left Wing|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5074175,Marcus Bjork,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,,false,,FREEAGENT,0.03,0.02,0.0
+3939658,Steven Lorentz,Left Wing,Forward|Left Wing|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+3067264,Andrew Hammond,Goalie,Goalie|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.03,0.03,0.0
+4320549,Jack LaFontaine,Goalie,Goalie|Bench|IR,Tampa Bay Lightning,,false,,FREEAGENT,0.03,0.02,0.0
+3095892,Vinni Lettieri,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+4697388,Alexander Holtz,Right Wing,Forward|Right Wing|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.03,0.01,0.0
+5209557,Mikulas Hovorka,Defense,Defense|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+2555316,Calle Jarnkrok,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5144058,Georgi Romanov,Goalie,Goalie|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4697579,Nils Aman,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4230583,Jan Rutta,Defense,Defense|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.02,0.01,0.0
+4697678,Lukas Cormier,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4697689,Riley Duran,Center,Forward|Center|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.02,0.01,0.01
+4419180,Brady Keeper,Defense,Defense|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.02,0.01,0.0
+2952729,Torey Krug,Defense,Defense|Util|Bench|IR,St. Louis Blues,INJURY_RESERVE,true,,FREEAGENT,0.02,0.01,0.0
+4697707,Maxim Groshev,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+3096177,Casey Nelson,Defense,Defense|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.02,0.01,0.0
+5275355,Shane Vansaghi,Right Wing,Forward|Right Wing|Util|Bench|IR,Philadelphia Flyers,,false,,FREEAGENT,0.02,0.01,0.0
+4845286,Cole Schwindt,Center,Forward|Center|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5275396,Sascha Boumedienne,Defense,Defense|Util|Bench|IR,Winnipeg Jets,,false,,FREEAGENT,0.02,0.01,0.0
+4894378,Jacob Peterson,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4419263,Brinson Pasichnuk,Defense,Defense|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.02,0.02,0.0
+4697787,Landon Slaggert,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+2592485,Turner Elson,Left Wing,Forward|Left Wing|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.02,0.01,0.0
+5275522,Charlie Cerrato,Center,Forward|Center|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+3149697,Sammy Blais,Left Wing,Forward|Left Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5292001,Liam Pettersson,Defense,Defense|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.02,0.02,0.0
+4272081,Dominik Shine,Right Wing,Forward|Right Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5292002,Ivan Ryabkin,Center,Forward|Center|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5291981,Peyton Kettles,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+2961348,Niklas Svedberg,Goalie,Goalie|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.02,0.01,0.0
+5291983,Semyon Frolov,Goalie,Goalie|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5291985,Malcolm Spence,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Rangers,,false,,FREEAGENT,0.02,0.01,0.0
+5291986,Eddie Genborg,Left Wing,Forward|Left Wing|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.02,0.01,0.0
+4272107,Landon Bow,Goalie,Goalie|Bench|IR,Dallas Stars,,false,,FREEAGENT,0.02,0.02,0.0
+5361668,Egor Shilov,Center,Forward|Center|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.02,0.0,0.0
+5361674,Ryder Cali,Center,Forward|Center|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5275548,Cullen Potter,Left Wing,Forward|Left Wing|Util|Bench|IR,Calgary Flames,,false,,FREEAGENT,0.02,0.01,0.0
+4997013,Jack Devine,Right Wing,Forward|Right Wing|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5291963,Vaclav Nestrasil,Right Wing,Forward|Right Wing|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.02,0.01,0.0
+5275582,Jack Williams,Center,Forward|Center|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5291967,Mason West,Center,Forward|Center|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.02,0.01,0.0
+5291969,Henry Brzustewicz,Defense,Defense|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5103541,Angus Booth,Defense,Defense|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+3067868,Brock McGinn,Left Wing,Forward|Left Wing|Util|Bench|IR,Anaheim Ducks,,false,,FREEAGENT,0.02,0.01,0.0
+4894822,Logan Morrison,Center,Forward|Center|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4063268,Dillon Dube,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,INJURY_RESERVE,true,,FREEAGENT,0.02,0.0,0.0
+4894857,Hugo Alnefelt,Goalie,Goalie|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4227208,Victor Antipin,Defense,Defense|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.02,0.02,0.0
+5361698,Alexander Bilecki,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4997138,Henry Thrun,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+3068035,Andreas Athanasiou,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.02,0.01,0.0
+5361681,Mathis Preston,Right Wing,Forward|Right Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5361689,Maksim Sokolovskii,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4378682,Akil Thomas,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4587574,Michael Callahan,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+2560083,Louis Domingue,Goalie,Goalie|Bench|IR,New York Rangers,,false,,FREEAGENT,0.02,0.01,0.0
+5361715,Marcus Nordmark,Left Wing,Forward|Left Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5361722,Niklas Aaram-Olsen,Left Wing,Forward|Left Wing|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.02,0.0,0.0
+4419815,Alex Steeves,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5120237,Jaxson Stauber,Goalie,Goalie|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4063378,Riley Stillman,Defense,Defense|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4276422,Kaden Fulcher,Goalie,Goalie|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.02,0.01,0.0
+5173616,Jared Davidson,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4063602,Givani Smith,Right Wing,Forward|Right Wing|Util|Bench|IR,Carolina Hurricanes,,false,,FREEAGENT,0.02,0.02,0.0
+4587997,Tim Berni,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,,false,,FREEAGENT,0.02,0.01,0.0
+4874743,Carson Lambos,Defense,Defense|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4874738,Fabian Lysell,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.0,0.0
+3654032,Patrick Russell,Right Wing,Forward|Right Wing|Util|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.02,0.01,0.0
+5173764,Hardy Haman Aktell,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4588042,Cole Guttman,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5104209,Abram Wiebe,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5104219,Arsenii Sergeev,Goalie,Goalie|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5149206,Tanner Molendyk,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5149223,Kasper Halttunen,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.02,0.0,0.0
+5149224,Ethan Gauthier,Right Wing,Forward|Right Wing|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5149221,Nico Myatovic,Left Wing,Forward|Left Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5149216,David Edstrom,Center,Forward|Center|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5149214,Mikhail Gulyayev,Defense,Defense|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5149248,Tristan Bertucci,Defense,Defense|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5149243,Beau Akey,Defense,Defense|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5149244,Lukas Dragicevic,Defense,Defense|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+3150483,Erik Burgdoerfer,Defense,Defense|Util|Bench|IR,Washington Capitals,,false,,FREEAGENT,0.02,0.02,0.0
+3941125,Colton White,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4874903,Nikita Chibrikov,Right Wing,Forward|Right Wing|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4874915,Vincent Iorio,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+3900154,Jansen Harkins,Center,Forward|Center|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4874921,Tristan Broz,Center,Forward|Center|Util|Bench|IR,Pittsburgh Penguins,INJURY_RESERVE,true,,FREEAGENT,0.02,0.0,0.0
+2486992,Andrew Agozzino,Left Wing,Forward|Left Wing|Util|Bench|IR,Utah Hockey Club,,false,,FREEAGENT,0.02,0.01,0.0
+5168,Stefan Elliott,Defense,Defense|Util|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.02,0.01,0.0
+5080204,Jagger Firkus,Right Wing,Forward|Right Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5080203,Cam Lund,Center,Forward|Center|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.02,0.0,0.0
+5347,Tyler Bozak,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,,false,,FREEAGENT,0.02,0.01,0.0
+3032270,Mike Condon,Goalie,Goalie|Bench|IR,Tampa Bay Lightning,,false,,FREEAGENT,0.02,0.01,0.0
+4846923,John Ludvig,Defense,Defense|Util|Bench|IR,Colorado Avalanche,,false,,FREEAGENT,0.02,0.01,0.0
+5416,Nate Prosser,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,,false,,FREEAGENT,0.02,0.01,0.0
+5420,Carter Hutton,Goalie,Goalie|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.02,0.01,0.0
+5447,Nick Leddy,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4392215,Michael Pezzetta,Left Wing,Forward|Left Wing|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5125424,Matthew Berlin,Goalie,Goalie|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.02,0.01,0.0
+4781548,Erik Portillo,Goalie,Goalie|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4781578,Owen Sillinger,Center,Forward|Center|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5572,Alexander Burmistrov,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,,false,,FREEAGENT,0.02,0.01,0.0
+5620,Alexander Petrovic,Defense,Defense|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+3151322,Sam Lafferty,Center,Forward|Center|Right Wing|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5659,Andrew Crescenzi,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,,false,,FREEAGENT,0.02,0.01,0.0
+4392541,Philipp Kurashev,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5665,Patrick Wiercioch,Defense,Defense|Util|Bench|IR,Vancouver Canucks,,false,,FREEAGENT,0.02,0.01,0.0
+5677,Matt Irwin,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5142131,Ethan Cardwell,Right Wing,Forward|Right Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5706,Tyler Johnson,Center,Forward|Center|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.02,0.01,0.0
+4294197,Pavel Francouz,Goalie,Goalie|Bench|IR,Colorado Avalanche,,false,,FREEAGENT,0.02,0.01,0.0
+4908881,Jett Alexander,Goalie,Goalie|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.02,0.01,0.0
+3069833,Zack Mitchell,Right Wing,Forward|Right Wing|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.02,0.01,0.0
+4392740,Austin Strand,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.02,0.01,0.0
+4392769,Brayden Pachal,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+2557840,Keith Kinkaid,Goalie,Goalie|Bench|IR,New York Islanders,,false,,FREEAGENT,0.02,0.01,0.0
+4392880,Hugh McGing,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.02,0.0,0.0
+3094544,Kevin Czuczman,Defense,Defense|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.02,0.01,0.0
+5101628,Marek Alscher,Defense,Defense|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.02,0.02,0.0
+4393032,Ben Gleason,Defense,Defense|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.02,0.02,0.0
+3942569,Andrei Mironov,Defense,Defense|Util|Bench|IR,Colorado Avalanche,,false,,FREEAGENT,0.02,0.01,0.0
+4565247,Jakob Pelletier,Left Wing,Forward|Left Wing|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4565243,Tobias Bjornfot,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4565252,Ryan Johnson,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4233606,Erik Brannstrom,Defense,Defense|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.02,0.02,0.0
+4565261,Raphael Lavoie,Center,Forward|Center|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4565279,Samuel Bolduc,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4565278,Brett Leason,Right Wing,Forward|Right Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.02,0.0,0.0
+4024839,Jesse Puljujarvi,Right Wing,Forward|Right Wing|Util|Bench|IR,Florida Panthers,,false,,FREEAGENT,0.02,0.01,0.0
+2501107,Cam Atkinson,Right Wing,Forward|Right Wing|Util|Bench|IR,Tampa Bay Lightning,,false,,FREEAGENT,0.02,0.01,0.0
+3037703,Antti Raanta,Goalie,Goalie|Bench|IR,Carolina Hurricanes,,false,,FREEAGENT,0.02,0.02,0.0
+3942866,Guillaume Brisebois,Defense,Defense|Util|Bench|IR,Vancouver Canucks,INJURY_RESERVE,true,,FREEAGENT,0.02,0.01,0.0
+2501176,Aaron Dell,Goalie,Goalie|Bench|IR,Los Angeles Kings,,false,,FREEAGENT,0.02,0.01,0.0
+2525761,Austin Watson,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5216885,Terik Parascak,Right Wing,Forward|Right Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.02,0.0,0.0
+5216898,Emil Hemming,Right Wing,Forward|Right Wing|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5216896,Marek Vanacker,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.02,0.0,0.0
+4196898,Shane Starrett,Goalie,Goalie|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.02,0.01,0.0
+2304599,Taylor Fedun,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.02,0.01,0.0
+4196931,Sheldon Dries,Center,Forward|Center|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5012030,Joshua Roy,Left Wing,Forward|Left Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4270820,Alex Barre-Boulet,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4352757,Ty Smith,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,,false,,FREEAGENT,0.02,0.01,0.0
+5188331,Aleksei Kolosov,Goalie,Goalie|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4352775,Isac Lundestrom,Center,Forward|Center|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5216916,Andrew Basha,Left Wing,Forward|Left Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5216915,Julius Miettinen,Center,Forward|Center|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5216912,Alfons Freij,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4197014,Jacob Bryson,Defense,Defense|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5216909,Lucas Pettersson,Center,Forward|Center|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4233888,Jack Studnicka,Center,Forward|Center|Right Wing|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4233890,Jonah Gadjovich,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Florida Panthers,INJURY_RESERVE,true,,FREEAGENT,0.02,0.0,0.0
+5216927,Leon Muggli,Defense,Defense|Util|Bench|IR,Washington Capitals,,false,,FREEAGENT,0.02,0.01,0.0
+5216925,Nikita Artamonov,Left Wing,Forward|Left Wing|Util|Bench|IR,Carolina Hurricanes,,false,,FREEAGENT,0.02,0.01,0.0
+3025614,Jonny Brodzinski,Right Wing,Forward|Right Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5216939,Eemil Vinni,Goalie,Goalie|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+3095330,Pheonix Copley,Goalie,Goalie|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+3042080,John Hayden,Right Wing,Forward|Center|Right Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+2968432,Michael Houser,Goalie,Goalie|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.02,0.01,0.0
+4197165,Hunter Shepard,Goalie,Goalie|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.02,0.02,0.0
+4197166,Hunter Miska,Goalie,Goalie|Bench|IR,Colorado Avalanche,,false,,FREEAGENT,0.02,0.01,0.0
+5188570,Vyacheslav Buteyets,Goalie,Goalie|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5188609,Luca Pinelli,Center,Forward|Center|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+2563065,Brandon Saad,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5188491,Dylan Duke,Left Wing,Forward|Left Wing|Util|Bench|IR,Tampa Bay Lightning,,false,,FREEAGENT,0.02,0.01,0.0
+3111908,Pierre-Edouard Bellemare,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,,false,,FREEAGENT,0.02,0.01,0.0
+3988536,Kevin  Boyle,Goalie,Goalie|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.02,0.01,0.0
+4238471,Josef Korenar,Goalie,Goalie|Bench|IR,Unknown Team,,false,,FREEAGENT,0.02,0.01,0.0
+4996312,Aidan McDonough,Left Wing,Forward|Left Wing|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4697443,Thomas Bordeleau,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+5102979,Jorian Donovan,Defense,Defense|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.02,0.02,0.0
+5238077,Xavier Parent,Center,Forward|Center|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.02,0.01,0.0
+4697412,Brendan Brisson,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.02,0.0,0.0
+4271611,Brennan Menell,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.01,0.0,0.0
+4320665,Scott Perunovich,Defense,Defense|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4320668,Justin Richards,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.01,0.01,0.0
+4320670,Nick Swaney,Right Wing,Forward|Right Wing|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.01,0.01,0.0
+4775334,Vladislav Provolnev,Defense,Defense|Util|Bench|IR,Utah Hockey Club,,false,,FREEAGENT,0.01,0.01,0.0
+3026438,Jared Coreau,Goalie,Goalie|Bench|IR,New York Islanders,,false,,FREEAGENT,0.01,0.01,0.0
+3976747,Nick Lappin,Right Wing,Forward|Right Wing|Util|Bench|IR,St. Louis Blues,,false,,FREEAGENT,0.01,0.0,0.0
+4697701,Jean-Luc Foudy,Right Wing,Forward|Right Wing|Util|Bench|IR,Colorado Avalanche,,false,,FREEAGENT,0.01,0.0,0.0
+4697699,Sean Farrell,Left Wing,Forward|Left Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4812385,Jackson Cates,Center,Forward|Center|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.01,0.01,0.0
+4894318,Santeri Hatakka,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4832877,Olle Alsing,Defense,Defense|Util|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.01,0.01,0.0
+4697718,Rory Kerins,Center,Forward|Center|Util|Bench|IR,Calgary Flames,,false,,FREEAGENT,0.01,0.0,0.0
+4894345,Hunter Skinner,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4271644,Jakub Jerabek,Defense,Defense|Util|Bench|IR,Washington Capitals,,false,,FREEAGENT,0.01,0.01,0.0
+4894239,Bryce Kindopp,Right Wing,Forward|Right Wing|Util|Bench|IR,Anaheim Ducks,,false,,FREEAGENT,0.01,0.01,0.0
+4697664,Chase Bradley,Left Wing,Forward|Left Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4697667,Martin Chromiak,Left Wing,Forward|Left Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5050068,Tom Hodges,Goalie,Goalie|Bench|IR,Anaheim Ducks,,false,,FREEAGENT,0.01,0.01,0.0
+3096235,Kevin Rooney,Center,Forward|Center|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3096263,Joseph Gambardella,Left Wing,Forward|Left Wing|Util|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.01,0.01,0.0
+4226783,Radim Simek,Defense,Defense|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.01,0.01,0.0
+4697822,Adam Raska,Left Wing,Forward|Left Wing|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.01,0.0,0.0
+4423398,Emil Bemstrom,Center,Forward|Center|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.01,0.01,0.0
+4697831,Isaak Phillips,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4697767,William Villeneuve,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,INJURY_RESERVE,true,,FREEAGENT,0.01,0.0,0.0
+4894369,Mattias Norlinder,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4697774,Bogdan Trineyev,Right Wing,Forward|Right Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3059403,Jon Merrill,Defense,Defense|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.01,0.0,0.0
+4697791,Donovan Sebrango,Defense,Defense|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4697790,Ronan Seeley,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3149621,Dysin Mayo,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5173114,Parker Ford,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4272008,Libor Sulak,Defense,Defense|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.01,0.0,0.0
+5291995,Jakob Ihs Wozniak,Right Wing,Forward|Right Wing|Util|Bench|IR,Vegas Golden Knights,,false,,FREEAGENT,0.01,0.01,0.0
+5291996,Ethan Czata,Center,Forward|Center|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5291997,Matthew Gard,Center,Forward|Center|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5291999,Vojtech Cihar,Left Wing,Forward|Left Wing|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5292000,Lasse Boelius,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5292004,Tinus Luc Koblar,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4894671,Daniil Misyul,Defense,Defense|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.01,0.0,0.0
+5291979,Milton Gastrin,Center,Forward|Center|Util|Bench|IR,Washington Capitals,,false,,FREEAGENT,0.01,0.0,0.0
+5291982,Jack Murtagh,Left Wing,Forward|Left Wing|Util|Bench|IR,Philadelphia Flyers,,false,,FREEAGENT,0.01,0.01,0.0
+4997092,Brian Halonen,Right Wing,Forward|Right Wing|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5291984,Daniil Prokhorov,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5291987,Eric Nilson,Center,Forward|Center|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5291988,Max Psenicka,Defense,Defense|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5291990,Conrad Fondrk,Center,Forward|Center|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5291991,William Moore,Center,Forward|Center|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.01,0.0,0.0
+5291992,Theodor Hallquisth,Defense,Defense|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.01,0.0,0.0
+5291994,Theo Stockselius,Center,Forward|Center|Util|Bench|IR,Calgary Flames,,false,,FREEAGENT,0.01,0.0,0.0
+5361670,Brooks Rogowski,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5103595,Topias Vilen,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5361671,Ben MacBeath,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5361673,Casey Mutryn,Right Wing,Forward|Right Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4997129,Lucas Condotta,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,INJURY_RESERVE,true,,FREEAGENT,0.01,0.0,0.0
+3149715,Jack Rodewald,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.01,0.01,0.0
+3149716,Clark Bishop,Center,Forward|Center|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4894618,James Malatesta,Left Wing,Forward|Left Wing|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4997019,Mike Benning,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5275580,Dylan Hryckowian,Right Wing,Forward|Right Wing|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5103537,Noah Philp,Center,Forward|Center|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5103534,Maksymilian Szuber,Defense,Defense|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5291977,Jacob Rombach,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3067879,Justin Dowling,Center,Forward|Center|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4267976,David Kampf,Center,Forward|Center|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4272071,Nathan Clurman,Defense,Defense|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.01,0.01,0.0
+4587602,Aku Raty,Right Wing,Forward|Right Wing|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4587595,John Farinacci,Center,Forward|Center|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4063294,Cam Dineen,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4808819,Mike Hardman,Right Wing,Forward|Right Wing|Util|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.01,0.01,0.0
+3096605,Ryan Carpenter,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5361691,Victor Plante,Left Wing,Forward|Left Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5361693,Brek Liske,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5361697,Timofei Runtso,Defense,Defense|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5361703,Matias Vanhanen,Left Wing,Forward|Left Wing|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5361675,Chase Harrington,Left Wing,Forward|Left Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5361679,Rudolfs Berzkalns,Center,Forward|Center|Util|Bench|IR,Edmonton Oilers,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5361683,Jack Hextall,Center,Forward|Center|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5361687,Liam Lefebvre,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5361726,Jonas Lagerberg Hoen,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5361732,Alan Shaikhlislamov,Right Wing,Forward|Right Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4046946,Michal Kempny,Defense,Defense|Util|Bench|IR,Seattle Kraken,,false,,FREEAGENT,0.01,0.01,0.0
+5103687,Georgii Merkulov,Center,Forward|Center|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4046937,Vadim Shipachyov,Left Wing,Forward|Left Wing|Util|Bench|IR,Vegas Golden Knights,,false,,FREEAGENT,0.01,0.01,0.0
+4419649,Marc Del Gaizo,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5361713,Juho Piiparinen,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+2334821,Brad Hunt,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5361717,Simas Ignatavicius,Right Wing,Forward|Right Wing|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4378697,Olivier Rodrigue,Goalie,Goalie|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5361720,Nikita Shcherbakov,Defense,Defense|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5361719,William Hakansson,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4378695,David Gustafsson,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5361721,Adam Goljer,Defense,Defense|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+2334909,Cameron  Schilling,Defense,Defense|Util|Bench|IR,Washington Capitals,,false,,FREEAGENT,0.01,0.0,0.0
+4755677,Jasper Weatherby,Center,Forward|Center|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.01,0.01,0.0
+4755703,Patrick Giles,Right Wing,Forward|Right Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4755704,Marc McLaughlin,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+2556063,Patrick Brown,Center,Forward|Center|Util|Bench|IR,Unknown Team,,false,,FREEAGENT,0.01,0.01,0.0
+4063379,Anthony Greco,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Rangers,,false,,FREEAGENT,0.01,0.0,0.0
+5103873,Shane Lachance,Left Wing,Forward|Left Wing|Util|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.01,0.01,0.0
+4063495,Boris Katchouk,Left Wing,Forward|Left Wing|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.01,0.0,0.0
+4915348,Pavol Regenda,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4063496,Lane Pederson,Center,Forward|Center|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4063491,Gage Quinney,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4894860,Valtteri Puustinen,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4419752,Josh Dunne,Center,Forward|Center|Left Wing|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4063460,Noah Gregor,Left Wing,Forward|Left Wing|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4419766,Reilly Walsh,Defense,Defense|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5103787,Nick Cicek,Defense,Defense|Util|Bench|IR,Calgary Flames,,false,,FREEAGENT,0.01,0.0,0.0
+4419767,Jack Rathbone,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4063450,Dan Renouf,Defense,Defense|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.01,0.0,0.0
+5103808,William Trudeau,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5103809,Justin Robidas,Center,Forward|Center|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4391250,Rafael Harvey-Pinard,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4587864,Anton Wedin,Left Wing,Forward|Left Wing|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.01,0.0,0.0
+4268377,Philip Holm,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.01,0.01,0.0
+2486598,Brandon Manning,Defense,Defense|Util|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.01,0.0,0.0
+5136731,Matt Stienburg,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4587901,Nathan Legare,Right Wing,Forward|Right Wing|Util|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.01,0.0,0.0
+4587794,David Farrance,Defense,Defense|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.01,0.01,0.0
+4894996,Tristan Lennox,Goalie,Goalie|Bench|IR,New York Islanders,,false,,FREEAGENT,0.01,0.01,0.0
+4587808,Wyatt Kalynuk,Defense,Defense|Util|Bench|IR,St. Louis Blues,,false,,FREEAGENT,0.01,0.0,0.0
+4587805,Olle Lycksell,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4755752,Akito Hirose,Defense,Defense|Util|Bench|IR,Vancouver Canucks,,false,,FREEAGENT,0.01,0.0,0.0
+4755753,Sam Morton,Center,Forward|Center|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4587818,Adam Ginning,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4587814,Ruslan Iskhakov,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+2556248,Chasen Balisy,Center,Forward|Center|Util|Bench|IR,Florida Panthers,,false,,FREEAGENT,0.01,0.0,0.0
+4755758,Ondrej Pavel,Center,Forward|Center|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.01,0.0,0.0
+4755761,Jake Livingstone,Defense,Defense|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4587999,Carson Meyer,Right Wing,Forward|Right Wing|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4874739,Xavier Bourgault,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4018583,Yohann Auvitu,Defense,Defense|Util|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.01,0.01,0.0
+4895228,Jakub Galvas,Defense,Defense|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.01,0.01,0.0
+4587922,Joel Persson,Defense,Defense|Util|Bench|IR,Anaheim Ducks,,false,,FREEAGENT,0.01,0.0,0.0
+5136792,Cameron Butler,Right Wing,Forward|Right Wing|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4587926,Nathan Smith,Left Wing,Forward|Left Wing|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5239180,Kai Uchacz,Center,Forward|Center|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4587932,Joakim Nygard,Left Wing,Forward|Left Wing|Util|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.01,0.01,0.0
+4587946,Grant Hutton,Defense,Defense|Util|Bench|IR,New York Islanders,,false,,FREEAGENT,0.01,0.0,0.0
+4587953,Mason Morelli,Left Wing,Forward|Left Wing|Util|Bench|IR,Vegas Golden Knights,,false,,FREEAGENT,0.01,0.01,0.0
+4587949,Andrei  Chibisov,Right Wing,Forward|Right Wing|Util|Bench|IR,Winnipeg Jets,,false,,FREEAGENT,0.01,0.01,0.0
+5104231,Joel Nystrom,Defense,Defense|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5104221,Cole O'Hara,Right Wing,Forward|Right Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4588145,Sammy Walker,Left Wing,Forward|Left Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5075578,Matej Blumel,Left Wing,Forward|Left Wing|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.01,0.01,0.0
+4588147,Nikolai Kovalenko,Right Wing,Forward|Right Wing|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.01,0.01,0.0
+4588148,Sampo Ranta,Left Wing,Forward|Left Wing|Util|Bench|IR,Colorado Avalanche,,false,,FREEAGENT,0.01,0.01,0.0
+4244101,Collin Delia,Goalie,Goalie|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3097115,Jordan Oesterle,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4588045,Eetu Makiniemi,Goalie,Goalie|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.01,0.01,0.0
+4588051,Keith Petruzzelli,Goalie,Goalie|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.01,0.01,0.0
+5149195,Eduard Sale,Right Wing,Forward|Right Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5149226,Anton Wahlberg,Center,Forward|Center|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5104158,Jacob Gaucher,Center,Forward|Center|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5149241,Jakub Dvorak,Defense,Defense|Util|Bench|IR,Los Angeles Kings,INJURY_RESERVE,true,,FREEAGENT,0.01,0.01,0.0
+5149242,Martin Misiak,Right Wing,Forward|Right Wing|Util|Bench|IR,Chicago Blackhawks,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5149239,Oscar Fisker Molgaard,Center,Forward|Center|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5149240,Rasmus Kumpulainen,Center,Forward|Center|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5149237,Carson Rehkopf,Left Wing,Forward|Left Wing|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5149235,Etienne Morin,Defense,Defense|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5149234,Brady Cleveland,Defense,Defense|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.01,0.01,0.0
+5149232,Maxim Strbak,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5149250,Gracyn Sawchyn,Center,Forward|Center|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5149246,Carey Terrance,Center,Forward|Center|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3109556,Melker  Karlsson,Right Wing,Forward|Right Wing|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.01,0.0,0.0
+3904181,Daniel Sprong,Right Wing,Forward|Right Wing|Util|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.01,0.01,0.0
+4268768,Jacob MacDonald,Defense,Defense|Util|Bench|IR,Washington Capitals,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3904172,Travis Dermott,Defense,Defense|Util|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.01,0.0,0.0
+3904171,Mitchell Stephens,Center,Forward|Center|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3904170,Christian Fischer,Right Wing,Forward|Right Wing|Util|Bench|IR,Columbus Blue Jackets,,false,,FREEAGENT,0.01,0.0,0.0
+4588269,Lean  Bergmann,Left Wing,Forward|Left Wing|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.01,0.0,0.0
+3150480,Joe Hicketts,Defense,Defense|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4027020,Rasmus Asplund,Center,Forward|Center|Util|Bench|IR,Florida Panthers,,false,,FREEAGENT,0.01,0.01,0.0
+4588292,Jayden Halbgewachs,Left Wing,Forward|Left Wing|Util|Bench|IR,Carolina Hurricanes,,false,,FREEAGENT,0.01,0.0,0.0
+4588173,Scott Reedy,Center,Forward|Center|Util|Bench|IR,Dallas Stars,,false,,FREEAGENT,0.01,0.01,0.0
+4588182,Tye Felhaber,Left Wing,Forward|Left Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5206691,Victor Ostman,Goalie,Goalie|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4588209,Angus Crookshank,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4268746,Joona Koppanen,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4391789,Jakub Lauko,Right Wing,Forward|Right Wing|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.01,0.0,0.0
+5206898,Isak Posch,Goalie,Goalie|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5206895,Tyson Gross,Center,Forward|Center|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4588338,Jakob  Lilja,Left Wing,Forward|Left Wing|Util|Bench|IR,Columbus Blue Jackets,,false,,FREEAGENT,0.01,0.0,0.0
+3900259,Colin White,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3900247,Oliver Kylington,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5149601,Pierrick Dube,Right Wing,Forward|Right Wing|Util|Bench|IR,Washington Capitals,,false,,FREEAGENT,0.01,0.01,0.0
+5149600,Marc Johnstone,Right Wing,Forward|Right Wing|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5080170,Nathan Gaucher,Center,Forward|Center|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5080174,Filip Mesar,Right Wing,Forward|Right Wing|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5137433,Hunter McKown,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4588749,James Hamblin,Right Wing,Forward|Right Wing|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4392158,Wade Allison,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4347114,Jacob Nilsson,Center,Forward|Center|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.01,0.01,0.0
+5080216,Hunter Haight,Center,Forward|Center|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4588693,Jakub Skarek,Goalie,Goalie|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.01,0.01,0.0
+5080205,Artem Duda,Defense,Defense|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5080224,Rieger Lorenz,Left Wing,Forward|Left Wing|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3151095,Max Willman,Center,Forward|Center|Util|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.01,0.01,0.0
+4392137,Tanner Laczynski,Center,Forward|Center|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3151168,William Lagesson,Defense,Defense|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3151135,Jake Chelios,Defense,Defense|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.01,0.01,0.0
+4392306,Juuso Riikola,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.01,0.0,0.0
+3069294,Alex Belzile,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3069290,Tim  Schaller,Left Wing,Forward|Left Wing|Util|Bench|IR,Vancouver Canucks,,false,,FREEAGENT,0.01,0.0,0.0
+3069277,Oskar Sundqvist,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+2524606,Antoine Roussel,Left Wing,Forward|Left Wing|Util|Bench|IR,Philadelphia Flyers,,false,,FREEAGENT,0.01,0.01,0.0
+3069353,Devin Shore,Center,Forward|Center|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.01,0.01,0.0
+3069351,Maxime Lagace,Goalie,Goalie|Bench|IR,Tampa Bay Lightning,,false,,FREEAGENT,0.01,0.01,0.0
+4711944,Alexei Melnichuk,Goalie,Goalie|Bench|IR,Tampa Bay Lightning,,false,,FREEAGENT,0.01,0.01,0.0
+3069342,Mackenzie MacEachern,Left Wing,Forward|Left Wing|Util|Bench|IR,Vancouver Canucks,INJURY_RESERVE,true,,FREEAGENT,0.01,0.0,0.0
+3151325,Mark Friedman,Defense,Defense|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.01,0.01,0.0
+3069397,Jimmy Vesey,Left Wing,Forward|Left Wing|Util|Bench|IR,Colorado Avalanche,,false,,FREEAGENT,0.01,0.01,0.0
+5627,Brian Lashoff,Defense,Defense|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.01,0.01,0.0
+4712024,Brett Murray,Left Wing,Forward|Left Wing|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.01,0.01,0.0
+5662,Mike Liambas,Defense,Defense|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.01,0.0,0.0
+4781665,Yaniv Perets,Goalie,Goalie|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4711951,Linus Sandin,Right Wing,Forward|Right Wing|Util|Bench|IR,Philadelphia Flyers,,false,,FREEAGENT,0.01,0.0,0.0
+4064872,Luke Philp,Center,Forward|Center|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3069613,Vinnie Hinostroza,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+2590399,Matt Read,Right Wing,Forward|Right Wing|Util|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.01,0.0,0.0
+2324167,Teemu Pulkkinen,Left Wing,Forward|Left Wing|Util|Bench|IR,Vegas Golden Knights,,false,,FREEAGENT,0.01,0.01,0.0
+5277447,Karsen Dorwart,Left Wing,Forward|Left Wing|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5823,Gustav Nyquist,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+2590363,Cory Conacher,Left Wing,Forward|Left Wing|Util|Bench|IR,Carolina Hurricanes,,false,,FREEAGENT,0.01,0.01,0.0
+5829,Derek Forbort,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4781720,Domenick Fensore,Defense,Defense|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4781712,Dylan Peterson,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5174951,Isaac Poulter,Goalie,Goalie|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3114756,Sonny Milano,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4232871,Jaret Anderson-Dolan,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,,false,,FREEAGENT,0.01,0.01,0.0
+4781727,Wilmer Skoog,Center,Forward|Center|Util|Bench|IR,Detroit Red Wings,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3114747,Jakub Vrana,Right Wing,Forward|Right Wing|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.01,0.0,0.0
+4392640,Alexander True,Center,Forward|Center|Util|Bench|IR,Florida Panthers,,false,,FREEAGENT,0.01,0.01,0.0
+4064976,Rodrigo Abols,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3942205,Michael McNiven,Goalie,Goalie|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.01,0.01,0.0
+3114774,Robby Fabbri,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3069834,Phillip Di Giuseppe,Left Wing,Forward|Left Wing|Util|Bench|IR,Winnipeg Jets,,false,,FREEAGENT,0.01,0.01,0.0
+4220707,Calle Rosen,Defense,Defense|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4220708,Andreas Borgman,Defense,Defense|Util|Bench|IR,Dallas Stars,,false,,FREEAGENT,0.01,0.01,0.0
+4867883,Juuso Parssinen,Center,Forward|Center|Left Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3020635,Matt Tennyson,Defense,Defense|Util|Bench|IR,Seattle Kraken,,false,,FREEAGENT,0.01,0.01,0.0
+4425678,Jonas Rondbjerg,Right Wing,Forward|Right Wing|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3024816,Austin Czarnik,Right Wing,Forward|Right Wing|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.01,0.01,0.0
+3942334,Ales Stezka,Goalie,Goalie|Bench|IR,Seattle Kraken,,false,,FREEAGENT,0.01,0.01,0.0
+3024837,Chad Ruhwedel,Defense,Defense|Util|Bench|IR,New York Rangers,,false,,FREEAGENT,0.01,0.01,0.0
+5146597,Patrik Koch,Defense,Defense|Util|Bench|IR,Utah Hockey Club,,false,,FREEAGENT,0.01,0.0,0.0
+3151792,Kevin Labanc,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4294631,Gaetan Haas,Center,Forward|Center|Util|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.01,0.01,0.0
+3151772,Fredrik Olofsson,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4294644,Mikko Lehtonen,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,,false,,FREEAGENT,0.01,0.01,0.0
+3024784,Travis Boyd,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.01,0.0,0.0
+3942294,Kole Sherwood,Right Wing,Forward|Right Wing|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.01,0.01,0.0
+2590629,Will O'Neill,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.01,0.01,0.0
+4392895,Joel Teasdale,Left Wing,Forward|Left Wing|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.01,0.0,0.0
+4331611,Alec Regula,Defense,Defense|Util|Bench|IR,Edmonton Oilers,INJURY_RESERVE,true,,FREEAGENT,0.01,0.0,0.0
+2590833,Chris Wagner,Right Wing,Forward|Right Wing|Util|Bench|IR,Colorado Avalanche,,false,,FREEAGENT,0.01,0.01,0.0
+4565232,Victor Soderstrom,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4565240,Lassi Thomson,Defense,Defense|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4565242,Sam Poulin,Left Wing,Forward|Left Wing|Util|Bench|IR,Montréal Canadiens,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4565248,Nolan Foote,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4565256,Arthur Kaliyev,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4294798,Bogdan Kiselevich,Defense,Defense|Util|Bench|IR,Winnipeg Jets,,false,,FREEAGENT,0.01,0.01,0.0
+5278081,David Tomasek,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3942676,Cole Bardreau,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Islanders,,false,,FREEAGENT,0.01,0.01,0.0
+5302558,Luke Haymes,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.01,0.01,0.0
+4565285,Simon Lundmark,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4421961,Joel Kellman,Center,Forward|Center|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.01,0.0,0.0
+4270546,Ben Jones,Center,Forward|Center|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4233686,Shane Bowers,Center,Forward|Center|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.01,0.01,0.0
+4340228,Igor Ozhiganov,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.01,0.0,0.0
+4233738,Klim Kostin,Right Wing,Forward|Right Wing|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.01,0.01,0.0
+5364135,Oleg Kulebiakin,Right Wing,Forward|Right Wing|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+2304504,Brian Gibbons,Left Wing,Forward|Left Wing|Util|Bench|IR,Carolina Hurricanes,,false,,FREEAGENT,0.01,0.0,0.0
+2570752,Craig Smith,Right Wing,Forward|Right Wing|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.01,0.01,0.0
+5364139,Martin Psohlavec,Goalie,Goalie|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+2304485,Ben Street,Center,Forward|Center|Util|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.01,0.0,0.0
+2501172,Carter Rowney,Right Wing,Forward|Right Wing|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.01,0.0,0.0
+4024879,Tyson Jost,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5139042,Matthew Seminoff,Right Wing,Forward|Right Wing|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5229169,Jere Innala,Left Wing,Forward|Left Wing|Util|Bench|IR,Colorado Avalanche,,false,,FREEAGENT,0.01,0.01,0.0
+3648040,Tanner Kero,Center,Forward|Center|Util|Bench|IR,Colorado Avalanche,,false,,FREEAGENT,0.01,0.01,0.0
+5216899,EJ Emery,Defense,Defense|Util|Bench|IR,New York Rangers,,false,,FREEAGENT,0.01,0.0,0.0
+4135544,Matthew Highmore,Center,Forward|Center|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4024933,Luke Kunin,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3648080,Kyle Criscuolo,Center,Forward|Center|Util|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.01,0.01,0.0
+3025590,Drake Caggiula,Left Wing,Forward|Left Wing|Util|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.01,0.01,0.0
+4352727,Oliver Wahlstrom,Right Wing,Forward|Right Wing|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.01,0.0,0.0
+3902133,Derek Ryan,Right Wing,Forward|Right Wing|Util|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.01,0.01,0.0
+3041991,Adam Erne,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3025606,Ethan Prow,Defense,Defense|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.01,0.0,0.0
+3025602,Kevin Gravel,Defense,Defense|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4197100,David Gust,Right Wing,Forward|Right Wing|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.01,0.0,0.0
+5188343,Zakhar Bardakov,Center,Forward|Center|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4352755,Grigori Denisenko,Left Wing,Forward|Left Wing|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.01,0.0,0.0
+4352762,Rasmus Kupari,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,,false,,FREEAGENT,0.01,0.0,0.0
+4197114,Callahan Burke,Center,Forward|Center|Util|Bench|IR,Vegas Golden Knights,,false,,FREEAGENT,0.01,0.01,0.0
+4024985,Riley Tufte,Left Wing,Forward|Left Wing|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4024975,Julien Gauthier,Right Wing,Forward|Right Wing|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4024972,Dennis Cholowski,Defense,Defense|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4024971,Kieffer Bellows,Left Wing,Forward|Left Wing|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.01,0.0,0.0
+3025657,Daniel Carr,Left Wing,Forward|Left Wing|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.01,0.0,0.0
+5216921,Tanner Howe,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5216920,Ryder Ritchie,Right Wing,Forward|Right Wing|Util|Bench|IR,Minnesota Wild,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5216917,Adam Kleber,Defense,Defense|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.01,0.0,0.0
+5216914,Gabriel Eliasson,Defense,Defense|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5216910,Charlie Elick,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5216938,Nathan Villeneuve,Center,Forward|Center|Util|Bench|IR,Seattle Kraken,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5216937,Jacob Battaglia,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5216936,Kamil Bednarik,Center,Forward|Center|Util|Bench|IR,New York Islanders,,false,,FREEAGENT,0.01,0.0,0.0
+2517760,Michael Sgarbossa,Center,Forward|Center|Util|Bench|IR,Dallas Stars,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5216935,Evan Gardner,Goalie,Goalie|Bench|IR,Columbus Blue Jackets,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5216934,Spencer Gill,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5216933,Linus Eriksson,Center,Forward|Center|Util|Bench|IR,Florida Panthers,,false,,FREEAGENT,0.01,0.01,0.0
+5216931,Lukas Fischer,Defense,Defense|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5216930,Teddy Stiga,Center,Forward|Center|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5216929,Jesse Pulkkinen,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5216928,Leo Sahlin Wallenius,Defense,Defense|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5216926,Jack Berglund,Center,Forward|Center|Util|Bench|IR,Philadelphia Flyers,,false,,FREEAGENT,0.01,0.0,0.0
+4319916,Ian Mitchell,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3042023,Curtis Lazar,Center,Forward|Center|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4319933,Daniel Brickley,Defense,Defense|Util|Bench|IR,Los Angeles Kings,,false,,FREEAGENT,0.01,0.01,0.0
+4352706,Adam Boqvist,Defense,Defense|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4319940,Walker Duehr,Right Wing,Forward|Right Wing|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3042015,Steven Santini,Defense,Defense|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3042013,Robert Hagg,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,,false,,FREEAGENT,0.01,0.01,0.0
+3042103,Mason Geertsen,Defense,Defense|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3025726,Buddy Robinson,Right Wing,Forward|Right Wing|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.01,0.01,0.0
+5188469,Hoyt Stanley,Defense,Defense|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3042084,Marcus Hogberg,Goalie,Goalie|Bench|IR,New York Islanders,,false,,FREEAGENT,0.01,0.01,0.0
+2992930,Kurtis MacDermid,Defense,Defense|Util|Bench|IR,Ottawa Senators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+5188478,Ludvig Jansson,Defense,Defense|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4197153,Jake Lucchini,Left Wing,Forward|Left Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4197161,Joey Anderson,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3042134,Hudson Fasching,Right Wing,Forward|Right Wing|Util|Bench|IR,Columbus Blue Jackets,,false,,FREEAGENT,0.01,0.01,0.0
+4197173,Brandon Biro,Left Wing,Forward|Left Wing|Util|Bench|IR,Seattle Kraken,,false,,FREEAGENT,0.01,0.01,0.0
+5188419,Alex Gagne,Defense,Defense|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4996083,Jason Polin,Right Wing,Forward|Right Wing|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4996101,Dylan Wendt,Right Wing,Forward|Right Wing|Util|Bench|IR,New Jersey Devils,,false,,FREEAGENT,0.01,0.0,0.0
+2960288,Jani Hakanpaa,Defense,Defense|Util|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.01,0.0,0.0
+2563061,Joseph LaBate,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,,false,,FREEAGENT,0.01,0.01,0.0
+3042283,Anton Blidh,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Rangers,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3652602,Karson Kuhlman,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+2563076,Matt Nieto,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.01,0.01,0.0
+2563033,T.J. Tynan,Center,Forward|Center|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3025991,Danny DeKeyser,Defense,Defense|Util|Bench|IR,Vancouver Canucks,,false,,FREEAGENT,0.01,0.01,0.0
+3988528,C.J. Smith,Left Wing,Forward|Left Wing|Util|Bench|IR,New York Rangers,,false,,FREEAGENT,0.01,0.0,0.0
+4418665,Taro Hirose,Left Wing,Forward|Left Wing|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.01,0.01,0.0
+4217973,Oscar  Fantenberg,Defense,Defense|Util|Bench|IR,Vancouver Canucks,,false,,FREEAGENT,0.01,0.01,0.0
+4062234,Matt Luff,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3652623,Kasimir Kaskisuo,Goalie,Goalie|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.01,0.01,0.0
+2976854,Brendan Gaunce,Center,Forward|Center|Left Wing|Util|Bench|IR,Boston Bruins,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+2976860,Tanner Pearson,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4893927,Kirill Semyonov,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.01,0.01,0.0
+4422898,Arttu Ruotsalainen,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.01,0.01,0.0
+2956552,Kevan Miller,Defense,Defense|Util|Bench|IR,Boston Bruins,,false,,FREEAGENT,0.01,0.01,0.0
+4586827,Ben McCartney,Left Wing,Forward|Left Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+3112266,Tomas Nosek,Center,Forward|Center|Util|Bench|IR,Florida Panthers,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4697440,Helge Grans,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4697437,Roby Jarventie,Left Wing,Forward|Left Wing|Util|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.01,0.01,0.0
+4894056,Adam Beckman,Center,Forward|Center|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5209443,Juha Jaaska,Left Wing,Forward|Left Wing|Util|Bench|IR,Carolina Hurricanes,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4320619,Sheldon Rempal,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+4697456,Vasily Ponomarev,Center,Forward|Center|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.01,0.01,0.0
+4697460,Jack Finley,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+5143916,Matthew Maggio,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Islanders,,false,,FREEAGENT,0.01,0.0,0.0
+3988747,Jon Lizotte,Defense,Defense|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.01,0.0,0.0
+5238048,Nikita Prishchepov,Left Wing,Forward|Left Wing|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.01,0.0,0.0
+2592084,Markus  Hannikainen,Left Wing,Forward|Left Wing|Util|Bench|IR,Unknown Team,,false,,FREEAGENT,0.01,0.0,0.0
+3988830,Zachary Aston-Reese,Left Wing,Forward|Left Wing|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+4586824,Reese Johnson,Right Wing,Forward|Right Wing|Util|Bench|IR,Toronto Maple Leafs,ACTIVE,false,,FREEAGENT,0.01,0.01,0.0
+3988816,Jordan Gross,Defense,Defense|Util|Bench|IR,Nashville Predators,,false,,FREEAGENT,0.01,0.01,0.0
+4586826,Otto Leskinen,Defense,Defense|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.01,0.01,0.0
+3096115,Mike Vecchione,Center,Forward|Center|Util|Bench|IR,Washington Capitals,,false,,FREEAGENT,0.0,0.0,0.0
+4697708,Danil Gushchin,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4697723,Trevor Kuntar,Center,Forward|Center|Util|Bench|IR,Buffalo Sabres,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4894226,Jesper Froden,Right Wing,Forward|Right Wing|Util|Bench|IR,Seattle Kraken,,false,,FREEAGENT,0.0,0.0,0.0
+4894419,Tristen Nielsen,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4914920,Jiri Smejkal,Left Wing,Forward|Left Wing|Util|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.0,0.0,0.0
+4062934,Alexandre Fortin,Left Wing,Forward|Left Wing|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.0,0.0,0.0
+3149632,Ashton Sautner,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4271957,Henrik Haapala,Left Wing,Forward|Left Wing|Util|Bench|IR,Florida Panthers,,false,,FREEAGENT,0.0,0.0,0.0
+4997078,Lucas Mercuri,Center,Forward|Center|Util|Bench|IR,Tampa Bay Lightning,ACTIVE,false,,WAIVERS,0.0,0.0,0.0
+5292003,Ben Kevan,Right Wing,Forward|Right Wing|Util|Bench|IR,New Jersey Devils,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4272106,Samuel Laberge,Left Wing,Forward|Left Wing|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.0,0.0,0.0
+4063231,Tanner Fritz,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+3067865,Jean-Sebastien Dea,Center,Forward|Center|Util|Bench|IR,Utah Hockey Club,,false,,FREEAGENT,0.0,0.0,0.0
+5103698,Michael Milne,Left Wing,Forward|Left Wing|Util|Bench|IR,Minnesota Wild,,false,,FREEAGENT,0.0,0.0,0.0
+4063280,Jacob Moverare,Defense,Defense|Util|Bench|IR,Los Angeles Kings,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4063257,Josh Currie,Right Wing,Forward|Right Wing|Util|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.0,0.0,0.0
+4272157,Frederik Tiffels,Left Wing,Forward|Left Wing|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.0,0.0,0.0
+4587568,Jan Jenik,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4063377,Dryden Hunt,Left Wing,Forward|Left Wing|Util|Bench|IR,Calgary Flames,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+2961569,Marek Hrivik,Left Wing,Forward|Left Wing|Util|Bench|IR,Calgary Flames,,false,,FREEAGENT,0.0,0.0,0.0
+4915347,Milos Kelemen,Left Wing,Forward|Left Wing|Util|Bench|IR,Utah Hockey Club,,false,,FREEAGENT,0.0,0.0,0.0
+4419736,Jack Dugan,Right Wing,Forward|Right Wing|Util|Bench|IR,Vegas Golden Knights,,false,,FREEAGENT,0.0,0.0,0.0
+4210859,Giovanni Fiore,Left Wing,Forward|Left Wing|Util|Bench|IR,Utah Hockey Club,,false,,FREEAGENT,0.0,0.0,0.0
+4391104,Lawrence Pilut,Defense,Defense|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.0,0.0,0.0
+3490175,Danick Martel,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.0,0.0,0.0
+4587848,Cameron Hillis,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.0,0.0,0.0
+3899730,Dean Kukan,Defense,Defense|Util|Bench|IR,Columbus Blue Jackets,,false,,FREEAGENT,0.0,0.0,0.0
+4874745,Oskar Olausson,Right Wing,Forward|Right Wing|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.0,0.0,0.0
+4874747,Zach Dean,Center,Forward|Center|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4587928,Joona Luoto,Right Wing,Forward|Right Wing|Util|Bench|IR,Columbus Blue Jackets,,false,,FREEAGENT,0.0,0.0,0.0
+4587945,Joe Snively,Right Wing,Forward|Right Wing|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.0,0.0,0.0
+5362091,Jayden Kurtz,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4915846,Gustav Rydahl,Center,Forward|Center|Util|Bench|IR,New York Rangers,,false,,FREEAGENT,0.0,0.0,0.0
+4588170,Chase Wouters,Center,Forward|Center|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,WAIVERS,0.0,0.0,0.0
+3895921,Andreas Martinsen,Left Wing,Forward|Left Wing|Util|Bench|IR,Anaheim Ducks,,false,,FREEAGENT,0.0,0.0,0.0
+5149236,Danny Nelson,Center,Forward|Center|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+5149233,Kalan Lind,Left Wing,Forward|Left Wing|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+5149230,Felix Nilsson,Center,Forward|Center|Util|Bench|IR,Nashville Predators,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4588265,Jimmy Huntington,Left Wing,Forward|Left Wing|Util|Bench|IR,San Jose Sharks,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+3150520,Juho Lammikko,Center,Forward|Center|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4272907,Philippe Maillet,Center,Forward|Center|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.0,0.0,0.0
+4420803,Brogan Rafferty,Defense,Defense|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.0,0.0,0.0
+4588744,Lukas Rousek,Right Wing,Forward|Right Wing|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.0,0.0,0.0
+3601768,Nikita Soshnikov,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Islanders,,false,,FREEAGENT,0.0,0.0,0.0
+3020228,Jaycob Megna,Defense,Defense|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4392449,Fredrik Karlstrom,Center,Forward|Center|Util|Bench|IR,New York Islanders,,false,,FREEAGENT,0.0,0.0,0.0
+3069348,Curtis Valk,Center,Forward|Center|Util|Bench|IR,Florida Panthers,,false,,FREEAGENT,0.0,0.0,0.0
+4711942,Fredrik  Handemark,Center,Forward|Center|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.0,0.0,0.0
+4683162,Mathias Brome,Left Wing,Forward|Left Wing|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.0,0.0,0.0
+4294205,Lukas Radil,Left Wing,Forward|Left Wing|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.0,0.0,0.0
+4781641,Brandon Scanlin,Defense,Defense|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+2590381,Wade Megan,Center,Forward|Center|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.0,0.0,0.0
+3942058,Anthony Richard,Center,Forward|Center|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4392596,Kristians Rubins,Defense,Defense|Util|Bench|IR,Calgary Flames,,false,,FREEAGENT,0.0,0.0,0.0
+5076622,Anton Levtchi,Left Wing,Forward|Left Wing|Util|Bench|IR,Florida Panthers,,false,,FREEAGENT,0.0,0.0,0.0
+3020618,Jayson Megna,Center,Forward|Center|Util|Bench|IR,Colorado Avalanche,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+5146592,Waltteri Merela,Right Wing,Forward|Right Wing|Util|Bench|IR,Unknown Team,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4294651,Dominik Kahun,Center,Forward|Center|Util|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.0,0.0,0.0
+3024855,Christian  Folin,Defense,Defense|Util|Bench|IR,Montréal Canadiens,,false,,FREEAGENT,0.0,0.0,0.0
+4392876,Gerry Mayhew,Right Wing,Forward|Right Wing|Util|Bench|IR,Vegas Golden Knights,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+5310524,Yegor Borikov,Left Wing,Forward|Left Wing|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,WAIVERS,0.0,0.0,0.0
+5310523,Gregor Biber,Defense,Defense|Util|Bench|IR,Utah Hockey Club,ACTIVE,false,,WAIVERS,0.0,0.0,0.0
+2590796,Colin Miller,Defense,Defense|Util|Bench|IR,Winnipeg Jets,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+3037290,Michael Raffl,Left Wing,Forward|Left Wing|Util|Bench|IR,Dallas Stars,,false,,FREEAGENT,0.0,0.0,0.0
+4270244,William Lockwood,Right Wing,Forward|Right Wing|Util|Bench|IR,Florida Panthers,,false,,FREEAGENT,0.0,0.0,0.0
+3025200,Andrej Sustr,Defense,Defense|Util|Bench|IR,Anaheim Ducks,,false,,FREEAGENT,0.0,0.0,0.0
+4393238,Kristian Reichel,Center,Forward|Center|Util|Bench|IR,Winnipeg Jets,,false,,FREEAGENT,0.0,0.0,0.0
+3648041,Joel L'Esperance,Center,Forward|Center|Util|Bench|IR,Detroit Red Wings,,false,,FREEAGENT,0.0,0.0,0.0
+4319865,Josh Teves,Defense,Defense|Util|Bench|IR,Buffalo Sabres,,false,,FREEAGENT,0.0,0.0,0.0
+4319876,Max Veronneau,Right Wing,Forward|Right Wing|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.0,0.0,0.0
+4323976,Victor Ejdsell,Center,Forward|Center|Util|Bench|IR,Chicago Blackhawks,,false,,FREEAGENT,0.0,0.0,0.0
+4319882,Ryan Kuffner,Left Wing,Forward|Left Wing|Util|Bench|IR,Edmonton Oilers,,false,,FREEAGENT,0.0,0.0,0.0
+4196930,Corey Schueneman,Defense,Defense|Util|Bench|IR,Anaheim Ducks,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+3111624,Dennis Rasmussen,Center,Forward|Center|Util|Bench|IR,Anaheim Ducks,,false,,FREEAGENT,0.0,0.0,0.0
+3025605,Kalle Kossila,Left Wing,Forward|Left Wing|Util|Bench|IR,Anaheim Ducks,,false,,FREEAGENT,0.0,0.0,0.0
+4352758,Liam Foudy,Right Wing,Forward|Right Wing|Util|Bench|IR,New York Islanders,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+3975833,Andrew Poturalski,Center,Forward|Center|Util|Bench|IR,San Jose Sharks,,false,,FREEAGENT,0.0,0.0,0.0
+3025655,Josh Jooris,Center,Forward|Center|Util|Bench|IR,Pittsburgh Penguins,,false,,FREEAGENT,0.0,0.0,0.0
+5216923,Colin Ralph,Defense,Defense|Util|Bench|IR,St. Louis Blues,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+4319942,Marc Michaelis,Left Wing,Forward|Left Wing|Util|Bench|IR,Vancouver Canucks,,false,,FREEAGENT,0.0,0.0,0.0
+4565857,Nikolai Knyzhov,Defense,Defense|Util|Bench|IR,Vancouver Canucks,,false,,FREEAGENT,0.0,0.0,0.0
+5188369,Ty Murchison,Defense,Defense|Util|Bench|IR,Philadelphia Flyers,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+3042138,Tyler Motte,Center,Forward|Center|Util|Bench|IR,Florida Panthers,,false,,FREEAGENT,0.0,0.0,0.0
+4348823,Antti Suomela,Center,Forward|Center|Util|Bench|IR,Toronto Maple Leafs,,false,,FREEAGENT,0.0,0.0,0.0
+2563023,Daniel Catenacci,Center,Forward|Center|Util|Bench|IR,New York Rangers,,false,,FREEAGENT,0.0,0.0,0.0
+5237802,Atley Calvert,Right Wing,Forward|Right Wing|Util|Bench|IR,Pittsburgh Penguins,ACTIVE,false,,WAIVERS,0.0,0.0,0.0
+5074159,Filip Roos,Defense,Defense|Util|Bench|IR,Ottawa Senators,,false,,FREEAGENT,0.0,0.0,0.0
+3988750,Jimmy Schuldt,Defense,Defense|Util|Bench|IR,Vancouver Canucks,ACTIVE,false,,FREEAGENT,0.0,0.0,0.0
+3095891,Justin Kloos,Center,Forward|Center|Util|Bench|IR,Anaheim Ducks,,false,,FREEAGENT,0.0,0.0,0.0

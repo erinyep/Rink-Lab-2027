@@ -1,0 +1,11 @@
+{
+  "league_id": 745879168,
+  "season_id": 2027,
+  "current_scoring_period": 64,
+  "requested_scoring_period": 65,
+  "retrieved_at_utc": "2026-12-01T20:04:28.662588+00:00",
+  "source": "ESPN mRoster/mTeam; sanitized player and roster fields only",
+  "files": {
+    "rosters.csv": "49772a2b403aa3e6dab944ab2ce9a12341dc526a4820356546e0296a5f38f664"
+  }
+}

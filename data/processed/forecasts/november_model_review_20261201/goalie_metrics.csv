@@ -1,0 +1,13 @@
+population,model,category,rows,games,mae
+actual_starters,goalie_history_baseline,shots_against,254,127,4.631364959290261
+actual_starters,goalie_opponent_context_trial,shots_against,254,127,4.527948026751488
+actual_starters,goalie_history_baseline,saves,254,127,4.830457074908523
+actual_starters,goalie_opponent_context_trial,saves,254,127,4.719236153787669
+actual_starters,goalie_history_baseline,goals_against,254,127,1.2080666810909357
+actual_starters,goalie_opponent_context_trial,goals_against,254,127,1.200595765253397
+starters_55_to_65_minutes,goalie_history_baseline,shots_against,241,127,4.254593801526808
+starters_55_to_65_minutes,goalie_opponent_context_trial,shots_against,241,127,4.171329047756985
+starters_55_to_65_minutes,goalie_history_baseline,saves,241,127,4.399688336186855
+starters_55_to_65_minutes,goalie_opponent_context_trial,saves,241,127,4.30821972394133
+starters_55_to_65_minutes,goalie_history_baseline,goals_against,241,127,1.19055771329457
+starters_55_to_65_minutes,goalie_opponent_context_trial,goals_against,241,127,1.182127466571842

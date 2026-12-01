@@ -1,0 +1,85 @@
+{
+  "source": "https://api.nhle.com/stats/rest/en/skater/realtime",
+  "method": "Direct NHL Stats API via httr2; JSON parsed by jsonlite",
+  "season_id": "20262027",
+  "game_type": 2,
+  "report_type": "realtime",
+  "population": "skater",
+  "isAggregate": false,
+  "isGame": false,
+  "sort": "playerId ASC",
+  "started_at_utc": "2026-12-01 19:59:33 UTC",
+  "completed_at_utc": "2026-12-01 19:59:35 UTC",
+  "page_size": 100,
+  "pages": [
+    {
+      "start": 0,
+      "rows": 100,
+      "total": 796
+    },
+    {
+      "start": 100,
+      "rows": 100,
+      "total": 796
+    },
+    {
+      "start": 200,
+      "rows": 100,
+      "total": 796
+    },
+    {
+      "start": 300,
+      "rows": 100,
+      "total": 796
+    },
+    {
+      "start": 400,
+      "rows": 100,
+      "total": 796
+    },
+    {
+      "start": 500,
+      "rows": 100,
+      "total": 796
+    },
+    {
+      "start": 600,
+      "rows": 100,
+      "total": 796
+    },
+    {
+      "start": 700,
+      "rows": 96,
+      "total": 796
+    }
+  ],
+  "api_total": 796,
+  "rows": 796,
+  "unique_players": 796,
+  "completion": "Retrieved API total with stable total and strictly increasing unique IDs",
+  "r_version": "R version 4.5.1 (2025-06-13)",
+  "packages": [
+    {
+      "package": "httr2",
+      "version": "1.2.1"
+    },
+    {
+      "package": "jsonlite",
+      "version": "2.0.0"
+    },
+    {
+      "package": "janitor",
+      "version": "2.2.1"
+    },
+    {
+      "package": "dplyr",
+      "version": "1.1.4"
+    },
+    {
+      "package": "readr",
+      "version": "2.1.5"
+    }
+  ],
+  "file": "nhl_skaters_realtime_2026_27.csv",
+  "md5": "456d63885f5d002e83cda273a0106681"
+}

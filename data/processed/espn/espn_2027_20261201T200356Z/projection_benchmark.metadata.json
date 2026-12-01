@@ -1,0 +1,25 @@
+{
+  "created_at_utc": "2026-12-01T20:03:59.605380+00:00",
+  "crosswalk": "data/processed/espn/espn_2027_20261201T200356Z/espn_nhl_crosswalk.csv",
+  "output_sha256": "da591b70189ac3b1b815f01ccbfb26ae51c0708249b05b24c1f8eb5e7da27285",
+  "projection_retrieved_at_utc": "2026-12-01T20:03:59.568797+00:00",
+  "projection_snapshot": "data/raw/espn/snapshots/espn_projections_2027_20261201T200359Z",
+  "rows": 1728,
+  "source_sha256": {
+    "data/processed/espn/espn_2027_20261201T200356Z/espn_nhl_crosswalk.csv": "a6a3db747ec3bde17a0f1a99d3eb56153012681fb820d2c23282700339c3ce82",
+    "data/raw/espn/snapshots/espn_projections_2027_20261201T200359Z/season_projections.json": "3068505b326fde9d4dc4e04ea1ac120e2e2127b7d914cc64f743c12557dd0741"
+  },
+  "stat_mapping": {
+    "26": "total TOI seconds",
+    "27": "ATOI seconds",
+    "29": "season SOG",
+    "34": "season GP"
+  },
+  "status_counts": {
+    "available_season_average_benchmark": 327,
+    "goalie_separate_population": 180,
+    "missing_sog_or_positive_gp": 1221
+  },
+  "timing": "Use only for games beginning after projection_retrieved_at_utc; never reconstruct an earlier issue",
+  "unmatched_nhl_players": 360
+}

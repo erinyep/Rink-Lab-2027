@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-01",
+  "retrieved_at_utc": "2026-12-01T20:00:20.266348+00:00",
+  "raw_snapshot": "data/raw/nhl/snapshots/projected_lineups_20261201T200017Z",
+  "sources": [
+    {
+      "file": "schedule.json",
+      "url": "https://api-web.nhle.com/v1/schedule/2026-12-01",
+      "retrieved_at_utc": "2026-12-01T20:00:17.726473+00:00",
+      "sha256": "c866c70f7933922f744fcd07eed0bd1e0dbd6b1dc8e92ffc4249e305d5fb487f"
+    },
+    {
+      "file": "lineup_2026020436.html",
+      "url": "https://www.nhl.com/news/calgary-flames-detroit-red-wings-game-preview-december-1-2026",
+      "retrieved_at_utc": "2026-12-01T20:00:18.232205+00:00",
+      "sha256": "0ff034719738dde0b4cd27a556024e7f0a65284e4b30591fcf82a74c0462b87a"
+    },
+    {
+      "file": "roster_CGY.json",
+      "url": "https://api-web.nhle.com/v1/roster/CGY/current",
+      "retrieved_at_utc": "2026-12-01T20:00:18.625191+00:00",
+      "sha256": "98189262a58e91a047155417aa0fe13fadfd316afc7309f956d727f1f3deb9d7"
+    },
+    {
+      "file": "roster_DET.json",
+      "url": "https://api-web.nhle.com/v1/roster/DET/current",
+      "retrieved_at_utc": "2026-12-01T20:00:19.110944+00:00",
+      "sha256": "e6d2da4c98032fba759ee62f468a1c3916c33a4d93ed44ac3f11337091ed00dd"
+    },
+    {
+      "file": "lineup_2026020438.html",
+      "url": "https://www.nhl.com/news/florida-panthers-new-york-islanders-game-preview-december-1-2026",
+      "retrieved_at_utc": "2026-12-01T20:00:18.133269+00:00",
+      "sha256": "3d754b29723d5142b2b0026741ee4d8184b4b16a193b1d2f8f3f6342595b1633"
+    },
+    {
+      "file": "roster_FLA.json",
+      "url": "https://api-web.nhle.com/v1/roster/FLA/current",
+      "retrieved_at_utc": "2026-12-01T20:00:18.555463+00:00",
+      "sha256": "395b47cb2eb4d8db38c168ec0af2a6efb2044c5a62a18c2f64fe808ce12132a4"
+    },
+    {
+      "file": "roster_NYI.json",
+      "url": "https://api-web.nhle.com/v1/roster/NYI/current",
+      "retrieved_at_utc": "2026-12-01T20:00:19.013184+00:00",
+      "sha256": "fbf71c613b75a323ab6f949d78098d81c4239ad0cdbbba3cc023701fe0d3aad9"
+    },
+    {
+      "file": "lineup_2026020439.html",
+      "url": "https://www.nhl.com/news/vancouver-canucks-washington-capitals-game-preview-december-1-2026",
+      "retrieved_at_utc": "2026-12-01T20:00:18.017916+00:00",
+      "sha256": "c4946983ca2d20fc9b304fe6a972d5789c533ac80718e1f1e13b1c49de02645c"
+    },
+    {
+      "file": "roster_WSH.json",
+      "url": "https://api-web.nhle.com/v1/roster/WSH/current",
+      "retrieved_at_utc": "2026-12-01T20:00:18.390636+00:00",
+      "sha256": "fc6bb50cc48973bb25a947b615aebd05dcc246d2c1c77bff0eb0699e58521cf8"
+    },
+    {
+      "file": "lineup_2026020437.html",
+      "url": "https://www.nhl.com/news/san-jose-sharks-new-jersey-devils-game-preview-december-1-2026",
+      "retrieved_at_utc": "2026-12-01T20:00:18.093551+00:00",
+      "sha256": "1e7a357132980a1d0e3c3748691381b61ab58b702f18bc1cafe659324ea41ea8"
+    },
+    {
+      "file": "roster_SJS.json",
+      "url": "https://api-web.nhle.com/v1/roster/SJS/current",
+      "retrieved_at_utc": "2026-12-01T20:00:18.454081+00:00",
+      "sha256": "4359e48f8dcc5259c4bd757329e5b8ef56526127760469acc2859cec5fb291a8"
+    },
+    {
+      "file": "roster_NJD.json",
+      "url": "https://api-web.nhle.com/v1/roster/NJD/current",
+      "retrieved_at_utc": "2026-12-01T20:00:19.010879+00:00",
+      "sha256": "6f79818ecc31904ab3e0f9212c43ea895db2a11e3ef5ecd18b97c0d58879e935"
+    },
+    {
+      "file": "lineup_2026020440.html",
+      "url": "https://www.nhl.com/news/colorado-avalanche-boston-bruins-game-preview-december-1-2026",
+      "retrieved_at_utc": "2026-12-01T20:00:18.119378+00:00",
+      "sha256": "1a0736719a97fef8667ace804bbed82ab4a1d9b5335128ba17c6e5e42d291ed9"
+    },
+    {
+      "file": "roster_COL.json",
+      "url": "https://api-web.nhle.com/v1/roster/COL/current",
+      "retrieved_at_utc": "2026-12-01T20:00:18.614652+00:00",
+      "sha256": "bc280830a38661721da6c8bb6be6eb7bd472db1157af52598c672d7ce6a26197"
+    },
+    {
+      "file": "roster_BOS.json",
+      "url": "https://api-web.nhle.com/v1/roster/BOS/current",
+      "retrieved_at_utc": "2026-12-01T20:00:19.111228+00:00",
+      "sha256": "a79071711e3e0cc292c1aabd9e4c87ae70b194db71cfbf30802c158e3f058352"
+    },
+    {
+      "file": "lineup_2026020441.html",
+      "url": "https://www.nhl.com/news/buffalo-sabres-edmonton-oilers-game-preview-december-1-2026",
+      "retrieved_at_utc": "2026-12-01T20:00:18.124886+00:00",
+      "sha256": "189c3d1d21e73ccfff90901e99f4cf5b15be3b9631001b421df9fa82e11f97b9"
+    },
+    {
+      "file": "roster_BUF.json",
+      "url": "https://api-web.nhle.com/v1/roster/BUF/current",
+      "retrieved_at_utc": "2026-12-01T20:00:18.618094+00:00",
+      "sha256": "2308271d022fae4f31050d3566aea9adbd96f54473e7730bb07f96c87da78312"
+    },
+    {
+      "file": "roster_EDM.json",
+      "url": "https://api-web.nhle.com/v1/roster/EDM/current",
+      "retrieved_at_utc": "2026-12-01T20:00:19.134555+00:00",
+      "sha256": "09c32cc5c7f8a5cfe70292ddf39732e464f343d3f6ebdbf9fc11f04560ccf942"
+    },
+    {
+      "file": "lineup_2026020442.html",
+      "url": "https://www.nhl.com/news/dallas-stars-seattle-kraken-game-preview-december-1-2026",
+      "retrieved_at_utc": "2026-12-01T20:00:18.824008+00:00",
+      "sha256": "daffc8128626169907bcc06b3ebdbd959048a288a0f2d439af77ec90b791fc37"
+    },
+    {
+      "file": "roster_DAL.json",
+      "url": "https://api-web.nhle.com/v1/roster/DAL/current",
+      "retrieved_at_utc": "2026-12-01T20:00:19.268590+00:00",
+      "sha256": "f62c54fbaf010d3aab7539757b234e2ac85ef58c1b50d65256908f1967f86a52"
+    },
+    {
+      "file": "roster_SEA.json",
+      "url": "https://api-web.nhle.com/v1/roster/SEA/current",
+      "retrieved_at_utc": "2026-12-01T20:00:19.799535+00:00",
+      "sha256": "79961fa758c484de2c5e4a6884cf2f84ce06edf847e7c69b2b0570d991648e91"
+    },
+    {
+      "file": "lineup_2026020444.html",
+      "url": "https://www.nhl.com/news/vegas-golden-knights-los-angeles-kings-game-preview-december-1-2026",
+      "retrieved_at_utc": "2026-12-01T20:00:19.434130+00:00",
+      "sha256": "519de458043869e2bf4b2b6b9f70993df0b1812a340a85851edd19e02e369c16"
+    },
+    {
+      "file": "roster_VGK.json",
+      "url": "https://api-web.nhle.com/v1/roster/VGK/current",
+      "retrieved_at_utc": "2026-12-01T20:00:19.955610+00:00",
+      "sha256": "87fdae074813718a8bffbe05201e2891485a779e9de50855155036292d2a282c"
+    },
+    {
+      "file": "roster_LAK.json",
+      "url": "https://api-web.nhle.com/v1/roster/LAK/current",
+      "retrieved_at_utc": "2026-12-01T20:00:20.255357+00:00",
+      "sha256": "1764dd80b09149e2398143c2d9d184076e0d587807f1adc034a1e9bc3106f5ac"
+    }
+  ],
+  "interpretation": "Published projected lineups. First-listed goalies are projected, including any game-time decisions; ordering does not establish confirmation.",
+  "files": {
+    "coverage.csv": "43b741968cf172db32fee5a5bf675f5cf84ca2d2fa6a1df2219318ebcc639ca7",
+    "projected_lineups.csv": "dc3a1904025105b0852532d436bee1e18800e90631fa7fda013e7ce80e20ee7b"
+  }
+}

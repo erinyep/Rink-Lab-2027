@@ -1,0 +1,31 @@
+{
+  "url": "https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv",
+  "retrieval_started_at_utc": "2026-12-01T20:02:24.860184+00:00",
+  "retrieved_at_utc": "2026-12-01T20:02:37.069431+00:00",
+  "sha256": "8a65879312b36716bcdafb16429702df552c96b5aafe3f87b4b4480536921c07",
+  "rows": 236570,
+  "source": "MoneyPuck published game-by-game team download",
+  "license": "Non-commercial use with MoneyPuck attribution",
+  "latest_game_date_by_season": {
+    "2008": 20090612,
+    "2009": 20100609,
+    "2010": 20110613,
+    "2011": 20120611,
+    "2012": 20130624,
+    "2013": 20140613,
+    "2014": 20150615,
+    "2015": 20160612,
+    "2016": 20170611,
+    "2017": 20180607,
+    "2018": 20190612,
+    "2019": 20200928,
+    "2020": 20210707,
+    "2021": 20220626,
+    "2022": 20230613,
+    "2023": 20240624,
+    "2024": 20250617,
+    "2025": 20260614,
+    "2026": 20261130
+  },
+  "scope": "Retrieval time is not statistical coverage; daily model applies date cutoff and NHL reconciliation."
+}

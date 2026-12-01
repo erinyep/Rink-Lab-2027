@@ -1,0 +1,305 @@
+{
+  "created_at_utc": "2026-12-01T19:59:53.136335+00:00",
+  "config": {
+    "target_season": 20262027,
+    "history_seasons": [
+      20212022,
+      20222023,
+      20232024,
+      20242025,
+      20252026
+    ],
+    "development_season": 20232024,
+    "validation_season": 20242025,
+    "test_season": 20252026,
+    "lookback_seasons": 3,
+    "decay_grid": [
+      0.5,
+      0.75,
+      1.0
+    ],
+    "event_prior_games_grid": [
+      5,
+      20,
+      60
+    ],
+    "shooting_prior_shots_grid": [
+      50,
+      200,
+      800
+    ],
+    "toi_prior_games": 10,
+    "selection_categories": [
+      "goals",
+      "assists",
+      "shots"
+    ],
+    "selection_metric": "mean validation player MAE relative to last-season-rate MAE over G, A, SOG",
+    "evaluation_scope": "retrospective season-average production conditional on playing; not a strict historical as-of or individual-game backtest",
+    "current_season_update": "provisional: observed current-season counts receive weight 1; historical decay is unchanged",
+    "availability_model": "not yet fitted; no assumed probability of playing",
+    "goalie_model": "not yet fitted; source-count exceptions must be resolved first"
+  },
+  "selected_on_validation": {
+    "method": "weighted",
+    "decay": 0.5,
+    "event_prior_games": 0,
+    "shooting_prior_shots": 0,
+    "score": 0.943849722814797
+  },
+  "best_process": {
+    "method": "process",
+    "decay": 0.5,
+    "event_prior_games": 5,
+    "shooting_prior_shots": 50,
+    "score": 0.9440894921429516
+  },
+  "source_snapshots": [
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20212022_20261006T230706Z/nhl_skaters_2021_22.csv",
+      "md5": "0335fa0215943c52db6be587ea306307",
+      "rows": 1004,
+      "retrieved_at_utc": "2026-10-06 23:07:01 UTC",
+      "season_id": 20212022,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/summary"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20212022_20261006T230706Z/nhl_skaters_toi_2021_22.csv",
+      "md5": "cda8b5477cd9a76283664646c2b1ecf8",
+      "rows": 1004,
+      "retrieved_at_utc": "2026-10-06 23:07:03 UTC",
+      "season_id": 20212022,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/timeonice"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20212022_20261006T230706Z/nhl_skaters_realtime_2021_22.csv",
+      "md5": "d7904eca938b301c0dd87e50fcb027ab",
+      "rows": 1004,
+      "retrieved_at_utc": "2026-10-06 23:07:05 UTC",
+      "season_id": 20212022,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/realtime"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20222023_20261006T233642Z/nhl_skaters_2022_23.csv",
+      "md5": "58cf578203bce19f83f4ff53aa860e1b",
+      "rows": 951,
+      "retrieved_at_utc": "2026-10-06 23:36:34 UTC",
+      "season_id": 20222023,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/summary"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20222023_20261006T233642Z/nhl_skaters_toi_2022_23.csv",
+      "md5": "b9b0e01ba02929220300f6fea89ec14e",
+      "rows": 951,
+      "retrieved_at_utc": "2026-10-06 23:36:38 UTC",
+      "season_id": 20222023,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/timeonice"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20222023_20261006T233642Z/nhl_skaters_realtime_2022_23.csv",
+      "md5": "9f05f3ee70a73628c2ce10e8e211d99d",
+      "rows": 951,
+      "retrieved_at_utc": "2026-10-06 23:36:42 UTC",
+      "season_id": 20222023,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/realtime"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20232024_20261006T233715Z/nhl_skaters_2023_24.csv",
+      "md5": "76f9ac3eb9033a7c6d28e5eb47994de7",
+      "rows": 924,
+      "retrieved_at_utc": "2026-10-06 23:37:09 UTC",
+      "season_id": 20232024,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/summary"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20232024_20261006T233715Z/nhl_skaters_toi_2023_24.csv",
+      "md5": "9ac25197940c6de85ae9eed6ebcc666f",
+      "rows": 924,
+      "retrieved_at_utc": "2026-10-06 23:37:11 UTC",
+      "season_id": 20232024,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/timeonice"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20232024_20261006T233715Z/nhl_skaters_realtime_2023_24.csv",
+      "md5": "a340853f0d52e4e75270184b0bf9edbc",
+      "rows": 924,
+      "retrieved_at_utc": "2026-10-06 23:37:15 UTC",
+      "season_id": 20232024,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/realtime"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20242025_20261006T233849Z/nhl_skaters_2024_25.csv",
+      "md5": "ae1b9f2880f3f2e677e93eb73065e8a5",
+      "rows": 920,
+      "retrieved_at_utc": "2026-10-06 23:38:45 UTC",
+      "season_id": 20242025,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/summary"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20242025_20261006T233849Z/nhl_skaters_toi_2024_25.csv",
+      "md5": "b295f12836bac1b459f4b77941aaba60",
+      "rows": 920,
+      "retrieved_at_utc": "2026-10-06 23:38:46 UTC",
+      "season_id": 20242025,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/timeonice"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20242025_20261006T233849Z/nhl_skaters_realtime_2024_25.csv",
+      "md5": "6ed856eba55e46cc71a6a103081b83ef",
+      "rows": 920,
+      "retrieved_at_utc": "2026-10-06 23:38:48 UTC",
+      "season_id": 20242025,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/realtime"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20252026_20261006T230637Z/nhl_skaters_2025_26.csv",
+      "md5": "90d6e0703fb3a80774fb794d3fb715ed",
+      "rows": 940,
+      "retrieved_at_utc": "2026-10-06 23:06:32 UTC",
+      "season_id": 20252026,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/summary"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20252026_20261006T230637Z/nhl_skaters_toi_2025_26.csv",
+      "md5": "dbd85ff49f1ee54fff6bd108c79824b2",
+      "rows": 940,
+      "retrieved_at_utc": "2026-10-06 23:06:34 UTC",
+      "season_id": 20252026,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/timeonice"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20252026_20261006T230637Z/nhl_skaters_realtime_2025_26.csv",
+      "md5": "de8254cadc2ebef30afbf995d6ae3a95",
+      "rows": 940,
+      "retrieved_at_utc": "2026-10-06 23:06:36 UTC",
+      "season_id": 20252026,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/realtime"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20262027_20261201T195935Z/nhl_skaters_2026_27.csv",
+      "md5": "9ff5ac4cd96ccb66cb7a898c735c7eda",
+      "rows": 796,
+      "retrieved_at_utc": "2026-12-01 19:59:32 UTC",
+      "season_id": 20262027,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/summary"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20262027_20261201T195935Z/nhl_skaters_toi_2026_27.csv",
+      "md5": "647184f7fd638180e76e98e5bdb39f18",
+      "rows": 796,
+      "retrieved_at_utc": "2026-12-01 19:59:33 UTC",
+      "season_id": 20262027,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/timeonice"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/fantasy_20262027_20261201T195935Z/nhl_skaters_realtime_2026_27.csv",
+      "md5": "456d63885f5d002e83cda273a0106681",
+      "rows": 796,
+      "retrieved_at_utc": "2026-12-01 19:59:35 UTC",
+      "season_id": 20262027,
+      "game_type": 2,
+      "source": "https://api.nhle.com/stats/rest/en/skater/realtime"
+    }
+  ],
+  "espn": {
+    "snapshot": "data/raw/espn/snapshots/espn_2027_20261125T160854Z",
+    "retrieved_at_utc": "2026-11-25T16:08:57.810639+00:00",
+    "rows": 1723,
+    "rostered_status": {
+      "conditional_on_playing": 116,
+      "goalie_model_pending": 18
+    },
+    "status_counts": {
+      "conditional_on_playing": 1144,
+      "unresolved_nhl_identity": 323,
+      "goalie_model_pending": 180,
+      "no_recent_nhl_skater_history": 76
+    }
+  },
+  "schedule": {
+    "snapshot": "data/raw/nhl/snapshots/schedule_20262027_20261201T195921Z",
+    "cutoff_utc": "2026-12-01T19:59:21.648722+00:00",
+    "games": 50,
+    "player_game_rows": 4518,
+    "unresolved_team_players": 97
+  },
+  "evaluation_population": [
+    {
+      "target_season": 20232024,
+      "prior_known_players": 1141,
+      "appeared": 810,
+      "no_reported_appearance": 331,
+      "entrants_without_history": 114
+    },
+    {
+      "target_season": 20242025,
+      "prior_known_players": 1255,
+      "appeared": 810,
+      "no_reported_appearance": 445,
+      "entrants_without_history": 110
+    },
+    {
+      "target_season": 20252026,
+      "prior_known_players": 1210,
+      "appeared": 820,
+      "no_reported_appearance": 390,
+      "entrants_without_history": 120
+    }
+  ],
+  "software": {
+    "python": "3.14.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.2"
+  },
+  "limitations": [
+    "Historical source corrections were retrieved today; not historical as-of snapshots.",
+    "Per-game evaluation uses season averages of returning players; no individual-game backtest.",
+    "Players with no target appearance remain recorded with undefined per-game outcomes.",
+    "Entrants absent from prior history are counted but not retrospectively predicted using future identities.",
+    "Live current-season update and auxiliary categories are provisional.",
+    "No fitted participation, goalie-start, injury, opponent, age or role adjustment.",
+    "No calibrated intervals, GP forecast, fantasy rank, replacement value or lineup optimization."
+  ],
+  "files": {
+    "completed_history_forecast.csv": "2ac76a8d5a279d7ef30b03f2d3fd8ddc322408829f5dd8983510b3b11f0356e8",
+    "current_observed_stats.csv": "adb30f2b46414c1083f7b7674e4bf1bf90fb4b55c0b2697cc7bbdfb902e0c1ce",
+    "current_per_game_forecast.csv": "ab11e43826915d185a1ba16b9f5b2f9cef4945f62ef871692013bb5ac3b21022",
+    "espn_player_forecasts.csv": "22d76547b819bf8290e12756f97a3aa14b2ce0c23de9279386f6975d6cb4fc75",
+    "evaluation_metrics.csv": "9da756a0a510b581b550538aa9d76ba6722471e6d4c0e1321d7c4a01c31653ca",
+    "evaluation_population.csv": "a9f753f196bf83ea84394eeff06dbc07d82e3382bb92a51fe5fd415d5ea70bfa",
+    "held_out_last_season_players.csv": "26c3e7f53120f505f32c28033cff574d04634c25b82d62bfb577e5fb548f7def",
+    "held_out_process_players.csv": "8ba73a3bba1ab71a915561447218c63269e6bf8d1b5c76b2c94059327ec99bf7",
+    "held_out_weighted_players.csv": "ea4469641d7f822a20cf97782fdc342e6c8c3ce73a19546632f71ac5627af6a3",
+    "process_components_provisional.csv": "a48a189193a51888bddb1a1c752845911387431aafa61fef6132f498e3a90e11",
+    "scheduled_skater_game_forecasts.csv": "276bd00fe34816edb3ad87b860d8c1ad902356a67a6123eb4d98bb16da207084",
+    "seven_day_schedule_reference.csv": "32e0cba6f331300fc256c69e94bb3406f866ce9152eeaacedebe67803613dbc1",
+    "source_column_audit.csv": "ed902e91d34793e8e5e35da78a4eb22c1fba5e6c946228658fb8865f05b3726f",
+    "today_skater_game_forecasts.csv": "cb9fdc95de8d909e1d266c355252ee02d9cec2d5bc8e2c340426107897a97f01",
+    "upcoming_team_games.csv": "8edc1b81ee2a78a5a8d45edff3ab818415dcc68296bca11f3e668ff6e7d9e247",
+    "validated_player_seasons.csv": "70d8f982724ac204243309abe9976f26b0b39daf900120601404db2d0875bd42",
+    "validation_model_selection.csv": "296868a03df72c3489da570bea7326f566b1e0b852cde48585419e4779d8ff8b"
+  },
+  "code_sha256": {
+    "scripts/build_per_game_forecast.py": "097d3f56c98336e5fc15ea31a7e4e30dc23758530b6adcb25a92bd3a942be69e",
+    "src/fantasy/per_game.py": "c52b811cfa766c178e83e834e1b66677575ce60c31472d2b7f935b25fcae803f",
+    "src/fantasy/schedule.py": "5dacfaaeafa6162d4845091a77943b3fa2daa9e31b8d6f0e066823833c5f825b",
+    "config/per_game_forecast.json": "07aa035646f7296b62f25f110e83abb89b47816a3fb19ad0f66c13b1e06bd54f"
+  }
+}

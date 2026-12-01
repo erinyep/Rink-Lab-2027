@@ -1,0 +1,1905 @@
+{
+  "created_at_utc": "2026-12-01T20:05:39.037092+00:00",
+  "sources": [
+    {
+      "file": "data/processed/forecasts/daily_2026-12-01_20261201T200519Z/inputs/goalies_2026-12-01_20261201T200539Z/skater_parent_manifest.json",
+      "sha256": "a6a8ac3168c4102328253ae803e3067d04467e0dc58af89f89ba0c0994130f5e"
+    },
+    {
+      "file": "data/processed/forecasts/daily_2026-12-01_20261201T200519Z/inputs/manifest.json",
+      "sha256": "e519915f16f6c6f475bfbc005332a839ce838a7d1b632a86329ee160a790a175"
+    },
+    {
+      "file": "data/processed/forecasts/fantasy_game_details_20261201T200129Z/manifest.json",
+      "sha256": "f3d24c661ad4d61c3102688fdb5e9ad3ee942010b0f507e62167057396e9fdc0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/metadata.json",
+      "sha256": "10b375dc9f518c7e8d22456842f64d7acdb14ef43f39b22a3b2adfc946a750ef"
+    },
+    {
+      "file": "data/processed/forecasts/daily_2026-12-01_20261201T200519Z/published_lineup_context.csv",
+      "sha256": "dc3a1904025105b0852532d436bee1e18800e90631fa7fda013e7ce80e20ee7b"
+    },
+    {
+      "file": "data/processed/fantasy/fantasy_20232024_20261006T233715Z/historical_goalies.csv",
+      "sha256": "4b60749efcfebc7052245aa71deac55fd6f7f474012557cc4a95222d26ad0853"
+    },
+    {
+      "file": "data/processed/fantasy/fantasy_20242025_20261006T233849Z/historical_goalies.csv",
+      "sha256": "4a8115ccd81761b3f5a040567141a0a9a9852969f3274caf48218fedf297cc09"
+    },
+    {
+      "file": "data/processed/fantasy/fantasy_20252026_20261006T230637Z/historical_goalies.csv",
+      "sha256": "163ae6139a2f490af5328401007d48e00a3bb8461a7f2ed3544d646b8022afa2"
+    },
+    {
+      "file": "data/processed/forecasts/fantasy_game_details_20261201T200129Z/goalie_game_stats.csv",
+      "sha256": "acce37c05aee373783869eef03142b1da893e868fe4e1fb2d3cca98b224949cc"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020001.json",
+      "sha256": "5ae71a98733f064e46df931042bb39956c5a07b17dd249db9eab0594a2012d2d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020002.json",
+      "sha256": "76b12ce13c1581c277c72488fb3993e2a724a9aed84ec82807ebbe9f4df852ef"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020003.json",
+      "sha256": "749fe1219842226be298115c56eb45fc5e08adc042a5aefe1b6904c36e12dfff"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020004.json",
+      "sha256": "b01d9f055933a8eeacf6fb1ef89603d8884a2bd38dc31c9372b9ca5cf6c6be49"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020005.json",
+      "sha256": "fd2ce1f1049ecd76cd2a4871bf3d02fcb68a403d5ccdbf379b37616dc09df603"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020006.json",
+      "sha256": "35826575e922a6f263524bca697b625cb22e13debb47e4f5738292af0720aacd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020008.json",
+      "sha256": "4d8b767af382634c3002897495500f9cfd5dd4f8391368415c5c25e24519c529"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020007.json",
+      "sha256": "8c64162f5dcee826b968246a0db901352b01fe53c3cfec632dd9321e6ce35d5d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020009.json",
+      "sha256": "6b80da0469b76cc5924c5819acc30750937c95bbc3596c2fae90bff99a499fa4"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020010.json",
+      "sha256": "37f57d0e47fa933fad82f5722c5c00f33eddb97445381fce6d9ae97751c8f8ba"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020011.json",
+      "sha256": "ead7c3b7a6ba3df766c873ed4c0c141d5a9c9e4a954ff12fc1495ad676f540ee"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020012.json",
+      "sha256": "d4198424d9e923aaad0e6887f9fd2b41a40bc79687b8aaaf627f7c52c063466b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020014.json",
+      "sha256": "29f221a8dd33fccddb5103b9461e83795c0b6734cf872b11b2711c8c058e90ee"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020013.json",
+      "sha256": "8e3e64500c62eda23b434c68c64c5e611556d1dc5289db5bfc92ecd4444a5c1b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020015.json",
+      "sha256": "a0a773a4b592af590964a0bf6a4b81244005d5aad076c104c2e4cd2e1ba15a37"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020016.json",
+      "sha256": "005333b14806ed507916e371218f365dd2d77e36cac5b3c52cb563e521bab2b1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020017.json",
+      "sha256": "d3dbbce9ed8049aeb71a99b371962154c54f5850915c581c297ee72d5d5ff16e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020018.json",
+      "sha256": "bdeae9176bda5725b52eb5fbb12d7ff3feb4407e53099737fe0b84809af0bc6f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020019.json",
+      "sha256": "2a6d1a4b83865dc1ae0e013ab31f4c79fb70673ee18601b4304b17dc66f72673"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020020.json",
+      "sha256": "c1bac5fc5d089cdf35feaeb32c1a25c5c8ebf5be68832d94e3178fda7eb13059"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020021.json",
+      "sha256": "247cd28c65f672ded816faae2523f16efdd0455f4d6ac18b1988487aa45b0dd1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020022.json",
+      "sha256": "decd13fd551bc1f3e3d7e1966614e624a2144d668f09400c9e849dc7076a5120"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020023.json",
+      "sha256": "d5f97a0ea7bb0f330bfeb666db8f80142b4b80740a468e2ce683aa234a5d7a62"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020024.json",
+      "sha256": "37c85ee22854f6d72beab0a33a486d2109ea94e728369807d711067237480d44"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020025.json",
+      "sha256": "11ad1f29b2c0b0bdebdcb16fe0acec41ee1591935201f3b1395e83b65dbe7f23"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020026.json",
+      "sha256": "e47a1eec2602babf857a7ad36046a525dd2f604825408eb49107277df4ce2d9e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020027.json",
+      "sha256": "eee25e2ccc850794a8451cfd1e6b797cb7cbe454c11dd624e6fdbb1cd06f1541"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020028.json",
+      "sha256": "0afb5083f6a77d809d49ef1a0fad387b43137d95895fef269306912f965e6a90"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020029.json",
+      "sha256": "a4e26ed23bb1fc32cdf14473497ad8a6e8337223b605ee891f09738187f6815d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020030.json",
+      "sha256": "1e3f8bf6a6a4979cd85b2ac7910e595a337adf8de30ce8c5e937f1a529300a0c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020031.json",
+      "sha256": "6390ea85918283c41fa93b9a46206219ea42ce84bb4b2fed48cc7afbc72a41d8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020032.json",
+      "sha256": "ca36e260f72bb85b1ed22f99b9297d61fbcbfb903e0c59c144dac83da88a963c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020033.json",
+      "sha256": "ec334059d49b43115f7c8b5076c09b850746a2155e4e72f287d0b849c8e05dca"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020034.json",
+      "sha256": "95e9ebf89d73e11b958650f6a5a69c72ec7c4d6e26ba79bf50079bdb7676104f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020035.json",
+      "sha256": "d7e7b704cabb3fbfd1faf10793790ae1ba43639989faad7da71c1347c32a10d3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020036.json",
+      "sha256": "88d6b0940746bb63dba1c77a61f02c0a3aa14521f6dd0ad06a465b97a6f7dbf3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020037.json",
+      "sha256": "8390ad0cd42140f79a932378c032cd599b01cce922096334c19c948c5e563ead"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020038.json",
+      "sha256": "9de48bb8654e531a1e6a5ddcc596f5e866ea8b145a72ebef306a46bcd6ecebc6"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020039.json",
+      "sha256": "69d2b1881879a39334371b96f1732c17105ed6837e48837e634b3297a9ba7fdb"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020040.json",
+      "sha256": "f3feb0521bfc11181c091fd82c50100154fba4999af57898f2136c6a9992d12c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020041.json",
+      "sha256": "512ece0806085e1358b896e83d4bb4ee507a39d7537a2b53132ab739340052fd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020042.json",
+      "sha256": "d1c3745ca3129b81aa035f089804155d58be7ab8080b1233045c7200729e5fb3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020043.json",
+      "sha256": "e6e224e315d0428afbec39b75d002ed8675f6906732b9fd184c57b5499c31270"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020044.json",
+      "sha256": "d43816fbea37f3c7e5ffaa24319f91e06f564c0918038c6c6bc53887f91fa6dc"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020045.json",
+      "sha256": "2eecc5bfb9868e2695d33bd54770de74c79eb71c617c8dca14c489db70f93ce7"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020046.json",
+      "sha256": "eb38ede7a60bde49592bce2e51610dc4e385f3e5f879bb523f70367fce6d795f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020047.json",
+      "sha256": "539ee7076b2681dc6a90ec4499a346cf1a8472989dd4af7d3277d244379ed6ff"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020049.json",
+      "sha256": "cb0dd6bddf4e5025425dea5413a6bbd4a56dd4df3aee2c96499d1da18d2d1076"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020048.json",
+      "sha256": "6c83acfc34d1fe5581b8a37413ed12205395867825c2e90c79acc7c408495c5e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020050.json",
+      "sha256": "8b8728e9e3b44507e9148b08fd347ef7078d181746c850eabce4316c1cac5149"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020051.json",
+      "sha256": "127be6fc6ade935a24e1e130748ec92cce520bd12d29d997406da9af3a9fcd7f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020052.json",
+      "sha256": "7cf353f8d117ecc8ea8d7c3cd0cadda9e2a01838d1e07a7f19a97f81acffee4c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020053.json",
+      "sha256": "a5372e0317cf4287d5442ab5b612cdb9c5e8e1b5cd6b7e70932875a976a6f643"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020054.json",
+      "sha256": "fd923fae1c6fae03ff8bd10e1f5bcc5bb6cf25c0acf3158db188948c6e46c4c5"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020055.json",
+      "sha256": "b94bde5fb138062715d7e53e3dcb533300a64d84ec1a859a067b333fb3ba57d3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020056.json",
+      "sha256": "a2ca3ffe8278c7ac0b5e69cd32d49be6f71c2a9d201ca8fb6338ce80ffb40f42"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020057.json",
+      "sha256": "2e7021b896bf8ff4e3dd87c1a8121bf4414ac7139408ac70275d0c807563c64b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020058.json",
+      "sha256": "b1c4a387d791017ab60b8337034a3cfd73c9f7c5493bef32772211a7a5ec2b01"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020059.json",
+      "sha256": "9bf85f37e4f508c885841829a24d917453b63813c8c4c4eee0a614d6e67f3727"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020060.json",
+      "sha256": "4c560e1d9ba405897f74ad8d1746bdd475db910f3bb699db141f19dc95f026ff"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020061.json",
+      "sha256": "b43a28fea05a70d9872bf245814405b21521ae0e26362a176116b95651098610"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020062.json",
+      "sha256": "bc5d6151187b2caafeb0ad0621bdf64dced8ccafc965b6f72739316436306433"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020063.json",
+      "sha256": "06ba41e973dbebfa4ad8047a22734757c25f4d6fd88325b5b8835407810265c8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020064.json",
+      "sha256": "a699a5ec1bb96731b4a75c66c1fa8a5c875b7391406f03502320ccacf063ed97"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020065.json",
+      "sha256": "d1574dc9ebcf43797405f1e444eb759e47fe87225d0f2136bc6ced6169066ad0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020066.json",
+      "sha256": "4d16a84a894c76b850bc7f907a8b3552c3350f375c379ec54672104e5a45db92"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020067.json",
+      "sha256": "90523965f4de03af77f1026c27a9d736416c6cf94ecb5a93003deafb2781d7c6"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020068.json",
+      "sha256": "a2d9a91a1a50e1d2c0230eb6210f996b79f3edb79af7a6a76856404f0618aff8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020069.json",
+      "sha256": "bf0e989d6b7dff2e15405413aeb767073725fa82d2912725ac91b0e25f402cf4"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020070.json",
+      "sha256": "8e02af1fe617751143694ce94d75946ceaaf2fc00eb58ddbaccc0b719477c37f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020071.json",
+      "sha256": "cb870480f4b64f4d493d315486aad683c267a3b81f71e839af2cc7b596884ebd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020072.json",
+      "sha256": "52523e1d46cd92da8046f266f0bf93908427190d83cd423e706ccc0b40afa021"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020073.json",
+      "sha256": "93b27d5d614fcf895dea1e576a7708422fb3c119f5a1c1846f7e5ae6cd87ef99"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020074.json",
+      "sha256": "a131c8ca99caa7aae7e9d0d07c9db199849d9e7d721de973b9e44f92581f670c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020075.json",
+      "sha256": "901b35d2041159a9dacc47e66b6c84b1576cc35cb5fa4c58bddbf6b6c4c6fe1e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020076.json",
+      "sha256": "2d35f54156dfcbfa853ce7062785eb11ec821b94b6cf780ab65927b461c98183"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020077.json",
+      "sha256": "0eb7393f573fddd93317f7f286809944a13d2ad03d387e543d49fc4d62d79f9f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020078.json",
+      "sha256": "8fae91367a029fa04b95c04abd6472ee0be9874343be87fe4ea36f3f1939b412"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020079.json",
+      "sha256": "72e869e73b30f120a24cd4117f8d0010085cb08d97f54f935825017258783862"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020080.json",
+      "sha256": "672db29aeb613e611f092d4c8074264d03bde7c195bd1a206236f4a430ba9d39"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020081.json",
+      "sha256": "c893cdacbebfe6e88d2b14f7ae4325bcec1f6bccd4fbc9a2c09b37b8d7204c65"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020082.json",
+      "sha256": "547eff647994c00eaea4cd8c4db84bac4110d2bae387ee29cf5c2465c0b596da"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020083.json",
+      "sha256": "0b11ae05517401a1327d70710aaf3e1369d1e35463b815eb6a3f2f68625c5e12"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020084.json",
+      "sha256": "4882fba9a942d10174e80bf1ebd98356da7b33d040fbeaa350670b1e71878d3f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020085.json",
+      "sha256": "7150705cc3aa3ceb22d4ea43f30cf1a7f269807898d07e8492011e58ff5adf77"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020086.json",
+      "sha256": "7f53ec0e7b2792bb1223d694fdfe4230134b5d8554d607945b3b6800db7dfe55"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020087.json",
+      "sha256": "1c66c18d422684ca502f5ef34d00809523214405fd49812aa82cf3319cb3a743"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020088.json",
+      "sha256": "7941ea0e61bb613f00ecf4fbed47b54b156a070107f30b7a09c5f5bf9c34b2db"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020089.json",
+      "sha256": "b695bb3780a22f9ef6133404164fcaf1f18d0ea24995b9898647a3ceaf842eff"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020090.json",
+      "sha256": "a95de67ba0014bebb11e4b6a9b82ea67685680aaf96387e111c9e0ce3ff5ccc7"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020091.json",
+      "sha256": "95d795217c6a8a57bc7ce34670e4a2e5d58fa722379d7711af83ed07cb7dc4c5"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020092.json",
+      "sha256": "93f34bd48d350e8607ae6f6a5de092a018c463d40cf58f599163edb954b48998"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020093.json",
+      "sha256": "886385335cd7a382ea09d1dff54c24fc70c9442891814c06ee59f0d97319312e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020094.json",
+      "sha256": "e305af75267f8361795206fb38dc15844240af2981fbae2c05b4e4972cdf0d0b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020095.json",
+      "sha256": "321fb55062418c8d309e452edfba277eded02c827608632aa4154a383f13084a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020096.json",
+      "sha256": "2532fc2435f666ba78e3258e553db10508b1598085168f6b9e383bca963403a8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020097.json",
+      "sha256": "3c9cd59d57a70f6988b3d5a73edd025eb7c6dfe8496ef17f191c77eb00d82e8d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020098.json",
+      "sha256": "9bf45e9618754119b5eb3eb2291d72640b3d233d335cfc3a273240d5841254c6"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020099.json",
+      "sha256": "e0aef9cb25b62317a74a0b426a1560ce658fe9c048aaddcc2d5e904c3bf6b35c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020100.json",
+      "sha256": "dcfcd47729e8e063ccb7ae829b5e74cd2b50ab01656db13538dded6ecc994594"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020101.json",
+      "sha256": "cdec46efa662ad6394326a104d564cdfba12c040015dbd7c4ff24beee2ec3722"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020102.json",
+      "sha256": "16ea37ee8cc6b4c2d9de8c241627df0f217e65df1725248b36e9d2c00bd3e943"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020103.json",
+      "sha256": "8b9905f8fdaf0c9e82bbcd04ca08e61b957992e3fa5742a313b2eb620629333c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020104.json",
+      "sha256": "e2b3ce375682051cb71720636b9f22f881e135deeab38dd48f539cb16eaf719c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020105.json",
+      "sha256": "c7b423281bdb5e9cc230675683aa2d6f4326ae913e9e9f10153df0bc641d0b69"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020106.json",
+      "sha256": "bcf4acf4575f349361b6b7c8495127cd31bd6cac1b28d7a2012de848e89ae3d0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020107.json",
+      "sha256": "c28ecede9cce4e8ba279d505aa0b3ac6cb99af77258298f7a50430eeb3bf3bc9"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020108.json",
+      "sha256": "17beaf725409f82fa4c0e5397dd022cb6a1fa9299fda1df4389bdd35aaacd92f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020109.json",
+      "sha256": "30ed477d5f5c013e11dbb23bf5512a31e6d99f86999b7ae6f7e4d6edff530b02"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020111.json",
+      "sha256": "d623ca39e352866ea6df23c8e831ec4ee308511f77e7d96e22c7edc981711f6d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020112.json",
+      "sha256": "188b8359aba5ba1a3a03b5b60f7b41aac3608bb7307043778312157e3502677c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020113.json",
+      "sha256": "b95544111e587604c7ab35071fc205c3c53886e195d9b4da9642700e26d6f661"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020110.json",
+      "sha256": "17c8d22b6c5eeb73f1b6f15a924b64733390210c7ad09111395c8544f2ca0861"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020114.json",
+      "sha256": "d45461bd2036597231cb14469397e4bffcefe03a8b22ac506598411c8e1deb20"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020115.json",
+      "sha256": "7e3a56394e7f175bcaa6184228ed12265821b8503e09cbec23c0f85d9a8212a6"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020116.json",
+      "sha256": "cbf214d09ddb4de7d7749ed8e0ccff21523cca4c7a49ee2588eff39f7dbaf6f3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020117.json",
+      "sha256": "63922adfe6c94048005454bfdf388218d8b1c57b65754febb7d141fc3e8b04ac"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020118.json",
+      "sha256": "eaeab5fcbaa5de9d1aa6cde4ec9f7e67ce2e823dac3547efae8120147314b4ba"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020119.json",
+      "sha256": "c6ed1127ac2672b14e759b78fb7c3df27c02254295b2861ce7952b35865d2ebd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020120.json",
+      "sha256": "d6139d4098cf18ad18691e6fae52c5439506b6ed675de465465d55f2153420d0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020121.json",
+      "sha256": "de260151a7a78e9b41917ed59e8dda01f21aa2e4bd6376adc03f6016e31f3f24"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020122.json",
+      "sha256": "49c44d96d5bf3e00c10acc9bb33f0cb843412ac5899bbc88149bdec3b7490f3f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020123.json",
+      "sha256": "27f258e814cf66d6314411552c7a43d1869a77e26e64b89fb4a867db164ff22c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020124.json",
+      "sha256": "78f0624a6339cfc362191855884b712ea206040e6ab438fb299c4da6af894017"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020125.json",
+      "sha256": "2aea9f4857c48ea5faf24c5f413ba4f96296895b8f52768c956fcb4759078df1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020126.json",
+      "sha256": "24c91ffe43e40d6119939d95142e23e2afc5c0b229c63c1efffdaeedbaa8896b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020127.json",
+      "sha256": "1fcb47e308ea4ee5dce245fafeb04a0b9680e431fd09dc93329cb347a20a977d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020128.json",
+      "sha256": "392e3b29c5affc8dde3ae670d498db877eb295f20f2c0716dbe85896d8ba042e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020129.json",
+      "sha256": "61dd3820fe0ef7e1e929b3a958ea079061f2bd2afc77684585a71180f6e251cd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020130.json",
+      "sha256": "cc7d0c620563a49c76f058a35ad4f5c151214d52ab1a9b4983b949471d9c646b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020131.json",
+      "sha256": "c7d12d5ff5ae7ef44d8ff28d8dc61b7157a6a03e11d992d7bf720830a6dc7e04"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020132.json",
+      "sha256": "28225a4e6642e31211e10828ad28141968281b936cb90b05f61c41f33e879078"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020133.json",
+      "sha256": "20db8abc3f7f6cfc754eeb943aeccfc4f9eb88e281819ed096260e66440ee0f3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020134.json",
+      "sha256": "05480c604e23658588b025f7c0c2e64533f2731e6b66656c28c971e0ab2ddbfa"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020135.json",
+      "sha256": "820b4af2bc82ef6867c50ac3f681466ba79bd4fc7285447fce45977cd9404c1f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020136.json",
+      "sha256": "9ab3db20b97726f4b870dd775ca38d6f6d4cdef98121ae13baa7a3e2531beda9"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020137.json",
+      "sha256": "10573d81b5041292000bb76aa3526ea54607cf6c116681f71d6673fe1f664eef"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020138.json",
+      "sha256": "97681a6032b6cd6291a6813fb1ea8bb1276df51dafd86d4da45056690baec846"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020139.json",
+      "sha256": "b4d19be34f6a0a87a66cf8f49ac658c35649a2e5c32a681605281092b67c7035"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020140.json",
+      "sha256": "3f5e8d69795c942a45288d671e40621553253b6ed13e4d76845632c4b87c2be4"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020141.json",
+      "sha256": "7b63fd65ff336d8dd2a85c15f33933292099dbe85c3bf496eaf4232b8eac1542"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020142.json",
+      "sha256": "0623edbf0dc4aa0ca7dd2570a734bd2fd411b8d598a8d598c4a6f41898e4ee5e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020143.json",
+      "sha256": "c930c10629b0c4e4c014cba266c671d79ccbbbb1d13711a50670b78036fabe18"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020144.json",
+      "sha256": "a2b20a46e685da8afd913c97db6079d7ccba788c8b28ae5d838830a8ba04a37a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020145.json",
+      "sha256": "c8c1d19fc6c3cd0b6fef0771f179a2e7145290239448b9a7c920facfad93cda9"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020146.json",
+      "sha256": "29d1e05a1c34a7dc47937c063b9f08a1bb305f7f2f9a4fb0ef448b432f3d5f0d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020147.json",
+      "sha256": "00494a6a8168df4de0921e39f6e9f84faecc7c3abcf0c557050ffede1d7ff8df"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020148.json",
+      "sha256": "5c0d6ba2cfd81365c46671b26ba44eb0ff42e2c014af5aa21615334d5076540c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020149.json",
+      "sha256": "5cf508784478517755f512555f09282e7ee973baed9b36a249c27c493087284b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020150.json",
+      "sha256": "3e5e52a58f35d6af5a4d59cbfb9554145f3cbe9aa035f3feee323d734aac57de"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020151.json",
+      "sha256": "e0376a453be2373df8321a84c2041ed44249ee9a1a31981dbe6613b5edd5d47e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020152.json",
+      "sha256": "c674053c5909bb06c2c4ecb452cdccde94b3501eddd58e23405df5f3fae9cfb5"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020153.json",
+      "sha256": "e1322cc42f8488f147112d7ef1e1293e186a498dfba51454733123eba1aad824"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020154.json",
+      "sha256": "288db08efa1a6ea1b3210e49f40b11fd0de2d1b593a46b33a63d40ede9b8490a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020155.json",
+      "sha256": "ee848717d49271fc10d9ba58badcc6211438259bd30d29530b9df4a0f347fd39"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020156.json",
+      "sha256": "293fa35f075dd0f399874f1327cf9e14cf485bef0ea3812ce1512d41599a7207"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020157.json",
+      "sha256": "1b71e89cb62ec1103e5717ef3a49473833ebefda664b24e10e8d7ca4959214ec"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020158.json",
+      "sha256": "a543f60b37b72f0c5d949a8b7bc3a52e20f4b8b669c581d163aa3379a01120d6"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020159.json",
+      "sha256": "2e78f7754de6c47c15153cfe9cc0124cc0a9b4a3ac491bf8c203fc47d33683c1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020160.json",
+      "sha256": "f52f1fbc03c91699cd5e9e12f3b678a58d02e5347952a5b0365d72ad3714a52a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020161.json",
+      "sha256": "fc05ebb9b5b0a12a157b8764a07b5cf62e008fbe93d8c1952fb16ca121228c16"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020162.json",
+      "sha256": "33c822c94d0c90385172abe68341cc93623bd78fe09412b6478fdc951c56f7dd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020163.json",
+      "sha256": "3584ab23a9b4eaba325f1815f930eaa9ba7b3043692aa0ee876161e038f6ffc7"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020164.json",
+      "sha256": "6abedbc25187c23de1f8a0e67fc10f416ee35b2d40d6b67a9c0850c0cab0515a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020165.json",
+      "sha256": "18c5f6c96d062be1228c5ba57818f3e3b75fae315b29a19c1868f483bdba9f7f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020166.json",
+      "sha256": "4c174a5909c530a94f8527bba4c2ee592ab6a9a82c894294a298330d4c166147"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020167.json",
+      "sha256": "70eb4b43dd528d3c110741a6db2ccf0503e475d094c844af5147fe9877119f92"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020168.json",
+      "sha256": "2dff1c17f7ff5fcfaa22337d77eee20cefc4fc20e9617ec02b057f6d6748e4b1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020169.json",
+      "sha256": "e5b71355332b6d0736e195ebec25455bafd1c728010022610c4447eab96c3f9e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020170.json",
+      "sha256": "55aaa6edc6db372c06dfc6060a33d09e15a93bb8bb51b7950ba7b471da3114f0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020171.json",
+      "sha256": "970b97c2337bda22aefe13449d19076db0d0fcb78a429309a141917e0356360c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020172.json",
+      "sha256": "a2f32796189f4998770e2b79ae9a5d0b14ce2b2f71f8af92ad536e5c5c23e1c1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020173.json",
+      "sha256": "46dbfebb1b89ed11f6943add89fda622467d70e406c5b43f9101e6336d1967bd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020174.json",
+      "sha256": "78807922b1fd1ef5d1393c58a6adcd9bb6bd8d56808d2a5c5c245895e05354ae"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020175.json",
+      "sha256": "e5e81b37c346da25f3f0bf622565c19625e7f32ac00a25fd6137a015433ccf2d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020176.json",
+      "sha256": "ec4ca917750a3a322bcfa0ddbaf1b4dc09c9f6bb9779db4f4209e54c5cc69a43"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020177.json",
+      "sha256": "eb4993a70ae2c1c027068b2b36326f10f9a84ee519e5ca60a6733c2f9825c513"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020178.json",
+      "sha256": "b6180d9ddcc861efb7d67957b1917b74c3e0a20ac4c54488ce2639d2493bf231"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020179.json",
+      "sha256": "ebd07f3e876522f01b49a7f247cb1d420b4ca21cd1906f4ace82ec026739701a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020180.json",
+      "sha256": "3dbff243c82c90bcffedafe20eece6ae73d5cf7f34e43c78b0251e18092807c3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020181.json",
+      "sha256": "2002a107d86e06a7551b96b044b0c6fbb7c9d82753181919fe9af3f880c2a54d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020182.json",
+      "sha256": "8e9faf56e263cb0e7f45368fbf5ff1a8259929f94bba4e5690c56e9babef0196"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020183.json",
+      "sha256": "11e7074be2d400a0ff6310bc8368483e774e236394b97c9d6fac54311740d572"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020184.json",
+      "sha256": "d4fc37ce417cce5b2d78a44d952cdc197c187dee1c116294a2d12c69dd584e0f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020185.json",
+      "sha256": "32ac51f9f37aeef49a217d70df596c4b4cd07a21136b3da0a486b0fa70431e01"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020186.json",
+      "sha256": "2a5f730cdb63a1ba4a44bb48f35ade0b391fe243a9d6f481cbfb3636cfec71d0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020187.json",
+      "sha256": "e27f2cdf328a9bc9fe16e0b23bf696dc708cc73087ae9c643035b7cd804b3093"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020188.json",
+      "sha256": "8b48b0c0552079a04e571315f355bbddc417ed9565abced2522724081e0fc89e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020189.json",
+      "sha256": "f8f0e135a73f09d34320d13b81b964ab57a6f7ca85a9e99f96f7bf6c76dd358d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020190.json",
+      "sha256": "9d404494d6e40a0fa694b4a66072717b9c97cad5cf315ba6905421d1caead9fc"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020191.json",
+      "sha256": "ce48f202f50fd213ded27134bb2f024c3afeefe38d90c1e32735f98ea5100816"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020192.json",
+      "sha256": "37c0e15561d97ae3fd3240222a2cd6ac356bfa931c13c93c3b4176b9bdb8b1eb"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020193.json",
+      "sha256": "89c104e5c73eeae3182967a4d7ba2179860cf63a3e53ecc55b199a8c165c43c4"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020194.json",
+      "sha256": "6330fc03ca315cbabebca3f2ab8fd4263bb63208a42bc07ea952899d82219da0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020195.json",
+      "sha256": "94a2a5febe49ffbc075480b51ba68f18ba95926e4c2492bc510e95ce3055b14b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020196.json",
+      "sha256": "27ba90e3a3346aab3b07971afb18bd75e25337bccb3845f1ce3607e15a0ba467"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020197.json",
+      "sha256": "fb4d404cd64a0d3dccb09fe5c88630ffcdec4ff384af6da9a3d93564d0720aee"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020198.json",
+      "sha256": "f0a87e1d1191951aed7841949b47cdcbf4862989222a4e51570b4ab8960be865"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020199.json",
+      "sha256": "ad90ca68bc6443a9f1f625655bfc9faeb031ece25ba618d7560c64474b47eed3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020200.json",
+      "sha256": "b22aaa9f91f0314c037d5c9e51bf5da9a0efa355600a02c33a22d0dde49a7e19"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020201.json",
+      "sha256": "999d11cb10a58778ad4f1cdb23c15f2550fad1824a3fca80ffc7699f28cae3c7"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020202.json",
+      "sha256": "61ea2383478c50aba8f2983ae0f46a87c73bf2366d9b6f1057dd05f7177d08a3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020204.json",
+      "sha256": "f59b325a9a8f3dc25eaf2be00f10d155836d86f0c4edfb0fec001552363565bd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020205.json",
+      "sha256": "9c4b4b64ff616200f3bbdb92bdbae172f3eb1fe80e89fe9609763301096e1cc6"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020206.json",
+      "sha256": "fcac63c1396d58864a6f7bba32dc4d0061ef4cf3ca1d11402882c8135446c7ee"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020203.json",
+      "sha256": "7466c2a4929da57f3d74c5884aea3d0149ae6093df72f5b6d4d7e9d2cb0edce4"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020207.json",
+      "sha256": "ab98f76c3d09ba1a8ad56b75f3bf97b7e750ccc89efe9d9faa98f1f6c4186f7a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020208.json",
+      "sha256": "f8dbe39abadcbaa702e730b9d68bec982ce7c86602365e66422cb0ca829d78ec"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020209.json",
+      "sha256": "2c9a3585dabc38baf4006b838e53bdcd9ab2ef3fcc02d0d0b75af92b70dfa171"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020210.json",
+      "sha256": "4f2a20e24234afc2985eee1fe4f4ac326cd45f93b3c893f1db0d0abfb5941ce8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020211.json",
+      "sha256": "6390e10749353e2a00f8f78afc68121e267e81a268d33c501f7c47e9336d2c1e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020212.json",
+      "sha256": "ba81fce3eeb82362fc572cba60fe548c68f2abf546d689c558daef87e0bd4f78"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020213.json",
+      "sha256": "a86091fef0c5ba357ed9b56ae6523a8bcc3ee3bdbe6bd56143c899c060596fd2"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020214.json",
+      "sha256": "033a66c031d492fe5f8c0bebab29373f287414f93dd02755cb0490a53f6d8433"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020215.json",
+      "sha256": "a941aef6828b40e7b26a4f6ada137fc13aa6a0e1be1aaa8bdbafff9e5da76b7d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020216.json",
+      "sha256": "e91bc0b10e75d1a5c0baadefc0509f734a2f33ace05bd1f34a50ece26b08a6ca"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020217.json",
+      "sha256": "a0a5378b3fee684be657c8162eac7d36cd4d7be67038b129f47620c93768f99e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020218.json",
+      "sha256": "4d713d22bac26e2c0c9af0c2500d89b2f54c24c8aa86bc60529140df388dffb8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020219.json",
+      "sha256": "594a3a63831a8a23ddb1f1ff1eab7150fb6fa510b0cb1c914af5dbfa266b62a8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020220.json",
+      "sha256": "c4261150ff5cd0efb7b3896a73c97cc7d931057e75c8f2b7e6bf5e09082cda90"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020221.json",
+      "sha256": "38231d45bc75eab6714abb3f6fc1d0b83df0ed97174d94239feaa4e408fb9d66"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020222.json",
+      "sha256": "589f92ec8727bb7ab80dae9dd7c9d87504ee5ccaf9c922159c6eebc0dc76e757"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020223.json",
+      "sha256": "5768ae0c3ca9838aee30b794b7f87a1e72b4829e7a0fc4ad6ca6f5d2bb9de414"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020224.json",
+      "sha256": "53b2eae0cfed3a697e364fe0b42bf9c448251d08840fd78da152cf48742eb99d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020225.json",
+      "sha256": "080f7a9056935db6922aefea66249c2005f53a0a8bd3e4a10776fc78f1da19e4"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020226.json",
+      "sha256": "0a84b72fd65e0c004bf304cc177524a739b8cd26a3fde1b1f991ab2ab4e492a0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020227.json",
+      "sha256": "ef9b67ee5f32bab8ee84787fd5ed56bd33e73b0339006f1899c02db4dc5d07c7"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020228.json",
+      "sha256": "fa3032e3502bb9e38582f8d227ebdda44ba6cb2d11e204e7582a5d57698ce9ec"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020229.json",
+      "sha256": "59155de63fb9f978ed4cc4fb6d9924b5b4f5a2b3e7e4b5af365bc1fa5ab6251a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020230.json",
+      "sha256": "b156301c6a05ac9829bdf91e7c99f582eae5d1bedeb63ef8ef958e857b551176"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020231.json",
+      "sha256": "d36c1d891974b9d8d7d5701845771d3f385a78636f664db4aa71158d597a0e06"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020232.json",
+      "sha256": "b21bcc9b70544b4be45a110ef3f7f7f9d6b5a7d3b286b898660eafae8c547d48"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020233.json",
+      "sha256": "1288a1d898e2c52c8f9b9adb82a8d9d691c7893774c99c04e87462bde56901c6"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020234.json",
+      "sha256": "54b46acc1e3f41cf89397b45a44d317652fa7a045946613049bd9de04df6a038"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020235.json",
+      "sha256": "29b39fde76616584d62e546e258f0cfe12d877a4bb188832d6a2c4afce3a2a93"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020236.json",
+      "sha256": "ea83719c4f3e9ac58a9801f548d55d6c60837b6e4bac9bbd88f69d70d93b9bf2"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020237.json",
+      "sha256": "50915ae89b44e991343a21fab5822ac5e550e12d224dbbdd8aacc3f22e81b556"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020238.json",
+      "sha256": "4e91e87a924a26a5c04077ab9a1429b045b826169f2ee0e4b2f9bb921a12c647"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020240.json",
+      "sha256": "fb186a19f20ec6f6b2f1123300c38530cc96f224e39268794c6fb72c34bde212"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020241.json",
+      "sha256": "52180820f466c186051c4a25ad5817557c866f2aadc62acb2cd892875d3601bc"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020242.json",
+      "sha256": "0c45da4209533dda349f47c87be1223f135e6f6d3c4d9351cf00a107f82ed848"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020243.json",
+      "sha256": "0bcd9c13c692c36e2768bfb69e82495730ed18da72c5d9233660ddd5c680909d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020244.json",
+      "sha256": "0a5f622d9b0c2013242a3ed70318a0c672e1f1c2bba18f650348175d841cdfdb"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020239.json",
+      "sha256": "cd89c437ffbe352a5e4a89e457374dd1c8ff4a6cc0c84e070d5d070b10ccd390"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020245.json",
+      "sha256": "0ae31427ec82573a7f28578a1acfddda65e3e5ba7f3aed3d48a4bcdcf59a3a32"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020246.json",
+      "sha256": "75e78569f4b9d80aa5259aef2eafb03f951fa7af64464ca682c8604252a47ba3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020247.json",
+      "sha256": "37ec18d17f9684e00ddf9a7c4fdf41b9b0a0b84f5c233157ce35a9a5eacf6f70"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020248.json",
+      "sha256": "d7e4e0d2536b3d3cbcd84202d500497585f430de5b11d0baa4aef7e05b277937"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020249.json",
+      "sha256": "6451f183aeef5046c6eaa06e6e1808aef9ab828bd20d30da5c1a3df7d3529973"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020250.json",
+      "sha256": "ea43377d7fc7a7c8699dec942c96ac8fcd43de9cf5efa54fbfca551b1ab78cfa"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020251.json",
+      "sha256": "297269eaf79664a6208b4773c59ece242f8457d7f5a29eaa83ef6af1048fda84"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020252.json",
+      "sha256": "3a3fea1d63ecb1dc189f36f09adeb804bf0381607c10f3a71e457ac55bddf7f0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020253.json",
+      "sha256": "c683e5c317fd3f10ffee4e3d6cd1773515993201231362712818fc13ac2f72cd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020254.json",
+      "sha256": "0e18735723c50dd52421f3e705596c66ffa9cf8a0b048a35a4ad547517a2f355"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020255.json",
+      "sha256": "bb49fbff813c4ff59a6048f78aa89507f469aa20e6a336e078374b270c2220f5"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020256.json",
+      "sha256": "9383bb93e9741304daa9b0f492477060610e83e0c1d11c70760abf294be0d896"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020257.json",
+      "sha256": "3767fd00c5d9874e617e09b756ae679f27099a249aa98be5cbea38c5d882ff6d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020258.json",
+      "sha256": "d2468debef3d257ebc725a4ce85c1dc92622a5089c7bafe3aac5bb423a88f871"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020259.json",
+      "sha256": "bf9919d1a7f800d6ac5d8e97267f43cc1d159543981d33e0a5edd51bb8ba7764"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020260.json",
+      "sha256": "3733c5457b55e6a334ab7ed704a0eb0f252e19ace5470e455a6cf7ef7ba64c23"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020261.json",
+      "sha256": "94d26f6f01e96543c777a06d852fd698a63894a738abcbbaaeeaef4a5b4c72f3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020262.json",
+      "sha256": "d26985a3b0c6d4bb999b3c4c7456d0e17a010a1685033b339106c4dca41963df"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020263.json",
+      "sha256": "dd22312490cad0a705af645a24d0d6f67f1c44bb044fa847d0d7e2f14de9452f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020264.json",
+      "sha256": "b6957a0d4e53843e388b098c04ad015f619228cdffed49afc009a25186ba384e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020265.json",
+      "sha256": "3153ba4aa844be66593816c1927b69f51620f82cb4c6d02e8820c69568c2cbe9"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020266.json",
+      "sha256": "73dd90fd6eeced51bc5d42556653f630758fd799bba449ac94d3bb06d5b56fcd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020267.json",
+      "sha256": "717d662d2d04373fb8e5a9d0a566655a6e28cc795df9dce0eedf8a6ac3c1fdb7"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020268.json",
+      "sha256": "15a8144cad101ea35a5ecf0296fb32c4fb529c342590d871bb8c1a8dc3b07d69"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020269.json",
+      "sha256": "97d6b79132d90745d6ccb8fc63d569f32368ad90c588bdfccf7e973774ee7239"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020270.json",
+      "sha256": "4cec4f43eb06f51eef33f7e731c6d3db09c16c8fb0018dc0702972f0bde93d25"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020271.json",
+      "sha256": "67eade16d5be380884292c67ec402a242d9e73562c9f48e6743e7b9d542ae74e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020272.json",
+      "sha256": "55082dc4b30f89e8c2a3a0a8c67f8fb687b978d3e8d7880c908ba67cb435d3bb"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020273.json",
+      "sha256": "ceb97b79af9c433dd2b7b4822ec98ae0d3868bcdd97d048be35e3dead6cd1468"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020274.json",
+      "sha256": "79a6a72d0e3fa7da163de62bb0b528c5410e2111bf1bdb0eee7db5cdc6c97f8c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020275.json",
+      "sha256": "5a114b508d4d75553f2ee94ec728437cfa99a3d641e7b3370f3e4f371d21d4cf"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020276.json",
+      "sha256": "172e6004aba94c0aa998a9e2794ee7050391bc8cff2bb57513e0e625db16b9b0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020277.json",
+      "sha256": "60736e653534e73622e99b56a38c349a7d199a082631c35a482e1f112d2b9065"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020278.json",
+      "sha256": "58d4fb1a2c9123e5c85d56e999a251e108c2aac62b7d93400a5d447e007b8961"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020280.json",
+      "sha256": "1df71b92262278c624828227768381df8a93299dfb382fa149d3bde45b8c053f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020279.json",
+      "sha256": "deaa3e75ebb019d2e9b712ea7cbbed1a0abc264e598734ac93540cb28493abe3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020281.json",
+      "sha256": "7d91e9b7e550484d8ee9a59ab1cb31613188413c079d2f69cc27b386af7ec1fc"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020282.json",
+      "sha256": "2351115ef1facbf6167f8ebdc3a6d21a254e88ee7884a164ef80444711e89c5d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020283.json",
+      "sha256": "c4f68e2cefe5b97fddc1d06f7277cd1c7308cc5ba5fb8236b531523981445f63"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020284.json",
+      "sha256": "bac4e56f5002aa87f7ce5de5bdf5426853c6bcaf00f37df6b15a859e3d23bf75"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020285.json",
+      "sha256": "24881c06e5e32c1620c29cc087899f92e41d5a1b750776dd24f5dcc05d5eb0cc"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020286.json",
+      "sha256": "6a5bbe095299dbdebd1a1ffca196b943f5dfadc77e6d28dd54423c1944ec6724"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020287.json",
+      "sha256": "0267c58e42f8d86db1e86bd785edd1ea8a9276f41db330d5f4ea9713ec33ad24"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020288.json",
+      "sha256": "8e34882c7ac4a9417fd65c80b15921f8c2cc623a7d97182b48db967e2c26baaf"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020291.json",
+      "sha256": "c7cec704396285a676f0f2e99ad65790ffb347fff70c1ed5c30f6342cc47a606"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020289.json",
+      "sha256": "8894737d9ac7640389ae5578d61e5797a06577bd96843884b8c118db212e04f6"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020290.json",
+      "sha256": "1ccf171fedd1f865cd44b3f4ec22d0f110a7b8457906e5851a58184728d6166d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020292.json",
+      "sha256": "4ae54bfebc6ec7ed2ef85e305fcac5879a709f242ed0ba5507d6f44d3825eb22"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020293.json",
+      "sha256": "9b908705f1555df39617680780eb763078538e84ab5052a6f17fdf6c294b5e76"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020294.json",
+      "sha256": "4bb1d24b0c094734c58f171a4cee8cadbeb72e543cfb0a6e13a4eb32b39e86a1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020295.json",
+      "sha256": "a0e4756d16a154df42907d1921381f541c852b93ba4013878a042745cc7d5a56"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020296.json",
+      "sha256": "ffc0b5c949e7815fbff51e9923a0b118f8acc04b6937bf7426c270e2a10f2e98"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020297.json",
+      "sha256": "cce88b00c6a0c052c42f7a66466e7b49c62baec0d743fdbde7d576fc45d7335f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020298.json",
+      "sha256": "203e34a3f8f8887072244f5fae4d5316df901a214b4fb6597203dc776d49b6e0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020309.json",
+      "sha256": "917098441e459d4dad00a80b371c746a8d080b594122fcb304a68e6423a9d1e4"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020299.json",
+      "sha256": "b37e327360da7adcc0b8920129f22e365e111f06f2bcf1bbd393f7eba216d7ac"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020300.json",
+      "sha256": "3c1e5e78e7abdf6bb8a31f735cbf0540fb125175e2c3c654ae7444feeeb2a127"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020301.json",
+      "sha256": "f64fa066fba9c5c498aa91650ac701b2f75fddd0b228b32712a31eb791d27245"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020303.json",
+      "sha256": "40f33df8838e3b30cde63190c8e20091456e13b300c2ad3be950c4239edf55fd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020304.json",
+      "sha256": "b9e2d184ddf7949f11a7a307f18a1a2e68685263aafd8bea80e492d186cc2513"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020302.json",
+      "sha256": "0dc0104063b99cfe003d393d2835e8d7b68ebeb040f3bc027abbb2b0d152b4cf"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020305.json",
+      "sha256": "2cd40eaa514b717c917a7de8694b2d261251f2e0047111f5e5b4d2fb9fc6a484"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020306.json",
+      "sha256": "596b0d6398d4063cc87ca7144deffdf152658c43f6f0e030b0b8848cfa87e36c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020307.json",
+      "sha256": "464c870a74e8ec668de84504641ef770a07cdf1216cc4157a96feb671ef0fa0a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020308.json",
+      "sha256": "2c68b42dcd5ef5952483cfb2c9bdf2b5092747b104aa1d7f93c02607d91c68da"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020310.json",
+      "sha256": "092b65ca807a5eaff45c59f1d7449f07b6efeb1d501ce712f47c1d9072fccfe9"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020311.json",
+      "sha256": "34fa12fba9da152355d846f1774b90227a763cc1defe34e69763f6f1715b0abb"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020321.json",
+      "sha256": "f18da3e92f98a6f6cb4bd69e5edfa50974232931059004aac201660f50739e7b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020312.json",
+      "sha256": "2c8527a9ebbe74ed826c5e5c53e2f6061878e586ec77dc16d2be0e54c395e6d4"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020313.json",
+      "sha256": "888dbed8177b03dc44a691e350346f306101dca531590c9a09f09277294edf9b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020314.json",
+      "sha256": "e14a119a6d452c74f07eba7f0518bc929e6c9f4f695cdc180f4f9f5e9e1cf798"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020315.json",
+      "sha256": "73e9b87c049f0a3ec9a2068afc9c6e6ec435feef98bcd849b207067e76fa8d43"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020316.json",
+      "sha256": "ec1bb3582c81b9e0746520e7e61155070c7c0a499316c7982a61a6d35b840dff"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020317.json",
+      "sha256": "cb3b94a24749e19a484d6e50aa2e53549cb0c97f1163b02cd6e5f7e393bb1e1f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020318.json",
+      "sha256": "a6bc077ead0b870419c28e8ae849be90cd60f8b1baa71cbd28ed6f94a66f9caa"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020319.json",
+      "sha256": "cf13e2196a9de4136ce59cb32a175c76492857835481daaa88b1225a271d3583"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020320.json",
+      "sha256": "f0616320d81cfe542dba338fc27c3b8915ba5da100c27a9161c61440ff17d01c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020322.json",
+      "sha256": "4e8a5e3bc8df46f45041769e385c4861ac8de24209880aa25788a5f372a6cc8a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020323.json",
+      "sha256": "f7579a36041dcacfaef20697bdbff8978a7d6a4661f1b33ae56217cca8a62e03"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020324.json",
+      "sha256": "b64773b1954875c5f6f5e6c4e82cbb329e520d3ce8c979a19df3af102c9ea8e4"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020325.json",
+      "sha256": "d824ba187815dfb4e0e3a997f3880e5f9b1c977e3f005eb6ee16530f7cd4ed35"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020326.json",
+      "sha256": "ebb764e433b24589410b9d7be9c73c035058150959ee8edafb96e52e4d5e6033"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020327.json",
+      "sha256": "990929b32959acd9e4d1b32268e9f636a5bdc7ccc6321a45261a76646da38672"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020328.json",
+      "sha256": "91445aa06026936d8502aa990e2a468cc81ab880ff3c648df3b93d98314ef79c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020329.json",
+      "sha256": "f55b858a62205f02d36c79bfecee1ee910ebd12093a0a5477b65c218156db8be"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020330.json",
+      "sha256": "43f212db4092df1794f2270b023b88c5875fc7db07cb375ea88e050a12626917"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020331.json",
+      "sha256": "be630315069d866ccada2051dee0c484be8fe6c9c413f75d9e9da274a760ad2b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020332.json",
+      "sha256": "8f58f34fc4ac53279bb090874dad244b7e96954f193d8cb73703267dede8d591"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020333.json",
+      "sha256": "fd486afc38850d45e2244c949db9cac582e4296c3aeea138b00cd947368020c7"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020335.json",
+      "sha256": "c74dc87e4dfa2ce7bc7893554eb2fd67cf45fd7339dc65d63fe2b05e63b2f5d0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020336.json",
+      "sha256": "9cd9effa0c671d652d71a5b7573259717d438d089173e763d197ce85d1ff6ae8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020337.json",
+      "sha256": "96f3e7cd400c96be4f0f5be856cb44c7cbc18b21ec4b488f0efe37d8f5d87b4e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020341.json",
+      "sha256": "656cad8e43e6b2731739a85566afe3b8cd7dac942b9fab98d59c44fb45c8d46a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020334.json",
+      "sha256": "65d5bb78ce198fa72f5d33a1d6554d3b7152618550e0c6b80e515ea5593c9ce3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020338.json",
+      "sha256": "14c00c81134fa3d5af5f6976c6756a313bac020d829f2040e953ad5c2d5cb8ce"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020339.json",
+      "sha256": "49bb5d9da81a3d26673a42a5aea8b8badfd8108299271a02541342a06237c0ca"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020340.json",
+      "sha256": "8f88f2a01edf84741cce086157b6ea6c5f0111e2309aff7d12191f4eac74e0ac"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020342.json",
+      "sha256": "8303bd52104d4a2aa65eb3d5abc5c5a0e8f107894fc2ede0f5b6653d07572667"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020343.json",
+      "sha256": "c55708429863a9d2f6df6dff193258fd4e716f51e92a20be56fe7b35e5eaf538"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020344.json",
+      "sha256": "b64734f027736499dc5a8e6af92273f4f428f54779171316b4b1277581503e76"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020345.json",
+      "sha256": "09ca06e9622d52c2c174952c1f4168cf1559272a304a9433712bac1592617fd2"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020346.json",
+      "sha256": "2147184ab25cb97784f4dfca973fae301532781e078666e6b39f9470b6ed23dc"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020347.json",
+      "sha256": "bfc8cb25bc103dab207bf31fd8da722b169ee7990be5899214820eb1eb1b3150"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020348.json",
+      "sha256": "6691a3c258e07977504b2694e75837620df470b469a8466a0cba22084c809724"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020350.json",
+      "sha256": "a044ec86fda41d7a98e46c915d61df71d49ad90cb054d21db39175d711da2bea"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020351.json",
+      "sha256": "9cee746fcf5ed6eb0e634c10c24b9fa605094d67eba44b558af9374c9e986e5d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020352.json",
+      "sha256": "501cd8cc9438c1ed3c4640ce92f5bfac68854aea56268f8471e038ba30f2c799"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020354.json",
+      "sha256": "577cd8d1c2b3830496a590eafa48f50ed6b82279c32a35ccbcc4108b3f398041"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020349.json",
+      "sha256": "9700f9d582dfac764bc804f08dfe34bf0e7ef2864ad90b7c0b94253b653737f8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020353.json",
+      "sha256": "4f18dd427305aadcdb88bdde1056fd97598f1a815307f4dec3c563e0492f75a0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020355.json",
+      "sha256": "2364e7a619c0bcdb534e688dc13e20f044f6deea2baea71e75d602cde290e2c1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020356.json",
+      "sha256": "3beee783797cd4d869f7f356b78bc0ea238744d01b6d3dc1bb4af7897aa3b28c"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020357.json",
+      "sha256": "e8f4d58b35c2351c861b85e43740ecd7cbba66160b9de1abb7ce9677573bc871"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020358.json",
+      "sha256": "243a2cbf38ff12c4deea371816b339440c754bee8571ef649e6411a1ed8d67d6"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020359.json",
+      "sha256": "1f60e643a4ef2be7a7892b5a185ed81e70d2a6e21064dbe0cd48b29c19210e59"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020360.json",
+      "sha256": "a8c0a40bb6a734bd5793755340947ce0a9a65f09d48028305e26e18b792680d1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020361.json",
+      "sha256": "dcb3811a49cc92ffdd9444d7f4f72d66bb379918d3634ac35255a8ff5700e2ea"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020362.json",
+      "sha256": "5ce27f103afb76150633b1677411f3e70886c54a0105e5601aaa106d36e215e9"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020363.json",
+      "sha256": "c2596641d4969d1deb4b79c15b35bd56aac485e9c3da70fdedd6de9af939b239"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020364.json",
+      "sha256": "6e2a11f623dde168ede0bd78a075f7c160ad2e49c512ba442fca2cbab4e48cbb"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020365.json",
+      "sha256": "2f49dfa0d3fa3a479cf2f65dd8f494b17189bbd014c2d5d84d23760ad09358bb"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020366.json",
+      "sha256": "63ef92394d4bdc6961cbf47b2a7ceb68e4ac73d6b66e56972ac19682ab3078c8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020367.json",
+      "sha256": "fa4a9b360c6bccd7cfcf5755f025f495777e01e57e4574f905e2101e5682744f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020368.json",
+      "sha256": "ed774a2ac378b7f1aac862f2a76ae8e968450606ea2e0756ebbf48711762a4f1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020369.json",
+      "sha256": "2d697cd0c898f771b28785ae06f1d9564aad7c341b012b002efc607087ff940d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020370.json",
+      "sha256": "aa7242314482d1905d4e5a9f831ef3357be53db9123358b5e84e256c932efc12"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020371.json",
+      "sha256": "f9b27f905ebe650faaad06321c9642cc1353f245ced3a05826c8b77dbaf310c1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020372.json",
+      "sha256": "20616e55479e1f12f9567e8454a441bb4f959644e1ab4ca66af30fadb1d54343"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020373.json",
+      "sha256": "0ae60f47f3425bd31d7224fb79fcde6a75c1ef6b12bebccdb6cb270413c20f24"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020374.json",
+      "sha256": "bc2b9d031722a37f02cfd93c7fe382684cd41c3c7f40fe02ffda6befaa89397f"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020375.json",
+      "sha256": "db6b4659df7c450d64b749243a7687d9c67001c3aeadea6af6b3a48416dd9026"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020376.json",
+      "sha256": "41fc4db7f7014c19c2843ffe80103325270d79f3a5eb58cba8f744efd5ca8308"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020377.json",
+      "sha256": "f0a41fef82b96afa951b967129c3883c8c678e9a8e409d563d74589d4cdb4ef1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020378.json",
+      "sha256": "e8cc002a5f18cd114555b734a58355b1c375a56d992a7933b38d32c65af98cd8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020379.json",
+      "sha256": "dbd4056652ba07907b780cb10c08821380188ea2694880d46c2e25afa7bdd39a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020380.json",
+      "sha256": "a4548147f4a0bb9b092b4a961212d584e00638ff3aa2eda69475994d3cd23bcc"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020381.json",
+      "sha256": "95ce4b44e638828b904548a5defb3c9514ef7b267434aa1b6484eb3a2e23b7a0"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020382.json",
+      "sha256": "d3d88f4b73b59baf21c3a392e13779b338c019d59f3e5ca6e833758508c395c3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020383.json",
+      "sha256": "e3c44ba8d92ea25520002f4e453636e13fb0507265b027f09b920b0045d5b6fb"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020384.json",
+      "sha256": "9e20d5568b90f9aa9c896d0c48fc48b9dea410cef8bf291074333125eae2caa5"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020385.json",
+      "sha256": "ac88f6f778916c06e7ad3ac03a9655385f3d09793af1e65cddca4c25aad03bdf"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020386.json",
+      "sha256": "00dd3dc1fd3b1512c333402ce1046e438cdd6486aa15f795c78ca348e5aec82b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020387.json",
+      "sha256": "4e4cca3e7996291e029b00d6fab909af6ce9233790d287d083acfb9ad7ebd60b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020388.json",
+      "sha256": "7981deeaeff8f7dace39dd9912e36aca89207fba12ba5032edce51b271369dcc"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020389.json",
+      "sha256": "be579a297425be2d8ddbb98761f36da694dbc834f6927febfa0c1cbfc028d613"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020390.json",
+      "sha256": "97846545a4b4ab1006b52e4b23264f6926a338b09b9ff0ca31ab3955393f7567"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020391.json",
+      "sha256": "7c4d91244f2c919b937467bb88fdc4964cdab064be82726f6bed222be480ed06"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020392.json",
+      "sha256": "1813a5a82471a91068e30252eee54d6798ddb14cc6f6938e95e9f152926b90c9"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020393.json",
+      "sha256": "6510ba3d815632c09ef1a2715f39364df20d080b0fb26d3bf60be4a124a2a861"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020394.json",
+      "sha256": "2e1d81343d60c273e94fb9ec8aea9dbb21e4ce2222547f76e89fdfae3ae0d4cb"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020395.json",
+      "sha256": "f5f514228960989a284fba09ea49516771edbac671113a7986847aace4832a85"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020396.json",
+      "sha256": "d0028dcfa5d30f4467548138e1003978f20364e2dccb6d555badeaf2669a263d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020397.json",
+      "sha256": "2a8f0b7a306e4e17af3ad1b1a82ebfbd8c16f7abd50a22ec39751974bc5970fd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020399.json",
+      "sha256": "6a45844a36c90c6ed8cb70a187e64c93a43cce42d808e8a3adabcee79910d141"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020398.json",
+      "sha256": "3c13ef155d652c06c15347e7c7428f6b11e1fae3c72e31f868029fcb69973d07"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020400.json",
+      "sha256": "f884d60e66f65449999da4041d9e03584a65de96a9806093c9655396239fb644"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020401.json",
+      "sha256": "9b4dce99582d666a590aab96c11db09c4acdc6816a4224ef2f54a0485fb45272"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020402.json",
+      "sha256": "c70d86cb305554ffec44a6f66439e1e1f897d57d8303206abff87707a2d05409"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020403.json",
+      "sha256": "1360cb18a5f65087300cb3bc3c3feab7b48ebb80f091d4bc28950a97555d29ed"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020404.json",
+      "sha256": "1f099d95485ca0abdee8040ec5d88329a3b7b02f273598c721d756ea78df2bfd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020405.json",
+      "sha256": "d0e2efc756a0e1f881793c026f4d547e438a0a0e76fef729d77449ccd1e084da"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020406.json",
+      "sha256": "4aa71ae4cfc223cfd7e199f754d7d52a0a5498f7132500297a913f46b7a0284b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020407.json",
+      "sha256": "b733722d00124c30d89784abf9e7abcc8fc9195a54920430e7a0302360067758"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020408.json",
+      "sha256": "5a56e0a3f67beb0bab6e8ff7d45fa2100685d213f181f01a15ce8daa00bc283d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020409.json",
+      "sha256": "492fd056cdb1d8cc0c60d789b03eb054be322819de50a47a3dddffecfb2f2b02"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020410.json",
+      "sha256": "d6e8d2650afb1269d9153a261537d03319062393752c13083c7f22b120574ccd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020411.json",
+      "sha256": "4bce929e79f0c16caa52bf8d304703269888a5f3d8827a1fcc2930a81f59acae"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020412.json",
+      "sha256": "60b9662043021fdee27df1ff29325f647b4ab25a69cc6f642d14d4c2ad586bbd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020413.json",
+      "sha256": "222d334da9de955229a70ffef8fb400cd39b33d98183876cb605ad28d2b78299"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020414.json",
+      "sha256": "b80e0b57fb8d6c66ad2842a39f516ec207f15235f82632a12a1cc5cb3d43db13"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020415.json",
+      "sha256": "16670ae933beb7bdb16fd2d4037fce46947c42057367b5403f460906ae75255d"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020416.json",
+      "sha256": "aa7798e02394d4729dc442df32ba69c27b93aaf8b55bf9ccb4029483de93601e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020417.json",
+      "sha256": "4bbd7faba4bae84b7c3db71cbc1948b3478c7c83070d23aafe9d3fd8510a6a0e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020418.json",
+      "sha256": "c0083b03e9455f9b2f730e493769d7a4128814ba4a472e4bceb06ab92ebc4a0a"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020419.json",
+      "sha256": "82c0eafc031563affee1c571cf5478eb418e185a9ef50be034d25e01ddaf963e"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020420.json",
+      "sha256": "650e77567fcfd97715d26cf7489214c1bf33b940b5e4aab0393e3c557fed0765"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020421.json",
+      "sha256": "5f01fcad9af930c252653b7fc81ffcdc9f5a89c1f75cce31b5f044ed4583e771"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020422.json",
+      "sha256": "fec44ff07d200186032513d5da02d190398a6c9b42ca9c4191aebb08164707fc"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020423.json",
+      "sha256": "d553fc6a2cdb8c814b4d36730c41f1bff9819e131f0e0564334cfc3bd6b60d24"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020424.json",
+      "sha256": "2e51d269d319e72352f70e856d0da257e52546f5c970e83f332ed2b8a009b4a7"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020425.json",
+      "sha256": "51d9a6fb95516f8cfa16316791d97d5e9d894c2238f30f77a33e948f34059385"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020426.json",
+      "sha256": "daf8324744a15332b4627a5e273fb954d17ca1191050299e6b4b64287caf746b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020427.json",
+      "sha256": "18790a9f8c0f9452a8a3fda5c543cefa8286ca4078a8d65a533b2adb2cba4de1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020428.json",
+      "sha256": "86542ef0d65abbbe7e0531b2bdac61193516f41590e2b42a52ecef80f6b5fe97"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020429.json",
+      "sha256": "77cfb08ec2b24b1349ef547db32f239f9f3a8d642a2a7fb697a2bd6686796e17"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020430.json",
+      "sha256": "2e2b3bf08b6866d5c3a0fbe60802e415554ae0dc8039f619914bfe13575544ac"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020431.json",
+      "sha256": "e4386044fbcb9f041913828e4d0f5e5f50e502d268a63090419e3b6313c01a17"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020432.json",
+      "sha256": "4bb496c1bceabbd4f37cf60869256039ffe471cc9a6b4c6fcd7958d69c767f9b"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020433.json",
+      "sha256": "5419ed6daef1cee73a1ea74e30d578b935f9beb9c0756fd0336f0e972d1436d7"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020434.json",
+      "sha256": "bc8667283fbae71593cedfaddb0232bef74276d053be6e60d23c7448ff5472c3"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z/boxscore_2026020435.json",
+      "sha256": "df34441013e22602a3c0abe31aaae53e1f4ba9e760ce78f537f9f176f4c62f80"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_DET.json",
+      "sha256": "e6d2da4c98032fba759ee62f468a1c3916c33a4d93ed44ac3f11337091ed00dd"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_CGY.json",
+      "sha256": "98189262a58e91a047155417aa0fe13fadfd316afc7309f956d727f1f3deb9d7"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_NYI.json",
+      "sha256": "fbf71c613b75a323ab6f949d78098d81c4239ad0cdbbba3cc023701fe0d3aad9"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_FLA.json",
+      "sha256": "395b47cb2eb4d8db38c168ec0af2a6efb2044c5a62a18c2f64fe808ce12132a4"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_WSH.json",
+      "sha256": "fc6bb50cc48973bb25a947b615aebd05dcc246d2c1c77bff0eb0699e58521cf8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_VAN.json",
+      "sha256": "a9c94ed730d3a97cb7d1022f2bb205af22c33bd1f8d5473d2bf6bdcf7020ebf1"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_NJD.json",
+      "sha256": "6f79818ecc31904ab3e0f9212c43ea895db2a11e3ef5ecd18b97c0d58879e935"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_SJS.json",
+      "sha256": "4359e48f8dcc5259c4bd757329e5b8ef56526127760469acc2859cec5fb291a8"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_BOS.json",
+      "sha256": "a79071711e3e0cc292c1aabd9e4c87ae70b194db71cfbf30802c158e3f058352"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_COL.json",
+      "sha256": "bc280830a38661721da6c8bb6be6eb7bd472db1157af52598c672d7ce6a26197"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_EDM.json",
+      "sha256": "09c32cc5c7f8a5cfe70292ddf39732e464f343d3f6ebdbf9fc11f04560ccf942"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_BUF.json",
+      "sha256": "2308271d022fae4f31050d3566aea9adbd96f54473e7730bb07f96c87da78312"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_SEA.json",
+      "sha256": "79961fa758c484de2c5e4a6884cf2f84ce06edf847e7c69b2b0570d991648e91"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_DAL.json",
+      "sha256": "f62c54fbaf010d3aab7539757b234e2ac85ef58c1b50d65256908f1967f86a52"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_ANA.json",
+      "sha256": "76af610e6eaf4a06d302f00ea720d6a8e3a115a4d7156790761236a6b4e076a7"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_MIN.json",
+      "sha256": "40752c170aa2a5feb1e662edb8837f0c6fe0293af604c3aeb2fb1d4c3f903669"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_LAK.json",
+      "sha256": "1764dd80b09149e2398143c2d9d184076e0d587807f1adc034a1e9bc3106f5ac"
+    },
+    {
+      "file": "data/raw/nhl/snapshots/daily_context_20261201T200519Z/roster_VGK.json",
+      "sha256": "87fdae074813718a8bffbe05201e2891485a779e9de50855155036292d2a282c"
+    }
+  ],
+  "date": "2026-12-01",
+  "skater_simulation": "data/processed/forecasts/daily_2026-12-01_20261201T200519Z",
+  "games": 9,
+  "availability_status": "disabled_public_data_only",
+  "game_history": "data/processed/forecasts/fantasy_game_details_20261201T200129Z",
+  "boxscore_history": "data/raw/nhl/snapshots/current_game_history_20262027_20261201T200057Z",
+  "history_last_game_date": "2026-11-30",
+  "excluded_target_or_future_role_rows": 0,
+  "excluded_target_or_future_game_ids": [],
+  "issue_timing_by_game": {
+    "2026020436": "pregame",
+    "2026020438": "pregame",
+    "2026020439": "pregame",
+    "2026020437": "pregame",
+    "2026020440": "pregame",
+    "2026020441": "pregame",
+    "2026020442": "pregame",
+    "2026020443": "pregame",
+    "2026020444": "pregame"
+  },
+  "goalies": 44,
+  "priors": {
+    "save_shots": 200,
+    "exposure_minutes": 600,
+    "team_context_games": 10,
+    "start_pseudocount": 1
+  },
+  "role_source": "Current-team observed starts plus one per nonblocked official roster goalie; uncalibrated, no confirmed starter source.",
+  "injury_context": "data/processed/forecasts/daily_2026-12-01_20261201T200519Z/inputs/pregame_injury_context.csv",
+  "injury_context_sha256": "4457871c36e0c7a6276112bf4cba4d2f984ec33c9b0c327cf12f80a2df69d16d",
+  "excluded_player_seasons": 55,
+  "draws": 10000,
+  "limitations": [
+    "Historical goalie count exceptions excluded from event-rate fitting and retained in an audit.",
+    "Conditional 60-minute scenario ignores pulls, relief, empty nets and overtime.",
+    "Every input outcome is strictly before the target date; late rows are not issued pregame forecasts.",
+    "Win proxy is full-game team support with ties split equally, not validated goalie decision probability.",
+    "Start shares assume current goalie candidates complete; injuries and rest are not fitted.",
+    "Opponent trial uses early-season shot environment, not shot quality or adjusted defensive talent.",
+    "No goalie chronological validation yet; skater forecasts and prior artifacts remain unchanged."
+  ],
+  "code_sha256": {
+    "scripts/build_goalie_game_forecasts.py": "9367e1500606be3712b326bea52aef25602394ea6cd7cd4b49e6e1c543fde5f8",
+    "src/fantasy/goalies.py": "80b39835e7247abf2d1fe0d1c016fe415f8780a279616ddaabe60187926ad89c"
+  },
+  "files": {
+    "espn_rostered_goalie_rates.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "goalie_game_forecasts.csv": "6993f6aa9a491871158332cf4006c414b7bdc058bd18a7e3030183fb81edc3db",
+    "excluded_goalie_source_rows.csv": "ead5162d17d101882b5d20ce87c070a91d6b0bf98884784ca1cb9f26d7de8a4c",
+    "opponent_context.csv": "78c8e0aa7179633ac112300c3b89551cd75cfb3e647c7a8c9f096458ca69f7a2",
+    "goalie_simulation_summary.csv": "c7fc74a11b22ccae89e174fe452fa37298d39fd45d363cd7c944f92d77be7b46"
+  }
+}

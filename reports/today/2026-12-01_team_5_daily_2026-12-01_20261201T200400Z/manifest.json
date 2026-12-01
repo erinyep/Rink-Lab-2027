@@ -1,0 +1,37 @@
+{
+  "created_at_utc": "2026-12-01T20:04:29.302960+00:00",
+  "date": "2026-12-01",
+  "team_id": 5,
+  "team_name": "Quinn Short for Quinnificent",
+  "model": "fantasy_category_policy_v3",
+  "bundle": "data/processed/forecasts/daily_2026-12-01_20261201T200400Z",
+  "espn_snapshot": "data/raw/espn/snapshots/espn_2027_20261201T200356Z",
+  "rules_snapshot": "data/raw/espn/snapshots/rules_2027_20261201T200427008796Z",
+  "sources": {
+    "data/processed/forecasts/daily_2026-12-01_20261201T200400Z/manifest.json": "781b2a62dec78eddaf781fe11b40ab52d65776db7e5b1ae94df408f6d68d0895",
+    "data/raw/espn/snapshots/rules_2027_20261201T200427008796Z/rules.json": "0c12afd00117e20b30a9f6234d68b43397cd3499a89acb931234451021f4c516",
+    "data/raw/espn/snapshots/espn_2027_20261201T200356Z/metadata.json": "8ad1809ed1e92e4a1fb78e73e44b187ac035a11b6831109d8ecdcfe7487593f1",
+    "data/processed/espn/espn_2027_20261201T200356Z/espn_nhl_crosswalk.csv": "a6a3db747ec3bde17a0f1a99d3eb56153012681fb820d2c23282700339c3ce82",
+    "data/raw/nhl/snapshots/daily_context_20261201T200400Z/schedule.json": "43f7e2cf2403a88c73c2fef7840fde8098e91386037486428a8aa78f93040a66",
+    "data/processed/forecasts/daily_2026-12-01_20261201T200400Z/inputs/current_per_game_forecast.csv": "4738d2618d43c29d3f0e97fbe9c686740fef39f9c7c49b343eb90018f730d01f",
+    "config/fantasy_category_policy.json": "5d161a044c901acb09035b9bd34260fe1ad8b9acf5e3305803d83dc41c84b20b",
+    "data/raw/espn/snapshots/future_roster_2027_20261201T200428656050Z/metadata.json": "50166ec9b850e08e7d982b8f779f2d74ecb6050b793e76a68f61028399ade38a"
+  },
+  "code_sha256": {
+    "/Users/eyepis/Documents/GitHub_Old/Rink-Lab-2027/scripts/build_today_report.py": "eb9730a487fef0927c11e6b01764971257eb0c05dd5171e00afef1b7d8b5bd86",
+    "/Users/eyepis/Documents/GitHub_Old/Rink-Lab-2027/src/fantasy/decisions.py": "9bbf2b4fee67ecb39e4366df85e661ae5f051fd2371f0cd69029438bf8e6c489",
+    "/Users/eyepis/Documents/GitHub_Old/Rink-Lab-2027/src/fantasy/forecast_policy.py": "5b0111ae45d2a276fb9f135fc673ebaeb9682ad5362668107e65e62796db8801",
+    "/Users/eyepis/Documents/GitHub_Old/Rink-Lab-2027/templates/fantasy_today.html": "5c484fef92e79f9c7dda064b3ed03a7be0152da0bccf129a1386b208bbbd4d49"
+  },
+  "files": {
+    "goalies.csv": "56e57aa5f9535aedde486c9b81009700d60cd4df6d8b93159aad56acabc98cc8",
+    "index.html": "d347907c5ccb25db54c27aef970741a65f011b8b94c26a904174087a619ba1bd",
+    "report.json": "3b2f3cf5ea506a6b84e3f9ba32be5eae5ad14387ccf234fef86bf256dbdf6c76",
+    "roster.csv": "7056aa0931d15c0ef547b5923f10376fbf45d44e39bfaed1acace1b2d263ae6c",
+    "category_gaps.csv": "b1dc480a94ffd19f1305f825323e080f94148350d462007727a911a04119b4a1",
+    "streamer_watchlist.csv": "8c2d9880aa3a8e9307de5e2f59c4acef5123fb4204fef5db44118dab64714249",
+    "README.md": "68a60488fe268b58f8b068414c2d95511c1c5afba3f094c1eb356371c2d7d73e",
+    "roster_schedule.csv": "65057e39b53a310017f49c8c355f64b34f59821aac56434f32d14bf57f372ef2",
+    "start_sit_comparisons.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  }
+}

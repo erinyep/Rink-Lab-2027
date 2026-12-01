@@ -1,0 +1,109 @@
+matchup_number,matchup_period,side,team_id,team_name,category,score,result
+1,10,home,6,"Judge, Juraj and Executioner",GS,1.0,
+1,10,home,6,"Judge, Juraj and Executioner",W,0.0,LOSS
+1,10,home,6,"Judge, Juraj and Executioner",GP,9.0,
+1,10,home,6,"Judge, Juraj and Executioner",SA,16.0,
+1,10,home,6,"Judge, Juraj and Executioner",GA,3.0,
+1,10,home,6,"Judge, Juraj and Executioner",SV,13.0,
+1,10,home,6,"Judge, Juraj and Executioner",PPP,4.0,WIN
+1,10,home,6,"Judge, Juraj and Executioner",MIN ?,3468.0,
+1,10,home,6,"Judge, Juraj and Executioner",GAA,3.11418685,TIE
+1,10,home,6,"Judge, Juraj and Executioner",SV%,0.8125,TIE
+1,10,home,6,"Judge, Juraj and Executioner",G,1.0,TIE
+1,10,home,6,"Judge, Juraj and Executioner",A,4.0,WIN
+1,10,home,6,"Judge, Juraj and Executioner",+/-,0.0,LOSS
+1,10,home,6,"Judge, Juraj and Executioner",PIM,8.0,WIN
+1,10,home,6,"Judge, Juraj and Executioner",TTOI ?,10470.0,
+1,10,home,6,"Judge, Juraj and Executioner",ATOI,1163.33333333,WIN
+1,10,home,6,"Judge, Juraj and Executioner",SOG,19.0,WIN
+1,10,home,6,"Judge, Juraj and Executioner",HIT,8.0,WIN
+1,10,away,3,Parker's Perfect Team,GS,1.0,
+1,10,away,3,Parker's Perfect Team,W,1.0,WIN
+1,10,away,3,Parker's Perfect Team,GP,4.0,
+1,10,away,3,Parker's Perfect Team,SA,31.0,
+1,10,away,3,Parker's Perfect Team,GA,0.0,
+1,10,away,3,Parker's Perfect Team,SV,31.0,
+1,10,away,3,Parker's Perfect Team,PPP,1.0,LOSS
+1,10,away,3,Parker's Perfect Team,MIN ?,3832.0,
+1,10,away,3,Parker's Perfect Team,GAA,0.0,TIE
+1,10,away,3,Parker's Perfect Team,SV%,1.0,TIE
+1,10,away,3,Parker's Perfect Team,G,1.0,TIE
+1,10,away,3,Parker's Perfect Team,A,2.0,LOSS
+1,10,away,3,Parker's Perfect Team,+/-,1.0,WIN
+1,10,away,3,Parker's Perfect Team,PIM,7.0,LOSS
+1,10,away,3,Parker's Perfect Team,TTOI ?,4480.0,
+1,10,away,3,Parker's Perfect Team,ATOI,1120.0,LOSS
+1,10,away,3,Parker's Perfect Team,SOG,8.0,LOSS
+1,10,away,3,Parker's Perfect Team,HIT,4.0,LOSS
+2,10,home,4,Geekie Squad,GS,2.0,
+2,10,home,4,Geekie Squad,W,1.0,WIN
+2,10,home,4,Geekie Squad,GP,6.0,
+2,10,home,4,Geekie Squad,SA,49.0,
+2,10,home,4,Geekie Squad,GA,3.0,
+2,10,home,4,Geekie Squad,SV,46.0,
+2,10,home,4,Geekie Squad,PPP,1.0,WIN
+2,10,home,4,Geekie Squad,MIN ?,7432.0,
+2,10,home,4,Geekie Squad,GAA,1.45317546,TIE
+2,10,home,4,Geekie Squad,SV%,0.93877551,TIE
+2,10,home,4,Geekie Squad,G,0.0,LOSS
+2,10,home,4,Geekie Squad,A,3.0,WIN
+2,10,home,4,Geekie Squad,+/-,-1.0,LOSS
+2,10,home,4,Geekie Squad,PIM,2.0,WIN
+2,10,home,4,Geekie Squad,TTOI ?,7164.0,
+2,10,home,4,Geekie Squad,ATOI,1194.0,WIN
+2,10,home,4,Geekie Squad,SOG,18.0,WIN
+2,10,home,4,Geekie Squad,HIT,0.0,LOSS
+2,10,away,5,Quinn Short for Quinnificent,GS,0.0,
+2,10,away,5,Quinn Short for Quinnificent,W,0.0,LOSS
+2,10,away,5,Quinn Short for Quinnificent,GP,3.0,
+2,10,away,5,Quinn Short for Quinnificent,SA,0.0,
+2,10,away,5,Quinn Short for Quinnificent,GA,0.0,
+2,10,away,5,Quinn Short for Quinnificent,SV,0.0,
+2,10,away,5,Quinn Short for Quinnificent,PPP,0.0,LOSS
+2,10,away,5,Quinn Short for Quinnificent,MIN ?,0.0,
+2,10,away,5,Quinn Short for Quinnificent,GAA,Infinity,TIE
+2,10,away,5,Quinn Short for Quinnificent,SV%,0.0,TIE
+2,10,away,5,Quinn Short for Quinnificent,G,1.0,WIN
+2,10,away,5,Quinn Short for Quinnificent,A,2.0,LOSS
+2,10,away,5,Quinn Short for Quinnificent,+/-,2.0,WIN
+2,10,away,5,Quinn Short for Quinnificent,PIM,0.0,LOSS
+2,10,away,5,Quinn Short for Quinnificent,TTOI ?,3526.0,
+2,10,away,5,Quinn Short for Quinnificent,ATOI,1175.33333333,LOSS
+2,10,away,5,Quinn Short for Quinnificent,SOG,3.0,LOSS
+2,10,away,5,Quinn Short for Quinnificent,HIT,5.0,WIN
+3,10,home,2,Le Tang Clan,GS,0.0,
+3,10,home,2,Le Tang Clan,W,0.0,TIE
+3,10,home,2,Le Tang Clan,GP,6.0,
+3,10,home,2,Le Tang Clan,SA,0.0,
+3,10,home,2,Le Tang Clan,GA,0.0,
+3,10,home,2,Le Tang Clan,SV,0.0,
+3,10,home,2,Le Tang Clan,PPP,0.0,LOSS
+3,10,home,2,Le Tang Clan,MIN ?,0.0,
+3,10,home,2,Le Tang Clan,GAA,Infinity,TIE
+3,10,home,2,Le Tang Clan,SV%,0.0,TIE
+3,10,home,2,Le Tang Clan,G,0.0,LOSS
+3,10,home,2,Le Tang Clan,A,1.0,LOSS
+3,10,home,2,Le Tang Clan,+/-,1.0,TIE
+3,10,home,2,Le Tang Clan,PIM,0.0,TIE
+3,10,home,2,Le Tang Clan,TTOI ?,7647.0,
+3,10,home,2,Le Tang Clan,ATOI,1274.5,LOSS
+3,10,home,2,Le Tang Clan,SOG,14.0,LOSS
+3,10,home,2,Le Tang Clan,HIT,4.0,LOSS
+3,10,away,1,Bedardians of the Galaxy,GS,1.0,
+3,10,away,1,Bedardians of the Galaxy,W,0.0,TIE
+3,10,away,1,Bedardians of the Galaxy,GP,6.0,
+3,10,away,1,Bedardians of the Galaxy,SA,30.0,
+3,10,away,1,Bedardians of the Galaxy,GA,3.0,
+3,10,away,1,Bedardians of the Galaxy,SV,27.0,
+3,10,away,1,Bedardians of the Galaxy,PPP,2.0,WIN
+3,10,away,1,Bedardians of the Galaxy,MIN ?,3510.0,
+3,10,away,1,Bedardians of the Galaxy,GAA,3.07692308,TIE
+3,10,away,1,Bedardians of the Galaxy,SV%,0.9,TIE
+3,10,away,1,Bedardians of the Galaxy,G,3.0,WIN
+3,10,away,1,Bedardians of the Galaxy,A,4.0,WIN
+3,10,away,1,Bedardians of the Galaxy,+/-,1.0,TIE
+3,10,away,1,Bedardians of the Galaxy,PIM,0.0,TIE
+3,10,away,1,Bedardians of the Galaxy,TTOI ?,8336.0,
+3,10,away,1,Bedardians of the Galaxy,ATOI,1389.33333333,WIN
+3,10,away,1,Bedardians of the Galaxy,SOG,18.0,WIN
+3,10,away,1,Bedardians of the Galaxy,HIT,5.0,WIN

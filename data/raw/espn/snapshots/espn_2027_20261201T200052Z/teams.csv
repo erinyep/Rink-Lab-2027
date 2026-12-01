@@ -1,0 +1,7 @@
+team_id,team_abbrev,team_name,division_id,division_name,wins,losses,ties,standing,final_standing,roster_count
+1,CCT,Bedardians of the Galaxy,0,East,45,53,1,5,0,23
+2,WU,Le Tang Clan,1,West,55,40,4,2,0,23
+3,PPT,Parker's Perfect Team,0,East,58,39,2,1,0,22
+4,AAT,Geekie Squad,1,West,42,50,7,4,0,22
+5,EET,Quinn Short for Quinnificent,0,East,49,46,4,3,0,23
+6,JJE,"Judge, Juraj and Executioner",1,West,37,58,4,6,0,22

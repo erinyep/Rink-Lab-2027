@@ -1,0 +1,2617 @@
+{
+  "retrieved_at_utc": "2026-12-01T20:03:15.193149+00:00",
+  "game_ids": [
+    2026020001,
+    2026020002,
+    2026020003,
+    2026020004,
+    2026020005,
+    2026020006,
+    2026020007,
+    2026020008,
+    2026020009,
+    2026020010,
+    2026020011,
+    2026020012,
+    2026020013,
+    2026020014,
+    2026020015,
+    2026020016,
+    2026020017,
+    2026020018,
+    2026020019,
+    2026020020,
+    2026020021,
+    2026020022,
+    2026020023,
+    2026020024,
+    2026020025,
+    2026020026,
+    2026020027,
+    2026020028,
+    2026020029,
+    2026020030,
+    2026020031,
+    2026020032,
+    2026020033,
+    2026020034,
+    2026020035,
+    2026020036,
+    2026020037,
+    2026020038,
+    2026020039,
+    2026020040,
+    2026020041,
+    2026020042,
+    2026020043,
+    2026020044,
+    2026020045,
+    2026020046,
+    2026020047,
+    2026020048,
+    2026020049,
+    2026020050,
+    2026020051,
+    2026020052,
+    2026020053,
+    2026020054,
+    2026020055,
+    2026020056,
+    2026020057,
+    2026020058,
+    2026020059,
+    2026020060,
+    2026020061,
+    2026020062,
+    2026020063,
+    2026020064,
+    2026020065,
+    2026020066,
+    2026020067,
+    2026020068,
+    2026020069,
+    2026020070,
+    2026020071,
+    2026020072,
+    2026020073,
+    2026020074,
+    2026020075,
+    2026020076,
+    2026020077,
+    2026020078,
+    2026020079,
+    2026020080,
+    2026020081,
+    2026020082,
+    2026020083,
+    2026020084,
+    2026020085,
+    2026020086,
+    2026020087,
+    2026020088,
+    2026020089,
+    2026020090,
+    2026020091,
+    2026020092,
+    2026020093,
+    2026020094,
+    2026020095,
+    2026020096,
+    2026020097,
+    2026020098,
+    2026020099,
+    2026020100,
+    2026020101,
+    2026020102,
+    2026020103,
+    2026020104,
+    2026020105,
+    2026020106,
+    2026020107,
+    2026020108,
+    2026020109,
+    2026020110,
+    2026020111,
+    2026020112,
+    2026020113,
+    2026020114,
+    2026020115,
+    2026020116,
+    2026020117,
+    2026020118,
+    2026020119,
+    2026020120,
+    2026020121,
+    2026020122,
+    2026020123,
+    2026020124,
+    2026020125,
+    2026020126,
+    2026020127,
+    2026020128,
+    2026020129,
+    2026020130,
+    2026020131,
+    2026020132,
+    2026020133,
+    2026020134,
+    2026020135,
+    2026020136,
+    2026020137,
+    2026020138,
+    2026020139,
+    2026020140,
+    2026020141,
+    2026020142,
+    2026020143,
+    2026020144,
+    2026020145,
+    2026020146,
+    2026020147,
+    2026020148,
+    2026020149,
+    2026020150,
+    2026020151,
+    2026020152,
+    2026020153,
+    2026020154,
+    2026020155,
+    2026020156,
+    2026020157,
+    2026020158,
+    2026020159,
+    2026020160,
+    2026020161,
+    2026020162,
+    2026020163,
+    2026020164,
+    2026020165,
+    2026020166,
+    2026020167,
+    2026020168,
+    2026020169,
+    2026020170,
+    2026020171,
+    2026020172,
+    2026020173,
+    2026020174,
+    2026020175,
+    2026020176,
+    2026020177,
+    2026020178,
+    2026020179,
+    2026020180,
+    2026020181,
+    2026020182,
+    2026020183,
+    2026020184,
+    2026020185,
+    2026020186,
+    2026020187,
+    2026020188,
+    2026020189,
+    2026020190,
+    2026020191,
+    2026020192,
+    2026020193,
+    2026020194,
+    2026020195,
+    2026020196,
+    2026020197,
+    2026020198,
+    2026020199,
+    2026020200,
+    2026020201,
+    2026020202,
+    2026020203,
+    2026020204,
+    2026020205,
+    2026020206,
+    2026020207,
+    2026020208,
+    2026020209,
+    2026020210,
+    2026020211,
+    2026020212,
+    2026020213,
+    2026020214,
+    2026020215,
+    2026020216,
+    2026020217,
+    2026020218,
+    2026020219,
+    2026020220,
+    2026020221,
+    2026020222,
+    2026020223,
+    2026020224,
+    2026020225,
+    2026020226,
+    2026020227,
+    2026020228,
+    2026020229,
+    2026020230,
+    2026020231,
+    2026020232,
+    2026020233,
+    2026020234,
+    2026020235,
+    2026020236,
+    2026020237,
+    2026020238,
+    2026020239,
+    2026020240,
+    2026020241,
+    2026020242,
+    2026020243,
+    2026020244,
+    2026020245,
+    2026020246,
+    2026020247,
+    2026020248,
+    2026020249,
+    2026020250,
+    2026020251,
+    2026020252,
+    2026020253,
+    2026020254,
+    2026020255,
+    2026020256,
+    2026020257,
+    2026020258,
+    2026020259,
+    2026020260,
+    2026020261,
+    2026020262,
+    2026020263,
+    2026020264,
+    2026020265,
+    2026020266,
+    2026020267,
+    2026020268,
+    2026020269,
+    2026020270,
+    2026020271,
+    2026020272,
+    2026020273,
+    2026020274,
+    2026020275,
+    2026020276,
+    2026020277,
+    2026020278,
+    2026020279,
+    2026020280,
+    2026020281,
+    2026020282,
+    2026020283,
+    2026020284,
+    2026020285,
+    2026020286,
+    2026020287,
+    2026020288,
+    2026020289,
+    2026020290,
+    2026020291,
+    2026020292,
+    2026020293,
+    2026020294,
+    2026020295,
+    2026020296,
+    2026020297,
+    2026020298,
+    2026020299,
+    2026020300,
+    2026020301,
+    2026020302,
+    2026020303,
+    2026020304,
+    2026020305,
+    2026020306,
+    2026020307,
+    2026020308,
+    2026020309,
+    2026020310,
+    2026020311,
+    2026020312,
+    2026020313,
+    2026020314,
+    2026020315,
+    2026020316,
+    2026020317,
+    2026020318,
+    2026020319,
+    2026020320,
+    2026020321,
+    2026020322,
+    2026020323,
+    2026020324,
+    2026020325,
+    2026020326,
+    2026020327,
+    2026020328,
+    2026020329,
+    2026020330,
+    2026020331,
+    2026020332,
+    2026020333,
+    2026020334,
+    2026020335,
+    2026020336,
+    2026020337,
+    2026020338,
+    2026020339,
+    2026020340,
+    2026020341,
+    2026020342,
+    2026020343,
+    2026020344,
+    2026020345,
+    2026020346,
+    2026020347,
+    2026020348,
+    2026020349,
+    2026020350,
+    2026020351,
+    2026020352,
+    2026020353,
+    2026020354,
+    2026020355,
+    2026020356,
+    2026020357,
+    2026020358,
+    2026020359,
+    2026020360,
+    2026020361,
+    2026020362,
+    2026020363,
+    2026020364,
+    2026020365,
+    2026020366,
+    2026020367,
+    2026020368,
+    2026020369,
+    2026020370,
+    2026020371,
+    2026020372,
+    2026020373,
+    2026020374,
+    2026020375,
+    2026020376,
+    2026020377,
+    2026020378,
+    2026020379,
+    2026020380,
+    2026020381,
+    2026020382,
+    2026020383,
+    2026020384,
+    2026020385,
+    2026020386,
+    2026020387,
+    2026020388,
+    2026020389,
+    2026020390,
+    2026020391,
+    2026020392,
+    2026020393,
+    2026020394,
+    2026020395,
+    2026020396,
+    2026020397,
+    2026020398,
+    2026020399,
+    2026020400,
+    2026020401,
+    2026020402,
+    2026020403,
+    2026020404,
+    2026020405,
+    2026020406,
+    2026020407,
+    2026020408,
+    2026020409,
+    2026020410,
+    2026020411,
+    2026020412,
+    2026020413,
+    2026020414,
+    2026020415,
+    2026020416,
+    2026020417,
+    2026020418,
+    2026020419,
+    2026020420,
+    2026020421,
+    2026020422,
+    2026020423,
+    2026020424,
+    2026020425,
+    2026020426,
+    2026020427,
+    2026020428,
+    2026020429,
+    2026020430,
+    2026020431,
+    2026020432,
+    2026020433,
+    2026020434,
+    2026020435
+  ],
+  "sources": [
+    {
+      "file": "play_by_play_2026020001.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play",
+      "sha256": "b5b44ff55e7e0bb1dfe4f1f42a380d90d2db610df935277cacb68aabaed7884d"
+    },
+    {
+      "file": "play_by_play_2026020002.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020002/play-by-play",
+      "sha256": "aaf1bbe73deeb8652646e15a201979b4a0776384e565a70b489112a66f4402bd"
+    },
+    {
+      "file": "play_by_play_2026020003.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020003/play-by-play",
+      "sha256": "5e6957fff9fd1c501b6e3ded73b9b86cda4f507311c4c584241f7acd54e0249a"
+    },
+    {
+      "file": "play_by_play_2026020004.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020004/play-by-play",
+      "sha256": "f481445d421f697ff5ab9fc8a35a8bd871352b039ab7cb2dfb33fc829d5b6d7d"
+    },
+    {
+      "file": "play_by_play_2026020005.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020005/play-by-play",
+      "sha256": "228225c9fe6ee640499274cf292e3711690cb8116761696f2470c4da2019bcd1"
+    },
+    {
+      "file": "play_by_play_2026020006.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020006/play-by-play",
+      "sha256": "0eaf49f0e1dfcab124ffc474f53c90d9fc2773e079be7402e1671856592dc1ec"
+    },
+    {
+      "file": "play_by_play_2026020007.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020007/play-by-play",
+      "sha256": "1f562856d1962e81688445778ca806480be44c82dc05f8909f0ac25f942e84b3"
+    },
+    {
+      "file": "play_by_play_2026020008.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020008/play-by-play",
+      "sha256": "0f15024cddd9f835745e07215568aa0d330272a024445b0872038d44f4770a07"
+    },
+    {
+      "file": "play_by_play_2026020009.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020009/play-by-play",
+      "sha256": "6b15fb672d1b8aac28c2609af55076afd8e87f632ffb78b6c1aafced498383de"
+    },
+    {
+      "file": "play_by_play_2026020010.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020010/play-by-play",
+      "sha256": "9477646c4977a4f323dfc04e0f9c41eb9e4998a708033eb9702f7dfabbb77717"
+    },
+    {
+      "file": "play_by_play_2026020011.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020011/play-by-play",
+      "sha256": "0eed85f111a32cf2a7ef64d5933af6f44c6a7048f5e9e283218645db8f7a79bb"
+    },
+    {
+      "file": "play_by_play_2026020012.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020012/play-by-play",
+      "sha256": "50b6242dd2280ea8929a46017a7fee0d360eb2619b8d0dc6d24caa43f19369b6"
+    },
+    {
+      "file": "play_by_play_2026020013.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020013/play-by-play",
+      "sha256": "50467daaf85398f0482348b5f3f44bc210c68c8cd0e93d339f7cb4731828336f"
+    },
+    {
+      "file": "play_by_play_2026020014.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020014/play-by-play",
+      "sha256": "ebe86458fb41b3f2728e7e2a0b4137ea9fa4e53327ea2ae4963a1238874758c5"
+    },
+    {
+      "file": "play_by_play_2026020015.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020015/play-by-play",
+      "sha256": "79773c33d7b185688436671c0fab188724b7a75c888048f62afa27a62668b642"
+    },
+    {
+      "file": "play_by_play_2026020016.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020016/play-by-play",
+      "sha256": "b7e48eaf413eb2c06bd4785fcaebc6cd0a7ab28fcb8c02966dc23d465a2fae7e"
+    },
+    {
+      "file": "play_by_play_2026020017.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020017/play-by-play",
+      "sha256": "345029c722888079fa76194ce4411eb8e2d9062a584590326c680bac266b1b4d"
+    },
+    {
+      "file": "play_by_play_2026020018.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020018/play-by-play",
+      "sha256": "9ad46887a71b306bdbecdcd75ec5ed535f5ccd319e0680a84d2365d40cb52ae3"
+    },
+    {
+      "file": "play_by_play_2026020019.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020019/play-by-play",
+      "sha256": "43ea0cb683f6bbb22a4ab6404c6f13e79fa87baab754903f79ef7225cc45e14e"
+    },
+    {
+      "file": "play_by_play_2026020020.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020020/play-by-play",
+      "sha256": "3f33fbfab23134dcd1562cd86e1d028448cb297c2befe90601f32b167a3b1d0f"
+    },
+    {
+      "file": "play_by_play_2026020021.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020021/play-by-play",
+      "sha256": "9b2291910b0c04fac078c2ccb0ee3b712621412b54fe10ef28a30d26dccccf73"
+    },
+    {
+      "file": "play_by_play_2026020022.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020022/play-by-play",
+      "sha256": "ad05a776b023ee8eb79af122137eb801e41eea174d5190e262d3fa4964e3c4fe"
+    },
+    {
+      "file": "play_by_play_2026020023.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020023/play-by-play",
+      "sha256": "2102144f1bef3ed9ccf3f62a1a2bccb047c631aa3cac601ea7df6c3ec77c0301"
+    },
+    {
+      "file": "play_by_play_2026020024.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020024/play-by-play",
+      "sha256": "c65b6fe9efb9535e4c53aa2ab49a34e245ef64c75b8a98fda4f0698695286c8f"
+    },
+    {
+      "file": "play_by_play_2026020025.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020025/play-by-play",
+      "sha256": "2a427ec6c51eafeaf60bdeb050a73c1d0c1eca2b3117735fca477c0c5daecc8b"
+    },
+    {
+      "file": "play_by_play_2026020026.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020026/play-by-play",
+      "sha256": "30248fea97f000e0b46206f3def719143d1c578ce84f6746e3223fa10b18f05b"
+    },
+    {
+      "file": "play_by_play_2026020027.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020027/play-by-play",
+      "sha256": "d6afb6518c08ff0a9095d73e04532d301967823e74b24c99cdde857ef219daa8"
+    },
+    {
+      "file": "play_by_play_2026020028.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020028/play-by-play",
+      "sha256": "cda5eff8452b95cbe9951d64d79fbd2f8ae4e72112122221299fd25b52d2af23"
+    },
+    {
+      "file": "play_by_play_2026020029.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020029/play-by-play",
+      "sha256": "2021bcfd61878a6b078dc56e8081edc7bd13adf74edf8b8e80b879b6890773b6"
+    },
+    {
+      "file": "play_by_play_2026020030.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020030/play-by-play",
+      "sha256": "242df0fab66b1ba1c1810d2e56dcce6a00241a49f1ebd9e11ead23ea9a0e20aa"
+    },
+    {
+      "file": "play_by_play_2026020031.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020031/play-by-play",
+      "sha256": "fd686942ce21197fab7a1bc0b5eef665ac021baa1c3c93f1157a1995de7598ab"
+    },
+    {
+      "file": "play_by_play_2026020032.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020032/play-by-play",
+      "sha256": "4d18cdd4b2b850beaa8570402f7f4e594370faa5a69152f9387f18ece7965a3c"
+    },
+    {
+      "file": "play_by_play_2026020033.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020033/play-by-play",
+      "sha256": "a887ad8340bd2367afa32b46ddf6e59ecdff8ae792dc70334a547a460c2695bd"
+    },
+    {
+      "file": "play_by_play_2026020034.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020034/play-by-play",
+      "sha256": "d19e583805f4b51dbc113f1be3578afbda51cb3d7e2445dc19f9430c78c96cf6"
+    },
+    {
+      "file": "play_by_play_2026020035.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020035/play-by-play",
+      "sha256": "ce292df7df21078c1a0eb4285a4dc5c3c570c7c0866619659af327c4d5b4abb6"
+    },
+    {
+      "file": "play_by_play_2026020036.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020036/play-by-play",
+      "sha256": "574776c049a933acbfeb1f869e141cb0e4be2e4f00d3d13460176db3299c8a20"
+    },
+    {
+      "file": "play_by_play_2026020037.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020037/play-by-play",
+      "sha256": "a29bd5f81d7c1c0f9a11440ae8ace5c18aba1abc506826a048f597e4248d1d97"
+    },
+    {
+      "file": "play_by_play_2026020038.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020038/play-by-play",
+      "sha256": "a84654dd1be12f62e44af53b19d7d9bf4c68e1868ed55fdce05f35647aff4a7b"
+    },
+    {
+      "file": "play_by_play_2026020039.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020039/play-by-play",
+      "sha256": "67565cd459c3824f5c965dc891173c88add354c12eb19bf73525f28b560e1f3e"
+    },
+    {
+      "file": "play_by_play_2026020040.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020040/play-by-play",
+      "sha256": "d38030835a3d52c40f9628654397148ebe9b32e874907f6c889827e1fe4b80a0"
+    },
+    {
+      "file": "play_by_play_2026020041.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020041/play-by-play",
+      "sha256": "31f1f5a2aeeac311f0fc561f3b76a2341e5b5417c7cfd1d4c66004fc14e4338a"
+    },
+    {
+      "file": "play_by_play_2026020042.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020042/play-by-play",
+      "sha256": "3216defbb7ac08c0a360b5c7bd30a116d8d966055687b3eeb6be36189de6f4f8"
+    },
+    {
+      "file": "play_by_play_2026020043.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020043/play-by-play",
+      "sha256": "06ce004798ab5e20819721386348e80e549a0915978e48ec2b1f8e138e1cbcf5"
+    },
+    {
+      "file": "play_by_play_2026020044.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020044/play-by-play",
+      "sha256": "e031c35348f34f850798ee9a019032150802f06f73ec1b744df974c768d099c2"
+    },
+    {
+      "file": "play_by_play_2026020045.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020045/play-by-play",
+      "sha256": "c823ed1a936fe6d2dcbc54eb794b8d41545989b8438d05328c83ad1f6b410556"
+    },
+    {
+      "file": "play_by_play_2026020046.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020046/play-by-play",
+      "sha256": "7184549ad2307a8f145ebf3c5288dace3b7ccda692ad6338b10af7126c799e07"
+    },
+    {
+      "file": "play_by_play_2026020047.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020047/play-by-play",
+      "sha256": "b49af3e86c473adf4702583cbd8b7e85d88ac9a3e1bbd17d284b06b8d0e84bfe"
+    },
+    {
+      "file": "play_by_play_2026020048.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020048/play-by-play",
+      "sha256": "6810abb4a00d34d6fcf8f426e38755e5e2198814cee6e5df558ecaf89b0d48d9"
+    },
+    {
+      "file": "play_by_play_2026020049.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020049/play-by-play",
+      "sha256": "5e17a3852bb17b21568f52c2f22ad65e6c23dbed41ed8c1e6e4dbd5275055a26"
+    },
+    {
+      "file": "play_by_play_2026020050.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020050/play-by-play",
+      "sha256": "a96cb92bf4319267f2d2db2a353b6f879bf2a8c74c205b07d08aba163e307bda"
+    },
+    {
+      "file": "play_by_play_2026020051.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020051/play-by-play",
+      "sha256": "b0040497227d38c45128aabf28ddacc9907f5c0536e62b8bf7c17e10802d9d0f"
+    },
+    {
+      "file": "play_by_play_2026020052.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020052/play-by-play",
+      "sha256": "aec4ee27b62a569b5330340161ef14d29c19bd323c721ef75ca86672e658147a"
+    },
+    {
+      "file": "play_by_play_2026020053.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020053/play-by-play",
+      "sha256": "5f50e2a39debd1a802f3fa5005b6396518fe4c4e4df20dbb7c26fcbb6cb0f857"
+    },
+    {
+      "file": "play_by_play_2026020054.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020054/play-by-play",
+      "sha256": "a1e1e2fcc2c7a957858b28f95167968658905c140a657724e9e24fabddd7acfe"
+    },
+    {
+      "file": "play_by_play_2026020055.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020055/play-by-play",
+      "sha256": "3b852595924a283753cbc0dfc9e176e139ad064ee60203ebec98ea6516935b0e"
+    },
+    {
+      "file": "play_by_play_2026020056.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020056/play-by-play",
+      "sha256": "bf66f9141005a257b8ff775277058b39c7dace602a1ba775dbd023d0e24ee13c"
+    },
+    {
+      "file": "play_by_play_2026020057.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020057/play-by-play",
+      "sha256": "d3573b1051e09bd73d02f436f1800dd1b15e4c94786b00b2a1bd4a0cf824013e"
+    },
+    {
+      "file": "play_by_play_2026020058.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020058/play-by-play",
+      "sha256": "1fbf586b361e81a86c4c2356b0af35f9843efcc91e7e4aa7aaa04e80748a7cbf"
+    },
+    {
+      "file": "play_by_play_2026020059.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020059/play-by-play",
+      "sha256": "b3ed8851713cd151ac642a51068be8e1d4ad138a7d1278e91e7a0e831aea621e"
+    },
+    {
+      "file": "play_by_play_2026020060.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020060/play-by-play",
+      "sha256": "50e01230594b7d4a723b4f12819759911ac8de0c7929182f43657f65a400ddb2"
+    },
+    {
+      "file": "play_by_play_2026020061.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020061/play-by-play",
+      "sha256": "7ef92289c86ddaa180962138e8bb0e96eeea26c10ec293f7b1302ee6b9df38e5"
+    },
+    {
+      "file": "play_by_play_2026020062.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020062/play-by-play",
+      "sha256": "42fdca4ecac11c97ca83254e2c200d6b70e3e0bb4a39f9343d95dc1d0e9f61ab"
+    },
+    {
+      "file": "play_by_play_2026020063.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020063/play-by-play",
+      "sha256": "0a246315b6be11e841f3cd155b021f63c6b1a2bdf17b3d93ee56a55b53554245"
+    },
+    {
+      "file": "play_by_play_2026020064.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020064/play-by-play",
+      "sha256": "268ee124f4201de19381a1867d86830915cc5f7ee44f0f3f6fc2aa7b2e737f33"
+    },
+    {
+      "file": "play_by_play_2026020065.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020065/play-by-play",
+      "sha256": "fe5666e6c870ac354e8f8c5ed1eebab22daa5de5627a91b0464a394ebcb027cc"
+    },
+    {
+      "file": "play_by_play_2026020066.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020066/play-by-play",
+      "sha256": "7aba3bfe4c2776459386865149bb253d01b7f57f951c7b4b83f7641926ddfe22"
+    },
+    {
+      "file": "play_by_play_2026020067.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020067/play-by-play",
+      "sha256": "75cb744ff5d96a2e4d1df82df4f032b3fcc860462b6182cb3c2d6441102d1dc5"
+    },
+    {
+      "file": "play_by_play_2026020068.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020068/play-by-play",
+      "sha256": "5164e5c084e3d1417eab7e780476cea755577a71ebdabb134c6c4b3ecaaaa4e9"
+    },
+    {
+      "file": "play_by_play_2026020069.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020069/play-by-play",
+      "sha256": "3872b83debae97200b4747a1dd862581210eaf453aa0873c244126fb34da1d69"
+    },
+    {
+      "file": "play_by_play_2026020070.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020070/play-by-play",
+      "sha256": "fa08d29f7a5f56b72774fa58c596f2440e3af60870276f4e3d9136fe1b75c9da"
+    },
+    {
+      "file": "play_by_play_2026020071.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020071/play-by-play",
+      "sha256": "621b90ff63d5700ed39f028a342a8f58a53275095b3d28cc0e012a44e472b257"
+    },
+    {
+      "file": "play_by_play_2026020072.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020072/play-by-play",
+      "sha256": "6b3a66e14364ae306b73e625363120029a72e83992aa21c026cd85a1a43eb404"
+    },
+    {
+      "file": "play_by_play_2026020073.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020073/play-by-play",
+      "sha256": "6193cd5341f8675e7c600402596ab8ecfd849ef09481321a454a26fae6050cee"
+    },
+    {
+      "file": "play_by_play_2026020074.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020074/play-by-play",
+      "sha256": "a5f4c356eeee541cd64e2a37eb6223e432314fae30385069c4d860754263f7d3"
+    },
+    {
+      "file": "play_by_play_2026020075.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020075/play-by-play",
+      "sha256": "43cfe44be68ff9052fa4846b62b1884b73f8818ca0975bf509df93c92d14b61d"
+    },
+    {
+      "file": "play_by_play_2026020076.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020076/play-by-play",
+      "sha256": "d5596781a4c276897aed60aa2d4a12c42d78537e9454d8082a7cee2d07da8241"
+    },
+    {
+      "file": "play_by_play_2026020077.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020077/play-by-play",
+      "sha256": "eac6ffdb20be16f73ce7fb5e6f075748be74f91081ffeea0e28c0b2b52837829"
+    },
+    {
+      "file": "play_by_play_2026020078.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020078/play-by-play",
+      "sha256": "d965f6c183260fab74d1c19c7145d86b8c8229d07bb652e7c1dd49a320332d13"
+    },
+    {
+      "file": "play_by_play_2026020079.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020079/play-by-play",
+      "sha256": "4e84a837906dd998caa819a2104b17147f8f984684900a46b6d75db0c72d6b24"
+    },
+    {
+      "file": "play_by_play_2026020080.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020080/play-by-play",
+      "sha256": "3beab9260e202aa34f841359bacbca50b75d536b4352a319c8547786f55801cd"
+    },
+    {
+      "file": "play_by_play_2026020081.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020081/play-by-play",
+      "sha256": "a8826dd3c7a594da0e9eb0a086737195fa9a058225b32f184ce78f72f5f75b5b"
+    },
+    {
+      "file": "play_by_play_2026020082.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020082/play-by-play",
+      "sha256": "0284391ad5fd5954b03c26a4625f880e14c5337d61c59ea30ed0f787b0034032"
+    },
+    {
+      "file": "play_by_play_2026020083.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020083/play-by-play",
+      "sha256": "c52392e046d3b2e5ad52af61f4cc7af1fa1754a1278c375828ee6cbe16c533e2"
+    },
+    {
+      "file": "play_by_play_2026020084.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020084/play-by-play",
+      "sha256": "8064f8de4480a31b420688a5ea08555de26f329ff165b0581398bd7241f97023"
+    },
+    {
+      "file": "play_by_play_2026020085.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020085/play-by-play",
+      "sha256": "f8cd211cfe9a8384ec83ad57ce7b2e14774af0e464135cf214a8b863c011a9bd"
+    },
+    {
+      "file": "play_by_play_2026020086.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020086/play-by-play",
+      "sha256": "58656ed6711e64f3d304566f7fe833a1f1f5d25f78db0ba555cc9fab1b00a1c6"
+    },
+    {
+      "file": "play_by_play_2026020087.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020087/play-by-play",
+      "sha256": "7d0f7e537f3a284651974bd5a379f8b2d3cabdbe31a46106606f46bf57ffb2f4"
+    },
+    {
+      "file": "play_by_play_2026020088.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020088/play-by-play",
+      "sha256": "2ee7e3558fd35d8baab8c7363b0f99164e690dda990237376a1c55bdfff7c26b"
+    },
+    {
+      "file": "play_by_play_2026020089.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020089/play-by-play",
+      "sha256": "49c6bf5757e8ed2fc6c7783a2f13a697d2762b989d1c9cb5bb0f5ab21703e9c5"
+    },
+    {
+      "file": "play_by_play_2026020090.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020090/play-by-play",
+      "sha256": "21e062437938b95205a3f1dc9b46f9fbd51b0247f291bfd2602a59f9f43396bd"
+    },
+    {
+      "file": "play_by_play_2026020091.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020091/play-by-play",
+      "sha256": "2ed61da8d438b5949e9bf27ea006ebf198362521bca0b75773df6e2da91543c1"
+    },
+    {
+      "file": "play_by_play_2026020092.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020092/play-by-play",
+      "sha256": "456d333ad7b030cc5ab54b97e87ae568b286773fc892d7573ebc3da2e7e33ac6"
+    },
+    {
+      "file": "play_by_play_2026020093.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020093/play-by-play",
+      "sha256": "c54b12bc345ef03c2f49d9ffe01255e1c6a9d346889ee048d0e4a8e7d99e9449"
+    },
+    {
+      "file": "play_by_play_2026020094.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020094/play-by-play",
+      "sha256": "b5a4b1ecb58d0820d3fe22ecd63620b9e6a686cd535d54f84b451626f9bd5001"
+    },
+    {
+      "file": "play_by_play_2026020095.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020095/play-by-play",
+      "sha256": "67b01b828eb1af01777119b77dc49acc763148815f984fd0e8c3057c71a4ace7"
+    },
+    {
+      "file": "play_by_play_2026020096.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020096/play-by-play",
+      "sha256": "7bba0429eb925780045873bb78177a29ebcb098c54b313afe4af2d35dbed562a"
+    },
+    {
+      "file": "play_by_play_2026020097.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020097/play-by-play",
+      "sha256": "31aa664e8ba9b08ccb183213e360d4b7f95dd10516388fdc477ec09be934cf41"
+    },
+    {
+      "file": "play_by_play_2026020098.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020098/play-by-play",
+      "sha256": "2a745da0311b37a774d5772d80a085236cfa18c4bd72f68d8e7edbd704c65ce1"
+    },
+    {
+      "file": "play_by_play_2026020099.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020099/play-by-play",
+      "sha256": "42b7f1377b30d817f3e061a12ecd80f9669b4c50978893f0586617f7b101702c"
+    },
+    {
+      "file": "play_by_play_2026020100.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020100/play-by-play",
+      "sha256": "2b0ec372ac781bd6fb774f7b38c1d8d0fff753d6ec5c4bfafaae28c9e2fdb8ca"
+    },
+    {
+      "file": "play_by_play_2026020101.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020101/play-by-play",
+      "sha256": "a2f46bea57eb3f32f093bc3861f7327006614b2a30d8e283d0682ca1a840bc2c"
+    },
+    {
+      "file": "play_by_play_2026020102.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020102/play-by-play",
+      "sha256": "98cda543f3216f2460b05af3e1aea0870b39560501ee9a037813dc7b44419545"
+    },
+    {
+      "file": "play_by_play_2026020103.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020103/play-by-play",
+      "sha256": "c5b162bef802f96c6b7ddbd3188ad9966d818f51d42d5891548937891e7c820b"
+    },
+    {
+      "file": "play_by_play_2026020104.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020104/play-by-play",
+      "sha256": "de9eb13552c524930fe3c365bc310954973bdc1aaf9daef1cf9cae1e52038087"
+    },
+    {
+      "file": "play_by_play_2026020105.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020105/play-by-play",
+      "sha256": "c0f9687841ec954412179ba0cdc53f4d99a0024d19672d977beec4d25029a95b"
+    },
+    {
+      "file": "play_by_play_2026020106.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020106/play-by-play",
+      "sha256": "f793db5af392e2ca99ceaa7642e5c021d325eaef39c73635da5662a32b7a560e"
+    },
+    {
+      "file": "play_by_play_2026020107.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020107/play-by-play",
+      "sha256": "cf344577d9189804c89e56e55963c8fc4e4120d19dc073237b47fd9b4b3620b7"
+    },
+    {
+      "file": "play_by_play_2026020108.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020108/play-by-play",
+      "sha256": "e325a295c47f33a0232290e75c074e54244660020c332fc9c88c1a1ae206a676"
+    },
+    {
+      "file": "play_by_play_2026020109.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020109/play-by-play",
+      "sha256": "b18dace48242cd18d17e7dcdc898f45930566067f0701ba06635fa96947634e8"
+    },
+    {
+      "file": "play_by_play_2026020110.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020110/play-by-play",
+      "sha256": "2e23202fa986e3ba29bfa8462414701eee9dcf337edc705370761b4222fdd19e"
+    },
+    {
+      "file": "play_by_play_2026020111.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020111/play-by-play",
+      "sha256": "6600eb7576e2357b046a231d11df3e4b65efbe66c95a69ad50aa03685b37affd"
+    },
+    {
+      "file": "play_by_play_2026020112.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020112/play-by-play",
+      "sha256": "f91c527814246322b1ef42c5d84ceb6229147908cf29f4dee349f0858f370492"
+    },
+    {
+      "file": "play_by_play_2026020113.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020113/play-by-play",
+      "sha256": "d4a54b68ea88e9d127b89806fc8e00ac125dbd88538a70e72655920a319a6e88"
+    },
+    {
+      "file": "play_by_play_2026020114.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020114/play-by-play",
+      "sha256": "4d47ac6e94f300763acb2a5c3ba9d917b274b3e30bd3205f181beb878ffa6ccb"
+    },
+    {
+      "file": "play_by_play_2026020115.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020115/play-by-play",
+      "sha256": "da1e7804c445f36db14b4923c7d48cdcc002f00f6e1b223a31e206743e2e43a9"
+    },
+    {
+      "file": "play_by_play_2026020116.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020116/play-by-play",
+      "sha256": "8bf6a1c7fcd9d50600cef160a35fb8688b5141234941574998ae1b52868ade50"
+    },
+    {
+      "file": "play_by_play_2026020117.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020117/play-by-play",
+      "sha256": "a6cf91a122f59ee3057816f230a7bbcb247e8bdfba15b8e140f2bb12b9842b11"
+    },
+    {
+      "file": "play_by_play_2026020118.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020118/play-by-play",
+      "sha256": "a4a7ced70fa495736fc9f2e8c7621dc60382419994ea9568be2e58ff814b2104"
+    },
+    {
+      "file": "play_by_play_2026020119.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020119/play-by-play",
+      "sha256": "2c8a06ff2b0c4c91bf59aff266c1f8ab1dfcdb27449af5269704cdbe013cfb9b"
+    },
+    {
+      "file": "play_by_play_2026020120.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020120/play-by-play",
+      "sha256": "cd745c8f3812f2ae42e6ec424b6f6e709154f10f8743f4ab28c8ec9e362997b7"
+    },
+    {
+      "file": "play_by_play_2026020121.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020121/play-by-play",
+      "sha256": "7ed0f2ee91e12008367b9f14435c07f4cd47a040e7434c11a17c501aa9ddd3e4"
+    },
+    {
+      "file": "play_by_play_2026020122.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020122/play-by-play",
+      "sha256": "32f82a70801f75c81d419828d23132c204f304bf0c7ff85307e88fd3bb0597de"
+    },
+    {
+      "file": "play_by_play_2026020123.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020123/play-by-play",
+      "sha256": "a0615490dd198fe2c5ae7382258be9ab61015d0f2a4e88509dd3d8abf1a5034e"
+    },
+    {
+      "file": "play_by_play_2026020124.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020124/play-by-play",
+      "sha256": "465ace08a756a50e85e7e19eac384ea819843af3a60424a3536f6503336aa680"
+    },
+    {
+      "file": "play_by_play_2026020125.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020125/play-by-play",
+      "sha256": "736be2176853df4717182bb9837c68b27b3697cc25e4b5940a9bd818cf7f06a7"
+    },
+    {
+      "file": "play_by_play_2026020126.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020126/play-by-play",
+      "sha256": "11710786a35a4a6f41b128f5645c0896d75328f7e83049ac5580cf5331cd17c0"
+    },
+    {
+      "file": "play_by_play_2026020127.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020127/play-by-play",
+      "sha256": "03d2d6ab0e4daa6ec4c6083d7f871cf69f2398f8ccab0f7be00172e4dab75280"
+    },
+    {
+      "file": "play_by_play_2026020128.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020128/play-by-play",
+      "sha256": "fefe5dd1904f1d7de565cd33ec5b97a69cf193b76e0beffe907b2a241cf34261"
+    },
+    {
+      "file": "play_by_play_2026020129.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020129/play-by-play",
+      "sha256": "5e05dd81b5f1de437414d9a900ff5f136d57d535e0b7d67ca5889fdffc2ae890"
+    },
+    {
+      "file": "play_by_play_2026020130.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020130/play-by-play",
+      "sha256": "dae6816f34538abfc9d13fd2ca521032b64b11466b067c43699be66d31a27e93"
+    },
+    {
+      "file": "play_by_play_2026020131.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020131/play-by-play",
+      "sha256": "decb149db314175f6fcbd3e2eeed599eb51223efdbae96900c4cc7322ef81cf1"
+    },
+    {
+      "file": "play_by_play_2026020132.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020132/play-by-play",
+      "sha256": "ec1e2eae0d2910894e19c5b0b4e46ef4e03e0e9b9d217e1490456ac95a2abaee"
+    },
+    {
+      "file": "play_by_play_2026020133.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020133/play-by-play",
+      "sha256": "1d5ab308a23b60913991307ab605fb200c1b91cdb1e76b2488cbc1ba2a42f4bc"
+    },
+    {
+      "file": "play_by_play_2026020134.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020134/play-by-play",
+      "sha256": "a364e9811cc2519d5c02393142a090f9bd0840ea7b822fde58525e5ab0ab8851"
+    },
+    {
+      "file": "play_by_play_2026020135.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020135/play-by-play",
+      "sha256": "39dc432f82fe0747ec4b960c64a908fb977046ef1378b592447bd9f92024940a"
+    },
+    {
+      "file": "play_by_play_2026020136.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020136/play-by-play",
+      "sha256": "3cc75685c06dd1e05dc30dc5ed240b9fd3070b82c8d616fdeb612692eef3b684"
+    },
+    {
+      "file": "play_by_play_2026020137.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020137/play-by-play",
+      "sha256": "994599c02d9eb49b800bdbe3e921d013dede46260f1784314741a3c2d0620228"
+    },
+    {
+      "file": "play_by_play_2026020138.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020138/play-by-play",
+      "sha256": "e7875ec04a17b19d88b69d204d38785cb7f6d6fa4fe27a9e247660f0145d1f4e"
+    },
+    {
+      "file": "play_by_play_2026020139.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020139/play-by-play",
+      "sha256": "04849a604347a51ebf02a877c6868a6f2416d5281eca48e35270fdddeac7b8e3"
+    },
+    {
+      "file": "play_by_play_2026020140.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020140/play-by-play",
+      "sha256": "b8bb561a13b43f726c86ba6182280954324e63664a587e9cb8994fc12a9bbf64"
+    },
+    {
+      "file": "play_by_play_2026020141.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020141/play-by-play",
+      "sha256": "688615a6fd4122349d5a749fc2895a22dd433778b7501c6e43e5fdab6938dcd8"
+    },
+    {
+      "file": "play_by_play_2026020142.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020142/play-by-play",
+      "sha256": "b2e9981b5f8b39eeba1cc8012f9ce77df8a4e5604351c67c55daf4fffce12bfc"
+    },
+    {
+      "file": "play_by_play_2026020143.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020143/play-by-play",
+      "sha256": "35aa9f6e4d933d85b109cdb0fc1dad85bc96a43d2c6667b46185b80534407d02"
+    },
+    {
+      "file": "play_by_play_2026020144.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020144/play-by-play",
+      "sha256": "03e9b915583a0ef4c7ddda20dc8b055da251f2c72cb0b6d9a21ffade3a3892d9"
+    },
+    {
+      "file": "play_by_play_2026020145.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020145/play-by-play",
+      "sha256": "3f3b8695e42b4435e535cea94fc26d19c09ecaec6863eb2a1313022f021387f2"
+    },
+    {
+      "file": "play_by_play_2026020146.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020146/play-by-play",
+      "sha256": "1871c8077aea9808a60c0c81dcfa851f41111674166b1621868a2917e716cf54"
+    },
+    {
+      "file": "play_by_play_2026020147.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020147/play-by-play",
+      "sha256": "4d0261b9db83f36141af82e167cc66c5c70314ed0468232afd72bec84ce1fbb3"
+    },
+    {
+      "file": "play_by_play_2026020148.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020148/play-by-play",
+      "sha256": "b4b3c92496e76ec1319ec9d4a2f327c11362c08cad5a0c7b49f5c9340ea43d36"
+    },
+    {
+      "file": "play_by_play_2026020149.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020149/play-by-play",
+      "sha256": "f43ad929827481176545dd23a228d228539445b631596aa4dd572ae50f34946d"
+    },
+    {
+      "file": "play_by_play_2026020150.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020150/play-by-play",
+      "sha256": "84e5d01b3be80d8d6a52607b7f2d416f0a3cd9af625fe04c6a077e339b3c6f37"
+    },
+    {
+      "file": "play_by_play_2026020151.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020151/play-by-play",
+      "sha256": "a29a59493fae671fed0eef7cb1e91ba2add1ccf6d7b437d7c77e1ca5ed2d2000"
+    },
+    {
+      "file": "play_by_play_2026020152.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020152/play-by-play",
+      "sha256": "69ff6824259777cd0c5bb2cf6ddaa25dc088cd09bb50098b03553157f7b79d5e"
+    },
+    {
+      "file": "play_by_play_2026020153.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020153/play-by-play",
+      "sha256": "723f15e8473e4d5bbdd6238fe28f955a4b4e6d37ffdceb1feac2a1b98c518c7b"
+    },
+    {
+      "file": "play_by_play_2026020154.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020154/play-by-play",
+      "sha256": "926e4ad945225ff3506c930f5a8a3f5b131e5002a951eb8ebd6f94461853ac60"
+    },
+    {
+      "file": "play_by_play_2026020155.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020155/play-by-play",
+      "sha256": "5763c2a9dac49e2cabdaa80c815ae4fee1f35711d48ea8f1f4ea36751d3cf507"
+    },
+    {
+      "file": "play_by_play_2026020156.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020156/play-by-play",
+      "sha256": "423ee2bf00cb16f1be2b865476877a6f5423a7eff66518d99a085932d7bfca97"
+    },
+    {
+      "file": "play_by_play_2026020157.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020157/play-by-play",
+      "sha256": "99fa5d980dce8715e659ba008ac03865e84d8408fb6741a12d43bb1b8e77b2ef"
+    },
+    {
+      "file": "play_by_play_2026020158.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020158/play-by-play",
+      "sha256": "296ab2921e8325d73a6c14f9676ccf53cf8762c3bfbf92c54b3fe97ac790ff39"
+    },
+    {
+      "file": "play_by_play_2026020159.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020159/play-by-play",
+      "sha256": "069ce1898710604c8dbec33651038139f603486e5f9906c2ce92a0bc09542391"
+    },
+    {
+      "file": "play_by_play_2026020160.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020160/play-by-play",
+      "sha256": "a840f0842bdee3f8506695af651cdc12e0c9f381e1b78805634660f8d3797995"
+    },
+    {
+      "file": "play_by_play_2026020161.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020161/play-by-play",
+      "sha256": "1800ed262f78c749c93c8f466bb7b1f9d6a9c93aff6eabd81980ed12d0f51d6e"
+    },
+    {
+      "file": "play_by_play_2026020162.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020162/play-by-play",
+      "sha256": "1146058d5fe01fd894d4c3148a2cc35fc468d2674194863fba2e2a65152d9bf6"
+    },
+    {
+      "file": "play_by_play_2026020163.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020163/play-by-play",
+      "sha256": "c329d00a0d29e43630d265d48e0dc2d26eb10c5519f772929f4ff642c258f6ca"
+    },
+    {
+      "file": "play_by_play_2026020164.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020164/play-by-play",
+      "sha256": "c66f33d8eb8e90f7437dd3aa8de32ec6ff8ccba4a36ea49d93af5d774901d3f1"
+    },
+    {
+      "file": "play_by_play_2026020165.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020165/play-by-play",
+      "sha256": "4abd1b8edef73a8df2695b2f7fe7974ac4db846fad219d95222bb1f328fe222e"
+    },
+    {
+      "file": "play_by_play_2026020166.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020166/play-by-play",
+      "sha256": "50ea700974734abeff6212bfd78220860fd47b4b3fa6fa38e9f13557e2b0b2c9"
+    },
+    {
+      "file": "play_by_play_2026020167.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020167/play-by-play",
+      "sha256": "b826101042a2d04a9b12703ecdaee9baa77008808d7216d6d969445b7589c4f2"
+    },
+    {
+      "file": "play_by_play_2026020168.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020168/play-by-play",
+      "sha256": "ee9ad2d56a52ccbe7c7cd2bcf17515da072fff06da91a5ba1bf923335f895867"
+    },
+    {
+      "file": "play_by_play_2026020169.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020169/play-by-play",
+      "sha256": "46eef23669a74e0af1fc0a022d0591185dee202f07e0b9df79bc4365664a23d4"
+    },
+    {
+      "file": "play_by_play_2026020170.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020170/play-by-play",
+      "sha256": "328dd4b207025a94b4efdca1a502f25c1c11343745452841a38a8edcf586b737"
+    },
+    {
+      "file": "play_by_play_2026020171.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020171/play-by-play",
+      "sha256": "30977281a5b0343799f86369c17a838346000eff30dcdb57dd5c5e5899f3e6ab"
+    },
+    {
+      "file": "play_by_play_2026020172.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020172/play-by-play",
+      "sha256": "ae837a7f36dfd779ed1ae22db1f5ca6d11ef8def7affd019d7189fbca4f7fbc0"
+    },
+    {
+      "file": "play_by_play_2026020173.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020173/play-by-play",
+      "sha256": "811c43f61baaf6d5998595ebd3f2e4db317905a08a525f4bccdfcf25e145a308"
+    },
+    {
+      "file": "play_by_play_2026020174.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020174/play-by-play",
+      "sha256": "12e1736a74671695dd652a2d605613fd05167f84e1e027a791c05d0c4366599a"
+    },
+    {
+      "file": "play_by_play_2026020175.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020175/play-by-play",
+      "sha256": "3820cec415fc9e85e5aa566f1eda9cdb7b4d03331c4f1dc7cffa2d5e03a44a3e"
+    },
+    {
+      "file": "play_by_play_2026020176.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020176/play-by-play",
+      "sha256": "201fb68a81760853e572e1f90562101342599a0f1e0989f3dffa00ed46ce4099"
+    },
+    {
+      "file": "play_by_play_2026020177.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020177/play-by-play",
+      "sha256": "de5791d617f072f47c90e8a759d3d5bd7dcfce6369670e951c319eda33df0ac5"
+    },
+    {
+      "file": "play_by_play_2026020178.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020178/play-by-play",
+      "sha256": "3024d30a40f0bb0f527263a8279edd99a044d5ad4b5d9058764fa3452a26c5dc"
+    },
+    {
+      "file": "play_by_play_2026020179.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020179/play-by-play",
+      "sha256": "802fe6998fb1281e9b9a4dece65285b8d23301eb7ec58f71593caa8c7881ad22"
+    },
+    {
+      "file": "play_by_play_2026020180.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020180/play-by-play",
+      "sha256": "c749afa6075299de36e874383cd414535b2fbec19a16196ba48e3374e31632c6"
+    },
+    {
+      "file": "play_by_play_2026020181.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020181/play-by-play",
+      "sha256": "323905cc8e5651d60bf07bda87d06f4e9691e4afe44146b46a2d8c05a3f578e8"
+    },
+    {
+      "file": "play_by_play_2026020182.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020182/play-by-play",
+      "sha256": "ac366685e2fe09f681b02647ded4b673bf2ae6fcf0229c1fe8096670f4f0740e"
+    },
+    {
+      "file": "play_by_play_2026020183.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020183/play-by-play",
+      "sha256": "9887e40cefec42f172e17b7f5099751182cb540c31dea81a4bd0c49e29ae7622"
+    },
+    {
+      "file": "play_by_play_2026020184.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020184/play-by-play",
+      "sha256": "e109776089c2530f916d2a7e6ea527b230ff99893c13729d88f63fe0bc09e3d3"
+    },
+    {
+      "file": "play_by_play_2026020185.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020185/play-by-play",
+      "sha256": "2fa88dd3df090d51a1e4a1b4079dbfdfe3dcd55d32434bef9e972a9caea70c0b"
+    },
+    {
+      "file": "play_by_play_2026020186.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020186/play-by-play",
+      "sha256": "3285b07b5f5a3ef5ba095fcd4ae4a71983d8ac3621ec6cac9ccbb8301dad32f8"
+    },
+    {
+      "file": "play_by_play_2026020187.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020187/play-by-play",
+      "sha256": "e7af5efbbb6a628d1534c50eebc500b2c6bdc8c91363cf00b65882c598599e68"
+    },
+    {
+      "file": "play_by_play_2026020188.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020188/play-by-play",
+      "sha256": "b9c8e7035565ea43bb17224cce787d5f183ae3d264a809398d90298f665f5b9b"
+    },
+    {
+      "file": "play_by_play_2026020189.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020189/play-by-play",
+      "sha256": "589372cc173f5810869478b293f4ab77251b06787bcbbf7cd1e37edcb78b9075"
+    },
+    {
+      "file": "play_by_play_2026020190.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020190/play-by-play",
+      "sha256": "dbbdea858fc102b7d136b3e11e1ac96ee5f536e76d5794e4a3aa6c393d94772e"
+    },
+    {
+      "file": "play_by_play_2026020191.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020191/play-by-play",
+      "sha256": "8efb5e5e438eccdf5501487fc6e111d21e3c62e0ed2bfa5d737b14f4db31e64d"
+    },
+    {
+      "file": "play_by_play_2026020192.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020192/play-by-play",
+      "sha256": "c89b844eae22510911c5474f00d79ac27ac29763da51ed62ca65a5fb0447b8df"
+    },
+    {
+      "file": "play_by_play_2026020193.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020193/play-by-play",
+      "sha256": "0058f0519f1043366f7704e194d0d415e3d09f0d18bf2760fe66a276ff09f503"
+    },
+    {
+      "file": "play_by_play_2026020194.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020194/play-by-play",
+      "sha256": "0efef3ffafdcd037b1358f5d0ef74f83327f8236b73ff159097619f0047e90ef"
+    },
+    {
+      "file": "play_by_play_2026020195.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020195/play-by-play",
+      "sha256": "fe66dbc924560ecebb6bfcbe52fb4c6dcb256840b257cdd9746a09961ca67ba3"
+    },
+    {
+      "file": "play_by_play_2026020196.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020196/play-by-play",
+      "sha256": "e4da0d9f4888640a6c3a4ee30721d363c733ab84b4fcadba1058dd4b9bb34cd8"
+    },
+    {
+      "file": "play_by_play_2026020197.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020197/play-by-play",
+      "sha256": "976535bc62ed6e4c5d3d48e257ee1d7466cd3ae917cf7106a3a775aed4125703"
+    },
+    {
+      "file": "play_by_play_2026020198.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020198/play-by-play",
+      "sha256": "3303dfe5eadb547df50b22e50e6d61a21591e81d2184bf739bd7ec2055871094"
+    },
+    {
+      "file": "play_by_play_2026020199.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020199/play-by-play",
+      "sha256": "03de773cda12881c89ca4450b776cb843b014ff6615bc283e94042c724c70600"
+    },
+    {
+      "file": "play_by_play_2026020200.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020200/play-by-play",
+      "sha256": "ca939a852c3749547e1d285de8e5dce2669e2a0db70f403bcbb1f700e436c4b4"
+    },
+    {
+      "file": "play_by_play_2026020201.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020201/play-by-play",
+      "sha256": "396f47015fb4a816126960d0b1fa009ec84e3bbdf3a53efbfd90636eccf8208a"
+    },
+    {
+      "file": "play_by_play_2026020202.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020202/play-by-play",
+      "sha256": "c0eabd4761c72dcb1927276b9d1516492d3951253ad68c54290a15d736e44bdd"
+    },
+    {
+      "file": "play_by_play_2026020203.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020203/play-by-play",
+      "sha256": "c34fc86e5ce6e2cca0bb95b49b4805ea84e1171f762d881be41ad12127f656c4"
+    },
+    {
+      "file": "play_by_play_2026020204.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020204/play-by-play",
+      "sha256": "f6a1ee2bc1cde922862ece377a76b4909774aedce48e6351cecac7ae67d0a486"
+    },
+    {
+      "file": "play_by_play_2026020205.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020205/play-by-play",
+      "sha256": "b1411f81b86a1ea5c6880edcf7fbad3f1b08dc95af2f4c441e2bf4b8b22e4198"
+    },
+    {
+      "file": "play_by_play_2026020206.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020206/play-by-play",
+      "sha256": "47e15397ab7db89a8f834f401ce1a0bf9097d4f74c481dba3aee2c7c920749a2"
+    },
+    {
+      "file": "play_by_play_2026020207.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020207/play-by-play",
+      "sha256": "d34a7afa416c37d79b69291d502227b7d816f84b7f4b09f087ed3137692d83e7"
+    },
+    {
+      "file": "play_by_play_2026020208.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020208/play-by-play",
+      "sha256": "e3797094221c4a2f1cd5011d45eced5d3523651bffa4c788a8d412e9277eca30"
+    },
+    {
+      "file": "play_by_play_2026020209.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020209/play-by-play",
+      "sha256": "5bc0e9f13d135ad4cd0d57654c07118c4d53d337afbefc5451c7d10d098fcfc5"
+    },
+    {
+      "file": "play_by_play_2026020210.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020210/play-by-play",
+      "sha256": "c2911833f3fe40af4e18cbd59102db36cc0333315aaa49a2db6544ba8f4eaafb"
+    },
+    {
+      "file": "play_by_play_2026020211.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020211/play-by-play",
+      "sha256": "bf23b0e534a57a16e063806931bd5aa08703369c7822381f4e3aabbe99c6353d"
+    },
+    {
+      "file": "play_by_play_2026020212.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020212/play-by-play",
+      "sha256": "34207c08420aac527c54032290fbb2481acc15024db9a9a1e7a9b8d722c3731b"
+    },
+    {
+      "file": "play_by_play_2026020213.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020213/play-by-play",
+      "sha256": "c1774ff49b40b511d1a1d6275280088d4c768525fdd9c239648569c192b251b6"
+    },
+    {
+      "file": "play_by_play_2026020214.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020214/play-by-play",
+      "sha256": "dda1b14dc1d6c21bafefed523991c4adcac95ece849673955e8e554b623b83ec"
+    },
+    {
+      "file": "play_by_play_2026020215.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020215/play-by-play",
+      "sha256": "7d6e88b86678f180b422712c5a8ce30024d169a1aa2666c10ff110aede7c5341"
+    },
+    {
+      "file": "play_by_play_2026020216.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020216/play-by-play",
+      "sha256": "d82c3c557abca97936c9af6c95ca2b265cc426338e3e5f24b54989cbdb2b2bb8"
+    },
+    {
+      "file": "play_by_play_2026020217.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020217/play-by-play",
+      "sha256": "0815f6e1787ccb3d4710e1ba72686819ba26b910e7fce29f93974566a3f8c204"
+    },
+    {
+      "file": "play_by_play_2026020218.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020218/play-by-play",
+      "sha256": "559372c827a0c96217cd89c25b4280317d74d7f4da21d54f3f3b483f1b4f982d"
+    },
+    {
+      "file": "play_by_play_2026020219.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020219/play-by-play",
+      "sha256": "9769830d6718db2578a2611b6d439eb710a99e20c06a84acaa75ace531db4bd7"
+    },
+    {
+      "file": "play_by_play_2026020220.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020220/play-by-play",
+      "sha256": "012262efe389fd9c66829b3cbde6e6462ebf3d9ff2f0622a58009c0848beb5cb"
+    },
+    {
+      "file": "play_by_play_2026020221.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020221/play-by-play",
+      "sha256": "3c1b4745db43e12d9906f6217f7e4d01f7a850eb13a43bde11f5ec346c36a369"
+    },
+    {
+      "file": "play_by_play_2026020222.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020222/play-by-play",
+      "sha256": "e97defe95acb333dbdd16e48c6296c4b8f468f2d9c8e435114ddc74818f97db0"
+    },
+    {
+      "file": "play_by_play_2026020223.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020223/play-by-play",
+      "sha256": "08b791f065027b321a8d41bb5296a16d28a5b458d258f30cab1fc2a3d42c78f7"
+    },
+    {
+      "file": "play_by_play_2026020224.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020224/play-by-play",
+      "sha256": "fbe21913afe5fd1fe755a4c1a62d675ece2cb6560467f1fe6868ed63f3f34ee7"
+    },
+    {
+      "file": "play_by_play_2026020225.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020225/play-by-play",
+      "sha256": "ace068b23457c664295b63dd484241b9f41a0f669c714c48b79c931652263c93"
+    },
+    {
+      "file": "play_by_play_2026020226.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020226/play-by-play",
+      "sha256": "01b1200405841666afd93c845e5b2c96bb17368cb20334fb3be23c0f0c6c8931"
+    },
+    {
+      "file": "play_by_play_2026020227.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020227/play-by-play",
+      "sha256": "5ed083264769c97a650c434ee7b16cb20774377a0049f1850c0f13fa12872b35"
+    },
+    {
+      "file": "play_by_play_2026020228.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020228/play-by-play",
+      "sha256": "7ebc3fff3346a9d96d7194bed6a6a3a599fd6ae9f4e380da439ab1a3adebb06c"
+    },
+    {
+      "file": "play_by_play_2026020229.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020229/play-by-play",
+      "sha256": "a8628f1b0f6387b4b0ccee5fdcd739e6d61a07760dc0aeb134521d8131078cb4"
+    },
+    {
+      "file": "play_by_play_2026020230.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020230/play-by-play",
+      "sha256": "9b1b0744b63527cf7f39f4a6c6b90e02a772e2f5718d1e47e6ba7fda521fcd8d"
+    },
+    {
+      "file": "play_by_play_2026020231.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020231/play-by-play",
+      "sha256": "73c84ff7f9f099003b433c8c91ece9d777990462df73fb269eb0aa0457d7b6b7"
+    },
+    {
+      "file": "play_by_play_2026020232.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020232/play-by-play",
+      "sha256": "1195156536314b67f6c2fbe04d73e3855d6a0ff701fc0a86d285504f8faa8a7b"
+    },
+    {
+      "file": "play_by_play_2026020233.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020233/play-by-play",
+      "sha256": "013bd60edf6c0430718abb77311ec6c541b00c193c38867e9963a048da3117a9"
+    },
+    {
+      "file": "play_by_play_2026020234.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020234/play-by-play",
+      "sha256": "639bd19310c03b7760ace5f594838bc4ee5f21b3d80c705ade30ab152b555f16"
+    },
+    {
+      "file": "play_by_play_2026020235.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020235/play-by-play",
+      "sha256": "eff0306ae21a83f2cf9cbb462e308ccec888619e6692014a5c72864b3d333624"
+    },
+    {
+      "file": "play_by_play_2026020236.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020236/play-by-play",
+      "sha256": "ee82a1a1775cc956d3d926945ae82c42458e296ee553dd8fa69e31688a084a13"
+    },
+    {
+      "file": "play_by_play_2026020237.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020237/play-by-play",
+      "sha256": "eecb2d62e1c90bc7d3da692af3552d4f2fc52337d203dccd76e8004e434eecf8"
+    },
+    {
+      "file": "play_by_play_2026020238.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020238/play-by-play",
+      "sha256": "0a022ef63b701f301b1d8708d8924be0ea53fe5a45fa4469be25d09799ad961b"
+    },
+    {
+      "file": "play_by_play_2026020239.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020239/play-by-play",
+      "sha256": "761d16eb7a843214ffbbf595f594082d62cc493d62afa82365cd2c0b960dbfd5"
+    },
+    {
+      "file": "play_by_play_2026020240.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020240/play-by-play",
+      "sha256": "dbe794aff64db162f6d1a5735f68f51b24df5037d37c596c548f15097527243e"
+    },
+    {
+      "file": "play_by_play_2026020241.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020241/play-by-play",
+      "sha256": "151cdce30a34f375bb6ea69ad2d6854cf46473544154971a34d84e3cc1d3e2d4"
+    },
+    {
+      "file": "play_by_play_2026020242.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020242/play-by-play",
+      "sha256": "470897c6f5db56cce63f1e43aa4eaf13c01bd656e1b60affb428605b6b8685bc"
+    },
+    {
+      "file": "play_by_play_2026020243.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020243/play-by-play",
+      "sha256": "3e6f6f3bdaee99388f3bbc285b24acd1720e8973bc03aa870730ee676a1a7c45"
+    },
+    {
+      "file": "play_by_play_2026020244.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020244/play-by-play",
+      "sha256": "7ac82b7d8648bb4ba9bb5451c01def91da66abbe2896dcad88c5fbfddff28b56"
+    },
+    {
+      "file": "play_by_play_2026020245.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020245/play-by-play",
+      "sha256": "41f2b2013436a646a0339b720672316e9ec515f08a81037857b749cc7857365e"
+    },
+    {
+      "file": "play_by_play_2026020246.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020246/play-by-play",
+      "sha256": "4e5bff758b03956c856762c97977d13d433cdbfdeb3affe1f81c83239518e175"
+    },
+    {
+      "file": "play_by_play_2026020247.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020247/play-by-play",
+      "sha256": "f2ec8a476c93cad1eb080c8864ae2850db2b0c5477947cb2f2f9a703646898e3"
+    },
+    {
+      "file": "play_by_play_2026020248.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020248/play-by-play",
+      "sha256": "187bd88d019d68c9a3cd373fa24e46c5970b34f8e56605561b38e2d78dc1d048"
+    },
+    {
+      "file": "play_by_play_2026020249.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020249/play-by-play",
+      "sha256": "ec2861e08ea157ed0d2f31d0ee3e86b3b314a7e94374fc890d12267fde3db3d9"
+    },
+    {
+      "file": "play_by_play_2026020250.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020250/play-by-play",
+      "sha256": "caff292a6bfc74741c2dcb5fdb74f0917ab1a4feebd4658e5d4a6a81ceaf9ed2"
+    },
+    {
+      "file": "play_by_play_2026020251.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020251/play-by-play",
+      "sha256": "250a40494c0b22b493a0ba829b93ac5b50ae683802fc56c246743442870688b6"
+    },
+    {
+      "file": "play_by_play_2026020252.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020252/play-by-play",
+      "sha256": "3e2bf6781e103e2bd4fafcb7ad8e875e941f0ecdc91ea54eab957b9fd1ee98a0"
+    },
+    {
+      "file": "play_by_play_2026020253.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020253/play-by-play",
+      "sha256": "68a6860f22e0d3a868e9d9ab0d6ac1c944c5b6905d3d8db013546e08bdf0209a"
+    },
+    {
+      "file": "play_by_play_2026020254.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020254/play-by-play",
+      "sha256": "010aae61ff8c9510f5afb4aa4919d939d017e03ff9c08aee4375eb596d8b3815"
+    },
+    {
+      "file": "play_by_play_2026020255.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020255/play-by-play",
+      "sha256": "38e63712f6ecddcd6ec5c61d20579249ead3d9060aafa82b1553e2efb7db9d38"
+    },
+    {
+      "file": "play_by_play_2026020256.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020256/play-by-play",
+      "sha256": "fa511ea39a44757c9adf0b413b79113895473455db284ba8e6759676ac7de03a"
+    },
+    {
+      "file": "play_by_play_2026020257.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020257/play-by-play",
+      "sha256": "a462c1e8b923e8a3ea34e96103cc8f46ddb1419fdd5a9e7dd832f0fe0c8d1af2"
+    },
+    {
+      "file": "play_by_play_2026020258.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020258/play-by-play",
+      "sha256": "8da258def66626ce4235b39751ef1281ce48a3586446822828a11d5636c2a4c3"
+    },
+    {
+      "file": "play_by_play_2026020259.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020259/play-by-play",
+      "sha256": "f5cd69b1bbc10491bf2e05174e658e2f2372daccce21dbcfca4eb080d74bedd3"
+    },
+    {
+      "file": "play_by_play_2026020260.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020260/play-by-play",
+      "sha256": "1c151218a0864435962195c876f123e05cf2bc51549b1cba4120720aa5c73f8b"
+    },
+    {
+      "file": "play_by_play_2026020261.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020261/play-by-play",
+      "sha256": "253218ce6b32f210b894d942b8f2a449a36f43ca0378dd847570d53a9d594ea6"
+    },
+    {
+      "file": "play_by_play_2026020262.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020262/play-by-play",
+      "sha256": "8c416c8dea0fa5270b24a5877c21753a7710e84f20cb2f1781a2f53e40979047"
+    },
+    {
+      "file": "play_by_play_2026020263.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020263/play-by-play",
+      "sha256": "d4fd4d7ea6f1ee610b67ff45e2347597fcd4e025e85f91c87610ea58d10256ad"
+    },
+    {
+      "file": "play_by_play_2026020264.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020264/play-by-play",
+      "sha256": "764623428e530132ed23ce7780f0f8caf772b03608cd2800e2d8616a83b8e358"
+    },
+    {
+      "file": "play_by_play_2026020265.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020265/play-by-play",
+      "sha256": "307c2764ce85cf6764103bc66b58d01d4c5b3af405924f9c49e619c9caaf01ce"
+    },
+    {
+      "file": "play_by_play_2026020266.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020266/play-by-play",
+      "sha256": "eade396a33e8ac004c1d4e7257619d707688fd7de12b6f3d2dc9fd6630b09fb9"
+    },
+    {
+      "file": "play_by_play_2026020267.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020267/play-by-play",
+      "sha256": "941fac57b401ce8b3037dd3f781af7407b57d30867ea2775c0f78d365a1bebe7"
+    },
+    {
+      "file": "play_by_play_2026020268.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020268/play-by-play",
+      "sha256": "a56ecd3c201d6ef6add53b4295cebb263c4ad4cb476a7ca60beaf3024ba66a7b"
+    },
+    {
+      "file": "play_by_play_2026020269.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020269/play-by-play",
+      "sha256": "bca28681d28676fb48da318695867f45045f4fc62d06699dde99660582bf7db5"
+    },
+    {
+      "file": "play_by_play_2026020270.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020270/play-by-play",
+      "sha256": "5eb295f9661d6e28e48e35f9e593e7ea3f43ae1dfb8b601945093f90f0da4543"
+    },
+    {
+      "file": "play_by_play_2026020271.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020271/play-by-play",
+      "sha256": "218bae82476d99481722a399cbe041362380c779c69d4568a57778309738559f"
+    },
+    {
+      "file": "play_by_play_2026020272.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020272/play-by-play",
+      "sha256": "0662dd8f5cc87c15c58c3838a92d32c705796933ecd34db31bc5779ac430a057"
+    },
+    {
+      "file": "play_by_play_2026020273.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020273/play-by-play",
+      "sha256": "f7e06d2ad888ce8c68d7227efcfc01b87b95343cc130203c0281b1caa923dac4"
+    },
+    {
+      "file": "play_by_play_2026020274.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020274/play-by-play",
+      "sha256": "7048bbbd1de0c14c8049a83b11abfdea7cd8a81fccae8a4eb9dad4c46a732587"
+    },
+    {
+      "file": "play_by_play_2026020275.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020275/play-by-play",
+      "sha256": "f5716bacaf47b07830154d5d78eece0dc69618d7fc306af0a8b466e3ae41b1c2"
+    },
+    {
+      "file": "play_by_play_2026020276.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020276/play-by-play",
+      "sha256": "626456e6d0188594e05a61c1a7f9c51b2375e4a59348249b424e61d276dd5fa5"
+    },
+    {
+      "file": "play_by_play_2026020277.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020277/play-by-play",
+      "sha256": "8792c7d3fb6865a5384e26877c3d04389eeb5b9d12b1f884e1e33d77c1040722"
+    },
+    {
+      "file": "play_by_play_2026020278.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020278/play-by-play",
+      "sha256": "a5b80064f8459996478c07e5623d38f4711277b1ba7420d534abbaaa6f8ea606"
+    },
+    {
+      "file": "play_by_play_2026020279.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020279/play-by-play",
+      "sha256": "bb6f67b63d7289aa9da10190e8f6a500707a17d160ed74184b95998aba7a073d"
+    },
+    {
+      "file": "play_by_play_2026020280.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020280/play-by-play",
+      "sha256": "ca5b1d00b66a139557485adcad62626fe4f30adb5c3681909f35e1d92546e985"
+    },
+    {
+      "file": "play_by_play_2026020281.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020281/play-by-play",
+      "sha256": "68d4313da3a07040dff78f8a82a90342a142e19771ac3022b24470ea56f8aa2b"
+    },
+    {
+      "file": "play_by_play_2026020282.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020282/play-by-play",
+      "sha256": "19879c893e092672eb79acc8b0310877bf2cf65aec50d307c9470df2c533e7ef"
+    },
+    {
+      "file": "play_by_play_2026020283.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020283/play-by-play",
+      "sha256": "bb7d95f4ce519b1ad96e21d4e9df925851ef3854f4138ef562356835ca5f9bdf"
+    },
+    {
+      "file": "play_by_play_2026020284.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020284/play-by-play",
+      "sha256": "efb3c98765395ae2624a0350bb994508e49d146573e369dc5ed3c9ad031b331c"
+    },
+    {
+      "file": "play_by_play_2026020285.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020285/play-by-play",
+      "sha256": "24c3d9af34d0dfc374199a512474532b1e48832516f3a5df4308e4654933fddb"
+    },
+    {
+      "file": "play_by_play_2026020286.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020286/play-by-play",
+      "sha256": "ad83ec7fcba6b6bc9c6bc3d067d5705a23bd3e90c928d7e1c9949d91a372b327"
+    },
+    {
+      "file": "play_by_play_2026020287.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020287/play-by-play",
+      "sha256": "4ddc5edfb9e2774398a949eb03f5022268340068917e0b86b7da0d4f789398ca"
+    },
+    {
+      "file": "play_by_play_2026020288.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020288/play-by-play",
+      "sha256": "c157aa57fcb12b89d0f1c8e90f2a6481a2a31f84ec8eab2692e50d88b7bc9892"
+    },
+    {
+      "file": "play_by_play_2026020289.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020289/play-by-play",
+      "sha256": "60b6cf0771b6c5032139efb705bd7a76ad720bbdef3d5802274a6ced36770523"
+    },
+    {
+      "file": "play_by_play_2026020290.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020290/play-by-play",
+      "sha256": "719def5261150b08009e4b9641302a21c6a3207a80248a3c637a2b220e8c02e7"
+    },
+    {
+      "file": "play_by_play_2026020291.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020291/play-by-play",
+      "sha256": "60114210df91d5069a07e0ab5a1a2da290453065eec367671526ab593c292151"
+    },
+    {
+      "file": "play_by_play_2026020292.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020292/play-by-play",
+      "sha256": "89b4fafcdc65a1ea0fa6caf7e07326e07fb0611fe0c6269555d3ac0f4118a2dc"
+    },
+    {
+      "file": "play_by_play_2026020293.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020293/play-by-play",
+      "sha256": "3e5224d7642e1e37cbed6ab6006453d29f7681526a99886f92148cdcaf126b1e"
+    },
+    {
+      "file": "play_by_play_2026020294.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020294/play-by-play",
+      "sha256": "5cd7a005a0f7e52b4c30bf5392c8a60cd2298292b5852fbaff71039903f3ab70"
+    },
+    {
+      "file": "play_by_play_2026020295.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020295/play-by-play",
+      "sha256": "c2473e7a07dded9f1595c40aa9e3680c22a374184b81575468b2c014c18d0dbd"
+    },
+    {
+      "file": "play_by_play_2026020296.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020296/play-by-play",
+      "sha256": "10526f203412d959a0f52012a3260cc46ada2b0cd86bfc8030fd139792506581"
+    },
+    {
+      "file": "play_by_play_2026020297.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020297/play-by-play",
+      "sha256": "4f475d3f02997b06adad904837e46da909f83477f244d30c4378e77e9872fa19"
+    },
+    {
+      "file": "play_by_play_2026020298.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020298/play-by-play",
+      "sha256": "5049654005a1760a960d70e73dfdcb232a78bff7e2c0fe2b3e338ec6683521bb"
+    },
+    {
+      "file": "play_by_play_2026020299.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020299/play-by-play",
+      "sha256": "a763829f6d593dcd9134e84ee0b409bbb5a1849cd9638c3be95f69a57cde6f89"
+    },
+    {
+      "file": "play_by_play_2026020300.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020300/play-by-play",
+      "sha256": "c69155a08a5857e7d8da32f332373bb3c8f8295cc6ed5d281bdf18e3dd36592e"
+    },
+    {
+      "file": "play_by_play_2026020301.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020301/play-by-play",
+      "sha256": "786b34260478f608fd412b95f9f996d3d3bc56f2ba136ab43a01f4b7c73585da"
+    },
+    {
+      "file": "play_by_play_2026020302.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020302/play-by-play",
+      "sha256": "5add3871bd50547fc0b0aaa5c4c7b56e0055709a01648a2c5c64cd930e91fdd3"
+    },
+    {
+      "file": "play_by_play_2026020303.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020303/play-by-play",
+      "sha256": "39b44d9555f24a54d4ae09cf16fe5bee5c4b0fe43711a505a606876768862aef"
+    },
+    {
+      "file": "play_by_play_2026020304.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020304/play-by-play",
+      "sha256": "0de1946f94fe97cc58fa494cdd30de97e0184db705adc68356db47f53a455254"
+    },
+    {
+      "file": "play_by_play_2026020305.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020305/play-by-play",
+      "sha256": "1e55ebef92a9e3910e98f41b81139573badf4608b74081e5dc37c2db75aa6edb"
+    },
+    {
+      "file": "play_by_play_2026020306.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020306/play-by-play",
+      "sha256": "d5f166c04296a63e74222828cfc83026193038cbe044d9d206ad23b0aa6c9a53"
+    },
+    {
+      "file": "play_by_play_2026020307.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020307/play-by-play",
+      "sha256": "02fab873b589ee44d87e5b6e7642b5bbf165e100d525403ad3e8c308aee9706d"
+    },
+    {
+      "file": "play_by_play_2026020308.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020308/play-by-play",
+      "sha256": "f41101d469efa6f97c147b28ea42fa148c8ca42b46775383cf62aef8e8bf813f"
+    },
+    {
+      "file": "play_by_play_2026020309.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020309/play-by-play",
+      "sha256": "c0522e7db59fbf07cb749c398fc7fe19f077e26a599c0003313afc14d861f4e0"
+    },
+    {
+      "file": "play_by_play_2026020310.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020310/play-by-play",
+      "sha256": "ceb6174ed0c8b0d0af7138d833919123c991bccdc2ef66b8fcda56f274fe88d3"
+    },
+    {
+      "file": "play_by_play_2026020311.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020311/play-by-play",
+      "sha256": "3f34a4f70325e344e33e09c3636276b576b0e88f20b385f99a93dd4cbfc67145"
+    },
+    {
+      "file": "play_by_play_2026020312.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020312/play-by-play",
+      "sha256": "3d9b396e463a23818f4831a61e5f13561f561c9846325a190f4e11a6b4eea649"
+    },
+    {
+      "file": "play_by_play_2026020313.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020313/play-by-play",
+      "sha256": "1e6d91686298de33acae959f19a34079050b31fd8b1a14f5e41e6da1f40f1179"
+    },
+    {
+      "file": "play_by_play_2026020314.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020314/play-by-play",
+      "sha256": "b3cd007a0eda1a1c261df6c25b15dc1b00cd68f784c7f853ffebcad0c2fbbd35"
+    },
+    {
+      "file": "play_by_play_2026020315.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020315/play-by-play",
+      "sha256": "b71aa2e93da2c0af6e9454e4a7c7ab64b5f35d4c6415313e65ac848588db34d7"
+    },
+    {
+      "file": "play_by_play_2026020316.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020316/play-by-play",
+      "sha256": "0c26ebcd9f06d0f96adc32f02c63ea75daacf4b819ac8245c3e31b32d7041c73"
+    },
+    {
+      "file": "play_by_play_2026020317.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020317/play-by-play",
+      "sha256": "b0ba46b535ae1c6d9a86e735ccd3bbd6e0057836b0b54a0effc5877e6cf95807"
+    },
+    {
+      "file": "play_by_play_2026020318.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020318/play-by-play",
+      "sha256": "64a2365040aeffd807e8701262ab4ca54e031e9bf2ee8dfbcf4ab6907c57d0b5"
+    },
+    {
+      "file": "play_by_play_2026020319.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020319/play-by-play",
+      "sha256": "cc527cc1ec882186873a2bfd38453448aa80ab8d41f337d1c6017f8467662bca"
+    },
+    {
+      "file": "play_by_play_2026020320.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020320/play-by-play",
+      "sha256": "49150784835b70bd4393d9e3ab8a200e9ef09c3eae463848a84e7f7adc5742d0"
+    },
+    {
+      "file": "play_by_play_2026020321.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020321/play-by-play",
+      "sha256": "b08f649066c1e6f75160b40080fc75339c429d60855d173eb28c0f29fb5f9670"
+    },
+    {
+      "file": "play_by_play_2026020322.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020322/play-by-play",
+      "sha256": "1ccb39858977d052df2a31dc5a4e432aa6b903d23e3bfd5554c5fdd02dc5149a"
+    },
+    {
+      "file": "play_by_play_2026020323.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020323/play-by-play",
+      "sha256": "73f2e47a0fac10f7de234f7c510f7dd4ef4a27ae9fa8ad6df365c9fa68d9d5e8"
+    },
+    {
+      "file": "play_by_play_2026020324.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020324/play-by-play",
+      "sha256": "2704dff1d8f7e14006049e3ef3ab7d6a0a1ed97f2d368b0c433c27e1a1a42fa2"
+    },
+    {
+      "file": "play_by_play_2026020325.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020325/play-by-play",
+      "sha256": "74cbf6e2eb8223d2fc70e5dbb6a600f9955ed908decf273687427318214d8880"
+    },
+    {
+      "file": "play_by_play_2026020326.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020326/play-by-play",
+      "sha256": "6b6f8b6b9e5168927695df0b8d81d4856dec84388284d061b97c431f90d061d1"
+    },
+    {
+      "file": "play_by_play_2026020327.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020327/play-by-play",
+      "sha256": "d12700e0c4e33484502516fa73cafca004d39e4311d3d8c7d7cd4d895739ba3c"
+    },
+    {
+      "file": "play_by_play_2026020328.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020328/play-by-play",
+      "sha256": "c62da46addac8a21557e2ff7b4a20d3044aaef9e19025b735f6f4b357aedb335"
+    },
+    {
+      "file": "play_by_play_2026020329.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020329/play-by-play",
+      "sha256": "c2d38ceae1d3f8772e675893546f0a6a3768a50a2c644580a9ecb2282cd32d2d"
+    },
+    {
+      "file": "play_by_play_2026020330.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020330/play-by-play",
+      "sha256": "6cc96863e113875aeb7046357e55492dab0909f722db63e7be8b35f531f77424"
+    },
+    {
+      "file": "play_by_play_2026020331.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020331/play-by-play",
+      "sha256": "f3c18b160a6797990166563a8c8a61aef1ee5523c571fb2ee850aaeb28840ee7"
+    },
+    {
+      "file": "play_by_play_2026020332.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020332/play-by-play",
+      "sha256": "518c098fea78a07b4c2a3d2e56492760caa25de00ae19be44a1d1a1dfd95ac07"
+    },
+    {
+      "file": "play_by_play_2026020333.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020333/play-by-play",
+      "sha256": "c56a821dcd1fb9805902f75a7dfb5df1e901c04c0dfb65511274489c89a5cb96"
+    },
+    {
+      "file": "play_by_play_2026020334.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020334/play-by-play",
+      "sha256": "558f0924ba67ae88f067e086702338875dba47718f12277c28bac7d7b9620de6"
+    },
+    {
+      "file": "play_by_play_2026020335.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020335/play-by-play",
+      "sha256": "a06d3a9f5da8abb12fe009026aac2b2582bb2d061f799a3238da8fedbe8acef2"
+    },
+    {
+      "file": "play_by_play_2026020336.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020336/play-by-play",
+      "sha256": "3ca5dd54d3c5369652eb005192a6f4c92bb05f92ae9ba993f8721a8aeb60afd1"
+    },
+    {
+      "file": "play_by_play_2026020337.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020337/play-by-play",
+      "sha256": "5fce7a4bba816e129ba017521fd972bb4e09ce63d328f09f79423616d4a9f81c"
+    },
+    {
+      "file": "play_by_play_2026020338.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020338/play-by-play",
+      "sha256": "4552b93a18117b1191499fc22c998e9108e76a321c5dfe69775b9a50159888ef"
+    },
+    {
+      "file": "play_by_play_2026020339.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020339/play-by-play",
+      "sha256": "d4b5f7c53dd978ea5a7952ac79a112144f6db1823ebe4b6e3be5f144192eaf3f"
+    },
+    {
+      "file": "play_by_play_2026020340.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020340/play-by-play",
+      "sha256": "387821ac714939fc92f9ad1a70bcbaee05c31ed128f33ff47e9eb4f2aac1c7b7"
+    },
+    {
+      "file": "play_by_play_2026020341.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020341/play-by-play",
+      "sha256": "4929dadda4145a9f1b8beb6390d20319370923d90386aec91156ea2e324569ed"
+    },
+    {
+      "file": "play_by_play_2026020342.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020342/play-by-play",
+      "sha256": "a508e963826d70585b3510b2a014857bb11e121c63af080ca3b516d382ab5350"
+    },
+    {
+      "file": "play_by_play_2026020343.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020343/play-by-play",
+      "sha256": "f1fe5da1468ea1d3f0a017c71a92e10253790ed9819cd4ef99ab20b6f69ef7b4"
+    },
+    {
+      "file": "play_by_play_2026020344.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020344/play-by-play",
+      "sha256": "e7f1938091a0d899985713932a8e7ea4983c09b6976d9d89cea7f5229d56c20d"
+    },
+    {
+      "file": "play_by_play_2026020345.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020345/play-by-play",
+      "sha256": "cd04be5b62bffd160ebe5a315bc97fd18758980badfae54d88a6773c8b715d51"
+    },
+    {
+      "file": "play_by_play_2026020346.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020346/play-by-play",
+      "sha256": "7553c8fc21e132b7e31f70d040f4026c63a05f6ef961f6e6e0e05a8ecebef6de"
+    },
+    {
+      "file": "play_by_play_2026020347.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020347/play-by-play",
+      "sha256": "6e4f9a051092502914ad5865a872c442bc49efb7bc4051e3dd5d92ea31b9c631"
+    },
+    {
+      "file": "play_by_play_2026020348.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020348/play-by-play",
+      "sha256": "e242c05e4614a70f411f8f87f261dd39aa206f08211fced56e13482aac6dd382"
+    },
+    {
+      "file": "play_by_play_2026020349.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020349/play-by-play",
+      "sha256": "f4234f12fb0fda82bfcc4d1a0ceb8ca083b777fb94abd5c3dc34873b8e5f8bef"
+    },
+    {
+      "file": "play_by_play_2026020350.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020350/play-by-play",
+      "sha256": "d80237d13e74bd13d3148b6b076053aab9f326b8ba24e7daae126e6b9a92eb2b"
+    },
+    {
+      "file": "play_by_play_2026020351.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020351/play-by-play",
+      "sha256": "5efddab867b627efb0a900b3537bffc96e97eb1b880715c01fc5f96162abb436"
+    },
+    {
+      "file": "play_by_play_2026020352.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020352/play-by-play",
+      "sha256": "225cb9efaa0958492987d278d7c328b312b0149c7ced4c1deeb9869e14d7b9c2"
+    },
+    {
+      "file": "play_by_play_2026020353.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020353/play-by-play",
+      "sha256": "c75918af9c59e0081be1268ddcaef51ff680f65141d8ece01ea44d80374ba227"
+    },
+    {
+      "file": "play_by_play_2026020354.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020354/play-by-play",
+      "sha256": "90078ad65e99918cc703bc46b590c988db7717ecf4a068d576f336f1fbb17ec7"
+    },
+    {
+      "file": "play_by_play_2026020355.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020355/play-by-play",
+      "sha256": "f59bceeb133fdb8ef0b3d515bd40dc0ee6ba94cc45e8621cc5e8b7bf220c6f1c"
+    },
+    {
+      "file": "play_by_play_2026020356.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020356/play-by-play",
+      "sha256": "cfe50e746a5b0f31683ee15fa0dfbf562dcb32391318818d3894143e35828052"
+    },
+    {
+      "file": "play_by_play_2026020357.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020357/play-by-play",
+      "sha256": "6bba8e9de7eb54af02c433547caf60709c181d10526aa7c6f323a928f158b27c"
+    },
+    {
+      "file": "play_by_play_2026020358.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020358/play-by-play",
+      "sha256": "b3d5ee4e9af289823b0c255fb81d6f06cbf7d7ce6598811dc65305b037f6e64d"
+    },
+    {
+      "file": "play_by_play_2026020359.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020359/play-by-play",
+      "sha256": "35c0634760ffc95fb438c9c412d6da0a3173b30f6c09ce589611749a8adfd9f8"
+    },
+    {
+      "file": "play_by_play_2026020360.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020360/play-by-play",
+      "sha256": "e01e0cacd5605b337fdf107ee0d7346f7abcd40bc6624db4a2fe8c641703fb48"
+    },
+    {
+      "file": "play_by_play_2026020361.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020361/play-by-play",
+      "sha256": "0a67da419475634a404723f5ca148c966f64e5e446e76aa0161065ab8719f5c5"
+    },
+    {
+      "file": "play_by_play_2026020362.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020362/play-by-play",
+      "sha256": "f81e87a3c738207ad63aed4e8ab03bfc5f3f1d69fce5a3a7d84fc50641957792"
+    },
+    {
+      "file": "play_by_play_2026020363.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020363/play-by-play",
+      "sha256": "922d587d9e77e8c43b3bbec2c6f1f33b789c2b9f5d5dfce31dc07d019c98df0a"
+    },
+    {
+      "file": "play_by_play_2026020364.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020364/play-by-play",
+      "sha256": "4b86220b8070b34c50ea10b3e13c08e75a684ae270b0275663e4572a53231637"
+    },
+    {
+      "file": "play_by_play_2026020365.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020365/play-by-play",
+      "sha256": "70b92305d01e87485c3a8a98d7bbfdde952618022587d3253b968dfa0e9e0938"
+    },
+    {
+      "file": "play_by_play_2026020366.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020366/play-by-play",
+      "sha256": "c5b373a662fc633e181b537dfe6140da0398549c0e652b1d1c8af47d9caa6699"
+    },
+    {
+      "file": "play_by_play_2026020367.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020367/play-by-play",
+      "sha256": "6767617a1862e2010e3bc6b8c9b53f5add1b809bdfe714755edb00afd4bb9d1d"
+    },
+    {
+      "file": "play_by_play_2026020368.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020368/play-by-play",
+      "sha256": "c71e81424f8fc3d590bda30d95bb8aceb0f548ff72e6001c74fc6008ca680000"
+    },
+    {
+      "file": "play_by_play_2026020369.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020369/play-by-play",
+      "sha256": "8dae6d76e43acc658d181eab9d9772604dfa8b5e493294831dae148226e2e264"
+    },
+    {
+      "file": "play_by_play_2026020370.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020370/play-by-play",
+      "sha256": "80c036053e47cc019346af85fa87b49962da50523ae5cdb88fbdaef2fc6761e3"
+    },
+    {
+      "file": "play_by_play_2026020371.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020371/play-by-play",
+      "sha256": "fd17b0f5adfc338cf96873690c45d832a70d2fc058836558fcf4dfd86e35d75f"
+    },
+    {
+      "file": "play_by_play_2026020372.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020372/play-by-play",
+      "sha256": "8c9bf83d5398a44a483111dbf97dbb6aee6a62b04fd66b0bd9e276c894dc2aee"
+    },
+    {
+      "file": "play_by_play_2026020373.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020373/play-by-play",
+      "sha256": "9e810542ad690f4c48a244297a6dd90bf3566e574f87819251d615449fe0b803"
+    },
+    {
+      "file": "play_by_play_2026020374.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020374/play-by-play",
+      "sha256": "5f5f5d51f97498d3810c55efa703f0a2b072aca206f7fec990573cf92782bb93"
+    },
+    {
+      "file": "play_by_play_2026020375.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020375/play-by-play",
+      "sha256": "7c1794a785a2ebb92ac23ef68f0be2039a8b704bfdf60d1fcb53d4acfbbb909f"
+    },
+    {
+      "file": "play_by_play_2026020376.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020376/play-by-play",
+      "sha256": "3395493ee71a2e52c4e3232975a4da6770463c3d042405daa18fc203c661e0af"
+    },
+    {
+      "file": "play_by_play_2026020377.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020377/play-by-play",
+      "sha256": "162cf172570ace3c89e952437caab4432426a6130884f34be58a48e4a62d9fc5"
+    },
+    {
+      "file": "play_by_play_2026020378.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020378/play-by-play",
+      "sha256": "858e1ba3108d666a2e3fb04964a343587d6759f94c25077f26e0c47cae1a346c"
+    },
+    {
+      "file": "play_by_play_2026020379.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020379/play-by-play",
+      "sha256": "a34d36c4078f892a69823a5dd650f4456d00e4fae7ce163ba36a2416b5dc78b0"
+    },
+    {
+      "file": "play_by_play_2026020380.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020380/play-by-play",
+      "sha256": "7e6c84fdc488c05fd1a688027e6153d138bc1c706766bebe856dbb8835a9b7c2"
+    },
+    {
+      "file": "play_by_play_2026020381.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020381/play-by-play",
+      "sha256": "aa814541c060729ff485a2e6738dc5916145a7d159901e2f8465602f72804c66"
+    },
+    {
+      "file": "play_by_play_2026020382.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020382/play-by-play",
+      "sha256": "c07bc2f492790d0da8ae16f83d03d857b855a60a3958ee8a17cad5c1589438e3"
+    },
+    {
+      "file": "play_by_play_2026020383.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020383/play-by-play",
+      "sha256": "7a29076757e0b1b2b33b02073be168bd3af5844e2eaaa2431fcb675ab941f9c6"
+    },
+    {
+      "file": "play_by_play_2026020384.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020384/play-by-play",
+      "sha256": "c2211841b08ce5a0daa87099cda7a5c97693210820cfb26d74da9e000e03ff11"
+    },
+    {
+      "file": "play_by_play_2026020385.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020385/play-by-play",
+      "sha256": "8a75450f06b1a23adea33cbeb8975fa706d68be653eeb387494328d8182b6a4d"
+    },
+    {
+      "file": "play_by_play_2026020386.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020386/play-by-play",
+      "sha256": "f9118eb3a707978f49c1cda326dc347dc8c0467e8d1f5a6871d74323b76b8065"
+    },
+    {
+      "file": "play_by_play_2026020387.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020387/play-by-play",
+      "sha256": "153b589337e64bf278d7f627fd08f84defb3fc05d715686c7fa68a599950ac40"
+    },
+    {
+      "file": "play_by_play_2026020388.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020388/play-by-play",
+      "sha256": "2d9c5de4851105ceec2df1f522dacf5fca2421d2e58f9073d50857c5148d1a65"
+    },
+    {
+      "file": "play_by_play_2026020389.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020389/play-by-play",
+      "sha256": "a6ed98f65718be1638c744964a670bb6f77e7817bb49cc67208444d784119004"
+    },
+    {
+      "file": "play_by_play_2026020390.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020390/play-by-play",
+      "sha256": "383202e5de27f027fc8ee3278302eb7c5c3b0696bec2bf73b6ddb9d6d80b8140"
+    },
+    {
+      "file": "play_by_play_2026020391.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020391/play-by-play",
+      "sha256": "d73151a4e6106e67fa3409aa311831df44bb016d1147792c4b3ab5381cae5aa8"
+    },
+    {
+      "file": "play_by_play_2026020392.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020392/play-by-play",
+      "sha256": "e15a52f8c427aeabb59b1e982db9993d4a743c37c2835541d3a3c184e584838e"
+    },
+    {
+      "file": "play_by_play_2026020393.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020393/play-by-play",
+      "sha256": "3f2e02dd0553b703a77cd68c0c70b3d616e510e953caab55d7550eec6f59a7b0"
+    },
+    {
+      "file": "play_by_play_2026020394.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020394/play-by-play",
+      "sha256": "7385d4ba88cde2b994cefe78f796b31d1db5bae3de53033290b3d71ed2500b21"
+    },
+    {
+      "file": "play_by_play_2026020395.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020395/play-by-play",
+      "sha256": "4d2f9ef8384b61803c395f167a5ed778d55009f0716b8c73b7e30280c5f8e57a"
+    },
+    {
+      "file": "play_by_play_2026020396.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020396/play-by-play",
+      "sha256": "c0b9241503c688236c01a48537c5406467d71c767b15d27bb48acb07b98909d5"
+    },
+    {
+      "file": "play_by_play_2026020397.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020397/play-by-play",
+      "sha256": "25334749ec0f768043d0c2189413600e5887ca3edd1b277846f5ff617c325b24"
+    },
+    {
+      "file": "play_by_play_2026020398.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020398/play-by-play",
+      "sha256": "93b0899e4550e3a3298e6da7d57985e41b3de6cc7ae7eef538e5e4cff19c6cfc"
+    },
+    {
+      "file": "play_by_play_2026020399.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020399/play-by-play",
+      "sha256": "930c5f946614ee35083b3be43b60bde8872dac7210dab4960461bad5478053f6"
+    },
+    {
+      "file": "play_by_play_2026020400.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020400/play-by-play",
+      "sha256": "1482f8f52396eb2a6031b25906de42828aa28e4c177d2c9174d05917b4954adb"
+    },
+    {
+      "file": "play_by_play_2026020401.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020401/play-by-play",
+      "sha256": "7e9996ea7adc7b20d4cfff9ebd18d11df8a7e397edc899ba4ea62a9f08a5573e"
+    },
+    {
+      "file": "play_by_play_2026020402.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020402/play-by-play",
+      "sha256": "e9d8178869e605454b4878e2cad5514fe23958c2b0a03ebab9c4f6af618c3927"
+    },
+    {
+      "file": "play_by_play_2026020403.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020403/play-by-play",
+      "sha256": "722798a9e48261bdd9c2714f64311c3a42c17d59815ef523c38fd8f4b9972169"
+    },
+    {
+      "file": "play_by_play_2026020404.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020404/play-by-play",
+      "sha256": "a5452f4d99d6faa87f451f3d1df53a83ff1b62fc14819950f29519b0e9d57f6d"
+    },
+    {
+      "file": "play_by_play_2026020405.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020405/play-by-play",
+      "sha256": "fad3637b0a2c934e99cc0908eef0785bedd4b6de321aada4cf9b2bb5112c2f95"
+    },
+    {
+      "file": "play_by_play_2026020406.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020406/play-by-play",
+      "sha256": "d1e4d446d60c40ebdd2d44a35950b329f8161f55806d7f98a5f9ad3839fd8f7b"
+    },
+    {
+      "file": "play_by_play_2026020407.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020407/play-by-play",
+      "sha256": "4a30d62ccc59b3c218dd7fb3d643a1e7011cc13980038656e314ad0df1d8b5d0"
+    },
+    {
+      "file": "play_by_play_2026020408.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020408/play-by-play",
+      "sha256": "9c92d2cba8aef67d91e7add21eaa6443b9ace09ddfb80c0e337fd125c8c0d7e2"
+    },
+    {
+      "file": "play_by_play_2026020409.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020409/play-by-play",
+      "sha256": "56735233bbba31474c18b22757b3286fd1bfc05973efbcaeaa6a24b3186b026c"
+    },
+    {
+      "file": "play_by_play_2026020410.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020410/play-by-play",
+      "sha256": "e9c89b8b4f472e6f9ef348b29d942c2a4640301263f3a748c46e058bd477e95f"
+    },
+    {
+      "file": "play_by_play_2026020411.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020411/play-by-play",
+      "sha256": "b35b38175d9a339764c584a17277fb51c94e9df83e6452b3e8c4670ae5f16241"
+    },
+    {
+      "file": "play_by_play_2026020412.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020412/play-by-play",
+      "sha256": "62df8bab1e350412cbe70c824348ddceb8c690f2c0fb4abc49acb911f72a87ca"
+    },
+    {
+      "file": "play_by_play_2026020413.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020413/play-by-play",
+      "sha256": "f6149637117bad3a359d8ee5882b36bd810e2ac49411170a652b7d3fc83754bf"
+    },
+    {
+      "file": "play_by_play_2026020414.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020414/play-by-play",
+      "sha256": "1f00a830d47cca06f9d21158be553b2a8a63b3170fb053f796541004842b0d8e"
+    },
+    {
+      "file": "play_by_play_2026020415.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020415/play-by-play",
+      "sha256": "ec1dbfdcde1e0a58587167f43b504bce908c76a2deceb0be2458df9f142f41f7"
+    },
+    {
+      "file": "play_by_play_2026020416.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020416/play-by-play",
+      "sha256": "a8af2f25635dcd7257d491d65e4f2f6ab810ebc95c0d9fd1e0379cbbed7b151b"
+    },
+    {
+      "file": "play_by_play_2026020417.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020417/play-by-play",
+      "sha256": "53ff5d6d614538d9d3b3dae48a9468bdb5b66523939351bda5f559efa2261631"
+    },
+    {
+      "file": "play_by_play_2026020418.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020418/play-by-play",
+      "sha256": "c09be84d23d0f96818e78fe078cb8b9a15514def57397f9aebf198c2ebef1309"
+    },
+    {
+      "file": "play_by_play_2026020419.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020419/play-by-play",
+      "sha256": "4f76081b626e08fe44ae11ae6cf33f6a11d3c26ffd9ac94dd7c7c1f93a4f284f"
+    },
+    {
+      "file": "play_by_play_2026020420.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020420/play-by-play",
+      "sha256": "76e07bdadb53f63382eb98ad805f68785c3f22fa9d9132d5791abafd2f547b9c"
+    },
+    {
+      "file": "play_by_play_2026020421.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020421/play-by-play",
+      "sha256": "a246caffff04b067d3f0ee251f26a100f2088047a6328d47bcade861507d67c0"
+    },
+    {
+      "file": "play_by_play_2026020422.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020422/play-by-play",
+      "sha256": "266050208f7c2dcd8c8bb1dceb50fe19d3fdecbfc8f846b27c749868936b9ee9"
+    },
+    {
+      "file": "play_by_play_2026020423.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020423/play-by-play",
+      "sha256": "f4c1cb6175649ade239c9a89ef9c90682c0496aa363b0ce02f4713a85e7a4d17"
+    },
+    {
+      "file": "play_by_play_2026020424.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020424/play-by-play",
+      "sha256": "569fad2bba400d254d8dea8860347736b539375ef945b1dd61da7f36adb4477b"
+    },
+    {
+      "file": "play_by_play_2026020425.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020425/play-by-play",
+      "sha256": "1e3f832925efaa9006124ef12f7729c0aff907c3feec5f933c08f29f129de46e"
+    },
+    {
+      "file": "play_by_play_2026020426.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020426/play-by-play",
+      "sha256": "ff77253e0132c463e488d3b05e601c8c1d7eab483ff1d141fc1f54ec1b579621"
+    },
+    {
+      "file": "play_by_play_2026020427.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020427/play-by-play",
+      "sha256": "9af0eaf33f91c5616be3a17960e63a049fa23c59ca4a9dc161c31ff9f98e0e6a"
+    },
+    {
+      "file": "play_by_play_2026020428.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020428/play-by-play",
+      "sha256": "a9963448b7241ef555914f6dd93a62cac19e3c14692575e12baa72d75b1b334d"
+    },
+    {
+      "file": "play_by_play_2026020429.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020429/play-by-play",
+      "sha256": "b135c25ea647ccafac3d48bd051dd4c4c39eddf21a0e35870dd2cd67f2f364d0"
+    },
+    {
+      "file": "play_by_play_2026020430.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020430/play-by-play",
+      "sha256": "2f40f3b10d44fbf987a6a11d78b37b8f3dba521f73c9863f13e0afff8f3cbc54"
+    },
+    {
+      "file": "play_by_play_2026020431.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020431/play-by-play",
+      "sha256": "6d9b93a99b24a8ce0cef8a19492a701a0cb0c8e5b0f46a51f951e7edd8a0dcbb"
+    },
+    {
+      "file": "play_by_play_2026020432.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020432/play-by-play",
+      "sha256": "230dc729dee554d17d92ef98bfa891d7a1336f897b13e2d07ad42af89c7930e3"
+    },
+    {
+      "file": "play_by_play_2026020433.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020433/play-by-play",
+      "sha256": "537d08ed59856473eb44b01cddb9e14b00cf922e0df813d384502c2d98c6a8ec"
+    },
+    {
+      "file": "play_by_play_2026020434.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020434/play-by-play",
+      "sha256": "1720b4ded7a5ab8681223ce2fa1037dff02470d1f9e7bca2942c657da0d925b5"
+    },
+    {
+      "file": "play_by_play_2026020435.json",
+      "url": "https://api-web.nhle.com/v1/gamecenter/2026020435/play-by-play",
+      "sha256": "58b650245ad26580813b4a72ac73a5a00391d4a79e6e629818285d3130c38fbd"
+    }
+  ]
+}
