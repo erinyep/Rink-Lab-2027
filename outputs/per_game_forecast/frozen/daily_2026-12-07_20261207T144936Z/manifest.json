@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-07",
+  "released_at_utc": "2026-12-07T14:49:46.154996+00:00",
+  "statistical_history_last_game_date": "2026-12-06",
+  "games": 4,
+  "pregame_games": 4,
+  "late_games": [],
+  "models": [
+    "default",
+    "candidate",
+    "opponent_form_sog_trial",
+    "calibrated_opponent_sog_trial",
+    "usage_shot_context_trial",
+    "usage_toi_only_trial",
+    "pp_opportunity_trial"
+  ],
+  "primary_sog_model": "calibrated_opponent_sog_trial",
+  "primary_toi_model": "usage_toi_only_trial",
+  "availability": "disabled_public_data_only",
+  "injuries_as_of_utc": null,
+  "moneypuck_latest_game_date": "2026-12-06",
+  "moneypuck_retrieved_at_utc": "2026-12-07T14:49:03.382398+00:00",
+  "moneypuck_context_lag_explicitly_accepted": false,
+  "source_bundle_manifest_sha256": "640b4e265339d44e30d177c5bd30aa443dce0991abdbd61a7506afb984f4048b",
+  "source_files_sha256": {
+    "player_projections.csv": "a8de5e983d69756b807ed58c1471a9c207707846274a9c0e00d5dda00b6b9917",
+    "team_projections.csv": "80ae27ba73ed40ef2b82d19458a7e3dcc3925f10ce7239a5fb135b14e3f09764",
+    "goalie_projections.csv": "49fd03162b8e0af79f187ca731a443d6dc64802b52dee488716144f26f76d63b",
+    "game_team_coverage.csv": "eacb371582ecf9decc460f5bcffc7a183fa4a39a92f02115ceab37420f154154"
+  },
+  "privacy_note": "Public projection files omit fantasy-team names and ESPN player IDs. Raw snapshots, credentials and league ownership remain local.",
+  "rows": {
+    "player_projections.csv": 1344,
+    "team_projections.csv": 56,
+    "goalie_projections.csv": 40,
+    "game_team_coverage.csv": 8
+  },
+  "files": {
+    "game_team_coverage.csv": "eacb371582ecf9decc460f5bcffc7a183fa4a39a92f02115ceab37420f154154",
+    "team_projections.csv": "1e68389b491433c2d5a43b4a330042867d9b36a99060866226345946815ec12a",
+    "player_projections.csv": "2c5c312d7eb05f3072fba06a97ea755503da3169267c1dd23a62b9c935b731a1",
+    "goalie_projections.csv": "ec023e2a1eddff094377fe90e6e4ae2c01cd9d7f4948629880691d6b46718f80",
+    "README.md": "0a33f97bb46c74333a3ad4beaeec2c86730e44d36735b23bd64e290d5fad8cea"
+  }
+}
