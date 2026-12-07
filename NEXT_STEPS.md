@@ -1,5 +1,12 @@
 # Rink Lab — Next Steps
 
+## December 7 — Phase 1 full-slate automation (implemented, not yet merged)
+
+- Extended the existing fantasy-refresh workflow behind manual dispatch inputs (`date`, `full_slate`, `include_fantasy`). Scheduled runs keep the existing fantasy-only behaviour and schedule; no schedule change is included in this phase.
+- A manual full-slate run checks the NHL schedule first (an empty slate records a dated `docs/status.json` and succeeds as a skip), issues the public slate separately with `--without-espn` and team context, stages and scans `docs/games/`, `docs/team-model/` and the frozen public bundle, and runs the existing private ESPN fantasy path with its coverage and sanitization guards.
+- Public and fantasy failures are separated: successful surfaces and `docs/status.json` are published in one allowlisted commit, then the run fails visibly if a requested surface failed. Frozen bundles are never overwritten.
+- Next after merge: manually dispatch on a game day from `main`, verify all three surfaces plus status, dispatch an empty-slate date, and compare the hosted public issue with a local `--without-espn` run before considering any schedule change (Phase 2).
+
 ## December 7 — source refresh and starter forecast review
 
 - Refreshed local MoneyPuck team and unblocked-shot snapshots through December 6 and acquired 481 official NHL finals. The shot download contains 40,104 unblocked events. Existing SOG reconciliation quarantines 190 games for shot-quality aggregates. Credit MoneyPuck.com for the downloaded data.
