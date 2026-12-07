@@ -170,7 +170,7 @@ jobs:
           kind = (error_types[-1].rsplit('.', 1)[-1] if error_types else
                   error_match.group(1) if error_match else 'UnknownError')
           if coverage:
-              print(f'::error::{coverage.group(0)}. Check the NHL identity source and roster forecast matches before publishing.')
+              print(coverage.group(0))
           print(f'::error::Fantasy report build failed ({kind} at {location}); private details were suppressed.')
           PY
             exit 1

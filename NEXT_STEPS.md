@@ -1,5 +1,13 @@
 # Rink Lab — Next Steps
 
+## December 7 — source refresh and starter forecast review
+
+- Refreshed local MoneyPuck team and unblocked-shot snapshots through December 6 and acquired 481 official NHL finals. The shot download contains 40,104 unblocked events. Existing SOG reconciliation quarantines 190 games for shot-quality aggregates. Credit MoneyPuck.com for the downloaded data.
+- Captured Kalshi open markets at 8:08 a.m. Eastern. The December 7 event tickers included eight two-sided winner contracts across four events. The local quote snapshot awaits fixture mapping. The latest published mapped benchmark is [November 29](docs/history/kalshi_benchmark_2026-11-29_1616/).
+- Added an optional pregame collector for DraftKings odds and PrizePicks lines through The Odds API. Fixture tests cover pregame filtering, provider fields and secret-free errors. Live quotes require a configured key. [NHL odds setup](docs/DATA_SOURCE_STRATEGY.md#draftkings-and-prizepicks-nhl-snapshots).
+- Re-scored the saved December 1 public issue on nine games and 323 matched skater appearances. Calibrated-opponent SOG scored 0.983 MAE versus 1.007 for default. Usage-only TOI scored 2.132 minutes MAE versus 2.337. The November team-winner review remains the larger comparison, with goal-history Brier 0.244 versus 0.247 for the direct model on the same 116 games. [November review](docs/history/november_model_review_2026-12-01/).
+- In an exploratory starter trial, give the single NHL-projected goalie half the probability mass and distribute the other half using the existing historical shares. Among 56 November team-games with a unique eligible projected goalie and a known starter, that goalie started 45 times and the blend reduced multiclass Brier from 0.484 to 0.310. On December 1 it reduced Brier from 0.394 to 0.169 across 15 eligible team-games. Test the fixed rule on future slates, report coverage, and audit the goalie minutes assumption separately using official time on ice.
+
 ## December 1 — full refresh, model review, and tonight’s slate
 
 - Refreshed official NHL summary, TOI, schedule, game history, play-by-play, MoneyPuck shots, roster identities, and projected-lineup inputs. Official history now covers **435 final games through Nov. 30**; all **15,659 positive-TOI skater rows** reconcile to boxscores with no join discrepancies. Five source goalie rows still fail `SA = SV + GA` and remain flagged rather than repaired. MoneyPuck provides 36,272 unblocked shots; 177 games remain quarantined under the existing source-quality checks. Six play-by-play team-game SOG disagreements remain visible in their audit.

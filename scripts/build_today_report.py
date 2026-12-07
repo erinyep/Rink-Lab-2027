@@ -43,6 +43,21 @@ def normalize_espn_id(value):
         return str(value).strip()
 
 
+def match_streamer_candidates(available, crosswalk, rostered_ids):
+    """Select free agents with a unique NHL identity across the ESPN pool."""
+    watch = available.merge(crosswalk, on='espn_player_id', how='left', validate='one_to_one')
+    watch = watch.loc[
+        watch.availability_status.eq('FREEAGENT')
+        & watch.injury_status.eq('ACTIVE')
+        & ~watch.espn_player_id.map(normalize_espn_id).isin(rostered_ids)
+        & watch.nhl_player_id.notna()
+    ]
+    # An alternate ESPN ID can point to a player already on a league roster.
+    ambiguous_ids = crosswalk.loc[crosswalk.nhl_player_id.duplicated(keep=False), 'nhl_player_id']
+    ambiguous = watch.nhl_player_id.isin(ambiguous_ids)
+    return watch.loc[~ambiguous], watch.loc[ambiguous, 'nhl_player_id'].nunique()
+
+
 def fits_open_slot(baseline, candidate, capacities):
     """Return false for a duplicate ESPN record instead of failing the report."""
     try:
@@ -235,15 +250,10 @@ def main():
                      '; removed '+(', '.join(removed.player_name) or 'none')+'. Today retains the current-period roster until ESPN makes the change effective.')
         future_rows=records(future[['player_name','lineup_slot','roster_entry_status']])
         actions.insert(0,future_note)
-    watch=available.merge(cw,on='espn_player_id',how='left',validate='one_to_one')
     rostered_ids={normalize_espn_id(value) for value in roster.espn_player_id}
-    watch=watch[watch.availability_status.eq('FREEAGENT') & watch.injury_status.eq('ACTIVE') &
-                ~watch.espn_player_id.map(normalize_espn_id).isin(rostered_ids)]
     if args.future_roster:
-        future_ids={normalize_espn_id(value) for value in future.espn_player_id}
-        watch=watch[~watch.espn_player_id.map(normalize_espn_id).isin(future_ids)]
-    watch=watch[watch.nhl_player_id.notna()]
-    if watch.nhl_player_id.duplicated().any():raise ValueError('Ambiguous available-player NHL identity')
+        rostered_ids.update(future.espn_player_id.map(normalize_espn_id))
+    watch, ambiguous_streamers = match_streamer_candidates(available, cw, rostered_ids)
     watch=watch.merge(projections,left_on='nhl_player_id',right_on='player_id',how='inner',validate='one_to_one')
     watch=watch[watch.issue_timing.eq('pregame') & watch.selected_for_trial.eq(True) & pd.to_datetime(watch.start_time_utc,utc=True).gt(now)]
     watch['start_local']=pd.to_datetime(watch.start_time_utc,utc=True).dt.tz_convert('America/New_York').dt.strftime('%-I:%M %p')
@@ -283,6 +293,10 @@ def main():
                      'No calibrated category win probabilities or joint matchup simulation. Future calendar games are schedule opportunities, not predicted appearances.'])
     if not historical_gp_available:
         payload['limitations'].append('Prior NHL game counts are unavailable in the sanitized forecast export; streamer GP is shown as unavailable.')
+    if ambiguous_streamers:
+        payload['limitations'].append(
+            f'The watchlist excludes players with multiple ESPN entries sharing an NHL ID '
+            f'({ambiguous_streamers} affected NHL players).')
     args.out.mkdir(parents=True,exist_ok=False)
     own.drop(columns='eligible').to_csv(args.out/'roster.csv',index=False)
     watch.drop(columns='eligible').to_csv(args.out/'streamer_watchlist.csv',index=False)

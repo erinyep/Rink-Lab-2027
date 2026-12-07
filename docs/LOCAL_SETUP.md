@@ -24,36 +24,40 @@ does not carry these. Preserve existing timestamped directories; avoid replacing
 this machine's newly acquired snapshots. The new machine can rebuild public data,
 but cannot recreate old pregame issuances after the games.
 
-## Daily forecasts on this machine
+## Daily forecasts
 
-The November 25 refresh acquired official final game/scoring/TOI/PBP history and
-MoneyPuck data through November 24, refreshed the eight-day NHL schedule, and
-validated 13,859 positive-TOI rows against 385 official finals. The current
-player-season template on this machine is:
-
-`data/processed/forecasts/per_game_20262027_20261125T161648Z`
-
-After `.env` is transferred, this command refreshes ESPN, final games, ice time,
-MoneyPuck, schedule and rosters, then issues skaters, goalies and reading tables:
+Run from the repo root on the morning of the slate, after the previous day's
+games are final. With `.env` in place, this command refreshes the NHL, MoneyPuck
+and ESPN inputs, validates the slate, and issues skater and goalie projections,
+direct team goal and win probabilities, and the ESPN fantasy report. The checked-in
+template includes the historical goalie inputs.
 
 ```sh
 rink-lab.venv/bin/python scripts/run_daily_forecasts.py \
-  --date 2026-11-26 \
-  --template-forecast data/processed/forecasts/per_game_20262027_20261125T161648Z
+  --date "$(TZ=America/New_York date +%F)" \
+  --template-forecast outputs/per_game_forecast/daily_model_template_2026-11-18
 ```
 
-Set the target date explicitly for future slates. Each run stops on failure and
-creates new timestamped outputs; same-day reports receive versioned names.
-The ESPN build rejects injury snapshots older than six hours. Reused inputs can
-be supplied explicitly with `--boxscore-history`, `--game-history`, `--game-toi`
-and `--moneypuck-snapshot`; their cutoffs and coverage must suit the target date.
+The final `Completed daily bundle` path contains the skater, team and goalie
+CSVs and `nhl_outlook/index.html`. Open the `Updated team forecast` directory
+for direct team probabilities and the `Today report` path for the fantasy
+report. Each run creates a timestamped issue. Run before the first puck drop
+with enough time to finish the full-slate release more than ten minutes before
+the first game.
 
-Without ESPN, add `--without-espn`. This produces public hockey scenarios only:
-injuries are `UNKNOWN`, fantasy ownership is absent, and lineups/starter shares
-are unconfirmed. Do not interpret these as league-specific start/sit advice.
-Today's available outputs are linked from [forecast status](../outputs/per_game_forecast/README.md).
+For a rerun, you can supply existing snapshots with `--boxscore-history`,
+`--game-history`, `--game-toi`, and `--moneypuck-snapshot` when their cutoffs and
+coverage fit the slate. Use `--projected-lineups` with a fresh verified lineup
+snapshot when one is available.
 
-No unattended schedule or ESPN roster transactions are enabled.
+Add `--without-espn` for the public NHL issue, which uses unknown injury labels.
+To publish that issue and the reviewed fantasy report, follow the
+[GitHub Pages steps](GITHUB_PAGES.md#publish-a-new-issue). Use a saved pregame
+issue for historical scoring.
+
+The [scheduled GitHub workflow](https://github.com/erinyep/Rink-Lab-2027/actions/workflows/refresh-fantasy-report.yml)
+updates the fantasy page. You can also open that workflow and select
+**Run workflow** on `main` to refresh the fantasy page on demand.
 
 ## Rebuild from a fresh checkout
 

@@ -1,5 +1,29 @@
 # Forecast data priorities
 
+## DraftKings and PrizePicks NHL snapshots
+
+Set `ODDS_API_KEY` in the local `.env` file, then run this from the repository
+root before puck drop.
+
+```sh
+rink-lab.venv/bin/python scripts/snapshot_nhl_odds.py
+```
+
+The collector saves DraftKings moneylines, spreads, totals and available player
+props, plus available PrizePicks player lines. Use `--date YYYY-MM-DD` for a
+future Eastern slate or `--bookmakers` and `--markets` to narrow the request
+and control API credit use. Market availability varies by game and provider.
+[NHL market documentation](https://the-odds-api.com/sports/nhl-odds.html) ·
+[Bookmaker coverage](https://the-odds-api.com/sports-odds-data/bookmaker-apis.html) ·
+[Quota documentation](https://the-odds-api.com/liveapi/guides/v4/#get-event-odds).
+
+Open `lines.csv` in the printed snapshot directory. It records provider event
+IDs, listed start times, capture times and market timestamps. DraftKings uses
+decimal prices. PrizePicks rows carry thresholds and any available payout
+multiplier. Provider IDs and player names need an exact NHL fixture and player
+match before outcome scoring. Use matched pregame prices as an independent
+benchmark and retain the market's settlement rules for pushes or voids.
+
 ## Published MoneyPuck data — November 6, 2026 vintage
 
 The repository includes a compact [team-game release](../data/processed/moneypuck/team_context_20261106/README.md): **55,090 rows** from seasons 2022-23 through 2026-27, retaining every original column for regular-season Team Level records across all published situations. Its schema and `metadata.json` checksum match the current team-model loader. We compared its loaded history with the full local snapshot; both produce the same **11,024 team-history rows through November 6**. The full upstream CSV is about 128 MB, above GitHub's regular-file limit, so this filtered, source-hashed release is the practical version to publish.

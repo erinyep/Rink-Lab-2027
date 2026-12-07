@@ -45,6 +45,7 @@ data/raw/nhl/snapshots/
 data/raw/espn/snapshots/
 data/raw/moneypuck/snapshots/
 data/raw/kalshi/snapshots/
+data/raw/odds/snapshots/
 
 # Generated local fantasy reports; reusable templates and index remain tracked
 reports/today/*/

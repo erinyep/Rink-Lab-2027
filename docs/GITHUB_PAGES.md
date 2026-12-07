@@ -19,25 +19,30 @@ https://github.com/erinyep/Rink-Lab-2027/settings/pages
 Until Pages is enabled, GitHub shows HTML source. The repository README includes
 a static chart preview that GitHub can display directly.
 
-This is a saved October 20 report, not a live feed. Refresh local forecast/report
-inputs before publishing a later snapshot. Repackage explicitly with:
-
-```sh
-rink-lab.venv/bin/python scripts/prepare_github_report.py \
-  --report reports/today/2026-10-20_quinn_publishing_v2
-```
-
-Commit `docs/report/` after reviewing the new snapshot. Pushing changes to `main`
-updates the site after Pages is enabled. No ESPN credentials belong in GitHub.
-
 [GitHub Pages publishing documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-Build the NHL view from a reviewed frozen bundle with:
+## Publish a new issue
+
+Run the [daily forecast command](LOCAL_SETUP.md#daily-forecasts) with
+`--without-espn` for the public NHL slate. Set `public_bundle` to the printed
+`Completed daily bundle` path and `team_release` to the printed
+`Updated team forecast` path.
 
 ```sh
-rink-lab.venv/bin/python scripts/build_nhl_outlook.py --bundle <issued-bundle>
+rink-lab.venv/bin/python scripts/export_public_daily_bundle.py --bundle "$public_bundle"
+rink-lab.venv/bin/python scripts/build_nhl_outlook.py --bundle "$public_bundle" --out docs/games
+cp -R "$team_release/." docs/team-model/
 ```
 
-This packages existing forecasts; it never retroactively issues missing predictions.
+For the fantasy page, use the authenticated daily run and set
+`fantasy_report` to the directory containing the printed `Today report` HTML.
+
+```sh
+rink-lab.venv/bin/python scripts/prepare_github_report.py --report "$fantasy_report"
+```
+
+Review `docs/games/`, `docs/team-model/`, `docs/report/`, and the new frozen
+export under `outputs/per_game_forecast/frozen/` before committing. GitHub Pages
+deploys the reviewed files in `docs/` when they reach `main`.
 
 The [October 17 matchup archive](archive/2026-10-17/games/index.html) and [fantasy report archive](archive/2026-10-17/report/index.html) preserve the earlier snapshot.

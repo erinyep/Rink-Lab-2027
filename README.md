@@ -1,5 +1,12 @@
 # PuckSignal
 
+## Refresh the daily predictions
+
+Use the [full-slate refresh command](docs/LOCAL_SETUP.md#daily-forecasts) for NHL
+skaters, goalie scenarios, team win probabilities, and the ESPN fantasy report.
+The scheduled [Refresh fantasy report workflow](https://github.com/erinyep/Rink-Lab-2027/actions/workflows/refresh-fantasy-report.yml)
+publishes the fantasy report at `docs/report/`.
+
 ## November 29 — results through November 28 and today’s forecasts
 
 Updated 42 recent finals (Nov. 25, 27, 28) and official history to 427 games. Published both Nov. 29 games pregame, with 637 player-model rows and 20 goalie scenarios. ESPN report publication succeeded with 4/4 skaters and 2/2 goalies matched. All 111 tests pass. Model coefficients and selections are unchanged.

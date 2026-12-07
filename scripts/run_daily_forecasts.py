@@ -47,8 +47,12 @@ def main():
     sys.path.insert(0, str(ROOT))
     from src.fantasy.model_policy import validate_current_model_policy
     validate_current_model_policy(args.date.isoformat())
-    if not (args.template_forecast / 'manifest.json').exists():
+    template_manifest = args.template_forecast / 'manifest.json'
+    if not template_manifest.is_file():
         parser.error('Template missing: restore prior data or run build_per_game_forecast.py after NHL season acquisition')
+    historical_goalies = []
+    if json.loads(template_manifest.read_text()).get('historical_goalie_files'):
+        historical_goalies = ['--historical-goalie-root', args.template_forecast]
     if not args.without_espn:
         # Validate private configuration before potentially expensive acquisition.
         sys.path.insert(0, str(ROOT))
@@ -86,7 +90,8 @@ def main():
         '--defense-pbp',pbp,'--moneypuck-shots',shots,*extra)
     goalies = new_output('build_goalie_game_forecasts.py', bundle / 'inputs', f'goalies_{args.date}_*',
         '--simulation', bundle, '--injury-context', bundle / 'inputs/pregame_injury_context.csv',
-        '--game-history', games, '--boxscore-history', boxes, '--output-root', bundle / 'inputs')
+        '--game-history', games, '--boxscore-history', boxes, '--output-root', bundle / 'inputs',
+        *historical_goalies)
     flags=['--allow-context-lag'] if args.allow_context_lag else []
     run('finalize_daily_bundle.py', '--bundle', bundle, '--goalies', goalies,*flags)
     run('validate_daily_bundle.py', '--bundle', bundle)

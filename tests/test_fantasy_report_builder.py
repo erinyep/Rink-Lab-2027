@@ -2,7 +2,41 @@ import unittest
 
 import pandas as pd
 
-from scripts.build_today_report import join_goalie_roster
+from scripts.build_today_report import join_goalie_roster, match_streamer_candidates
+
+
+class StreamerIdentityTests(unittest.TestCase):
+    def test_omits_both_ambiguous_free_agents_and_keeps_unique_matches(self):
+        available = pd.DataFrame({
+            'espn_player_id': [1, 2, 3, 4, 5, 6],
+            'availability_status': ['FREEAGENT'] * 5 + ['WAIVERS'],
+            'injury_status': ['ACTIVE'] * 6,
+        })
+        crosswalk = pd.DataFrame({
+            'espn_player_id': [1, 2, 3, 5, 6],
+            'nhl_player_id': [10, 10, 20, 40, 50],
+        })
+
+        candidates, omitted = match_streamer_candidates(available, crosswalk, {'5'})
+
+        self.assertEqual(candidates.espn_player_id.tolist(), [3])
+        self.assertEqual(omitted, 1)
+
+    def test_omits_free_agent_alias_of_a_rostered_player(self):
+        available = pd.DataFrame({
+            'espn_player_id': [1, 2],
+            'availability_status': ['FREEAGENT', 'FREEAGENT'],
+            'injury_status': ['ACTIVE', 'OUT'],
+        })
+        crosswalk = pd.DataFrame({
+            'espn_player_id': [1, 2, 3],
+            'nhl_player_id': [10, 20, 10],
+        })
+
+        candidates, omitted = match_streamer_candidates(available, crosswalk, {'3'})
+
+        self.assertTrue(candidates.empty)
+        self.assertEqual(omitted, 1)
 
 
 class GoalieRosterJoinTests(unittest.TestCase):
