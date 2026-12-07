@@ -59,6 +59,15 @@ The [scheduled GitHub workflow](https://github.com/erinyep/Rink-Lab-2027/actions
 updates the fantasy page. You can also open that workflow and select
 **Run workflow** on `main` to refresh the fantasy page on demand.
 
+Phase 1 full-slate publication is manual only: run the same workflow on
+`main` with `full_slate=true` (optionally set `date`, and
+`include_fantasy=false` for a public-only run). It issues the public slate
+separately from the private ESPN report, publishes `docs/games/`,
+`docs/team-model/`, the frozen public bundle, the sanitized fantasy report
+and `docs/status.json`, and records an empty slate as a successful skip.
+The schedule still publishes the fantasy report only until a later phase
+is verified and approved.
+
 ## Rebuild from a fresh checkout
 
 With `uv` installed:

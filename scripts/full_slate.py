@@ -1,0 +1,383 @@
+#!/usr/bin/env python3
+"""Phase 1 full-slate automation helpers.
+
+Pure-stdlib helpers used by the manually dispatched full-slate path in
+``.github/workflows/refresh-fantasy-report.yml``. Keeping schedule parsing,
+status generation, directory syncing, frozen-bundle installation and the
+commit allowlist here (rather than in YAML) makes them unit-testable and
+keeps the scheduled fantasy-only path untouched.
+
+Privacy boundary: this module never reads ESPN credentials or raw ESPN
+snapshots. The public slate is issued separately with ``--without-espn``;
+the fantasy surface is sanitized by ``prepare_github_report.py`` before it
+reaches the staging directory this module syncs into ``docs/report/``.
+"""
+import argparse
+from datetime import date, datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import ssl
+import sys
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+EASTERN = ZoneInfo("America/New_York")
+SEASON_ID = 20262027
+
+ALLOWED_EXACT = {"docs/status.json"}
+ALLOWED_PREFIXES = (
+    "docs/games/",
+    "docs/team-model/",
+    "docs/report/",
+    "outputs/per_game_forecast/frozen/daily_",
+)
+FORBIDDEN_TOKENS = (b"espn_s2", b"swid", b"league_id", b"data/raw/espn")
+FORBIDDEN_CSV_FIELDS = {"espn_player_id", "fantasy_team_id", "fantasy_team_name"}
+
+
+def _truthy(value):
+    return str(value).strip().lower() in {"true", "1", "yes"}
+
+
+def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
+                 today=None):
+    """Resolve workflow inputs without changing scheduled behaviour.
+
+    Only a manual ``workflow_dispatch`` may enable the full slate, choose a
+    date, or skip the fantasy surface. Schedule/push runs always resolve to
+    the existing fantasy-only behaviour for Eastern today.
+    """
+    today = today or datetime.now(EASTERN).date()
+    if event_name != "workflow_dispatch":
+        return {"date": today.isoformat(), "full_slate": False,
+                "include_fantasy": True}
+    target = today
+    if str(date_input).strip():
+        target = date.fromisoformat(str(date_input).strip())
+    include = True if str(include_fantasy).strip() == "" else _truthy(include_fantasy)
+    return {"date": target.isoformat(), "full_slate": _truthy(full_slate),
+            "include_fantasy": include}
+
+
+def parse_schedule(payload, target_date, season_id=SEASON_ID):
+    """Extract one date's regular-season games from an NHL schedule payload."""
+    if not isinstance(payload.get("gameWeek"), list):
+        raise ValueError("Malformed NHL schedule response")
+    games = []
+    for day in payload["gameWeek"]:
+        if day.get("date") != target_date:
+            continue
+        for game in day.get("games", []):
+            if game.get("season") != season_id or game.get("gameType") != 2:
+                continue
+            start = game.get("startTimeUTC")
+            games.append({
+                "game_id": game.get("id"),
+                "away": game.get("awayTeam", {}).get("abbrev"),
+                "home": game.get("homeTeam", {}).get("abbrev"),
+                "start_time_utc": start,
+                "start_time_et": _to_eastern(start),
+            })
+    games.sort(key=lambda g: g["start_time_utc"] or "")
+    return {
+        "date": target_date,
+        "season_id": season_id,
+        "games": games,
+        "game_count": len(games),
+        "empty": not games,
+        "first_puck_drop_utc": games[0]["start_time_utc"] if games else None,
+        "first_puck_drop_et": games[0]["start_time_et"] if games else None,
+    }
+
+
+def fetch_schedule(target_date, season_id=SEASON_ID):
+    url = f"https://api-web.nhle.com/v1/schedule/{target_date}"
+    request = Request(url, headers={"User-Agent": "Rink-Lab/0.1",
+                                    "Accept": "application/json"})
+    try:
+        import truststore
+        context = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    except ImportError:  # local test environments without the forecast deps
+        context = ssl.create_default_context()
+    with urlopen(request, timeout=60, context=context) as response:
+        payload = json.loads(response.read())
+    result = parse_schedule(payload, target_date, season_id)
+    result["source_url"] = url
+    result["retrieved_at_utc"] = datetime.now(timezone.utc).isoformat()
+    return result
+
+
+def _to_eastern(value):
+    if not value:
+        return None
+    parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(EASTERN).isoformat()
+
+
+def sha256_file(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def sync_directory(source, destination):
+    """Replace destination contents with source contents (staging -> docs).
+
+    Only ever called after the producing step succeeded, so a failed build
+    cannot leave a half-written public page in the commit.
+    """
+    source, destination = Path(source), Path(destination)
+    if not source.is_dir():
+        raise ValueError(f"Staging directory missing: {source}")
+    destination.mkdir(parents=True, exist_ok=True)
+    wanted = {p.relative_to(source) for p in source.rglob("*") if p.is_file()}
+    for existing in sorted(destination.rglob("*"), reverse=True):
+        if existing.is_file() and existing.relative_to(destination) not in wanted:
+            existing.unlink()
+    for relative in sorted(wanted):
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source / relative, target)
+    return sorted(str(p) for p in wanted)
+
+
+def install_frozen_bundle(source, destination_root):
+    """Copy a staged frozen bundle into the repo; never overwrite one."""
+    source, destination_root = Path(source), Path(destination_root)
+    if not (source / "manifest.json").is_file():
+        raise ValueError(f"Frozen bundle manifest missing: {source}")
+    destination = destination_root / source.name
+    if destination.exists():
+        # Idempotent rerun of the same issue is fine only if byte-identical.
+        staged = {p.relative_to(source): sha256_file(p)
+                  for p in source.rglob("*") if p.is_file()}
+        existing = {p.relative_to(destination): sha256_file(p)
+                    for p in destination.rglob("*") if p.is_file()}
+        if staged != existing:
+            raise ValueError(
+                f"Frozen bundle already exists with different contents: {destination}")
+        return destination
+    destination_root.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(source, destination)
+    return destination
+
+
+def validate_allowlisted(paths):
+    """Reject any staged path outside the Phase 1 publication allowlist."""
+    rejected = []
+    for raw in paths:
+        path = str(raw).strip().strip('"')
+        if not path:
+            continue
+        if path in ALLOWED_EXACT or path.startswith(ALLOWED_PREFIXES):
+            continue
+        rejected.append(path)
+    if rejected:
+        raise ValueError("Paths outside full-slate allowlist: " + ", ".join(rejected))
+    return True
+
+
+def scan_public_paths(paths):
+    """Fail closed if a public surface carries private ESPN identifiers."""
+    for root in paths:
+        root = Path(root)
+        files = [root] if root.is_file() else [p for p in root.rglob("*") if p.is_file()]
+        for path in files:
+            payload = path.read_bytes()
+            lowered = payload.lower()
+            for token in FORBIDDEN_TOKENS:
+                if token in lowered:
+                    raise ValueError(f"Private token {token.decode()} in public file {path}")
+            if path.suffix == ".csv" and payload:
+                header = payload.splitlines()[0].decode(errors="replace")
+                fields = {field.strip() for field in header.split(",")}
+                bad = fields & FORBIDDEN_CSV_FIELDS
+                if bad:
+                    raise ValueError(f"Private fields {sorted(bad)} in public file {path}")
+    return True
+
+
+def parse_fantasy_coverage(log_text):
+    match = re.search(
+        r"Fantasy forecast coverage: skaters (\d+)/(\d+); goalies (\d+)/(\d+); "
+        r"NHL identity source (present|missing)", log_text or "")
+    if not match:
+        return None
+    return {
+        "skaters_matched": int(match.group(1)),
+        "skaters_eligible": int(match.group(2)),
+        "goalies_matched": int(match.group(3)),
+        "goalies_eligible": int(match.group(4)),
+        "nhl_identity_source": match.group(5),
+    }
+
+
+def _read_json(path):
+    if not path:
+        return None
+    path = Path(path)
+    return json.loads(path.read_text()) if path.is_file() else None
+
+
+def build_status(target_date, schedule=None, public_status="skipped",
+                 fantasy_status="skipped", include_fantasy=True,
+                 frozen_manifest_path=None, frozen_bundle_path=None,
+                 fantasy_manifest_path=None, fantasy_coverage=None,
+                 workflow_run_url=None, generated_at=None):
+    """Build docs/status.json content; each surface reports its own state."""
+    generated = generated_at or datetime.now(timezone.utc)
+    schedule = schedule or {}
+    frozen = _read_json(frozen_manifest_path) or {}
+    fantasy_manifest = _read_json(fantasy_manifest_path) or {}
+    public = {"status": public_status}
+    if frozen:
+        public.update({
+            "issued_at_utc": frozen.get("released_at_utc"),
+            "issued_at_et": _to_eastern(frozen.get("released_at_utc")),
+            "bundle_path": frozen_bundle_path,
+            "bundle_manifest_sha256": sha256_file(frozen_manifest_path),
+            "games": frozen.get("games"),
+            "pregame_games": frozen.get("pregame_games"),
+            "late_games": frozen.get("late_games"),
+            "rows": frozen.get("rows"),
+            "availability": frozen.get("availability"),
+            "source_cutoffs": {
+                "statistical_history_last_game_date":
+                    frozen.get("statistical_history_last_game_date"),
+                "moneypuck_latest_game_date": frozen.get("moneypuck_latest_game_date"),
+                "moneypuck_retrieved_at_utc": frozen.get("moneypuck_retrieved_at_utc"),
+            },
+        })
+    fantasy = {"status": fantasy_status, "included": bool(include_fantasy)}
+    if fantasy_manifest:
+        fantasy.update({
+            "report_date": fantasy_manifest.get("date"),
+            "report_created_at": fantasy_manifest.get("report_created_at"),
+        })
+    if fantasy_coverage:
+        fantasy["coverage"] = fantasy_coverage
+    return {
+        "schema_version": 1,
+        "mode": "full_slate_manual_dispatch",
+        "target_date": target_date,
+        "generated_at_utc": generated.isoformat(),
+        "generated_at_et": generated.astimezone(EASTERN).isoformat(),
+        "workflow_run_url": workflow_run_url,
+        "slate": {
+            "games": schedule.get("game_count"),
+            "empty": schedule.get("empty"),
+            "first_puck_drop_utc": schedule.get("first_puck_drop_utc"),
+            "first_puck_drop_et": schedule.get("first_puck_drop_et"),
+        },
+        "surfaces": {"public": public, "fantasy": fantasy},
+    }
+
+
+def _emit_outputs(values):
+    for key, value in values.items():
+        print(f"{key}={str(value).lower() if isinstance(value, bool) else value}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("resolve-mode")
+    p.add_argument("--event", required=True)
+    p.add_argument("--date-input", default="")
+    p.add_argument("--full-slate", default="")
+    p.add_argument("--include-fantasy", default="")
+
+    p = sub.add_parser("check-schedule")
+    p.add_argument("--date", required=True)
+    p.add_argument("--season", type=int, default=SEASON_ID)
+    p.add_argument("--schedule-file", type=Path,
+                   help="Parse a saved NHL schedule payload instead of fetching")
+    p.add_argument("--out", type=Path)
+
+    p = sub.add_parser("sync-dir")
+    p.add_argument("--source", required=True, type=Path)
+    p.add_argument("--dest", required=True, type=Path)
+
+    p = sub.add_parser("install-frozen")
+    p.add_argument("--source", required=True, type=Path)
+    p.add_argument("--dest-root", required=True, type=Path)
+
+    p = sub.add_parser("scan-public")
+    p.add_argument("paths", nargs="+", type=Path)
+
+    p = sub.add_parser("check-staged")
+    p.add_argument("--paths-file", type=Path,
+                   help="File with one staged path per line (default: stdin)")
+
+    p = sub.add_parser("build-status")
+    p.add_argument("--date", required=True)
+    p.add_argument("--schedule-json", type=Path)
+    p.add_argument("--public-status", default="skipped")
+    p.add_argument("--fantasy-status", default="skipped")
+    p.add_argument("--include-fantasy", default="true")
+    p.add_argument("--frozen-manifest", type=Path)
+    p.add_argument("--frozen-bundle-path")
+    p.add_argument("--fantasy-manifest", type=Path)
+    p.add_argument("--fantasy-log", type=Path)
+    p.add_argument("--workflow-run-url")
+    p.add_argument("--out", required=True, type=Path)
+
+    args = parser.parse_args(argv)
+    if args.command == "resolve-mode":
+        _emit_outputs(resolve_mode(args.event, args.date_input,
+                                   args.full_slate, args.include_fantasy))
+    elif args.command == "check-schedule":
+        date.fromisoformat(args.date)  # validate before any network call
+        if args.schedule_file:
+            result = parse_schedule(json.loads(args.schedule_file.read_text()),
+                                    args.date, args.season)
+        else:
+            result = fetch_schedule(args.date, args.season)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(result, indent=2) + "\n")
+        _emit_outputs({"empty": result["empty"], "games": result["game_count"],
+                       "first_puck_drop_utc": result["first_puck_drop_utc"] or "",
+                       "first_puck_drop_et": result["first_puck_drop_et"] or ""})
+    elif args.command == "sync-dir":
+        print("Synced:", ", ".join(sync_directory(args.source, args.dest)))
+    elif args.command == "install-frozen":
+        print("Frozen bundle:", install_frozen_bundle(args.source, args.dest_root))
+    elif args.command == "scan-public":
+        scan_public_paths(args.paths)
+        print("Public scan passed:", ", ".join(str(p) for p in args.paths))
+    elif args.command == "check-staged":
+        text = (args.paths_file.read_text() if args.paths_file
+                else sys.stdin.read())
+        validate_allowlisted(text.splitlines())
+        print("Staged paths are within the full-slate allowlist.")
+    elif args.command == "build-status":
+        coverage = None
+        if args.fantasy_log and args.fantasy_log.is_file():
+            coverage = parse_fantasy_coverage(
+                args.fantasy_log.read_text(errors="replace"))
+        status = build_status(
+            args.date,
+            schedule=_read_json(args.schedule_json),
+            public_status=args.public_status,
+            fantasy_status=args.fantasy_status,
+            include_fantasy=_truthy(args.include_fantasy),
+            frozen_manifest_path=args.frozen_manifest,
+            frozen_bundle_path=args.frozen_bundle_path,
+            fantasy_manifest_path=args.fantasy_manifest,
+            fantasy_coverage=coverage,
+            workflow_run_url=args.workflow_run_url or None,
+        )
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(status, indent=2) + "\n")
+        print("Status:", args.out)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
