@@ -2,6 +2,22 @@ name: Refresh fantasy report
 
 on:
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Target date (YYYY-MM-DD); blank = Eastern today'
+        required: false
+        type: string
+        default: ''
+      full_slate:
+        description: 'Phase 1: also issue/publish the public full slate'
+        required: false
+        type: boolean
+        default: false
+      include_fantasy:
+        description: 'Include the private ESPN fantasy report'
+        required: false
+        type: boolean
+        default: true
   push:
     branches: [main]
     paths: ['.github/workflows/refresh-fantasy-report.yml']
@@ -19,7 +35,7 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
         with:
@@ -33,19 +49,106 @@ jobs:
           cache-dependency-path: |
             requirements-forecast.txt
             requirements-espn.txt
-      - name: Select today's Eastern date
+      - name: Select target date and mode
         id: target
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DATE_INPUT: ${{ inputs.date }}
+          FULL_SLATE_INPUT: ${{ inputs.full_slate }}
+          INCLUDE_FANTASY_INPUT: ${{ inputs.include_fantasy }}
         run: |
-          python - <<'PY' >> "$GITHUB_OUTPUT"
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
-          print('date=' + datetime.now(ZoneInfo('America/New_York')).date().isoformat())
-          PY
+          python scripts/full_slate.py resolve-mode \
+            --event "$EVENT_NAME" \
+            --date-input "$DATE_INPUT" \
+            --full-slate "$FULL_SLATE_INPUT" \
+            --include-fantasy "$INCLUDE_FANTASY_INPUT" >> "$GITHUB_OUTPUT"
       - name: Install forecast and report dependencies
         run: python -m pip install -r requirements-forecast.txt -r requirements-espn.txt
       - name: Create run-specific private workspace
         run: mkdir -p "$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Check NHL schedule for full slate
+        id: schedule
+        if: steps.target.outputs.full_slate == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python scripts/full_slate.py check-schedule \
+            --date "${{ steps.target.outputs.date }}" \
+            --out "$private_temp/schedule.json" >> "$GITHUB_OUTPUT"
+      - name: Run full-slate unit tests
+        id: full_tests
+        if: steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true'
+        continue-on-error: true
+        run: python -m unittest tests.test_full_slate tests.test_issue_daily_forecasts tests.test_game_outlook
+      - name: Issue public full slate with team context
+        id: public_issue
+        if: steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true' && steps.full_tests.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          if ! python scripts/run_daily_forecasts.py \
+            --date "${{ steps.target.outputs.date }}" \
+            --template-forecast outputs/per_game_forecast/daily_model_template_2026-11-18 \
+            --without-espn \
+            >"$private_temp/public-issue.log" 2>&1; then
+            echo "::error::Public full-slate issue failed; detailed log suppressed."
+            exit 1
+          fi
+          python - "$private_temp/public-issue.log" "$GITHUB_ENV" <<'PY'
+          import pathlib, sys
+          log = pathlib.Path(sys.argv[1]).read_text(errors='replace')
+          bundles = [line.split('Completed daily bundle:', 1)[1].strip()
+                     for line in log.splitlines() if line.startswith('Completed daily bundle:')]
+          if len(bundles) != 1 or not pathlib.Path(bundles[0], 'manifest.json').is_file():
+              raise SystemExit('Public runner did not produce exactly one bundle')
+          bundle = pathlib.Path(bundles[0])
+          team = pathlib.Path('outputs/per_game_forecast') / ('team_context_' + bundle.name)
+          if not (team / 'manifest.json').is_file():
+              raise SystemExit('Public runner did not produce a team-context release')
+          with pathlib.Path(sys.argv[2]).open('a') as env:
+              env.write(f'PUBLIC_BUNDLE={bundle}\n')
+              env.write(f'TEAM_RELEASE={team}\n')
+          PY
+      - name: Stage public games, team model and frozen bundle
+        id: public_stage
+        if: steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true' && steps.public_issue.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          staging="$private_temp/staging"
+          mkdir -p "$staging/games" "$staging/team-model" "$private_temp/frozen"
+          python scripts/validate_daily_bundle.py --bundle "$PUBLIC_BUNDLE" \
+            >"$private_temp/public-validation.log" 2>&1
+          python scripts/export_public_daily_bundle.py \
+            --bundle "$PUBLIC_BUNDLE" --out-root "$private_temp/frozen" \
+            >"$private_temp/public-export.log" 2>&1
+          frozen=$(sed -n 's/^Public frozen release: //p' "$private_temp/public-export.log")
+          test -n "$frozen" && test -f "$frozen/manifest.json"
+          outlook_args=(--bundle "$PUBLIC_BUNDLE" --out "$staging/games")
+          model_review="docs/history/november_model_review_2026-11-20"
+          if [ -f "$model_review/summary.json" ] && python -c \
+              'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("through","9999-12-31") < sys.argv[2] else 1)' \
+              "$model_review/summary.json" "${{ steps.target.outputs.date }}"; then
+            outlook_args+=(--model-review "$model_review")
+          fi
+          python scripts/build_nhl_outlook.py "${outlook_args[@]}" \
+            >"$private_temp/public-outlook.log" 2>&1
+          cp -R "$TEAM_RELEASE/." "$staging/team-model/"
+          python scripts/full_slate.py scan-public \
+            "$staging/games" "$staging/team-model" "$frozen"
+          {
+            echo "FROZEN_STAGED=$frozen"
+            echo "FROZEN_DEST=outputs/per_game_forecast/frozen/$(basename "$frozen")"
+          } >> "$GITHUB_ENV"
       - name: Issue and validate today's NHL forecast
+        id: fantasy_issue
+        if: steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true'
+        continue-on-error: ${{ steps.target.outputs.full_slate == 'true' }}
         shell: bash
         env:
           ESPN_LEAGUE_ID: ${{ secrets.ESPN_LEAGUE_ID }}
@@ -89,6 +192,9 @@ jobs:
               env.write(f'FORECAST_BUNDLE={bundles[0]}\n')
           PY
       - name: Validate today's NHL forecast
+        id: fantasy_validate
+        if: steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_issue.outcome == 'success'
+        continue-on-error: ${{ steps.target.outputs.full_slate == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -99,6 +205,9 @@ jobs:
             exit 1
           fi
       - name: Refresh private ESPN rules and future roster
+        id: fantasy_espn
+        if: steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_validate.outcome == 'success'
+        continue-on-error: ${{ steps.target.outputs.full_slate == 'true' }}
         shell: bash
         env:
           ESPN_LEAGUE_ID: ${{ secrets.ESPN_LEAGUE_ID }}
@@ -137,6 +246,9 @@ jobs:
               f.write(f'ESPN_FUTURE_ROSTER={future}\n')
           PY
       - name: Build current fantasy report
+        id: fantasy_build
+        if: steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_espn.outcome == 'success'
+        continue-on-error: ${{ steps.target.outputs.full_slate == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -184,6 +296,9 @@ jobs:
           print(coverage.group(0))
           PY
       - name: Export and verify the public report fields
+        id: fantasy_export
+        if: steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_build.outcome == 'success'
+        continue-on-error: ${{ steps.target.outputs.full_slate == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -217,6 +332,7 @@ jobs:
                       raise SystemExit('Private filesystem path found in public fantasy report')
           PY
       - name: Publish sanitized report to GitHub Pages
+        if: steps.target.outputs.full_slate != 'true' && steps.target.outputs.include_fantasy == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -233,3 +349,103 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           echo "Published the sanitized fantasy report for ${{ steps.target.outputs.date }}."
+      - name: Publish full slate and status
+        if: always() && steps.target.outputs.full_slate == 'true'
+        shell: bash
+        env:
+          SCHEDULE_OUTCOME: ${{ steps.schedule.outcome }}
+          SCHEDULE_EMPTY: ${{ steps.schedule.outputs.empty }}
+          PUBLIC_STAGE_OUTCOME: ${{ steps.public_stage.outcome }}
+          FANTASY_EXPORT_OUTCOME: ${{ steps.fantasy_export.outcome }}
+          INCLUDE_FANTASY: ${{ steps.target.outputs.include_fantasy }}
+          TARGET_DATE: ${{ steps.target.outputs.date }}
+        run: |
+          set -euo pipefail
+          if [ "$SCHEDULE_OUTCOME" != "success" ]; then
+            echo "::error::Full-slate schedule check did not succeed; nothing published."
+            exit 1
+          fi
+          private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          staging="$private_temp/staging"
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$SCHEDULE_EMPTY" = "true" ]; then
+            python scripts/full_slate.py build-status \
+              --date "$TARGET_DATE" --schedule-json "$private_temp/schedule.json" \
+              --public-status skipped_no_games --fantasy-status skipped_no_games \
+              --include-fantasy "$INCLUDE_FANTASY" \
+              --workflow-run-url "$run_url" --out docs/status.json
+            git add docs/status.json
+            git diff --cached --name-only > "$private_temp/staged.txt"
+            python scripts/full_slate.py check-staged --paths-file "$private_temp/staged.txt"
+            if git diff --cached --quiet; then
+              echo "No-slate status for $TARGET_DATE is already current."
+              exit 0
+            fi
+            git commit -m "Record no-slate status for $TARGET_DATE"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "No NHL games on $TARGET_DATE; recorded status and skipped publication."
+            exit 0
+          fi
+          public_status=failed
+          frozen_manifest=""
+          frozen_path=""
+          if [ "$PUBLIC_STAGE_OUTCOME" = "success" ]; then
+            python scripts/full_slate.py sync-dir --source "$staging/games" --dest docs/games
+            python scripts/full_slate.py sync-dir --source "$staging/team-model" --dest docs/team-model
+            python scripts/full_slate.py install-frozen \
+              --source "$FROZEN_STAGED" --dest-root outputs/per_game_forecast/frozen
+            python scripts/full_slate.py scan-public docs/games docs/team-model "$FROZEN_DEST"
+            git add docs/games docs/team-model "$FROZEN_DEST"
+            public_status=published
+            frozen_manifest="$FROZEN_DEST/manifest.json"
+            frozen_path="$FROZEN_DEST"
+          fi
+          fantasy_status=failed
+          # Keep the previous report date visible in status when a refresh
+          # fails, so a stale fantasy page is never mistaken for a fresh one.
+          fantasy_manifest=""
+          if [ -f docs/report/manifest.json ]; then
+            fantasy_manifest="docs/report/manifest.json"
+          fi
+          if [ "$INCLUDE_FANTASY" != "true" ]; then
+            fantasy_status=skipped_not_requested
+          elif [ "$FANTASY_EXPORT_OUTCOME" = "success" ]; then
+            python scripts/full_slate.py sync-dir \
+              --source "$private_temp/public-report" --dest docs/report
+            git add docs/report
+            fantasy_status=published
+            fantasy_manifest="docs/report/manifest.json"
+          fi
+          status_args=(
+            --date "$TARGET_DATE" --schedule-json "$private_temp/schedule.json"
+            --public-status "$public_status" --fantasy-status "$fantasy_status"
+            --include-fantasy "$INCLUDE_FANTASY"
+            --fantasy-log "$private_temp/private-report-build.log"
+            --workflow-run-url "$run_url" --out docs/status.json
+          )
+          if [ -n "$frozen_manifest" ]; then
+            status_args+=(--frozen-manifest "$frozen_manifest" --frozen-bundle-path "$frozen_path")
+          fi
+          if [ -n "$fantasy_manifest" ]; then
+            status_args+=(--fantasy-manifest "$fantasy_manifest")
+          fi
+          python scripts/full_slate.py build-status "${status_args[@]}"
+          git add docs/status.json
+          git diff --cached --name-only > "$private_temp/staged.txt"
+          python scripts/full_slate.py check-staged --paths-file "$private_temp/staged.txt"
+          if git diff --cached --quiet; then
+            echo "Full-slate surfaces for $TARGET_DATE are already current."
+          else
+            git commit -m "Publish full slate for $TARGET_DATE"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "Published full-slate surfaces for $TARGET_DATE (public=$public_status fantasy=$fantasy_status)."
+          fi
+          if [ "$public_status" != "published" ] || \
+             { [ "$INCLUDE_FANTASY" = "true" ] && [ "$fantasy_status" != "published" ]; }; then
+            echo "::error::Full-slate partial failure for $TARGET_DATE (public=$public_status fantasy=$fantasy_status); successful surfaces and status were published."
+            exit 1
+          fi
