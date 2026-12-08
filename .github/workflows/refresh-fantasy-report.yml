@@ -80,7 +80,34 @@ jobs:
         id: full_tests
         if: steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true'
         continue-on-error: true
-        run: python -m unittest tests.test_full_slate tests.test_issue_daily_forecasts tests.test_game_outlook
+        run: python -m unittest tests.test_full_slate tests.test_issue_daily_forecasts tests.test_game_outlook tests.test_published_lineups tests.test_goalies
+      - name: Capture projected lineups and goalies (degraded-safe)
+        id: lineups
+        if: steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          # Capture failure must not block publication: the slate issues with
+          # trial lineups and status records the degraded coverage.
+          snapshot=""
+          if python scripts/snapshot_nhl_lineups.py \
+              --date "${{ steps.target.outputs.date }}" --allow-empty \
+              >"$private_temp/lineup-capture.log" 2>&1; then
+            snapshot=$(sed -n 's/^Projected lineups: //p' "$private_temp/lineup-capture.log" | tail -1)
+          fi
+          if [ -n "$snapshot" ] && [ -f "$snapshot/manifest.json" ] && [ -f "$snapshot/projected_lineups.csv" ]; then
+            echo "PROJECTED_LINEUPS=$snapshot" >> "$GITHUB_ENV"
+            python scripts/full_slate.py lineup-coverage \
+              --snapshot "$snapshot" --schedule-json "$private_temp/schedule.json" \
+              --out "$private_temp/lineup-coverage.json"
+          else
+            echo "::warning::Projected lineup capture unavailable; issuing with trial lineups and recording degraded coverage."
+            python scripts/full_slate.py lineup-coverage \
+              --schedule-json "$private_temp/schedule.json" \
+              --out "$private_temp/lineup-coverage.json"
+          fi
       - name: Issue public full slate with team context
         id: public_issue
         if: steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true' && steps.full_tests.outcome == 'success'
@@ -89,10 +116,14 @@ jobs:
         run: |
           set -euo pipefail
           private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          lineup_args=()
+          if [ -n "${PROJECTED_LINEUPS:-}" ]; then
+            lineup_args+=(--projected-lineups "$PROJECTED_LINEUPS")
+          fi
           if ! python scripts/run_daily_forecasts.py \
             --date "${{ steps.target.outputs.date }}" \
             --template-forecast outputs/per_game_forecast/daily_model_template_2026-11-18 \
-            --without-espn \
+            --without-espn "${lineup_args[@]}" \
             >"$private_temp/public-issue.log" 2>&1; then
             echo "::error::Public full-slate issue failed; detailed log suppressed."
             exit 1
@@ -158,10 +189,14 @@ jobs:
         run: |
           set -euo pipefail
           private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          lineup_args=()
+          if [ -n "${PROJECTED_LINEUPS:-}" ]; then
+            lineup_args+=(--projected-lineups "$PROJECTED_LINEUPS")
+          fi
           if ! python scripts/issue_daily_forecasts.py \
             --date "${{ steps.target.outputs.date }}" \
             --template-forecast outputs/per_game_forecast/daily_model_template_2026-11-18 \
-            --skip-team-context \
+            --skip-team-context "${lineup_args[@]}" \
             >"$private_temp/forecast-issue.log" 2>&1; then
             python - "$private_temp/forecast-issue.log" <<'PY'
           import pathlib, re, sys
@@ -431,6 +466,9 @@ jobs:
           fi
           if [ -n "$fantasy_manifest" ]; then
             status_args+=(--fantasy-manifest "$fantasy_manifest")
+          fi
+          if [ -f "$private_temp/lineup-coverage.json" ]; then
+            status_args+=(--lineup-coverage-json "$private_temp/lineup-coverage.json")
           fi
           python scripts/full_slate.py build-status "${status_args[@]}"
           git add docs/status.json

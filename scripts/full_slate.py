@@ -13,6 +13,7 @@ the fantasy surface is sanitized by ``prepare_github_report.py`` before it
 reaches the staging directory this module syncs into ``docs/report/``.
 """
 import argparse
+import csv
 from datetime import date, datetime, timezone
 import hashlib
 import json
@@ -223,17 +224,72 @@ def _read_json(path):
     return json.loads(path.read_text()) if path.is_file() else None
 
 
+def lineup_coverage_summary(snapshot_dir=None, schedule=None):
+    """Summarize projected lineup/goalie capture for docs/status.json.
+
+    Reads only the public NHL lineup snapshot (coverage.csv,
+    projected_lineups.csv, manifest.json). A missing snapshot is a degraded
+    capture, not an error: the slate still publishes with trial lineups and
+    the status records that coverage was zero.
+    """
+    schedule = schedule or {}
+    teams_total = 2 * schedule.get("game_count", 0) or None
+    summary = {
+        "source": "NHL.com projected lineup articles via scripts/snapshot_nhl_lineups.py",
+        "capture_status": "not_captured",
+        "captured_at_utc": None,
+        "teams_total": teams_total,
+        "teams_with_projected_lineup": 0,
+        "teams_with_projected_goalie": 0,
+        "degraded_teams": {},
+        "goalie_status": "projected_not_confirmed",
+    }
+    if not snapshot_dir or not Path(snapshot_dir).is_dir():
+        summary["capture_status"] = "capture_failed_or_unavailable"
+        return summary
+    snapshot_dir = Path(snapshot_dir)
+    manifest = _read_json(snapshot_dir / "manifest.json") or {}
+    summary["captured_at_utc"] = manifest.get("retrieved_at_utc")
+    coverage_path = snapshot_dir / "coverage.csv"
+    if coverage_path.is_file():
+        with coverage_path.open(newline="") as handle:
+            coverage = list(csv.DictReader(handle))
+        if teams_total is None:
+            teams_total = len(coverage) or None
+            summary["teams_total"] = teams_total
+        for row in coverage:
+            if row.get("status") == "projected_lineup_available":
+                summary["teams_with_projected_lineup"] += 1
+            else:
+                summary["degraded_teams"][row.get("team")] = row.get("status")
+    lineups_path = snapshot_dir / "projected_lineups.csv"
+    if lineups_path.is_file():
+        with lineups_path.open(newline="") as handle:
+            goalie_teams = {row.get("team") for row in csv.DictReader(handle)
+                            if row.get("projected_status") == "projected_goalie"
+                            and row.get("match_status") == "matched"}
+        summary["teams_with_projected_goalie"] = len(goalie_teams)
+    covered = summary["teams_with_projected_lineup"]
+    if teams_total and covered == teams_total:
+        summary["capture_status"] = "complete"
+    elif covered:
+        summary["capture_status"] = "partial_degraded"
+    else:
+        summary["capture_status"] = "capture_failed_or_unavailable"
+    return summary
+
+
 def build_status(target_date, schedule=None, public_status="skipped",
                  fantasy_status="skipped", include_fantasy=True,
                  frozen_manifest_path=None, frozen_bundle_path=None,
                  fantasy_manifest_path=None, fantasy_coverage=None,
-                 workflow_run_url=None, generated_at=None):
+                 workflow_run_url=None, generated_at=None, lineup_inputs=None):
     """Build docs/status.json content; each surface reports its own state."""
     generated = generated_at or datetime.now(timezone.utc)
     schedule = schedule or {}
     frozen = _read_json(frozen_manifest_path) or {}
     fantasy_manifest = _read_json(fantasy_manifest_path) or {}
-    public = {"status": public_status}
+    public = {"status": public_status, "lineup_inputs": lineup_inputs}
     if frozen:
         public.update({
             "issued_at_utc": frozen.get("released_at_utc"),
@@ -261,7 +317,7 @@ def build_status(target_date, schedule=None, public_status="skipped",
     if fantasy_coverage:
         fantasy["coverage"] = fantasy_coverage
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "mode": "full_slate_manual_dispatch",
         "target_date": target_date,
         "generated_at_utc": generated.isoformat(),
@@ -314,6 +370,12 @@ def main(argv=None):
     p.add_argument("--paths-file", type=Path,
                    help="File with one staged path per line (default: stdin)")
 
+    p = sub.add_parser("lineup-coverage")
+    p.add_argument("--snapshot", type=Path,
+                   help="Projected-lineup snapshot directory; omit if capture failed")
+    p.add_argument("--schedule-json", type=Path)
+    p.add_argument("--out", required=True, type=Path)
+
     p = sub.add_parser("build-status")
     p.add_argument("--date", required=True)
     p.add_argument("--schedule-json", type=Path)
@@ -324,6 +386,7 @@ def main(argv=None):
     p.add_argument("--frozen-bundle-path")
     p.add_argument("--fantasy-manifest", type=Path)
     p.add_argument("--fantasy-log", type=Path)
+    p.add_argument("--lineup-coverage-json", type=Path)
     p.add_argument("--workflow-run-url")
     p.add_argument("--out", required=True, type=Path)
 
@@ -356,6 +419,15 @@ def main(argv=None):
                 else sys.stdin.read())
         validate_allowlisted(text.splitlines())
         print("Staged paths are within the full-slate allowlist.")
+    elif args.command == "lineup-coverage":
+        summary = lineup_coverage_summary(
+            args.snapshot, schedule=_read_json(args.schedule_json))
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(summary, indent=2) + "\n")
+        _emit_outputs({"capture_status": summary["capture_status"],
+                       "teams_with_projected_lineup": summary["teams_with_projected_lineup"],
+                       "teams_total": summary["teams_total"] or "",
+                       "teams_with_projected_goalie": summary["teams_with_projected_goalie"]})
     elif args.command == "build-status":
         coverage = None
         if args.fantasy_log and args.fantasy_log.is_file():

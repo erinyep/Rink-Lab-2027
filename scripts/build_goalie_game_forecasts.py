@@ -12,7 +12,7 @@ sys.path.insert(0,str(ROOT))
 import numpy as np
 import pandas as pd
 from src.fantasy.per_game import require
-from src.fantasy.goalies import goalie_rates,simulate_goalie,start_shares
+from src.fantasy.goalies import goalie_rates,projected_starter_blend,simulate_goalie,start_shares
 from src.fantasy.availability import excluded_by_status
 
 
@@ -153,7 +153,7 @@ def main():
     espn=espn[espn.primary_position.isin(['Goalie','G']) & espn.nhl_player_id.notna()].sort_values('pool',ascending=False).drop_duplicates('nhl_player_id').set_index('nhl_player_id')
     injury_context=pd.read_csv(args.injury_context).set_index('player_id') if args.injury_context else None
     require(injury_context is None or not injury_context.index.duplicated().any(),'Duplicate injury-context identity')
-    rows=[]; summary=[]
+    rows=[]; summary=[]; blend_coverage=dict(team_games=0,projected_goalie_reported=0,blend_applied=0)
     for _,g in team_coverage.iterrows():
         roster_path=raw/f'roster_{g.team}.json'
         roster_source=next((s for s in sim['sources'] if s['file']==roster_path.name),None)
@@ -166,6 +166,27 @@ def main():
             else espn.loc[p['id'],'injury_status'] if p['id'] in espn.index else 'UNKNOWN') for p in roster}
         eligible={pid:not excluded_by_status(statuses[pid]) for pid in starts}
         shares=start_shares(starts,statuses)
+        # Starter-blend challenger (Dec 7 NEXT_STEPS trial): apply only when
+        # exactly one matched, eligible goalie is reported projected_goalie.
+        blend_coverage['team_games']+=1
+        projected_ids=[]
+        if not published.empty:
+            reported=published[published.game_id.eq(g.game_id) & published.team.eq(g.team)
+                               & published.projected_status.eq('projected_goalie')]
+            projected_ids=[int(pid) for pid in reported.player_id.dropna().unique()]
+        if projected_ids:
+            blend_coverage['projected_goalie_reported']+=1
+        blend=(projected_starter_blend(shares,projected_ids[0],eligible)
+               if len(projected_ids)==1 else None)
+        if blend is not None:
+            blend_coverage['blend_applied']+=1
+            blend_status='applied_unique_projected_goalie_not_confirmed'
+        elif not projected_ids:
+            blend_status='not_applied_no_projected_goalie_reported'
+        elif len(projected_ids)>1:
+            blend_status='not_applied_ambiguous_projected_goalies_quarantined'
+        else:
+            blend_status='not_applied_projected_goalie_ineligible_or_unmatched'
         for player in roster:
             pid=player['id']; rates=goalie_rates(history,pid)
             share=shares[pid]
@@ -195,6 +216,10 @@ def main():
                     team_win_probability_proxy_if_full_start=win_proxy,
                     wins_start_share_scenario=share*win_proxy,
                     saves_start_share_scenario=share*sa*rates['save_probability'],
+                    start_share_projected_blend_trial=(blend[pid] if blend is not None else None),
+                    starter_blend_trial_status=blend_status,
+                    wins_projected_blend_trial_scenario=(blend[pid]*win_proxy if blend is not None else None),
+                    saves_projected_blend_trial_scenario=(blend[pid]*sa*rates['save_probability'] if blend is not None else None),
                     opponent_shots_for_shrunk=context[g.opponent]['shots_for'],
                     own_team_shots_against_shrunk=context[g.team]['shots_against'],
                     injury_status=statuses[pid],excluded_from_start_scenario=not eligible[pid],
@@ -244,7 +269,10 @@ def main():
         excluded_target_or_future_game_ids=excluded_game_ids,
         issue_timing_by_game={str(gid):issue_timing(start,issued_at) for gid,start in starts_by_game.items()},
         goalies=len(rows)//2,priors=dict(save_shots=200,exposure_minutes=600,team_context_games=10,start_pseudocount=1),
-        role_source='Current-team observed starts plus one per nonblocked official roster goalie; uncalibrated, no confirmed starter source.',
+        role_source='Current-team observed starts plus one per nonblocked official roster goalie; uncalibrated. NHL-projected goalie (not confirmed) feeds only the starter-blend challenger columns.',
+        starter_blend_trial=dict(coverage=blend_coverage,projected_weight=0.5,
+            status='prospective_challenger_not_selected',
+            rule='Unique eligible NHL-projected goalie receives 0.5 plus half the historical-share mass; others keep half their historical share. Ambiguous/ineligible projections are quarantined (blend columns null).'),
         injury_context=str(args.injury_context) if args.injury_context else 'saved_forecast_espn_labels',
         injury_context_sha256=hashlib.sha256(args.injury_context.read_bytes()).hexdigest() if args.injury_context else None,
         excluded_player_seasons=len(invalid),draws=10000,

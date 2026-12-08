@@ -7,6 +7,7 @@ import unittest
 from scripts.full_slate import (
     build_status,
     install_frozen_bundle,
+    lineup_coverage_summary,
     parse_fantasy_coverage,
     parse_schedule,
     resolve_mode,
@@ -161,6 +162,40 @@ class StatusTests(unittest.TestCase):
                              "2026-12-07T09:00:00-05:00")
             self.assertEqual(status["surfaces"]["fantasy"]["status"], "failed")
             self.assertEqual(status["slate"]["games"], 4)
+
+    def test_lineup_coverage_partial_and_degraded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            snap = Path(tmp) / "projected_lineups_x"
+            snap.mkdir()
+            (snap / "manifest.json").write_text(json.dumps(
+                {"retrieved_at_utc": "2026-12-08T14:40:00+00:00"}))
+            (snap / "coverage.csv").write_text(
+                "game_id,team,status,source_url\n"
+                "1,COL,projected_lineup_available,u\n"
+                "1,NYI,ambiguous_player_names_or_statuses,u\n")
+            (snap / "projected_lineups.csv").write_text(
+                "team,projected_status,match_status\n"
+                "COL,projected_goalie,matched\n"
+                "COL,listed_backup,matched\n")
+            summary = lineup_coverage_summary(snap, schedule={"game_count": 1})
+            self.assertEqual(summary["capture_status"], "partial_degraded")
+            self.assertEqual(summary["teams_total"], 2)
+            self.assertEqual(summary["teams_with_projected_lineup"], 1)
+            self.assertEqual(summary["teams_with_projected_goalie"], 1)
+            self.assertEqual(summary["degraded_teams"],
+                             {"NYI": "ambiguous_player_names_or_statuses"})
+            self.assertEqual(summary["goalie_status"], "projected_not_confirmed")
+        missing = lineup_coverage_summary(None, schedule={"game_count": 4})
+        self.assertEqual(missing["capture_status"], "capture_failed_or_unavailable")
+        self.assertEqual(missing["teams_total"], 8)
+        self.assertEqual(missing["teams_with_projected_lineup"], 0)
+
+    def test_status_records_lineup_inputs_schema_v2(self):
+        lineup = lineup_coverage_summary(None, schedule={"game_count": 2})
+        status = build_status("2026-12-08", public_status="published",
+                              lineup_inputs=lineup)
+        self.assertEqual(status["schema_version"], 2)
+        self.assertEqual(status["surfaces"]["public"]["lineup_inputs"]["teams_total"], 4)
 
     def test_empty_slate_status(self):
         status = build_status(

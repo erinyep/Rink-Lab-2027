@@ -43,6 +43,20 @@ class PublishedLineupTests(unittest.TestCase):
         self.assertEqual(ambiguous, {'ANA'})
         self.assertEqual(valid, [rows[-1]])
 
+    def test_projected_goalie_rows_parse_first_listed_only(self):
+        paragraphs=['Wild projected lineup']+[f'F{i} -- F{i+1} -- F{i+2}' for i in range(0,12,3)]
+        paragraphs+=['D1 -- D2','D3 -- D4','Goalie One','Goalie Two','Status report']
+        rows=parse_lineups(paragraphs, {'MIN':'Minnesota Wild'})
+        goalies=[r for r in rows if r['role']=='G']
+        self.assertEqual([(r['player_name'],r['projected_status']) for r in goalies],
+                         [('Goalie One','projected_goalie'),('Goalie Two','listed_backup')])
+
+    def test_empty_published_lineup_preserves_heuristic(self):
+        empty=pd.DataFrame(columns=['player_id','role','projected_status'])
+        result=select_lineup(self.players, published_lineup=empty)
+        self.assertFalse(result.published_lineup_applied.any())
+        self.assertEqual(int(result.selected_for_trial.sum()),18)
+
     def test_same_name_on_different_teams_is_not_ambiguous(self):
         rows = [dict(team=team, player_name='Same Name') for team in ['ANA', 'LAK']]
         self.assertEqual(partition_ambiguous_teams(rows), (rows, set()))

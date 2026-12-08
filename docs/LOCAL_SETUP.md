@@ -66,7 +66,12 @@ separately from the private ESPN report, publishes `docs/games/`,
 `docs/team-model/`, the frozen public bundle, the sanitized fantasy report
 and `docs/status.json`, and records an empty slate as a successful skip.
 The schedule still publishes the fantasy report only until a later phase
-is verified and approved.
+is verified and approved. A manual full-slate run first captures NHL.com
+projected lineups (including projected goalies, labelled not confirmed)
+and passes that snapshot to both issuances; if capture fails or is
+partial, the run still publishes with trial lineups and records the
+degraded coverage in `docs/status.json` under
+`surfaces.public.lineup_inputs`.
 
 ## Rebuild from a fresh checkout
 
