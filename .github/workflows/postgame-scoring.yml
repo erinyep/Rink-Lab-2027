@@ -1,0 +1,161 @@
+name: Postgame scoring
+
+# Phase 3: score yesterday's saved pregame frozen bundle against official
+# final boxscores and publish docs/history/postgame_<date>/.
+# Schedule is 13:17 UTC = 08:17 EST / 09:17 EDT, after West Coast finals
+# and before the usual morning full-slate dispatch. GitHub cron is UTC-only,
+# so the Eastern clock time shifts by an hour across DST; the target date is
+# always yesterday Eastern, resolved in scripts/postgame_scoring.py.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Target date (YYYY-MM-DD); blank = yesterday Eastern'
+        required: false
+        type: string
+        default: ''
+  schedule:
+    - cron: '17 13 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: postgame-scoring-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  score:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-forecast.txt
+      - name: Select target date
+        id: target
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DATE_INPUT: ${{ inputs.date }}
+        run: |
+          python scripts/postgame_scoring.py resolve-date \
+            --event "$EVENT_NAME" \
+            --date-input "$DATE_INPUT" >> "$GITHUB_OUTPUT"
+      - name: Install forecast dependencies
+        run: python -m pip install -r requirements-forecast.txt
+      - name: Create run workspace
+        run: mkdir -p "$RUNNER_TEMP/rink-lab-postgame-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Run postgame unit tests
+        run: python -m unittest tests.test_postgame_scoring tests.test_full_slate
+      - name: Plan scoring (bundle and team-model discovery)
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/rink-lab-postgame-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python scripts/postgame_scoring.py plan \
+            --date "${{ steps.target.outputs.date }}" \
+            --team-recovery-out "$work/team-model-recovered" \
+            --out "$work/plan.json" >> "$GITHUB_OUTPUT"
+      - name: Acquire official final boxscores
+        id: acquire
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/rink-lab-postgame-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python scripts/postgame_scoring.py acquire \
+            --date "${{ steps.target.outputs.date }}" \
+            --out "$work/boxscores" >> "$GITHUB_OUTPUT"
+      - name: Build scorecard
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/rink-lab-postgame-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          staging="$work/staging/postgame_${{ steps.target.outputs.date }}"
+          mkdir -p "$staging"
+          date="${{ steps.target.outputs.date }}"
+          if [ "${{ steps.acquire.outputs.empty }}" = "true" ]; then
+            python scripts/postgame_scoring.py actuals-only \
+              --date "$date" --actuals-meta "$work/boxscores/metadata.json" \
+              --status skipped_no_games \
+              --note "No NHL regular-season games were scheduled on this date." \
+              --out "$staging"
+          elif [ "${{ steps.acquire.outputs.pending_games }}" != "0" ]; then
+            python scripts/postgame_scoring.py actuals-only \
+              --date "$date" --actuals-meta "$work/boxscores/metadata.json" \
+              --status pending_games \
+              --note "Some games are not final yet; rerun after they finish. Pending games are listed in scorecard.json and were not scored." \
+              --out "$staging"
+          elif [ "${{ steps.plan.outputs.has_bundle }}" != "true" ]; then
+            python scripts/postgame_scoring.py actuals-only \
+              --date "$date" --actuals-meta "$work/boxscores/metadata.json" \
+              --status no_saved_forecast \
+              --note "No saved forecast — actuals only. Forecasts are never reconstructed after puck drop." \
+              --out "$staging"
+          else
+            python scripts/complete_fantasy_game_stats.py \
+              --boxscore-snapshots "$work/boxscores" \
+              --landing-snapshot "$work/landings" \
+              >"$work/complete-actuals.log" 2>&1
+            actuals=$(sed -n 's/^Fantasy game output: //p' "$work/complete-actuals.log" | tail -1)
+            test -n "$actuals" && test -f "$actuals/manifest.json"
+            team_args=()
+            if [ -n "${{ steps.plan.outputs.team_model_dir }}" ]; then
+              team_args+=(--team "${{ steps.plan.outputs.team_model_dir }}")
+            fi
+            python scripts/evaluate_public_daily.py \
+              --bundle "${{ steps.plan.outputs.bundle_path }}" \
+              "${team_args[@]}" \
+              --actuals "$actuals" \
+              --boxscores "$work/boxscores" \
+              --out "$work/evaluate" \
+              >"$work/evaluate.log" 2>&1
+            cp -R "$work/evaluate/." "$staging/"
+            python scripts/postgame_scoring.py summarize \
+              --date "$date" --plan-json "$work/plan.json" \
+              --evaluate-dir "$work/evaluate" \
+              --actuals-meta "$work/boxscores/metadata.json" \
+              --actuals-dir "$actuals" \
+              --out "$staging"
+          fi
+          echo "staging=$staging" >> "$GITHUB_OUTPUT"
+      - name: Publish scorecard and scoreboard
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/rink-lab-postgame-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          date="${{ steps.target.outputs.date }}"
+          dest="docs/history/postgame_$date"
+          python scripts/postgame_scoring.py preserve-vintage \
+            --existing "$dest" --staging "${{ steps.build.outputs.staging }}"
+          python scripts/full_slate.py sync-dir \
+            --source "${{ steps.build.outputs.staging }}" --dest "$dest"
+          python scripts/postgame_scoring.py scoreboard \
+            --history-dir docs/history
+          python scripts/full_slate.py scan-public \
+            "$dest" docs/history/postgame_index.json \
+            docs/history/postgame_scoreboard.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest" docs/history/postgame_index.json \
+            docs/history/postgame_scoreboard.json
+          git diff --cached --name-only > "$work/staged.txt"
+          python scripts/postgame_scoring.py check-staged \
+            --paths-file "$work/staged.txt"
+          if git diff --cached --quiet; then
+            echo "Postgame scorecard for $date is already current."
+            exit 0
+          fi
+          git commit -m "Publish postgame scorecard for $date"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "Published postgame scorecard for $date."
