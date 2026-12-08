@@ -1,0 +1,4 @@
+game_id,game_date,player_id,name,team,position,goals,assists,points,shots,hits,penalty_minutes,plus_minus,pp_goals,pp_assists,pp_points,toi_seconds,toi_minutes,modeled
+2026020483,2026-12-07,8484310,T. Allard,TBL,L,0,0,0,1,4,0,-1,0,0,0,698,11.633333333333333,
+2026020484,2026-12-07,8479362,R. Tufte,NJD,L,0,0,0,2,3,0,-1,0,0,0,773,12.883333333333333,
+2026020485,2026-12-07,8485385,B. Cootes,VAN,C,0,0,0,1,0,0,0,0,0,0,808,13.466666666666669,
