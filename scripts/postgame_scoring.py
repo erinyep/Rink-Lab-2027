@@ -578,6 +578,29 @@ def preserve_previous_vintage(existing_dir, staging_dir):
     return str(vintage)
 
 
+def safe_failure_summary(stage, log_text, exit_code):
+    """One-line ::error:: summary for a failed sub-command log.
+
+    Follows the refresh workflow's safe-summary pattern: stage, exit code,
+    exception class, and source basename:line only. Raw log lines, paths,
+    and messages are never emitted, so nothing private can leak into the
+    public workflow log even though postgame inputs are public NHL data.
+    """
+    stage = re.sub(r"[^A-Za-z0-9_.-]", "-", str(stage)) or "postgame"
+    frames = re.findall(r'File "([^"]+)", line (\d+)', log_text or "")
+    location = "unknown source line"
+    for path, line in reversed(frames):
+        location = f"{Path(path).name}:{line}"
+        break
+    last = next((line.strip() for line in reversed((log_text or "").splitlines())
+                 if line.strip()), "")
+    match = re.search(r"([A-Za-z_][A-Za-z0-9_]*(?:Error|Exception))", last)
+    kind = match.group(1) if match else "PostgameStageError"
+    return (f"::error::Postgame {stage} failed "
+            f"({kind} at {location}; exit code {exit_code}); "
+            f"detailed log suppressed.")
+
+
 def _emit(values):
     for key, value in values.items():
         print(f"{key}={str(value).lower() if isinstance(value, bool) else value}")
@@ -625,6 +648,11 @@ def main(argv=None):
     p = sub.add_parser("preserve-vintage")
     p.add_argument("--existing", required=True, type=Path)
     p.add_argument("--staging", required=True, type=Path)
+
+    p = sub.add_parser("safe-failure-summary")
+    p.add_argument("--stage", required=True)
+    p.add_argument("--log", required=True, type=Path)
+    p.add_argument("--exit-code", required=True, type=int)
 
     p = sub.add_parser("check-staged")
     p.add_argument("--paths-file", type=Path)
@@ -698,6 +726,10 @@ def main(argv=None):
     elif args.command == "preserve-vintage":
         print("Preserved vintage:",
               preserve_previous_vintage(args.existing, args.staging) or "none")
+    elif args.command == "safe-failure-summary":
+        log_text = (args.log.read_text(errors="replace")
+                    if args.log.is_file() else "")
+        print(safe_failure_summary(args.stage, log_text, args.exit_code))
     elif args.command == "check-staged":
         text = (args.paths_file.read_text() if args.paths_file
                 else sys.stdin.read())

@@ -102,23 +102,40 @@ jobs:
               --note "No saved forecast — actuals only. Forecasts are never reconstructed after puck drop." \
               --out "$staging"
           else
+            rc=0
             python scripts/complete_fantasy_game_stats.py \
               --boxscore-snapshots "$work/boxscores" \
               --landing-snapshot "$work/landings" \
-              >"$work/complete-actuals.log" 2>&1
+              >"$work/complete-actuals.log" 2>&1 || rc=$?
+            if [ "$rc" -ne 0 ]; then
+              python scripts/postgame_scoring.py safe-failure-summary \
+                --stage complete-actuals --log "$work/complete-actuals.log" \
+                --exit-code "$rc"
+              exit "$rc"
+            fi
             actuals=$(sed -n 's/^Fantasy game output: //p' "$work/complete-actuals.log" | tail -1)
-            test -n "$actuals" && test -f "$actuals/manifest.json"
+            if [ -z "$actuals" ] || [ ! -f "$actuals/manifest.json" ]; then
+              echo "::error::Postgame complete-actuals produced no usable actuals manifest; detailed log suppressed."
+              exit 1
+            fi
             team_args=()
             if [ -n "${{ steps.plan.outputs.team_model_dir }}" ]; then
               team_args+=(--team "${{ steps.plan.outputs.team_model_dir }}")
             fi
+            rc=0
             python scripts/evaluate_public_daily.py \
               --bundle "${{ steps.plan.outputs.bundle_path }}" \
               "${team_args[@]}" \
               --actuals "$actuals" \
               --boxscores "$work/boxscores" \
               --out "$work/evaluate" \
-              >"$work/evaluate.log" 2>&1
+              >"$work/evaluate.log" 2>&1 || rc=$?
+            if [ "$rc" -ne 0 ]; then
+              python scripts/postgame_scoring.py safe-failure-summary \
+                --stage evaluate --log "$work/evaluate.log" \
+                --exit-code "$rc"
+              exit "$rc"
+            fi
             cp -R "$work/evaluate/." "$staging/"
             python scripts/postgame_scoring.py summarize \
               --date "$date" --plan-json "$work/plan.json" \

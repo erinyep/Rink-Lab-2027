@@ -14,8 +14,18 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import pandas as pd
-import truststore
 from src.fantasy.per_game import require
+
+
+def ssl_context():
+    # truststore validates against the OS trust store (needed on the
+    # owner's macOS/Homebrew Python); CI images validate with the default
+    # context, so a missing truststore must not break the pipeline.
+    try:
+        import truststore
+        return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    except ImportError:
+        return ssl.create_default_context()
 
 
 def main():
@@ -41,7 +51,7 @@ def main():
         if not landing_path.exists():
             url=f'https://api-web.nhle.com/v1/gamecenter/{game_id}/landing'
             request=Request(url,headers={'User-Agent':'Rink-Lab/0.1','Accept':'application/json'})
-            with urlopen(request,context=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT),timeout=60) as response:
+            with urlopen(request,context=ssl_context(),timeout=60) as response:
                 landing_path.write_bytes(response.read())
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         list(pool.map(acquire_landing,sorted(files)))
@@ -52,7 +62,7 @@ def main():
         landing_path = raw / f'landing_{game_id}.json'
         if not landing_path.exists():
             request = Request(url, headers={'User-Agent':'Rink-Lab/0.1','Accept':'application/json'})
-            with urlopen(request, context=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT), timeout=60) as response:
+            with urlopen(request, context=ssl_context(), timeout=60) as response:
                 landing_path.write_bytes(response.read())
         landing = json.loads(landing_path.read_text())
         require(landing['id'] == game_id and landing['gameState'] in ['OFF','FINAL'], 'Wrong landing game/status')
