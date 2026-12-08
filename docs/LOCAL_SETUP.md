@@ -73,6 +73,18 @@ partial, the run still publishes with trial lineups and records the
 degraded coverage in `docs/status.json` under
 `surfaces.public.lineup_inputs`.
 
+Phase 3 postgame scoring (implemented, not yet merged) is a separate
+workflow, `.github/workflows/postgame-scoring.yml`: it runs each morning
+at 13:17 UTC (08:17 EST / 09:17 EDT) for yesterday Eastern, or manually
+via **Run workflow** with an optional `date`. It scores the latest saved
+pregame frozen bundle for that date against official final boxscores and
+publishes `docs/history/postgame_<date>/` plus the postgame index and
+scoreboard. Dates without a saved bundle record actuals only; forecasts
+are never reconstructed. Locally, the pieces are
+`scripts/postgame_scoring.py` (plan/acquire/summarize/scoreboard),
+`scripts/complete_fantasy_game_stats.py`, and
+`scripts/evaluate_public_daily.py`.
+
 ## Rebuild from a fresh checkout
 
 With `uv` installed:
