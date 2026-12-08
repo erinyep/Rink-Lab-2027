@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-08",
+  "released_at_utc": "2026-12-08T14:44:29.899299+00:00",
+  "statistical_history_last_game_date": "2026-12-07",
+  "games": 10,
+  "pregame_games": 10,
+  "late_games": [],
+  "models": [
+    "default",
+    "candidate",
+    "opponent_form_sog_trial",
+    "calibrated_opponent_sog_trial",
+    "usage_shot_context_trial",
+    "usage_toi_only_trial",
+    "pp_opportunity_trial"
+  ],
+  "primary_sog_model": "calibrated_opponent_sog_trial",
+  "primary_toi_model": "usage_toi_only_trial",
+  "availability": "disabled_public_data_only",
+  "injuries_as_of_utc": null,
+  "moneypuck_latest_game_date": "2026-12-07",
+  "moneypuck_retrieved_at_utc": "2026-12-08T14:43:07.296777+00:00",
+  "moneypuck_context_lag_explicitly_accepted": false,
+  "source_bundle_manifest_sha256": "87bee56d788b0a9d8aa197821319486aaa37905c4b96844a437f418bccc84f76",
+  "source_files_sha256": {
+    "player_projections.csv": "587b77628a6ce2393cbfd86f47707ff2794c30f9353454f3b8ab9c6e23d1c555",
+    "team_projections.csv": "b493086761d4eceacad9706208f1966b7643e22ffc11bad71f7c0f9e28aeaee5",
+    "goalie_projections.csv": "772ab6b81fb07eb9959f5c0133efa8c9b2309b21e760762e6ee32bffbc4995f1",
+    "game_team_coverage.csv": "239d687a73ffcbf35b2328d620f3f9c582a291a7268b198b61793f938a78041e"
+  },
+  "privacy_note": "Public projection files omit fantasy-team names and ESPN player IDs. Raw snapshots, credentials and league ownership remain local.",
+  "rows": {
+    "player_projections.csv": 3185,
+    "team_projections.csv": 140,
+    "goalie_projections.csv": 90,
+    "game_team_coverage.csv": 20
+  },
+  "files": {
+    "player_projections.csv": "0061db98460a6026ee38467177b81f5f4387b8fae4a4c3e7fbde5e9b0f449265",
+    "team_projections.csv": "61e32e8717080382fcd16d8bb7785ab2c3de897828fbaf6bbb42fa7e4258d6e5",
+    "README.md": "d705210f4a187a5664d4711e6e7ab9148cd898e54a49795cd93a32b3fdeea644",
+    "game_team_coverage.csv": "239d687a73ffcbf35b2328d620f3f9c582a291a7268b198b61793f938a78041e",
+    "goalie_projections.csv": "a565ca94565fc50b54f3904f10a9fc5d44ceba6b519b5e9874c786c33e7395a6"
+  }
+}
