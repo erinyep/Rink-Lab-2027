@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.evaluate_daily_forecasts import CATEGORIES, digest, score_goalies, verify_manifest_files
 from src.fantasy.per_game import require
 from src.fantasy.team_probability import scoring_win_probability
-from src.fantasy.model_policy import validate_current_model_policy, validate_frozen_model_policy
+from src.fantasy.model_policy import (SOG_EFFECTIVE_FROM, TOI_EFFECTIVE_FROM,
+    validate_current_model_policy, validate_frozen_model_policy)
 
 
 def metrics(frame, groups):
@@ -112,16 +113,28 @@ See `index.html` for the tables and the CSV files for full scored records. `mani
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    for name in ['bundle', 'team', 'actuals', 'boxscores', 'out']:
+    for name in ['bundle', 'actuals', 'boxscores', 'out']:
         ap.add_argument('--'+name, type=Path, required=True)
+    # Optional: docs/team-model is overwritten by the next issue, so an older
+    # date may have no recoverable direct-team release. Scoring then covers
+    # skaters/goalies/player-sum probabilities and records the gap.
+    ap.add_argument('--team', type=Path)
     a = ap.parse_args()
     require(not a.out.exists(), 'Use a new output directory')
     bm = verify_manifest_files(a.bundle, [])
-    verify_manifest_files(a.team, [])
+    if a.team:
+        verify_manifest_files(a.team, [])
     active_policy = validate_current_model_policy(bm['date'])
+    # Legacy public exports omitted the policy effective-date fields; bridge
+    # them from the reviewed policy constants so hosted bundles stay
+    # scoreable. New exports record the fields in the bundle manifest.
     frozen_policy = validate_frozen_model_policy(bm['date'], dict(
         models=bm['models'], primary_sog_model=bm['primary_sog_model'],
-        primary_toi_model=bm['primary_toi_model']))
+        primary_sog_effective_from=bm.get('primary_sog_effective_from',
+                                          SOG_EFFECTIVE_FROM),
+        primary_toi_model=bm['primary_toi_model'],
+        primary_toi_effective_from=bm.get('primary_toi_effective_from',
+                                          TOI_EFFECTIVE_FROM)))
     require(frozen_policy['primary_sog_model'] == active_policy['primary_sog_model'] and
             frozen_policy['primary_toi_model'] == active_policy['primary_toi_model'],
             'Scored release selections differ from the active reviewed policy')
@@ -192,8 +205,25 @@ def main():
                               prediction=getattr(r,'expected_'+c),actual=actual_value))
     teams = pd.DataFrame(teams)
     gs, gm, starts = score_goalies(g, ga)
-    direct = pd.read_csv(a.team/'team_win_probabilities.csv')
-    require(set(direct.game_id) == ids, 'Direct-team cohort differs')
+    if a.team:
+        direct = pd.read_csv(a.team/'team_win_probabilities.csv')
+        require(set(direct.game_id) == ids, 'Direct-team cohort differs')
+    else:
+        # Player-sum probabilities only, derived from the frozen bundle.
+        rows = []
+        for gid in sorted(ids):
+            box = boxes[gid]
+            rows.append(dict(game_id=gid, date=bm['date'],
+                start_time_utc=box['startTimeUTC'],
+                home=box['homeTeam']['abbrev'], away=box['awayTeam']['abbrev'],
+                home_goal_mean=float('nan'), away_goal_mean=float('nan'),
+                home_win_probability=float('nan'),
+                baseline_home_goals=float('nan'),
+                baseline_away_goals=float('nan'),
+                baseline_home_win_probability=float('nan'),
+                issued_at_utc=bm['released_at_utc'],
+                training_through='0000-00-00'))
+        direct = pd.DataFrame(rows)
     games, scores = [], []
     for r in direct.itertuples():
         b = boxes[r.game_id]
@@ -210,10 +240,13 @@ def main():
             direct_home_probability=r.home_win_probability,original_home_probability=op,
             direct_home_goals=r.home_goal_mean,direct_away_goals=r.away_goal_mean,
             original_home_goals=oh,original_away_goals=oa,actual_home_goals=ah,actual_away_goals=aa))
-        models_to_score = [('direct_team',r.home_win_probability,r.home_goal_mean,r.away_goal_mean),
-                ('original_player_sum',op,oh,oa),('goal_history_baseline',r.baseline_home_win_probability,r.baseline_home_goals,r.baseline_away_goals),
+        models_to_score = [('original_player_sum',op,oh,oa),
                 ('coin_flip',.5,np.nan,np.nan)]
-        if hasattr(r,'calibrated_home_win_probability'):
+        if a.team:
+            models_to_score += [
+                ('direct_team',r.home_win_probability,r.home_goal_mean,r.away_goal_mean),
+                ('goal_history_baseline',r.baseline_home_win_probability,r.baseline_home_goals,r.baseline_away_goals)]
+        if a.team and hasattr(r,'calibrated_home_win_probability'):
             require(r.probability_calibration_training_through < r.date, 'Calibration training leakage')
             require(np.isclose(r.calibrated_home_win_probability+r.calibrated_away_win_probability,1), 'Calibration probabilities do not sum to one')
             models_to_score.append(('calibrated_team_trial',r.calibrated_home_win_probability,r.home_goal_mean,r.away_goal_mean))
@@ -237,14 +270,16 @@ def main():
     for name, frame in frames.items():
         frame.to_csv(a.out/(name+'.csv'),index=False)
     write_scorecard(a.out, bm['date'], frames, active_policy)
-    (a.out/'manifest.json').write_text(json.dumps(dict(date=bm['date'],inputs={k:str(v) for k,v in vars(a).items() if k!='out'},
+    (a.out/'manifest.json').write_text(json.dumps(dict(date=bm['date'],inputs={k:(Path(v).name if v else None) for k,v in vars(a).items() if k!='out'},
         code_sha256={str(path):digest(path) for path in [Path(__file__),
             Path(__file__).resolve().parents[1]/'scripts/evaluate_daily_forecasts.py',
             Path(__file__).resolve().parents[1]/'scripts/validate_daily_bundle.py',
             Path(__file__).resolve().parents[1]/'src/fantasy/model_policy.py',
             Path(__file__).resolve().parents[1]/'src/fantasy/team_probability.py']},
         source_manifest_hashes={str(folder/'manifest.json'):digest(folder/'manifest.json')
-            for folder in [a.bundle,a.team,a.actuals]},boxscore_metadata_sha256=digest(a.boxscores/'metadata.json'),
+            for folder in [a.bundle,a.team,a.actuals] if folder},
+        team_model_included=bool(a.team),
+        boxscore_metadata_sha256=digest(a.boxscores/'metadata.json'),
         model_policy=active_policy,
         files={p.name:digest(p) for p in a.out.iterdir() if p.is_file() and p.name!='manifest.json'}),indent=2)+'\n')
     print(win_metrics.to_string(index=False))

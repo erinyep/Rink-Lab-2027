@@ -443,6 +443,7 @@ def main(argv=None):
             frozen_bundle_path=args.frozen_bundle_path,
             fantasy_manifest_path=args.fantasy_manifest,
             fantasy_coverage=coverage,
+            lineup_inputs=_read_json(args.lineup_coverage_json),
             workflow_run_url=args.workflow_run_url or None,
         )
         args.out.parent.mkdir(parents=True, exist_ok=True)

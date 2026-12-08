@@ -100,7 +100,13 @@ Late-issued scenario(s), excluded from prospective scoring: {late_matchups}.
         late_games=late_games,
         models=source['config']['models'],
         primary_sog_model=primary_sog_model,
+        primary_sog_effective_from=model_config.get(
+            'primary_sog_effective_from',
+            current_config.get('primary_sog_effective_from')),
         primary_toi_model=primary_toi_model,
+        primary_toi_effective_from=model_config.get(
+            'primary_toi_effective_from',
+            current_config.get('primary_toi_effective_from')),
         availability=source.get('availability_status'),
         injuries_as_of_utc=source.get('injuries_as_of_utc'),
         moneypuck_latest_game_date=mp_last,
