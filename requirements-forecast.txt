@@ -2,3 +2,7 @@
 numpy==2.5.2
 pandas==3.0.5
 scipy>=1.18,<2
+# NHL HTTPS via the OS trust store; forecast/postgame scripts import it.
+# It previously only arrived via requirements-espn.txt, which the
+# postgame workflow does not install.
+truststore>=0.10.4

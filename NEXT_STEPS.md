@@ -1,5 +1,13 @@
 # Rink Lab — Next Steps
 
+## December 8 — Phase 3 postgame build fix (implemented, not yet merged)
+
+- First postgame dispatch (run #1, scoring Dec 7) failed instantly at Build scorecard: `complete_fantasy_game_stats.py` imported `truststore` unconditionally, but it was declared only in `requirements-espn.txt` while the postgame workflow installs only `requirements-forecast.txt` (the refresh workflow installs both, masking it). Plan and boxscore acquisition had passed; nothing published.
+- Fix: `truststore` is now declared in `requirements-forecast.txt` (forecast/postgame scripts import it), and `complete_fantasy_game_stats.py` falls back to the default SSL context when truststore is absent, mirroring `postgame_scoring.py`/`full_slate.py`.
+- Build scorecard sub-commands (complete-actuals, evaluate) now emit a safe `::error::` summary on failure — stage, exit code, exception class, source basename:line — instead of failing silently behind a suppressed log, following the refresh workflow pattern. Raw logs remain suppressed.
+- Regression tests cover the dependency contract, the exact complete-actuals invocation/output-line contract with truststore forced absent, safe-summary redaction, and the workflow wrapping.
+- Verify after merge: redispatch `date=2026-12-07`; expect the Dec 7 scorecard near Brier direct 0.222 / calibrated 0.202 / goal-history 0.200, SOG MAE 0.958, TOI MAE 2.261, coverage 132/144, starter Brier 0.515.
+
 ## December 8 — Phase 3 postgame scoring automation (implemented, not yet merged)
 
 - New separate workflow `.github/workflows/postgame-scoring.yml`: manual dispatch with a `date` input (blank = yesterday Eastern) plus a morning-after schedule at 13:17 UTC (08:17 EST / 09:17 EDT; GitHub cron is UTC-only, so the Eastern clock shifts across DST while the target date stays yesterday Eastern). Main-branch guard, contents-write only, serialized concurrency. The pregame Phase 2 schedule is unchanged and still unapproved.

@@ -1,5 +1,7 @@
 import csv
 import json
+import os
+import subprocess
 from datetime import date
 from pathlib import Path
 import sys
@@ -11,7 +13,8 @@ from scripts.postgame_scoring import (
     acquire_actuals, actuals_only_scorecard, blend_starter_brier,
     build_scoreboard, discover_bundles, parse_schedule_games,
     preserve_previous_vintage, render_summary_markdown, resolve_target_date,
-    summarize_scorecard, team_model_for_date, validate_allowlisted,
+    safe_failure_summary, summarize_scorecard, team_model_for_date,
+    validate_allowlisted,
 )
 
 
@@ -241,6 +244,120 @@ class PublishTest(unittest.TestCase):
             (existing / "scorecard.json").write_text(json.dumps(
                 {"date": "2026-12-07", "actuals": {"actuals_sha256": "b" * 64}}))
             self.assertIsNone(preserve_previous_vintage(existing, staging))
+
+
+class SafeFailureSummaryTest(unittest.TestCase):
+    def test_summary_names_stage_kind_location_without_leaking_log(self):
+        log = (
+            "Traceback (most recent call last):\n"
+            '  File "/home/runner/work/Rink-Lab-2027/scripts/'
+            'complete_fantasy_game_stats.py", line 17, in <module>\n'
+            "    import truststore\n"
+            "ModuleNotFoundError: No module named 'truststore' "
+            "token=SECRET123 path=/private/thing\n")
+        summary = safe_failure_summary("complete-actuals", log, 1)
+        self.assertIn("complete-actuals", summary)
+        self.assertIn("ModuleNotFoundError", summary)
+        self.assertIn("complete_fantasy_game_stats.py:17", summary)
+        self.assertIn("exit code 1", summary)
+        self.assertNotIn("SECRET123", summary)
+        self.assertNotIn("/private/thing", summary)
+        self.assertNotIn("/home/runner", summary)
+
+    def test_summary_without_traceback_still_diagnosable(self):
+        summary = safe_failure_summary("evaluate", "boom\n", 2)
+        self.assertIn("evaluate", summary)
+        self.assertIn("exit code 2", summary)
+
+
+class BuildScorecardContractTest(unittest.TestCase):
+    """Regression for run #1: Build scorecard died instantly because
+    complete_fantasy_game_stats.py imported truststore, which only
+    requirements-espn.txt declared, while the postgame workflow installs
+    only requirements-forecast.txt."""
+
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_forecast_requirements_declare_truststore(self):
+        requirements = (self.ROOT / "requirements-forecast.txt").read_text()
+        self.assertRegex(requirements, r"(?m)^truststore>=")
+
+    def test_workflow_wraps_subcommands_with_safe_summary(self):
+        workflow = (self.ROOT / ".github/workflows/postgame-scoring.yml"
+                    ).read_text()
+        self.assertIn("pip install -r requirements-forecast.txt", workflow)
+        self.assertNotIn("requirements-espn.txt", workflow)
+        self.assertIn("--stage complete-actuals", workflow)
+        self.assertIn("--stage evaluate", workflow)
+        self.assertIn("safe-failure-summary", workflow)
+
+    def test_complete_actuals_runs_without_truststore_installed(self):
+        # Force truststore absence even where it is installed, pre-seed the
+        # landing snapshot so no network is needed, and exercise the exact
+        # invocation + output-line contract the workflow parses.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            blocker = root / "blocker"
+            blocker.mkdir()
+            (blocker / "truststore.py").write_text(
+                "raise ImportError('blocked for test')\n")
+            boxes, landings = root / "boxscores", root / "landings"
+            boxes.mkdir()
+            landings.mkdir()
+            skater = {
+                "playerId": 11, "name": {"default": "Home Skater"},
+                "position": "C", "goals": 1, "assists": 1, "points": 2,
+                "sog": 3, "hits": 2, "pim": 0, "plusMinus": 1,
+                "powerPlayGoals": 1, "toi": "20:00"}
+            away_skater = dict(skater, playerId=22,
+                               name={"default": "Away Skater"}, goals=0,
+                               assists=0, points=0, powerPlayGoals=0)
+            goalie = {
+                "playerId": 33, "name": {"default": "Home Goalie"},
+                "starter": True, "decision": "W", "toi": "60:00",
+                "shotsAgainst": 30, "saves": 28, "goalsAgainst": 2}
+            away_goalie = dict(goalie, playerId=44,
+                               name={"default": "Away Goalie"},
+                               decision="L", shotsAgainst=31, saves=28,
+                               goalsAgainst=3)
+            box = {
+                "id": 2026020482, "gameState": "OFF", "season": 20262027,
+                "gameType": 2, "gameDate": "2026-12-07",
+                "homeTeam": {"abbrev": "NYI"}, "awayTeam": {"abbrev": "COL"},
+                "playerByGameStats": {
+                    "homeTeam": {"forwards": [skater], "defense": [],
+                                 "goalies": [goalie]},
+                    "awayTeam": {"forwards": [away_skater], "defense": [],
+                                 "goalies": [away_goalie]}}}
+            (boxes / "boxscore_2026020482.json").write_text(json.dumps(box))
+            landing = {
+                "id": 2026020482, "gameState": "OFF",
+                "summary": {"scoring": [{
+                    "periodDescriptor": {"periodType": "REG"},
+                    "goals": [{
+                        "playerId": 11, "strength": "pp",
+                        "assists": [{"playerId": 11}]}]}]}}
+            # Home skater: 1 PP goal + 1 PP assist = 2 PPP = points.
+            (landings / "landing_2026020482.json").write_text(
+                json.dumps(landing))
+            env = dict(os.environ, PYTHONPATH=str(blocker))
+            result = subprocess.run(
+                [sys.executable,
+                 str(self.ROOT / "scripts/complete_fantasy_game_stats.py"),
+                 "--boxscore-snapshots", str(boxes),
+                 "--landing-snapshot", str(landings)],
+                cwd=root, env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            output_lines = [line.split("Fantasy game output: ", 1)[1].strip()
+                            for line in result.stdout.splitlines()
+                            if line.startswith("Fantasy game output: ")]
+            self.assertEqual(len(output_lines), 1)
+            actuals = root / output_lines[0]
+            self.assertTrue((actuals / "manifest.json").is_file())
+            manifest = json.loads((actuals / "manifest.json").read_text())
+            self.assertEqual(manifest["games"], 1)
+            self.assertEqual(manifest["skater_rows"], 2)
+            self.assertEqual(manifest["goalie_rows"], 2)
 
 
 if __name__ == "__main__":
