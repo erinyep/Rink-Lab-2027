@@ -10,6 +10,31 @@ def start_shares(starts,statuses):
     return {pid:weight/total if total else np.nan for pid,weight in weights.items()}
 
 
+def projected_starter_blend(shares, projected_id, eligible, projected_weight=0.5):
+    """Exploratory starter challenger: fixed mass on the NHL-projected goalie.
+
+    The projected goalie receives ``projected_weight`` plus that fraction of
+    the remaining mass distributed by the existing historical start shares;
+    every other goalie keeps ``(1 - projected_weight)`` of their historical
+    share. Returns None (trial not applied) unless the projected goalie is a
+    unique, eligible roster candidate with a finite historical share, so
+    ambiguous or ineligible projections are quarantined rather than guessed.
+    This is a prospective challenger only; ``start_share_provisional``
+    remains the selected scenario until prospective scoring promotes it.
+    """
+    if projected_id is None or projected_id not in shares:
+        return None
+    if not eligible.get(projected_id, False):
+        return None
+    if not np.isfinite(shares[projected_id]):
+        return None
+    blend = {pid: (1 - projected_weight) * share
+             if np.isfinite(share) else np.nan
+             for pid, share in shares.items()}
+    blend[projected_id] += projected_weight
+    return blend
+
+
 def goalie_rates(history, player_id, prior_shots=200, prior_minutes=600):
     valid=history[history.eligible_for_valuation & (history.shots_against==history.saves+history.goals_against)].copy()
     prior=valid[valid.season_id<20262027]

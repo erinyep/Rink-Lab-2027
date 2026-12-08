@@ -1,5 +1,14 @@
 # Rink Lab — Next Steps
 
+## December 8 — projected lineup/goalie inputs for automated issue (implemented, not yet merged)
+
+- Motivation: the December 7 hosted full-slate issue ran without projected-lineup or projected-goalie inputs (skater coverage 132/144, every team `unconfirmed_12F_6D_trial`, all goalie starters `not_confirmed`, starter Brier 0.515), unlike the manual December 1 issue (15/18 teams covered).
+- In manual full-slate mode only, the workflow now captures NHL.com projected lineups first (`snapshot_nhl_lineups.py --allow-empty`) and passes the same verified snapshot to both the public `--without-espn` issuance and the private fantasy issuance for consistency; sanitization and the two-issuance privacy boundary are unchanged. Scheduled/push runs keep fantasy-only behaviour and do not capture lineups; no schedule change.
+- Capture is degraded-safe: source-unavailable, ambiguous-name, and roster-identity failures quarantine only the affected team, and total capture failure still publishes with trial lineups. `docs/status.json` (schema v2) records capture status, teams with projected lineup/goalie out of teams total, degraded teams, source and capture time under `surfaces.public.lineup_inputs`. Goalies remain projected, not confirmed.
+- Goalie outputs add starter-blend challenger columns (`start_share_projected_blend_trial` plus wins/saves scenario columns and `starter_blend_trial_status`): a unique eligible NHL-projected goalie receives 0.5 plus half the historical-share mass, others keep half their historical share, following the December 7 exploratory trial design. Ambiguous or ineligible projections are quarantined (blend columns null). `start_share_provisional` remains the selected scenario; the blend is prospective-test only until scored.
+- Verify after merge: manual dispatch on a game day, check `lineup_inputs` coverage in `docs/status.json`, `published_projected_not_confirmed` lineup status in the frozen bundle, and blend coverage in the goalie manifest. Prospective validation: lineup/goalie coverage %, starter multiclass Brier (blend vs provisional), and SOG/TOI MAE on matched skaters, scored only from saved pregame issues.
+
+
 ## December 7 — Phase 1 full-slate automation (implemented, not yet merged)
 
 - Extended the existing fantasy-refresh workflow behind manual dispatch inputs (`date`, `full_slate`, `include_fantasy`). Scheduled runs keep the existing fantasy-only behaviour and schedule; no schedule change is included in this phase.

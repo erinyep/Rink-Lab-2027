@@ -38,6 +38,8 @@ def main():
     ap.add_argument('--template-forecast',type=Path,required=True)
     ap.add_argument('--prepared-inputs',type=Path)
     ap.add_argument('--allow-context-lag',action='store_true')
+    ap.add_argument('--projected-lineups',type=Path,
+                    help='Verified projected-lineup snapshot to apply to skater/goalie scenarios')
     ap.add_argument('--skip-team-context',action='store_true',
                     help='Skip the supplemental direct-team model release')
     a=ap.parse_args(); target=str(a.date)
@@ -75,6 +77,7 @@ def main():
     for key in ['game_history','boxscore_history','game_toi','espn_benchmark','moneypuck_snapshot','defense_pbp']:
         args += ['--'+key.replace('_','-'),inputs[key]]
     if inputs.get('moneypuck_shots'): args += ['--moneypuck-shots',inputs['moneypuck_shots']]
+    if a.projected_lineups: args += ['--projected-lineups',a.projected_lineups]
     bundle=run('build_daily_forecasts.py',args,'Daily bundle:')
     goalie=run('build_goalie_game_forecasts.py',['--simulation',bundle,
         '--injury-context',str(Path(bundle)/'inputs/pregame_injury_context.csv'),

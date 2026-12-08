@@ -112,6 +112,8 @@ def partition_ambiguous_teams(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--date', required=True)
+    parser.add_argument('--allow-empty', action='store_true',
+                        help='Write a degraded snapshot (coverage + manifest, no rows) instead of failing when no projected lineups are acquired; for automation that must still publish with trial lineups')
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     raw = Path('data/raw/nhl/snapshots') / now.strftime('projected_lineups_%Y%m%dT%H%M%SZ')
@@ -147,10 +149,17 @@ def main():
             return [], [dict(game_id=game['id'], team=team, status='source_unavailable', detail=str(error), source_url=url) for team in names], []
         parsed, ambiguous_teams = partition_ambiguous_teams(parsed)
         game_sources = [article_source]
+        roster_failed = set()
         for team in names:
             if team in ambiguous_teams:
                 continue
-            roster_data, roster_source = fetch(f'https://api-web.nhle.com/v1/roster/{team}/current', f'roster_{team}.json')
+            try:
+                roster_data, roster_source = fetch(f'https://api-web.nhle.com/v1/roster/{team}/current', f'roster_{team}.json')
+            except Exception:
+                # Identity source unavailable: quarantine this team only.
+                roster_failed.add(team)
+                parsed = [row for row in parsed if row['team'] != team]
+                continue
             game_sources.append(roster_source)
             roster = json.loads(roster_data)
             identities = {}
@@ -168,7 +177,9 @@ def main():
                            identity_name=identity_name, match_method='explicit_roster_spelling_alias' if identity_name != row['player_name'] else 'normalized_exact_name',
                            retrieved_at_utc=article_source['retrieved_at_utc'], source_status='projected_not_confirmed')
         return parsed, [dict(game_id=game['id'], team=team,
-                            status='ambiguous_player_names_or_statuses' if team in ambiguous_teams else 'projected_lineup_available',
+                            status=('ambiguous_player_names_or_statuses' if team in ambiguous_teams
+                                    else 'roster_identity_unavailable' if team in roster_failed
+                                    else 'projected_lineup_available'),
                             source_url=url) for team in names], game_sources
 
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -178,8 +189,11 @@ def main():
             sources.extend(game_sources)
     out = Path('data/processed/forecasts') / raw.name
     out.mkdir(parents=True)
-    frame = pd.DataFrame(rows)
-    if frame.empty:
+    columns = ['team', 'player_name', 'projected_status', 'unit', 'role',
+               'game_id', 'date', 'player_id', 'match_status', 'source_url',
+               'identity_name', 'match_method', 'retrieved_at_utc', 'source_status']
+    frame = pd.DataFrame(rows, columns=columns)
+    if frame.empty and not args.allow_empty:
         raise ValueError('No projected lineups acquired')
     if frame.duplicated(['game_id', 'team', 'player_name']).any():
         raise ValueError('Duplicate player in projected lineup source')
@@ -191,8 +205,11 @@ def main():
     (raw / 'metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
     (out / 'manifest.json').write_text(json.dumps(metadata, indent=2) + '\n')
     print('Projected lineups:', out)
-    print(frame.groupby(['team', 'projected_status']).size().to_string())
-    print('Unresolved names:', frame.loc[frame.match_status.ne('matched'), ['team', 'player_name', 'projected_status']].to_dict('records'))
+    if frame.empty:
+        print('Degraded snapshot: no projected lineups acquired; coverage records the failure per team.')
+    else:
+        print(frame.groupby(['team', 'projected_status']).size().to_string())
+        print('Unresolved names:', frame.loc[frame.match_status.ne('matched'), ['team', 'player_name', 'projected_status']].to_dict('records'))
 
 
 if __name__ == '__main__':
