@@ -1,11 +1,11 @@
 player_name,lineup_slot,injury_status,decision_state,start_local,is_goalie,has_game,locked,blocked,expected_pp_points_if_plays,expected_toi_minutes_if_plays,expected_goals_if_plays,expected_shots_if_plays,expected_assists_if_plays,expected_plus_minus_if_plays,expected_hits_if_plays,expected_penalty_minutes_if_plays
 Quinn Hughes,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Tage Thompson,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+Tage Thompson,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Kirill Kaprizov,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Alex Tuch,Forward,ACTIVE,upcoming,9:00 PM,False,True,False,False,0.1221719457,19.0953753754,0.4374057315,2.455505279,0.3906485671,0.2368024133,0.9984917044,0.6153846154
 Jesper Wallstedt,Goalie,ACTIVE,no game today,,True,False,False,False,,,,,,,,
 Beckett Sennecke,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Luke Hughes,Defense,ACTIVE,upcoming,7:00 PM,False,True,False,False,0.2029220779,23.2676523297,0.1347402597,2.0146103896,0.4285714286,0.0146103896,0.3084415584,0.3831168831
+Luke Hughes,Defense,ACTIVE,game locked,7:00 PM,False,True,True,False,0.2029220779,23.2676523297,0.1347402597,2.0146103896,0.4285714286,0.0146103896,0.3084415584,0.3831168831
 Logan Cooley,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Joel Eriksson Ek,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Logan Stankoven,Util,ACTIVE,no game today,,False,False,False,False,,,,,,,,
@@ -13,11 +13,11 @@ Cole Hutson,Defense,ACTIVE,upcoming,9:00 PM,False,True,False,False,0.4146341463,
 Pyotr Kochetkov,Goalie,ACTIVE,no game today,,True,False,False,False,,,,,,,,
 Mikael Granlund,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 JJ Peterka,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Shane Pinto,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Philip Broberg,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Filip Gustavsson,Bench,ACTIVE,no game today,,True,False,False,False,,,,,,,,
 Brandon Bussi,Bench,ACTIVE,no game today,,True,False,False,False,,,,,,,,
 Simon Edvinsson,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Stian Solberg,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Jimmy Snuggerud,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Arseny Gritsyuk,Forward,ACTIVE,upcoming,7:00 PM,False,True,False,False,0.1145833333,15.3706060606,0.25,2.3229166667,0.3333333333,0.0625,0.9479166667,0.2916666667
+Arseny Gritsyuk,Forward,ACTIVE,game locked,7:00 PM,False,True,True,False,0.1145833333,15.3706060606,0.25,2.3229166667,0.3333333333,0.0625,0.9479166667,0.2916666667
+J.T. Miller,Forward,ACTIVE,game locked,7:00 PM,False,True,True,False,0.3132137031,19.8589447798,0.295269168,2.0946166395,0.616639478,-0.1566068515,1.8874388254,0.7177814029

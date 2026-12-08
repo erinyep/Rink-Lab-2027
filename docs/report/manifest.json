@@ -1,16 +1,16 @@
 {
   "date": "2026-12-07",
-  "report_created_at": "Dec 7, 9:51 AM ET",
-  "source_report_sha256": "1f09348df3a3620dfe4fc0d599565cab8330c674d46434ad0f058e44c43ce53e",
+  "report_created_at": "Dec 7, 7:36 PM ET",
+  "source_report_sha256": "a78a1b7d6ac2ceaf8f288a1abafa7857b0e9abd452a16fb1ddc4a60e976ff1f7",
   "scope": "Displayed fantasy report fields only; no credentials, raw API snapshots or local filesystem paths.",
   "files": {
-    "category_gaps.csv": "34d039bff422876e97c0c0409d199d6b8ff9b45c15bd51c4c58609ede8f22b11",
-    "index.html": "056b8d6df727b57b4e9213748c54cbab6ccad2e771f901c25069d35cd894fd0b",
-    "roster.csv": "1d6b14965e5cdc3d2f449f96395b9ddff75392bb3e96e8db728ffe85f59e3a12",
-    "report.json": "c933095e8b58366ee698ed5066360de37050a1adb5761b011fe2a232395dc161",
-    "category-gaps.svg": "e7db8983159473a665bc5bb8a6bfadb03da2e88a4b91b7d1c22f0342d7069f7a",
+    "streamer_watchlist.csv": "cc2b0f8d7354d0c70a5cc8ed29eb65c63f3613c89f35b01bc8d6096a995294c8",
     "goalies.csv": "a439d2258fccf724799329a4527293510d0dc440b085f57c4caecb51342697a4",
-    "roster_schedule.csv": "cb7c576f86d2a2513df1427b3d11fb62ca7eb8ee488c9f88dd604c98b21e2dff",
-    "streamer_watchlist.csv": "cf55ebb92bfcc35798cce5b382698fd6bae35e12bde77a23114038e63926cd5e"
+    "index.html": "4548c6fa40dcb9f89f1065da03fe80e0f25b7f3fc4a07c575fd5fd50bcece458",
+    "roster_schedule.csv": "df9e8069bd0c6fa50d8979ecbd6e19e01690283becc12ea3ea85005c54368dcc",
+    "roster.csv": "5b569951a0b833d7987729d4b09bdaf05d3a8bf64a90e4366a37b27a78c7e5eb",
+    "category_gaps.csv": "34d039bff422876e97c0c0409d199d6b8ff9b45c15bd51c4c58609ede8f22b11",
+    "report.json": "e438185cd845e4fc1f4906a44d0d9311a2c4b2c6a8a960d2c9a620833e3a6931",
+    "category-gaps.svg": "e7db8983159473a665bc5bb8a6bfadb03da2e88a4b91b7d1c22f0342d7069f7a"
   }
 }
