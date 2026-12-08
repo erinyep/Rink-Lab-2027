@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Phase 1 full-slate automation helpers.
+"""Full-slate automation helpers (Phase 1 manual dispatch, Phase 2 schedule).
 
-Pure-stdlib helpers used by the manually dispatched full-slate path in
-``.github/workflows/refresh-fantasy-report.yml``. Keeping schedule parsing,
-status generation, directory syncing, frozen-bundle installation and the
-commit allowlist here (rather than in YAML) makes them unit-testable and
-keeps the scheduled fantasy-only path untouched.
+Pure-stdlib helpers used by ``.github/workflows/refresh-fantasy-report.yml``.
+Keeping schedule parsing, status generation, directory syncing,
+frozen-bundle installation and the commit allowlist here (rather than in
+YAML) makes them unit-testable.
 
 Privacy boundary: this module never reads ESPN credentials or raw ESPN
 snapshots. The public slate is issued separately with ``--without-espn``;
@@ -44,24 +43,75 @@ def _truthy(value):
     return str(value).strip().lower() in {"true", "1", "yes"}
 
 
-def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
-                 today=None):
-    """Resolve workflow inputs without changing scheduled behaviour.
+# Phase 2 schedule: GitHub cron is UTC-only, so the workflow registers
+# 14:15, 15:15 and 16:15 UTC and this guard resolves them by the Eastern
+# clock. 10:15 ET is 15:15 UTC in EST and 14:15 UTC in EDT (primary);
+# 11:15 ET is 16:15 UTC in EST and 15:15 UTC in EDT (backup). The
+# wrong-season cron lands at 09:15 ET (winter) or 12:15 ET (summer):
+# 09:15 is skipped as too early, while 12:15 falls into the backup branch
+# and is a harmless extra chance because the backup is gated on
+# docs/status.json. A delayed primary that starts after 11:00 ET also
+# lands in the backup branch and still publishes if nothing has.
+PRIMARY_ET_HOUR = 10
+BACKUP_ET_HOUR = 11
 
-    Only a manual ``workflow_dispatch`` may enable the full slate, choose a
-    date, or skip the fantasy surface. Schedule/push runs always resolve to
-    the existing fantasy-only behaviour for Eastern today.
+
+def status_published_for(status, target_date):
+    """True when docs/status.json already records today's full slate.
+
+    Counts a published public slate and an empty-slate skip; a partial
+    failure that published the public surface therefore suppresses the
+    backup (the failed fantasy surface stays visible in status and the
+    run exits non-zero, rather than issuing a second frozen bundle).
     """
-    today = today or datetime.now(EASTERN).date()
+    if not isinstance(status, dict):
+        return False
+    if status.get("target_date") != str(target_date):
+        return False
+    public = (status.get("surfaces") or {}).get("public") or {}
+    return public.get("status") in {"published", "skipped_no_games"}
+
+
+def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
+                 today=None, now=None, status=None):
+    """Resolve workflow inputs and, for scheduled runs, the Phase 2 guard.
+
+    Manual ``workflow_dispatch`` keeps Phase 1 behaviour: the caller may
+    choose a date, enable the full slate, or skip fantasy, and an explicit
+    rerun may issue a new frozen bundle for the same date. Scheduled runs
+    always target Eastern today with the full slate plus fantasy, subject
+    to the Eastern-clock primary/backup guard described above.
+    """
+    now = now or datetime.now(EASTERN)
+    today = today or now.date()
+    if event_name == "schedule":
+        if now.hour < PRIMARY_ET_HOUR:
+            return {"date": today.isoformat(), "full_slate": True,
+                    "include_fantasy": True, "proceed": False,
+                    "trigger": "scheduled_skip_wrong_season_cron"}
+        if now.hour == PRIMARY_ET_HOUR:
+            return {"date": today.isoformat(), "full_slate": True,
+                    "include_fantasy": True, "proceed": True,
+                    "trigger": "scheduled_primary"}
+        if status_published_for(status, today.isoformat()):
+            return {"date": today.isoformat(), "full_slate": True,
+                    "include_fantasy": True, "proceed": False,
+                    "trigger": "scheduled_backup_noop_already_published"}
+        return {"date": today.isoformat(), "full_slate": True,
+                "include_fantasy": True, "proceed": True,
+                "trigger": "scheduled_backup"}
     if event_name != "workflow_dispatch":
+        # No other trigger is registered; fail closed rather than publish.
         return {"date": today.isoformat(), "full_slate": False,
-                "include_fantasy": True}
+                "include_fantasy": True, "proceed": False,
+                "trigger": "unsupported_event"}
     target = today
     if str(date_input).strip():
         target = date.fromisoformat(str(date_input).strip())
     include = True if str(include_fantasy).strip() == "" else _truthy(include_fantasy)
     return {"date": target.isoformat(), "full_slate": _truthy(full_slate),
-            "include_fantasy": include}
+            "include_fantasy": include, "proceed": True,
+            "trigger": "manual_dispatch"}
 
 
 def parse_schedule(payload, target_date, season_id=SEASON_ID):
@@ -283,7 +333,8 @@ def build_status(target_date, schedule=None, public_status="skipped",
                  fantasy_status="skipped", include_fantasy=True,
                  frozen_manifest_path=None, frozen_bundle_path=None,
                  fantasy_manifest_path=None, fantasy_coverage=None,
-                 workflow_run_url=None, generated_at=None, lineup_inputs=None):
+                 workflow_run_url=None, generated_at=None, lineup_inputs=None,
+                 mode="full_slate_manual_dispatch"):
     """Build docs/status.json content; each surface reports its own state."""
     generated = generated_at or datetime.now(timezone.utc)
     schedule = schedule or {}
@@ -318,7 +369,7 @@ def build_status(target_date, schedule=None, public_status="skipped",
         fantasy["coverage"] = fantasy_coverage
     return {
         "schema_version": 2,
-        "mode": "full_slate_manual_dispatch",
+        "mode": mode,
         "target_date": target_date,
         "generated_at_utc": generated.isoformat(),
         "generated_at_et": generated.astimezone(EASTERN).isoformat(),
@@ -347,6 +398,8 @@ def main(argv=None):
     p.add_argument("--date-input", default="")
     p.add_argument("--full-slate", default="")
     p.add_argument("--include-fantasy", default="")
+    p.add_argument("--status-json", type=Path,
+                   help="Existing docs/status.json for the backup guard")
 
     p = sub.add_parser("check-schedule")
     p.add_argument("--date", required=True)
@@ -388,12 +441,14 @@ def main(argv=None):
     p.add_argument("--fantasy-log", type=Path)
     p.add_argument("--lineup-coverage-json", type=Path)
     p.add_argument("--workflow-run-url")
+    p.add_argument("--mode", default="full_slate_manual_dispatch")
     p.add_argument("--out", required=True, type=Path)
 
     args = parser.parse_args(argv)
     if args.command == "resolve-mode":
         _emit_outputs(resolve_mode(args.event, args.date_input,
-                                   args.full_slate, args.include_fantasy))
+                                   args.full_slate, args.include_fantasy,
+                                   status=_read_json(args.status_json)))
     elif args.command == "check-schedule":
         date.fromisoformat(args.date)  # validate before any network call
         if args.schedule_file:
@@ -445,6 +500,7 @@ def main(argv=None):
             fantasy_coverage=coverage,
             lineup_inputs=_read_json(args.lineup_coverage_json),
             workflow_run_url=args.workflow_run_url or None,
+            mode=args.mode,
         )
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(status, indent=2) + "\n")

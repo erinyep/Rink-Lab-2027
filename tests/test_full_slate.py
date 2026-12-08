@@ -6,11 +6,13 @@ import unittest
 
 from scripts.full_slate import (
     build_status,
+    EASTERN,
     install_frozen_bundle,
     lineup_coverage_summary,
     parse_fantasy_coverage,
     parse_schedule,
     resolve_mode,
+    status_published_for,
     scan_public_paths,
     sync_directory,
     validate_allowlisted,
@@ -32,24 +34,85 @@ def game(game_id=1, start="2026-12-07T18:00:00Z", season=20262027, game_type=2):
     }
 
 
+def eastern(year, month, day, hour, minute=15):
+    return datetime(year, month, day, hour, minute, tzinfo=EASTERN)
+
+
+def published_status(day="2026-12-09", public="published"):
+    return {"target_date": day,
+            "surfaces": {"public": {"status": public},
+                         "fantasy": {"status": "published"}}}
+
+
 class ResolveModeTests(unittest.TestCase):
-    def test_scheduled_run_preserves_fantasy_only_behaviour(self):
-        mode = resolve_mode("schedule", "2026-01-01", "true", "false",
-                            today=date(2026, 12, 7))
-        self.assertEqual(mode, {"date": "2026-12-07", "full_slate": False,
-                                "include_fantasy": True})
+    def test_scheduled_primary_is_full_slate_at_1015_eastern_year_round(self):
+        # 15:15 UTC in EST and 14:15 UTC in EDT both land at 10:15 ET.
+        for now in (eastern(2026, 12, 9, 10), eastern(2027, 6, 9, 10)):
+            mode = resolve_mode("schedule", now=now)
+            self.assertEqual(mode["trigger"], "scheduled_primary")
+            self.assertTrue(mode["proceed"])
+            self.assertTrue(mode["full_slate"])
+            self.assertTrue(mode["include_fantasy"])
+            self.assertEqual(mode["date"], now.date().isoformat())
+
+    def test_scheduled_wrong_season_cron_skips_before_10_eastern(self):
+        mode = resolve_mode("schedule", now=eastern(2026, 12, 9, 9))
+        self.assertFalse(mode["proceed"])
+        self.assertEqual(mode["trigger"], "scheduled_skip_wrong_season_cron")
+
+    def test_scheduled_backup_noops_when_today_already_published(self):
+        mode = resolve_mode("schedule", now=eastern(2026, 12, 9, 11),
+                            status=published_status())
+        self.assertFalse(mode["proceed"])
+        self.assertEqual(mode["trigger"],
+                         "scheduled_backup_noop_already_published")
+
+    def test_scheduled_backup_publishes_when_primary_missed(self):
+        for status in (None, published_status("2026-12-08"),
+                       published_status(public="failed")):
+            mode = resolve_mode("schedule", now=eastern(2026, 12, 9, 11),
+                                status=status)
+            self.assertTrue(mode["proceed"], status)
+            self.assertEqual(mode["trigger"], "scheduled_backup")
+
+    def test_scheduled_empty_slate_status_also_suppresses_backup(self):
+        mode = resolve_mode(
+            "schedule", now=eastern(2026, 12, 9, 12),
+            status=published_status(public="skipped_no_games"))
+        self.assertFalse(mode["proceed"])
+
+    def test_status_published_for_requires_matching_date_and_surface(self):
+        self.assertTrue(status_published_for(published_status(), "2026-12-09"))
+        self.assertFalse(status_published_for(published_status(), "2026-12-10"))
+        self.assertFalse(status_published_for(None, "2026-12-09"))
+        self.assertFalse(status_published_for({}, "2026-12-09"))
 
     def test_manual_dispatch_can_enable_full_slate_and_skip_fantasy(self):
         mode = resolve_mode("workflow_dispatch", "2026-12-08", "true", "false",
                             today=date(2026, 12, 7))
         self.assertEqual(mode, {"date": "2026-12-08", "full_slate": True,
-                                "include_fantasy": False})
+                                "include_fantasy": False, "proceed": True,
+                                "trigger": "manual_dispatch"})
 
     def test_manual_dispatch_defaults_to_today_with_fantasy(self):
         mode = resolve_mode("workflow_dispatch", "", "", "",
                             today=date(2026, 12, 7))
         self.assertEqual(mode, {"date": "2026-12-07", "full_slate": False,
-                                "include_fantasy": True})
+                                "include_fantasy": True, "proceed": True,
+                                "trigger": "manual_dispatch"})
+
+    def test_unsupported_event_fails_closed(self):
+        mode = resolve_mode("push", today=date(2026, 12, 7))
+        self.assertFalse(mode["proceed"])
+
+    def test_workflow_registers_phase2_crons_and_no_push_trigger(self):
+        workflow = (Path(__file__).resolve().parents[1] /
+                    ".github/workflows/refresh-fantasy-report.yml").read_text()
+        for cron in ("15 14 * * *", "15 15 * * *", "15 16 * * *"):
+            self.assertIn(f"cron: '{cron}'", workflow)
+        self.assertNotIn("17 11 * * *", workflow)
+        self.assertNotIn("\n  push:", workflow)
+        self.assertIn("--status-json docs/status.json", workflow)
 
 
 class ScheduleTests(unittest.TestCase):
@@ -195,6 +258,10 @@ class StatusTests(unittest.TestCase):
         status = build_status("2026-12-08", public_status="published",
                               lineup_inputs=lineup)
         self.assertEqual(status["schema_version"], 2)
+        self.assertEqual(status["mode"], "full_slate_manual_dispatch")
+        scheduled = build_status("2026-12-09", public_status="published",
+                                 mode="full_slate_scheduled_primary")
+        self.assertEqual(scheduled["mode"], "full_slate_scheduled_primary")
         self.assertEqual(status["surfaces"]["public"]["lineup_inputs"]["teams_total"], 4)
 
     def test_empty_slate_status(self):
