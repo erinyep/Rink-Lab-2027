@@ -1,0 +1,7 @@
+game_id,date,team,opponent,start_time_utc,official_roster_skaters,modeled_candidates,prior_game_additions,position_prior_players,selected_skaters,missing_lineup_slots,selected_prior_game_only,goalie_candidates,issued_at_utc,issue_timing
+2026020496,2026-12-09,NJD,DET,2026-12-10T00:00:00Z,24,24,0,1,18,0,0,2,2026-12-09T15:29:53.577953+00:00,pregame
+2026020496,2026-12-09,DET,NJD,2026-12-10T00:00:00Z,21,22,1,0,18,0,1,3,2026-12-09T15:29:53.577953+00:00,pregame
+2026020497,2026-12-09,DAL,TOR,2026-12-10T00:30:00Z,24,24,0,0,18,0,0,2,2026-12-09T15:29:53.577953+00:00,pregame
+2026020497,2026-12-09,TOR,DAL,2026-12-10T00:30:00Z,26,26,0,1,18,0,0,2,2026-12-09T15:29:53.577953+00:00,pregame
+2026020498,2026-12-09,LAK,SJS,2026-12-10T02:30:00Z,21,21,0,0,18,0,0,2,2026-12-09T15:29:53.577953+00:00,pregame
+2026020498,2026-12-09,SJS,LAK,2026-12-10T02:30:00Z,22,22,0,0,18,0,0,2,2026-12-09T15:29:53.577953+00:00,pregame
