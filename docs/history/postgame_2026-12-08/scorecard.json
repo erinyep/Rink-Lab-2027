@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "status": "scored",
+  "bundle": {
+    "path": "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/outputs/per_game_forecast/frozen/daily_2026-12-08_20261208T144343Z",
+    "name": "daily_2026-12-08_20261208T144343Z",
+    "released_at_utc": "2026-12-08T14:44:29.899299+00:00",
+    "games": 10,
+    "pregame_games": 10,
+    "manifest_sha256": "185a8922f9f094b364f8beee0486f197748318dcd119badb87e6fb3752edd76d"
+  },
+  "earlier_issues_same_date": [],
+  "team_model_status": "recovered_from_git_history",
+  "actuals": {
+    "final_games": 10,
+    "pending_games": [],
+    "actuals_sha256": "3374d4e0d4928e7155191bcec2d1a3b433f37e7b2221f14b30d70a6bf66f87a6",
+    "source": "NHL public API final boxscores + landing scoring summary"
+  },
+  "winner_metrics": {
+    "calibrated_team_trial": {
+      "games": 10.0,
+      "brier": 0.23103569192817486,
+      "log_loss": 0.6525519568724507,
+      "favorite_accuracy": 0.6,
+      "goal_mae": 1.6361263811406122,
+      "predicted_goals": 62.076375045627096,
+      "actual_goals": 79.0
+    },
+    "coin_flip": {
+      "games": 10.0,
+      "brier": 0.25,
+      "log_loss": 0.6931471805599453,
+      "favorite_accuracy": null,
+      "goal_mae": null,
+      "predicted_goals": null,
+      "actual_goals": 79.0
+    },
+    "direct_team": {
+      "games": 10.0,
+      "brier": 0.22189078851426017,
+      "log_loss": 0.6340155163582859,
+      "favorite_accuracy": 0.7,
+      "goal_mae": 1.6361263811406122,
+      "predicted_goals": 62.076375045627096,
+      "actual_goals": 79.0
+    },
+    "goal_history_baseline": {
+      "games": 10.0,
+      "brier": 0.25789531199248217,
+      "log_loss": 0.709060502584375,
+      "favorite_accuracy": 0.5,
+      "goal_mae": 1.7149390243902438,
+      "predicted_goals": 62.65304878048781,
+      "actual_goals": 79.0
+    },
+    "original_player_sum": {
+      "games": 10.0,
+      "brier": 0.2567506500078011,
+      "log_loss": 0.7071862094275675,
+      "favorite_accuracy": 0.5,
+      "goal_mae": 1.8334967091908454,
+      "predicted_goals": 62.101670496985626,
+      "actual_goals": 79.0
+    }
+  },
+  "player_metrics": [
+    {
+      "model": "calibrated_opponent_sog_trial",
+      "category": "assists",
+      "rows": 358.0,
+      "mae": 0.44813628685029927,
+      "bias": -0.06953232859428561,
+      "predicted_total": 102.10742636324574,
+      "actual_total": 127.0
+    },
+    {
+      "model": "calibrated_opponent_sog_trial",
+      "category": "goals",
+      "rows": 358.0,
+      "mae": 0.3020201447084672,
+      "bias": -0.046822818884195906,
+      "predicted_total": 62.237430839457865,
+      "actual_total": 79.0
+    },
+    {
+      "model": "calibrated_opponent_sog_trial",
+      "category": "hits",
+      "rows": 358.0,
+      "mae": 0.9602124662971286,
+      "bias": -0.017099799440563244,
+      "predicted_total": 438.87827180027836,
+      "actual_total": 445.0
+    },
+    {
+      "model": "calibrated_opponent_sog_trial",
+      "category": "penalty_minutes",
+      "rows": 358.0,
+      "mae": 0.8447209520128188,
+      "bias": -0.04064260199268651,
+      "predicted_total": 175.44994848661824,
+      "actual_total": 190.0
+    },
+    {
+      "model": "calibrated_opponent_sog_trial",
+      "category": "plus_minus",
+      "rows": 358.0,
+      "mae": 1.071592557149622,
+      "bias": 0.008290617517268973,
+      "predicted_total": -3.0319589288177062,
+      "actual_total": -6.0
+    },
+    {
+      "model": "calibrated_opponent_sog_trial",
+      "category": "points",
+      "rows": 358.0,
+      "mae": 0.5724330963287728,
+      "bias": -0.11635514747848148,
+      "predicted_total": 164.34485720270362,
+      "actual_total": 206.0
+    },
+    {
+      "model": "calibrated_opponent_sog_trial",
+      "category": "pp_points",
+      "rows": 358.0,
+      "mae": 0.19992086048894436,
+      "bias": -0.055564058976380164,
+      "predicted_total": 37.1080668864559,
+      "actual_total": 57.0
+    },
+    {
+      "model": "calibrated_opponent_sog_trial",
+      "category": "shots",
+      "rows": 358.0,
+      "mae": 1.1183740517085425,
+      "bias": -0.14324702219973726,
+      "predicted_total": 522.717566052494,
+      "actual_total": 574.0
+    },
+    {
+      "model": "calibrated_opponent_sog_trial",
+      "category": "toi_minutes",
+      "rows": 358.0,
+      "mae": 2.075282329428307,
+      "bias": 0.17075990369249133,
+      "predicted_total": 5947.9820455219115,
+      "actual_total": 5886.85
+    },
+    {
+      "model": "candidate",
+      "category": "assists",
+      "rows": 358.0,
+      "mae": 0.44813628685029927,
+      "bias": -0.06953232859428561,
+      "predicted_total": 102.10742636324574,
+      "actual_total": 127.0
+    },
+    {
+      "model": "candidate",
+      "category": "goals",
+      "rows": 358.0,
+      "mae": 0.3020201447084672,
+      "bias": -0.046822818884195906,
+      "predicted_total": 62.237430839457865,
+      "actual_total": 79.0
+    },
+    {
+      "model": "candidate",
+      "category": "hits",
+      "rows": 358.0,
+      "mae": 0.9602124662971286,
+      "bias": -0.017099799440563244,
+      "predicted_total": 438.87827180027836,
+      "actual_total": 445.0
+    },
+    {
+      "model": "candidate",
+      "category": "penalty_minutes",
+      "rows": 358.0,
+      "mae": 0.8447209520128188,
+      "bias": -0.04064260199268651,
+      "predicted_total": 175.44994848661824,
+      "actual_total": 190.0
+    },
+    {
+      "model": "candidate",
+      "category": "plus_minus",
+      "rows": 358.0,
+      "mae": 1.071592557149622,
+      "bias": 0.008290617517268973,
+      "predicted_total": -3.0319589288177062,
+      "actual_total": -6.0
+    },
+    {
+      "model": "candidate",
+      "category": "points",
+      "rows": 358.0,
+      "mae": 0.5724330963287728,
+      "bias": -0.11635514747848148,
+      "predicted_total": 164.34485720270362,
+      "actual_total": 206.0
+    },
+    {
+      "model": "candidate",
+      "category": "pp_points",
+      "rows": 358.0,
+      "mae": 0.19992086048894436,
+      "bias": -0.055564058976380164,
+      "predicted_total": 37.1080668864559,
+      "actual_total": 57.0
+    },
+    {
+      "model": "candidate",
+      "category": "shots",
+      "rows": 358.0,
+      "mae": 1.1260458859782552,
+      "bias": -0.14726766849957443,
+      "predicted_total": 521.2781746771523,
+      "actual_total": 574.0
+    },
+    {
+      "model": "candidate",
+      "category": "toi_minutes",
+      "rows": 358.0,
+      "mae": 2.075282329428307,
+      "bias": 0.17075990369249133,
+      "predicted_total": 5947.9820455219115,
+      "actual_total": 5886.85
+    },
+    {
+      "model": "default",
+      "category": "assists",
+      "rows": 358.0,
+      "mae": 0.4517961689782995,
+      "bias": -0.058354645333527806,
+      "predicted_total": 106.10903697059705,
+      "actual_total": 127.0
+    },
+    {
+      "model": "default",
+      "category": "goals",
+      "rows": 358.0,
+      "mae": 0.3020201447084672,
+      "bias": -0.046822818884195906,
+      "predicted_total": 62.237430839457865,
+      "actual_total": 79.0
+    },
+    {
+      "model": "default",
+      "category": "hits",
+      "rows": 358.0,
+      "mae": 0.9602124662971286,
+      "bias": -0.017099799440563244,
+      "predicted_total": 438.87827180027836,
+      "actual_total": 445.0
+    },
+    {
+      "model": "default",
+      "category": "penalty_minutes",
+      "rows": 358.0,
+      "mae": 0.8447209520128188,
+      "bias": -0.04064260199268651,
+      "predicted_total": 175.44994848661824,
+      "actual_total": 190.0
+    },
+    {
+      "model": "default",
+      "category": "plus_minus",
+      "rows": 358.0,
+      "mae": 1.071592557149622,
+      "bias": 0.008290617517268973,
+      "predicted_total": -3.0319589288177062,
+      "actual_total": -6.0
+    },
+    {
+      "model": "default",
+      "category": "points",
+      "rows": 358.0,
+      "mae": 0.5732488350886887,
+      "bias": -0.10517746421772366,
+      "predicted_total": 168.34646781005495,
+      "actual_total": 206.0
+    },
+    {
+      "model": "default",
+      "category": "pp_points",
+      "rows": 358.0,
+      "mae": 0.19992086048894436,
+      "bias": -0.055564058976380164,
+      "predicted_total": 37.1080668864559,
+      "actual_total": 57.0
+    },
+    {
+      "model": "default",
+      "category": "shots",
+      "rows": 358.0,
+      "mae": 1.1313568657849622,
+      "bias": -0.030703886128339335,
+      "predicted_total": 563.0080087660544,
+      "actual_total": 574.0
+    },
+    {
+      "model": "default",
+      "category": "toi_minutes",
+      "rows": 358.0,
+      "mae": 2.075282329428307,
+      "bias": 0.17075990369249133,
+      "predicted_total": 5947.9820455219115,
+      "actual_total": 5886.85
+    },
+    {
+      "model": "opponent_form_sog_trial",
+      "category": "assists",
+      "rows": 358.0,
+      "mae": 0.4517961689782995,
+      "bias": -0.058354645333527806,
+      "predicted_total": 106.10903697059705,
+      "actual_total": 127.0
+    },
+    {
+      "model": "opponent_form_sog_trial",
+      "category": "goals",
+      "rows": 358.0,
+      "mae": 0.3020201447084672,
+      "bias": -0.046822818884195906,
+      "predicted_total": 62.237430839457865,
+      "actual_total": 79.0
+    },
+    {
+      "model": "opponent_form_sog_trial",
+      "category": "hits",
+      "rows": 358.0,
+      "mae": 0.9602124662971286,
+      "bias": -0.017099799440563244,
+      "predicted_total": 438.87827180027836,
+      "actual_total": 445.0
+    },
+    {
+      "model": "opponent_form_sog_trial",
+      "category": "penalty_minutes",
+      "rows": 358.0,
+      "mae": 0.8447209520128188,
+      "bias": -0.04064260199268651,
+      "predicted_total": 175.44994848661824,
+      "actual_total": 190.0
+    },
+    {
+      "model": "opponent_form_sog_trial",
+      "category": "plus_minus",
+      "rows": 358.0,
+      "mae": 1.071592557149622,
+      "bias": 0.008290617517268973,
+      "predicted_total": -3.0319589288177062,
+      "actual_total": -6.0
+    },
+    {
+      "model": "opponent_form_sog_trial",
+      "category": "points",
+      "rows": 358.0,
+      "mae": 0.5732488350886887,
+      "bias": -0.10517746421772366,
+      "predicted_total": 168.34646781005495,
+      "actual_total": 206.0
+    },
+    {
+      "model": "opponent_form_sog_trial",
+      "category": "pp_points",
+      "rows": 358.0,
+      "mae": 0.19992086048894436,
+      "bias": -0.055564058976380164,
+      "predicted_total": 37.1080668864559,
+      "actual_total": 57.0
+    },
+    {
+      "model": "opponent_form_sog_trial",
+      "category": "shots",
+      "rows": 358.0,
+      "mae": 1.1231853608561042,
+      "bias": -0.026361375397622636,
+      "predicted_total": 564.562627607651,
+      "actual_total": 574.0
+    },
+    {
+      "model": "opponent_form_sog_trial",
+      "category": "toi_minutes",
+      "rows": 358.0,
+      "mae": 2.075282329428307,
+      "bias": 0.17075990369249133,
+      "predicted_total": 5947.9820455219115,
+      "actual_total": 5886.85
+    },
+    {
+      "model": "pp_opportunity_trial",
+      "category": "assists",
+      "rows": 358.0,
+      "mae": 0.44813628685029927,
+      "bias": -0.06953232859428561,
+      "predicted_total": 102.10742636324574,
+      "actual_total": 127.0
+    },
+    {
+      "model": "pp_opportunity_trial",
+      "category": "goals",
+      "rows": 358.0,
+      "mae": 0.3020201447084672,
+      "bias": -0.046822818884195906,
+      "predicted_total": 62.237430839457865,
+      "actual_total": 79.0
+    },
+    {
+      "model": "pp_opportunity_trial",
+      "category": "hits",
+      "rows": 358.0,
+      "mae": 0.9602124662971286,
+      "bias": -0.017099799440563244,
+      "predicted_total": 438.87827180027836,
+      "actual_total": 445.0
+    },
+    {
+      "model": "pp_opportunity_trial",
+      "category": "penalty_minutes",
+      "rows": 358.0,
+      "mae": 0.8447209520128188,
+      "bias": -0.04064260199268651,
+      "predicted_total": 175.44994848661824,
+      "actual_total": 190.0
+    },
+    {
+      "model": "pp_opportunity_trial",
+      "category": "plus_minus",
+      "rows": 358.0,
+      "mae": 1.071592557149622,
+      "bias": 0.008290617517268973,
+      "predicted_total": -3.0319589288177062,
+      "actual_total": -6.0
+    },
+    {
+      "model": "pp_opportunity_trial",
+      "category": "points",
+      "rows": 358.0,
+      "mae": 0.5724330963287728,
+      "bias": -0.11635514747848148,
+      "predicted_total": 164.34485720270362,
+      "actual_total": 206.0
+    },
+    {
+      "model": "pp_opportunity_trial",
+      "category": "pp_points",
+      "rows": 358.0,
+      "mae": 0.20124690060796516,
+      "bias": -0.055534388249577085,
+      "predicted_total": 37.11868900665141,
+      "actual_total": 57.0
+    },
+    {
+      "model": "pp_opportunity_trial",
+      "category": "shots",
+      "rows": 358.0,
+      "mae": 1.1183740517085425,
+      "bias": -0.14324702219973726,
+      "predicted_total": 522.717566052494,
+      "actual_total": 574.0
+    },
+    {
+      "model": "pp_opportunity_trial",
+      "category": "toi_minutes",
+      "rows": 358.0,
+      "mae": 2.015838465293423,
+      "bias": 0.17642825357177397,
+      "predicted_total": 5950.011314778695,
+      "actual_total": 5886.85
+    },
+    {
+      "model": "usage_shot_context_trial",
+      "category": "assists",
+      "rows": 358.0,
+      "mae": 0.44813628685029927,
+      "bias": -0.06953232859428561,
+      "predicted_total": 102.10742636324574,
+      "actual_total": 127.0
+    },
+    {
+      "model": "usage_shot_context_trial",
+      "category": "goals",
+      "rows": 358.0,
+      "mae": 0.3020201447084672,
+      "bias": -0.046822818884195906,
+      "predicted_total": 62.237430839457865,
+      "actual_total": 79.0
+    },
+    {
+      "model": "usage_shot_context_trial",
+      "category": "hits",
+      "rows": 358.0,
+      "mae": 0.9602124662971286,
+      "bias": -0.017099799440563244,
+      "predicted_total": 438.87827180027836,
+      "actual_total": 445.0
+    },
+    {
+      "model": "usage_shot_context_trial",
+      "category": "penalty_minutes",
+      "rows": 358.0,
+      "mae": 0.8447209520128188,
+      "bias": -0.04064260199268651,
+      "predicted_total": 175.44994848661824,
+      "actual_total": 190.0
+    },
+    {
+      "model": "usage_shot_context_trial",
+      "category": "plus_minus",
+      "rows": 358.0,
+      "mae": 1.071592557149622,
+      "bias": 0.008290617517268973,
+      "predicted_total": -3.0319589288177062,
+      "actual_total": -6.0
+    },
+    {
+      "model": "usage_shot_context_trial",
+      "category": "points",
+      "rows": 358.0,
+      "mae": 0.5724330963287728,
+      "bias": -0.11635514747848148,
+      "predicted_total": 164.34485720270362,
+      "actual_total": 206.0
+    },
+    {
+      "model": "usage_shot_context_trial",
+      "category": "pp_points",
+      "rows": 358.0,
+      "mae": 0.19992086048894436,
+      "bias": -0.055564058976380164,
+      "predicted_total": 37.1080668864559,
+      "actual_total": 57.0
+    },
+    {
+      "model": "usage_shot_context_trial",
+      "category": "shots",
+      "rows": 358.0,
+      "mae": 1.0991913781658746,
+      "bias": -0.16382006786494094,
+      "predicted_total": 515.3524157043512,
+      "actual_total": 574.0
+    },
+    {
+      "model": "usage_shot_context_trial",
+      "category": "toi_minutes",
+      "rows": 358.0,
+      "mae": 2.015838465293423,
+      "bias": 0.17642825357177397,
+      "predicted_total": 5950.011314778695,
+      "actual_total": 5886.85
+    },
+    {
+      "model": "usage_toi_only_trial",
+      "category": "assists",
+      "rows": 358.0,
+      "mae": 0.44813628685029927,
+      "bias": -0.06953232859428561,
+      "predicted_total": 102.10742636324574,
+      "actual_total": 127.0
+    },
+    {
+      "model": "usage_toi_only_trial",
+      "category": "goals",
+      "rows": 358.0,
+      "mae": 0.3020201447084672,
+      "bias": -0.046822818884195906,
+      "predicted_total": 62.237430839457865,
+      "actual_total": 79.0
+    },
+    {
+      "model": "usage_toi_only_trial",
+      "category": "hits",
+      "rows": 358.0,
+      "mae": 0.9602124662971286,
+      "bias": -0.017099799440563244,
+      "predicted_total": 438.87827180027836,
+      "actual_total": 445.0
+    },
+    {
+      "model": "usage_toi_only_trial",
+      "category": "penalty_minutes",
+      "rows": 358.0,
+      "mae": 0.8447209520128188,
+      "bias": -0.04064260199268651,
+      "predicted_total": 175.44994848661824,
+      "actual_total": 190.0
+    },
+    {
+      "model": "usage_toi_only_trial",
+      "category": "plus_minus",
+      "rows": 358.0,
+      "mae": 1.071592557149622,
+      "bias": 0.008290617517268973,
+      "predicted_total": -3.0319589288177062,
+      "actual_total": -6.0
+    },
+    {
+      "model": "usage_toi_only_trial",
+      "category": "points",
+      "rows": 358.0,
+      "mae": 0.5724330963287728,
+      "bias": -0.11635514747848148,
+      "predicted_total": 164.34485720270362,
+      "actual_total": 206.0
+    },
+    {
+      "model": "usage_toi_only_trial",
+      "category": "pp_points",
+      "rows": 358.0,
+      "mae": 0.19992086048894436,
+      "bias": -0.055564058976380164,
+      "predicted_total": 37.1080668864559,
+      "actual_total": 57.0
+    },
+    {
+      "model": "usage_toi_only_trial",
+      "category": "shots",
+      "rows": 358.0,
+      "mae": 1.1183740517085425,
+      "bias": -0.14324702219973726,
+      "predicted_total": 522.717566052494,
+      "actual_total": 574.0
+    },
+    {
+      "model": "usage_toi_only_trial",
+      "category": "toi_minutes",
+      "rows": 358.0,
+      "mae": 2.015838465293423,
+      "bias": 0.17642825357177397,
+      "predicted_total": 5950.011314778695,
+      "actual_total": 5886.85
+    }
+  ],
+  "coverage": {
+    "games": 10.0,
+    "actual_participants": 360.0,
+    "modeled_participants": 358.0,
+    "unmodeled_participants": 2.0,
+    "selected_player_games": 360.0,
+    "selected_nonparticipants": 18.0,
+    "selected_played": 342,
+    "played_not_selected": 18
+  },
+  "goalie_starters": {
+    "provisional_brier": 0.45417391601352247,
+    "team_games_scored": 20,
+    "projected_blend_trial": {
+      "team_games_scored": 2,
+      "actual_starter_in_candidates": 2,
+      "brier": 0.08571266706230489
+    }
+  }
+}
