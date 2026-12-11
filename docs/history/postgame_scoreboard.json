@@ -3,102 +3,103 @@
   "dates_scored": [
     "2026-12-07",
     "2026-12-08",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
   ],
   "season_winner_metrics": {
     "calibrated_team_trial": {
-      "games": 17.0,
-      "brier": 0.20935049593621352,
-      "log_loss": 0.608856585204488,
-      "favorite_accuracy": 0.7058823529411765
+      "games": 20.0,
+      "brier": 0.20371330116146097,
+      "log_loss": 0.5977687574261746,
+      "favorite_accuracy": 0.75
     },
     "coin_flip": {
-      "games": 17.0,
+      "games": 20.0,
       "brier": 0.25,
       "log_loss": 0.6931471805599453,
       "favorite_accuracy": 0.0
     },
     "direct_team": {
-      "games": 17.0,
-      "brier": 0.20740203301375115,
-      "log_loss": 0.6051104781202822,
-      "favorite_accuracy": 0.7647058823529411
+      "games": 20.0,
+      "brier": 0.20366111321936464,
+      "log_loss": 0.5979091856134102,
+      "favorite_accuracy": 0.8
     },
     "goal_history_baseline": {
-      "games": 17.0,
-      "brier": 0.23016387048517117,
-      "log_loss": 0.6528873821081301,
-      "favorite_accuracy": 0.6470588235294118
+      "games": 20.0,
+      "brier": 0.22641379786918855,
+      "log_loss": 0.6452446777781905,
+      "favorite_accuracy": 0.65
     },
     "original_player_sum": {
-      "games": 17.0,
-      "brier": 0.2262630746184127,
-      "log_loss": 0.6440141250332494,
-      "favorite_accuracy": 0.6470588235294118
+      "games": 20.0,
+      "brier": 0.21263658036302874,
+      "log_loss": 0.6158836897948011,
+      "favorite_accuracy": 0.7
     }
   },
   "rolling_7_day_winner_metrics": {
     "calibrated_team_trial": {
-      "games": 17.0,
-      "brier": 0.20935049593621352,
-      "log_loss": 0.608856585204488,
-      "favorite_accuracy": 0.7058823529411765
+      "games": 20.0,
+      "brier": 0.20371330116146097,
+      "log_loss": 0.5977687574261746,
+      "favorite_accuracy": 0.75
     },
     "coin_flip": {
-      "games": 17.0,
+      "games": 20.0,
       "brier": 0.25,
       "log_loss": 0.6931471805599453,
       "favorite_accuracy": 0.0
     },
     "direct_team": {
-      "games": 17.0,
-      "brier": 0.20740203301375115,
-      "log_loss": 0.6051104781202822,
-      "favorite_accuracy": 0.7647058823529411
+      "games": 20.0,
+      "brier": 0.20366111321936464,
+      "log_loss": 0.5979091856134102,
+      "favorite_accuracy": 0.8
     },
     "goal_history_baseline": {
-      "games": 17.0,
-      "brier": 0.23016387048517117,
-      "log_loss": 0.6528873821081301,
-      "favorite_accuracy": 0.6470588235294118
+      "games": 20.0,
+      "brier": 0.22641379786918855,
+      "log_loss": 0.6452446777781905,
+      "favorite_accuracy": 0.65
     },
     "original_player_sum": {
-      "games": 17.0,
-      "brier": 0.2262630746184127,
-      "log_loss": 0.6440141250332494,
-      "favorite_accuracy": 0.6470588235294118
+      "games": 20.0,
+      "brier": 0.21263658036302874,
+      "log_loss": 0.6158836897948011,
+      "favorite_accuracy": 0.7
     }
   },
   "rolling_30_day_winner_metrics": {
     "calibrated_team_trial": {
-      "games": 17.0,
-      "brier": 0.20935049593621352,
-      "log_loss": 0.608856585204488,
-      "favorite_accuracy": 0.7058823529411765
+      "games": 20.0,
+      "brier": 0.20371330116146097,
+      "log_loss": 0.5977687574261746,
+      "favorite_accuracy": 0.75
     },
     "coin_flip": {
-      "games": 17.0,
+      "games": 20.0,
       "brier": 0.25,
       "log_loss": 0.6931471805599453,
       "favorite_accuracy": 0.0
     },
     "direct_team": {
-      "games": 17.0,
-      "brier": 0.20740203301375115,
-      "log_loss": 0.6051104781202822,
-      "favorite_accuracy": 0.7647058823529411
+      "games": 20.0,
+      "brier": 0.20366111321936464,
+      "log_loss": 0.5979091856134102,
+      "favorite_accuracy": 0.8
     },
     "goal_history_baseline": {
-      "games": 17.0,
-      "brier": 0.23016387048517117,
-      "log_loss": 0.6528873821081301,
-      "favorite_accuracy": 0.6470588235294118
+      "games": 20.0,
+      "brier": 0.22641379786918855,
+      "log_loss": 0.6452446777781905,
+      "favorite_accuracy": 0.65
     },
     "original_player_sum": {
-      "games": 17.0,
-      "brier": 0.2262630746184127,
-      "log_loss": 0.6440141250332494,
-      "favorite_accuracy": 0.6470588235294118
+      "games": 20.0,
+      "brier": 0.21263658036302874,
+      "log_loss": 0.6158836897948011,
+      "favorite_accuracy": 0.7
     }
   },
   "note": "Game-weighted means over saved pregame issues only; actuals-only and skipped dates contribute no forecast score."
