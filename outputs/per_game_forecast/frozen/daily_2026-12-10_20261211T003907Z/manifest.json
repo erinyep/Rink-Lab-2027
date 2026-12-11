@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-10",
+  "released_at_utc": "2026-12-11T00:39:58.577341+00:00",
+  "statistical_history_last_game_date": "2026-12-09",
+  "games": 11,
+  "pregame_games": 3,
+  "late_games": [
+    {
+      "game_id": 2026020499,
+      "away": "EDM",
+      "home": "BUF"
+    },
+    {
+      "game_id": 2026020500,
+      "away": "ANA",
+      "home": "MTL"
+    },
+    {
+      "game_id": 2026020501,
+      "away": "VGK",
+      "home": "OTT"
+    },
+    {
+      "game_id": 2026020502,
+      "away": "BOS",
+      "home": "TBL"
+    },
+    {
+      "game_id": 2026020503,
+      "away": "PIT",
+      "home": "FLA"
+    },
+    {
+      "game_id": 2026020504,
+      "away": "CGY",
+      "home": "NYI"
+    },
+    {
+      "game_id": 2026020505,
+      "away": "MIN",
+      "home": "CBJ"
+    },
+    {
+      "game_id": 2026020506,
+      "away": "CHI",
+      "home": "WPG"
+    }
+  ],
+  "models": [
+    "default",
+    "candidate",
+    "opponent_form_sog_trial",
+    "calibrated_opponent_sog_trial",
+    "usage_shot_context_trial",
+    "usage_toi_only_trial",
+    "pp_opportunity_trial"
+  ],
+  "primary_sog_model": "calibrated_opponent_sog_trial",
+  "primary_sog_effective_from": "2026-11-04",
+  "primary_toi_model": "usage_toi_only_trial",
+  "primary_toi_effective_from": "2026-11-14",
+  "availability": "disabled_public_data_only",
+  "injuries_as_of_utc": null,
+  "moneypuck_latest_game_date": "2026-12-09",
+  "moneypuck_retrieved_at_utc": "2026-12-11T00:38:28.174507+00:00",
+  "moneypuck_context_lag_explicitly_accepted": false,
+  "source_bundle_manifest_sha256": "7e5aea4c386783ea5d88e828348669f0e00cb644a610d4142b7b8bb4c019f321",
+  "source_files_sha256": {
+    "player_projections.csv": "03212f34677ab6dc304d98601c38665bb8462c683b29a2f12b0ba7aeda9fba5c",
+    "team_projections.csv": "7a7c414d2ddf14d6dc2fd363279b00d52fef1761476d16836812e64f164f2ce4",
+    "goalie_projections.csv": "6fc70fa85d562f7707d1a32b003dfc4cacfb2fa1b7feeca6004afb3518c011de",
+    "game_team_coverage.csv": "be7192a0982357baed26ae3b7de03d45698355cdc40b2ff8ef40a309319cecf5"
+  },
+  "privacy_note": "Public projection files omit fantasy-team names and ESPN player IDs. Raw snapshots, credentials and league ownership remain local.",
+  "rows": {
+    "player_projections.csv": 3577,
+    "team_projections.csv": 154,
+    "goalie_projections.csv": 98,
+    "game_team_coverage.csv": 22
+  },
+  "files": {
+    "player_projections.csv": "48c62322b44da0ad0554feb239431517ff650cd1695781624aff58ac1e3c22bc",
+    "team_projections.csv": "74e68bf1753de6a8fa521bc89ae696b949ab92c65480173db7f29a9f3372f04f",
+    "README.md": "cbe6682341bf40de8bb1e852c42ca1b586f65939c4b56455659efda6bb7ab490",
+    "game_team_coverage.csv": "be7192a0982357baed26ae3b7de03d45698355cdc40b2ff8ef40a309319cecf5",
+    "goalie_projections.csv": "1de0651606a9785c3f1a5226c88b0264dca00c770ddcf51c3c4a35c69b9493d7"
+  }
+}

@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-09",
-  "view_created_utc": "2026-12-09T15:29:59.881425+00:00",
-  "forecast_issued_utc": "2026-12-09T15:29:53.577953+00:00",
-  "frozen_bundle_manifest_sha256": "73bd625baf1ecd6e8e27b092d287f284fcec8c9d22e5d09273068e058c557d92",
-  "source_schedule_sha256": "e25dc4936b41b37f01fb6b2b078817fb0a501579fa4dbb0c5ef1af30c2d74714",
+  "date": "2026-12-10",
+  "view_created_utc": "2026-12-11T00:40:02.891640+00:00",
+  "forecast_issued_utc": "2026-12-11T00:39:56.242861+00:00",
+  "frozen_bundle_manifest_sha256": "7e5aea4c386783ea5d88e828348669f0e00cb644a610d4142b7b8bb4c019f321",
+  "source_schedule_sha256": "26ac95acc53eabb2066b86d67a28fdc8ac34c0b8e31a7bc3915640173aac10ba",
   "model_status": "frozen_all_player_sog_and_conditional_toi_selections",
   "primary_sog_model": "calibrated_opponent_sog_trial",
   "primary_toi_model": "usage_toi_only_trial",
@@ -20,11 +20,11 @@
     "config/team_goal_model_active.json": "93d2431ee9218854c5601c45f492e993446fbdb6245f1c3e7d7dc80cdf0ebce6"
   },
   "files": {
-    "goalie_scenarios.csv": "99737cd5ad4ab3bb2c577a87e17142dbaa59eea631e10847b7995796242c6d32",
-    "team_predictions.csv": "5534bcfbebc2d7a2f1fdf3f58b6640c0b1acba27c87f20c075c4f3f593a1081e",
-    "game_predictions.csv": "102c7acf0b711ea179ac50d82339f84d3c458d4854edb281b304376121341980",
-    "index.html": "a6dbf1486f5672600d1f77bd92fe7cb62430cce168fa418d30acb3dfb888d24f",
-    "README.md": "ce0e1804548d31e218aee71f3921f49c9d0d2e747640290b7b95168dc6b636bd",
-    "outlook.json": "fc9f127dd25eb756da0c0988814ebe35e93c9b9ee8cc26e9e5b9f56118a4afd9"
+    "goalie_scenarios.csv": "f7e8ff45f0bb469f7776171c398486a9ea8b2ee026d993d469feb67392b333af",
+    "team_predictions.csv": "00e4d7977151a0e57b6d71179bc23c600011758240d5e5ae56cc30dd722e0547",
+    "game_predictions.csv": "a7d38f834d8e74b438c0303b1cd41857686b0ba5501ff05127a6c1b0cc2c6460",
+    "index.html": "1a83e08e930ad3520206f4e31a181ed385549ded05a1b91e70d32d85eb78173d",
+    "README.md": "5d6fab38450c668e7bfb140027819fc8b59cc6a22df6b16149d07b266c223198",
+    "outlook.json": "8001e79c09ec0a40e07f25a765fc9254698b41278b7b5aa61f99eb6692d483d5"
   }
 }
