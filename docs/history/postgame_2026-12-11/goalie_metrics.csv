@@ -1,0 +1,13 @@
+issue_timing,model,category,forecast_rows,rows_scored,games_scored,predicted_total,actual_total,mae,bias,rmse,exact_guess_rows,exact_guess_rate,interval_rows,interval_p10_p90_coverage,population
+pregame,goalie_history_baseline,shots_against,8,8,4,227.08824896831675,250.0,4.864591693178879,-2.8639688789604043,5.766664320238039,0,,8,0.625,actual_starters
+pregame,goalie_opponent_context_trial,shots_against,8,8,4,220.62836276216782,250.0,4.929966083163543,-3.6714546547290228,5.747147059149156,0,,8,0.75,actual_starters
+pregame,goalie_history_baseline,shots_against,8,8,4,227.08824896831675,250.0,4.864591693178879,-2.8639688789604043,5.766664320238039,0,,8,0.625,starters_55_to_65_minutes
+pregame,goalie_opponent_context_trial,shots_against,8,8,4,220.62836276216782,250.0,4.929966083163543,-3.6714546547290228,5.747147059149156,0,,8,0.75,starters_55_to_65_minutes
+pregame,goalie_history_baseline,saves,8,8,4,203.69872827214348,226.0,5.291396127482885,-2.787658965982065,6.317712018256895,0,,8,0.625,actual_starters
+pregame,goalie_opponent_context_trial,saves,8,8,4,197.8906368650681,226.0,5.351740958736125,-3.513670391866488,6.228266266074074,0,,8,0.5,actual_starters
+pregame,goalie_history_baseline,saves,8,8,4,203.69872827214348,226.0,5.291396127482885,-2.787658965982065,6.317712018256895,0,,8,0.625,starters_55_to_65_minutes
+pregame,goalie_opponent_context_trial,saves,8,8,4,197.8906368650681,226.0,5.351740958736125,-3.513670391866488,6.228266266074074,0,,8,0.5,starters_55_to_65_minutes
+pregame,goalie_history_baseline,goals_against,8,8,4,23.389520696173292,24.0,1.2411498859877645,-0.07630991297833861,1.4760653804007977,0,,8,0.875,actual_starters
+pregame,goalie_opponent_context_trial,goals_against,8,8,4,22.737725897099715,24.0,1.2626757059113567,-0.157784262862536,1.5116894132352885,0,,8,0.875,actual_starters
+pregame,goalie_history_baseline,goals_against,8,8,4,23.389520696173292,24.0,1.2411498859877645,-0.07630991297833861,1.4760653804007977,0,,8,0.875,starters_55_to_65_minutes
+pregame,goalie_opponent_context_trial,goals_against,8,8,4,22.737725897099715,24.0,1.2626757059113567,-0.157784262862536,1.5116894132352885,0,,8,0.875,starters_55_to_65_minutes
