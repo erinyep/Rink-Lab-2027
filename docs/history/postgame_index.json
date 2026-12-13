@@ -23,5 +23,10 @@
     "date": "2026-12-11",
     "status": "scored",
     "path": "postgame_2026-12-11/"
+  },
+  {
+    "date": "2026-12-12",
+    "status": "pending_games",
+    "path": "postgame_2026-12-12/"
   }
 ]
