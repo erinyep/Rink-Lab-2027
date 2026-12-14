@@ -1,5 +1,12 @@
 # Rink Lab — Next Steps
 
+## December 14 — scheduled-guard catch-up (implemented, not yet merged)
+
+- Diagnosis: GitHub delivered this repo's scheduled runs 14–17 hours late Dec. 9–13, so legitimate 10:15/11:15 ET primary/backup crons arrived after midnight ET the next day and the Phase 2 guard's pre-10 branch discarded them as wrong-season, losing Dec. 13 entirely. Workflows were enabled and crons correct; no GitHub incident explained the delay.
+- Fix: the workflow passes the triggering cron (`github.event.schedule`) to `resolve-mode --schedule-cron`. A pre-10 ET arrival from a legitimate primary/backup cron for the current UTC offset (EST 15:15/16:15 UTC; EDT 14:15/15:15 UTC) now publishes Eastern today as `scheduled_catchup` when today is unpublished, and no-ops when today is already published. The wrong-season cron still skips pre-10, so normal days keep 10:15 timing and fresher lineups. Unknown/malformed cron context keeps the old skip.
+- The 10 a.m. primary branch is now gated on `docs/status.json` too (`scheduled_primary_noop_already_published`), so an early manual/rescue publish is never duplicated by an on-time scheduled primary. Manual dispatch is unchanged; no schedule change; merging does not publish (push trigger remains removed).
+- Verify after merge: Phase 2 acceptance is still two consecutive scheduled game days publishing unattended; a catch-up publish records `mode=full_slate_scheduled_catchup` in `docs/status.json`. Note an overnight catch-up issues with whatever lineup capture is available then — degraded-safe as before.
+
 ## December 8 — Phase 2 full-slate scheduling (implemented, not yet merged)
 
 - Erin approved Phase 2 scheduling on Dec 8 after Phase 1 manual dispatches (Dec 7/8), projected-lineup capture, and Phase 3 postgame scoring verified. Merging this change is what turns the pregame schedule on; manual dispatch remains available.
