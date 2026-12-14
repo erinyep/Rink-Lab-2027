@@ -52,8 +52,38 @@ def _truthy(value):
 # and is a harmless extra chance because the backup is gated on
 # docs/status.json. A delayed primary that starts after 11:00 ET also
 # lands in the backup branch and still publishes if nothing has.
+#
+# Guard catch-up (Dec. 2026): GitHub delivered this repo's scheduled runs
+# 14-17 hours late, so a legitimate primary/backup cron arrived after
+# midnight ET the next day and the pre-10 branch discarded it even though
+# that day was unpublished. The workflow therefore passes the triggering
+# cron (github.event.schedule) through, and a pre-10 arrival from a
+# legitimate primary/backup cron for the current UTC offset publishes
+# Eastern today as a catch-up when today is unpublished. The wrong-season
+# cron still skips pre-10 so normal days keep the 10:15 primary timing
+# (and fresher lineups). The primary branch is also gated on
+# docs/status.json so an early manual/rescue publish is never duplicated
+# by an on-time scheduled primary.
 PRIMARY_ET_HOUR = 10
 BACKUP_ET_HOUR = 11
+
+
+def _legitimate_cron_hours(now):
+    """UTC hours of the primary/backup crons for now's Eastern offset."""
+    offset_hours = now.utcoffset().total_seconds() / 3600
+    # EST (UTC-5): primary 15:15 UTC, backup 16:15 UTC.
+    # EDT (UTC-4): primary 14:15 UTC, backup 15:15 UTC.
+    primary_utc = PRIMARY_ET_HOUR - offset_hours
+    return {int(primary_utc), int(primary_utc) + 1}
+
+
+def _is_legitimate_cron(schedule_cron, now):
+    parts = str(schedule_cron or "").split()
+    if len(parts) != 5:
+        return False
+    minute, hour = parts[0], parts[1]
+    return minute == "15" and hour.isdigit() and \
+        int(hour) in _legitimate_cron_hours(now)
 
 
 def status_published_for(status, target_date):
@@ -73,7 +103,7 @@ def status_published_for(status, target_date):
 
 
 def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
-                 today=None, now=None, status=None):
+                 today=None, now=None, status=None, schedule_cron=""):
     """Resolve workflow inputs and, for scheduled runs, the Phase 2 guard.
 
     Manual ``workflow_dispatch`` keeps Phase 1 behaviour: the caller may
@@ -86,10 +116,27 @@ def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
     today = today or now.date()
     if event_name == "schedule":
         if now.hour < PRIMARY_ET_HOUR:
+            if status_published_for(status, today.isoformat()):
+                return {"date": today.isoformat(), "full_slate": True,
+                        "include_fantasy": True, "proceed": False,
+                        "trigger":
+                            "scheduled_catchup_noop_already_published"}
+            if _is_legitimate_cron(schedule_cron, now):
+                # A legitimate primary/backup cron delivered hours late
+                # (e.g. after midnight ET): publish Eastern today rather
+                # than discarding the run and losing the day's slate.
+                return {"date": today.isoformat(), "full_slate": True,
+                        "include_fantasy": True, "proceed": True,
+                        "trigger": "scheduled_catchup"}
             return {"date": today.isoformat(), "full_slate": True,
                     "include_fantasy": True, "proceed": False,
                     "trigger": "scheduled_skip_wrong_season_cron"}
         if now.hour == PRIMARY_ET_HOUR:
+            if status_published_for(status, today.isoformat()):
+                return {"date": today.isoformat(), "full_slate": True,
+                        "include_fantasy": True, "proceed": False,
+                        "trigger":
+                            "scheduled_primary_noop_already_published"}
             return {"date": today.isoformat(), "full_slate": True,
                     "include_fantasy": True, "proceed": True,
                     "trigger": "scheduled_primary"}
@@ -400,6 +447,10 @@ def main(argv=None):
     p.add_argument("--include-fantasy", default="")
     p.add_argument("--status-json", type=Path,
                    help="Existing docs/status.json for the backup guard")
+    p.add_argument("--schedule-cron", default="",
+                   help="Triggering cron (github.event.schedule), used to "
+                        "tell a delayed legitimate cron from the "
+                        "wrong-season cron in the pre-10 catch-up branch")
 
     p = sub.add_parser("check-schedule")
     p.add_argument("--date", required=True)
@@ -448,7 +499,8 @@ def main(argv=None):
     if args.command == "resolve-mode":
         _emit_outputs(resolve_mode(args.event, args.date_input,
                                    args.full_slate, args.include_fantasy,
-                                   status=_read_json(args.status_json)))
+                                   status=_read_json(args.status_json),
+                                   schedule_cron=args.schedule_cron))
     elif args.command == "check-schedule":
         date.fromisoformat(args.date)  # validate before any network call
         if args.schedule_file:

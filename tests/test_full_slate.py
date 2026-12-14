@@ -60,6 +60,79 @@ class ResolveModeTests(unittest.TestCase):
         self.assertFalse(mode["proceed"])
         self.assertEqual(mode["trigger"], "scheduled_skip_wrong_season_cron")
 
+    def test_delayed_legitimate_cron_catches_up_before_10_eastern(self):
+        # EST: primary 15:15 UTC / backup 16:15 UTC delivered after
+        # midnight ET the next day publishes Eastern today.
+        for cron in ("15 15 * * *", "15 16 * * *"):
+            mode = resolve_mode("schedule", now=eastern(2026, 12, 14, 1, 0),
+                                status=published_status("2026-12-13"),
+                                schedule_cron=cron)
+            self.assertTrue(mode["proceed"], cron)
+            self.assertEqual(mode["trigger"], "scheduled_catchup")
+            self.assertEqual(mode["date"], "2026-12-14")
+            self.assertTrue(mode["full_slate"])
+            self.assertTrue(mode["include_fantasy"])
+
+    def test_wrong_season_cron_still_skips_before_10_eastern(self):
+        # EST 14:15 UTC is the wrong-season cron; arriving 09:15 ET it
+        # must not publish early on a normal day.
+        mode = resolve_mode("schedule", now=eastern(2026, 12, 14, 9),
+                            status=published_status("2026-12-13"),
+                            schedule_cron="15 14 * * *")
+        self.assertFalse(mode["proceed"])
+        self.assertEqual(mode["trigger"], "scheduled_skip_wrong_season_cron")
+
+    def test_delayed_backup_cron_catches_up_at_0915_eastern(self):
+        mode = resolve_mode("schedule", now=eastern(2026, 12, 14, 9),
+                            status=published_status("2026-12-13"),
+                            schedule_cron="15 16 * * *")
+        self.assertTrue(mode["proceed"])
+        self.assertEqual(mode["trigger"], "scheduled_catchup")
+
+    def test_catchup_noops_when_today_already_published(self):
+        mode = resolve_mode("schedule", now=eastern(2026, 12, 14, 1, 0),
+                            status=published_status("2026-12-14"),
+                            schedule_cron="15 15 * * *")
+        self.assertFalse(mode["proceed"])
+        self.assertEqual(mode["trigger"],
+                         "scheduled_catchup_noop_already_published")
+
+    def test_catchup_requires_a_known_legitimate_cron(self):
+        # No cron context (or a malformed one) keeps the old skip, so a
+        # run we cannot attribute never publishes early.
+        for cron in ("", "garbage", "17 11 * * *"):
+            mode = resolve_mode("schedule", now=eastern(2026, 12, 14, 1, 0),
+                                status=published_status("2026-12-13"),
+                                schedule_cron=cron)
+            self.assertFalse(mode["proceed"], cron)
+            self.assertEqual(mode["trigger"],
+                             "scheduled_skip_wrong_season_cron")
+
+    def test_edt_legitimate_crons_catch_up_before_10_eastern(self):
+        # EDT: primary 14:15 UTC / backup 15:15 UTC are legitimate;
+        # 16:15 UTC is the wrong-season cron in summer.
+        for cron in ("15 14 * * *", "15 15 * * *"):
+            mode = resolve_mode("schedule", now=eastern(2027, 6, 14, 1, 0),
+                                status=published_status("2027-06-13"),
+                                schedule_cron=cron)
+            self.assertTrue(mode["proceed"], cron)
+            self.assertEqual(mode["trigger"], "scheduled_catchup")
+        mode = resolve_mode("schedule", now=eastern(2027, 6, 14, 1, 0),
+                            status=published_status("2027-06-13"),
+                            schedule_cron="15 16 * * *")
+        self.assertFalse(mode["proceed"])
+        self.assertEqual(mode["trigger"], "scheduled_skip_wrong_season_cron")
+
+    def test_scheduled_primary_noops_when_today_already_published(self):
+        # An early manual/rescue publish must not be duplicated by an
+        # on-time scheduled primary.
+        mode = resolve_mode("schedule", now=eastern(2026, 12, 14, 10),
+                            status=published_status("2026-12-14"),
+                            schedule_cron="15 15 * * *")
+        self.assertFalse(mode["proceed"])
+        self.assertEqual(mode["trigger"],
+                         "scheduled_primary_noop_already_published")
+
     def test_scheduled_backup_noops_when_today_already_published(self):
         mode = resolve_mode("schedule", now=eastern(2026, 12, 9, 11),
                             status=published_status())
@@ -113,6 +186,10 @@ class ResolveModeTests(unittest.TestCase):
         self.assertNotIn("17 11 * * *", workflow)
         self.assertNotIn("\n  push:", workflow)
         self.assertIn("--status-json docs/status.json", workflow)
+        # Guard catch-up: the triggering cron must reach resolve-mode.
+        self.assertIn("SCHEDULE_CRON: ${{ github.event.schedule }}",
+                      workflow)
+        self.assertIn('--schedule-cron "$SCHEDULE_CRON"', workflow)
 
 
 class ScheduleTests(unittest.TestCase):
