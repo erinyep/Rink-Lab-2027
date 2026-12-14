@@ -1,3 +1,1 @@
-player_name,lineup_slot,injury_status,start_local,start_share_provisional,saves_if_full_start,goals_against_if_full_start,save_percentage_projection
-Filip Gustavsson,Goalie,ACTIVE,3:30 PM,0.1515151515,26.2980611738,2.7401160057,0.9056374652
-Jesper Wallstedt,Goalie,ACTIVE,3:30 PM,0.8484848485,23.95918953,2.5126765745,0.9050812449
+player_name

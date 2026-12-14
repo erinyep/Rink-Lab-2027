@@ -2,9 +2,9 @@
   "schema_version": 2,
   "mode": "full_slate_manual_dispatch",
   "target_date": "2026-12-14",
-  "generated_at_utc": "2026-12-14T15:49:03.077102+00:00",
-  "generated_at_et": "2026-12-14T10:49:03.077102-05:00",
-  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/49325683953",
+  "generated_at_utc": "2026-12-14T15:56:59.176886+00:00",
+  "generated_at_et": "2026-12-14T10:56:59.176886-05:00",
+  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/49327227755",
   "slate": {
     "games": 5,
     "empty": false,
@@ -17,7 +17,7 @@
       "lineup_inputs": {
         "source": "NHL.com projected lineup articles via scripts/snapshot_nhl_lineups.py",
         "capture_status": "partial_degraded",
-        "captured_at_utc": "2026-12-14T15:45:28.246887+00:00",
+        "captured_at_utc": "2026-12-14T15:52:20.340987+00:00",
         "teams_total": 10,
         "teams_with_projected_lineup": 2,
         "teams_with_projected_goalie": 2,
@@ -33,10 +33,10 @@
         },
         "goalie_status": "projected_not_confirmed"
       },
-      "issued_at_utc": "2026-12-14T15:47:47.042220+00:00",
-      "issued_at_et": "2026-12-14T10:47:47.042220-05:00",
-      "bundle_path": "outputs/per_game_forecast/frozen/daily_2026-12-14_20261214T154722Z",
-      "bundle_manifest_sha256": "4d791d561091e2dc22878353899c70624ae2f7e4b8e6dd007744371877bb101a",
+      "issued_at_utc": "2026-12-14T15:54:32.940058+00:00",
+      "issued_at_et": "2026-12-14T10:54:32.940058-05:00",
+      "bundle_path": "outputs/per_game_forecast/frozen/daily_2026-12-14_20261214T155420Z",
+      "bundle_manifest_sha256": "5c8e429ba1f17eb458316899ab4f33b20776f65c6e9dd27005590274d69559f1",
       "games": 5,
       "pregame_games": 5,
       "late_games": [],
@@ -50,14 +50,21 @@
       "source_cutoffs": {
         "statistical_history_last_game_date": "2026-12-13",
         "moneypuck_latest_game_date": "2026-12-13",
-        "moneypuck_retrieved_at_utc": "2026-12-14T15:46:49.121834+00:00"
+        "moneypuck_retrieved_at_utc": "2026-12-14T15:53:47.794638+00:00"
       }
     },
     "fantasy": {
-      "status": "failed",
+      "status": "published",
       "included": true,
-      "report_date": "2026-12-12",
-      "report_created_at": "Dec 12, 7:40 AM ET"
+      "report_date": "2026-12-14",
+      "report_created_at": "Dec 14, 10:56 AM ET",
+      "coverage": {
+        "skaters_matched": 2,
+        "skaters_eligible": 2,
+        "goalies_matched": 0,
+        "goalies_eligible": 0,
+        "nhl_identity_source": "present"
+      }
     }
   }
 }
