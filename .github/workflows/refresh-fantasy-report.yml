@@ -24,7 +24,7 @@ on:
   # clock: 10:15 ET = 15:15 UTC (EST) / 14:15 UTC (EDT); 11:15 ET =
   # 16:15 UTC (EST) / 15:15 UTC (EDT). The wrong-season cron lands at
   # 09:15 ET (skipped) or 12:15 ET (backup branch, gated on
-  # docs/status.json, so a no-op once today is published). The old
+  # docs/status.json, so a no-op once today is published). The triggering cron is passed to resolve-mode (github.event.schedule): a legitimate primary/backup cron delivered hours late (e.g. after midnight ET) publishes Eastern today as a catch-up when today is unpublished, while the wrong-season cron still skips pre-10. The old
   # 11:17 UTC fantasy-only cron is replaced by this schedule, and the
   # push trigger is removed so merging a workflow change never publishes.
   schedule:
@@ -64,12 +64,14 @@ jobs:
           DATE_INPUT: ${{ inputs.date }}
           FULL_SLATE_INPUT: ${{ inputs.full_slate }}
           INCLUDE_FANTASY_INPUT: ${{ inputs.include_fantasy }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
           python scripts/full_slate.py resolve-mode \
             --event "$EVENT_NAME" \
             --date-input "$DATE_INPUT" \
             --full-slate "$FULL_SLATE_INPUT" \
             --include-fantasy "$INCLUDE_FANTASY_INPUT" \
+            --schedule-cron "$SCHEDULE_CRON" \
             --status-json docs/status.json >> "$GITHUB_OUTPUT"
       - name: Scheduled run skipped by Eastern-time/status guard
         if: steps.target.outputs.proceed != 'true'
