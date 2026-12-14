@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-12",
+  "inputs": {
+    "bundle": "daily_2026-12-12_20261212T123801Z",
+    "actuals": "fantasy_game_details_20261214T042418Z",
+    "boxscores": "boxscores",
+    "team": "team-model"
+  },
+  "code_sha256": {
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/scripts/evaluate_public_daily.py": "262eab434c3a76612ac93e80bcc0af84f70e94fcf762a8381c6697d3fb7c0688",
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/scripts/evaluate_daily_forecasts.py": "f0a81e638e854e247c9842dcea9d1c7226449366d6786ab1813c161146c051ce",
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/scripts/validate_daily_bundle.py": "739882d4720038dabf34630832030feb59a7969ef9f873950adae89efdd6c176",
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/src/fantasy/model_policy.py": "b34632c519591da9907ade78d886bafad65ee6517000320f5e164483f767983e",
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/src/fantasy/team_probability.py": "5e69d43071076a5145f81fd99fdc2821b2035e4bbf6dc18618ab29a205f947e0"
+  },
+  "source_manifest_hashes": {
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/outputs/per_game_forecast/frozen/daily_2026-12-12_20261212T123801Z/manifest.json": "ce5f3c3ebe4c6a5684042a7bd1c755c03f3354eecbc653cb626654f9313387dc",
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/docs/team-model/manifest.json": "08e8ec89aa32eae813fd1cfd78e72a800973d82fb8959fdcac0803a586d5d097",
+    "data/processed/forecasts/fantasy_game_details_20261214T042418Z/manifest.json": "b4648245a36e37bee7e55ed1866400ec1759238f2c96d9e1a2f5f14aef8912f9"
+  },
+  "team_model_included": true,
+  "boxscore_metadata_sha256": "47da357d2f215edb41fc23cebeb2a30900869024ca68a64b59b2c46da8a52ccc",
+  "model_policy": {
+    "primary_sog_model": "calibrated_opponent_sog_trial",
+    "primary_toi_model": "usage_toi_only_trial",
+    "fantasy_shots_model": "default",
+    "fantasy_toi_model": "usage_toi_only_trial",
+    "selected_probability_model": "raw_direct_team",
+    "probability_calibration_status": "challenger_only"
+  },
+  "files": {
+    "excluded_late_games.csv": "e08f8bdf5caac5d4c2d9550b813f94a858168f18048f79bf5253e3b398230d95",
+    "coverage.csv": "e3a40d69198dd8ecf8ecae641fe6c8ca0f053e35cfa802455aa25df7d25ef539",
+    "goalie_starter_scores.csv": "b4af6b4412095cab53ec0620af2f92a6d53f257ee179ae2771022b65c31ed146",
+    "team_games.csv": "a435b4399c4de36b1936300a207911a2b05dc7d4b63d59324d3664328c30e99d",
+    "unmodeled_actual_skaters.csv": "960c08121710d57c859dd2e40d74063bd8a5c7cb2b0fc59d80340997a00114b2",
+    "team_category_scores.csv": "c051fe04749d7ed060fcf9280c581b50a25037447265eca903acda43f600cd06",
+    "team_metrics.csv": "18bc46b9cecafb99ce74bcf875f7b832dc561a9a8bf77ff16081a6e4509a3914",
+    "player_projections_scored.csv": "14ed5bd1a4e4a16b754b01e7011e092a075d72b49735cc5a81e5ed5b556c8228",
+    "goalie_metrics.csv": "8a315f86c17caa9a563be4463e2c2ec1648c3d8fcf5d265f35d026c3782efc28",
+    "index.html": "702edbe42d093874ede5b6d4e4b217426fb46ca0f3c12be260ee42c1b59345da",
+    "player_shots_by_game.csv": "bcc8a2c7d0d77aeab69ced17b91e20c12d52a3fb0511477bc127603a6ba899db",
+    "winner_metrics.csv": "15a44832cc50c3a32b90c4990714a88bd893845ab1ed9bd1f2f42a739f8e402f",
+    "goalie_scores.csv": "dc091b713681b2db0f45ec44ddbe2208d0a89460bda6060d042321f83f4ab1e9",
+    "README.md": "aec3b985087451fbf45d563adf35606b2a135a2251d1da1ef5455ed5a57be186",
+    "player_metrics.csv": "34438d1b7fe5a8e72ee0189a49c7e88ec1774f54ab4379d04ab387e0fb01f09b",
+    "player_category_scores.csv": "b7b7a3527324f6a6b01e268d5f9facfaab3050b0193b444a9d3f2781f1c8b53b",
+    "winner_scores.csv": "dc8872c950c4f69b9a37638f0d2a31f07d6fc4102a97527d7088b3633507c592"
+  }
+}
