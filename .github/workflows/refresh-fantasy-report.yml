@@ -296,7 +296,24 @@ jobs:
               f.write(f'ESPN_RULES={rules}\n')
               f.write(f'ESPN_FUTURE_ROSTER={future}\n')
           PY
-      - name: Build current fantasy report
+      - name: Capture market odds consensus (optional, degraded-safe)
+        id: market_odds
+        if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true'
+        continue-on-error: true
+        shell: bash
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+         run: |
+           set -uo pipefail
+           # Benchmark/display only; no key or fetch failure skips gracefully
+           # (script exits 0) and never blocks publication.
+           out=$(python scripts/snapshot_market_odds.py --date "${{ steps.target.outputs.date }}" 2>/dev/null || true)
+           echo "$out"
+           snapshot=$(printf '%s\n' "$out" | sed -n 's/^Market odds snapshot: //p' | tail -1)
+           if [ -n "$snapshot" ] && [ -f "$snapshot/market_consensus.csv" ]; then
+             echo "MARKET_ODDS_CSV=$snapshot/market_consensus.csv" >> "$GITHUB_ENV"
+            fi
+       - name: Build current fantasy report
         id: fantasy_build
         if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_espn.outcome == 'success'
         continue-on-error: ${{ steps.target.outputs.full_slate == 'true' }}
@@ -304,8 +321,15 @@ jobs:
         run: |
           set -euo pipefail
           private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          if ! python scripts/build_today_report.py \
-            --bundle "$FORECAST_BUNDLE" \
+          context_args=()
+          if [ -n "${TEAM_RELEASE:-}" ] && [ -f "$TEAM_RELEASE/team_win_probabilities.csv" ]; then
+            context_args+=(--team-context-dir "$TEAM_RELEASE")
+           fi
+           if [ -n "${MARKET_ODDS_CSV:-}" ] && [ -f "$MARKET_ODDS_CSV" ]; then
+             context_args+=(--market-odds-csv "$MARKET_ODDS_CSV")
+            fi
+            if ! python scripts/build_today_report.py \
+            --bundle "$FORECAST_BUNDLE" "${context_args[@]}" \
             --rules "$ESPN_RULES" \
             --future-roster "$ESPN_FUTURE_ROSTER" \
             --espn-snapshot "$ESPN_SNAPSHOT" \
