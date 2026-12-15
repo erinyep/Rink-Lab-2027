@@ -23,7 +23,7 @@ def main():
     means=['expected_'+c['model_event']+'_if_plays' for c in data['categories'] if c['model_event']]
     fields={
         'roster':['player_name','lineup_slot','injury_status','decision_state','start_local','is_goalie','has_game','locked','blocked']+means,
-        'streamers':['player_name','primary_position','start_local','open_slot_fit','historical_gp','usable_starts_today','team','opponent']+means,
+        'streamers':['player_name','primary_position','start_local','open_slot_fit','historical_gp','usable_starts_today','team','opponent','team_win_probability','team_expected_goals','opponent_expected_goals','team_context_source','team_context_factor','expected_goals_if_plays_team_context_challenger','expected_assists_if_plays_team_context_challenger','expected_pp_points_if_plays_team_context_challenger','market_team_win_probability_devigged','pinnacle_team_win_probability_devigged','draftkings_team_win_probability_devigged','market_total_line']+means,
         'goalies':['player_name','lineup_slot','injury_status','start_local','start_share_provisional','saves_if_full_start','goals_against_if_full_start','save_percentage_projection'],
         'schedule':['player_name','date','opponent'],
         'future_roster':['player_name'],
