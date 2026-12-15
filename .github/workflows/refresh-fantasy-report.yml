@@ -299,11 +299,11 @@ jobs:
       - name: Capture market odds consensus (optional, degraded-safe)
         id: market_odds
         if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true'
-        continue-on-error: true
-        shell: bash
-        env:
+          continue-on-error: true
+          shell: bash
+          env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: |
+          run: |
           set -uo pipefail
           # Benchmark/display only; no key or fetch failure skips gracefully
           # (script exits 0) and never blocks publication.
