@@ -2,9 +2,9 @@
   "schema_version": 2,
   "mode": "full_slate_manual_dispatch",
   "target_date": "2026-12-15",
-  "generated_at_utc": "2026-12-15T10:20:28.052096+00:00",
-  "generated_at_et": "2026-12-15T05:20:28.052096-05:00",
-  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/49516728025",
+  "generated_at_utc": "2026-12-15T16:00:06.592475+00:00",
+  "generated_at_et": "2026-12-15T11:00:06.592475-05:00",
+  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/49582141571",
   "slate": {
     "games": 11,
     "empty": false,
@@ -13,11 +13,11 @@
   },
   "surfaces": {
     "public": {
-      "status": "failed",
+      "status": "published",
       "lineup_inputs": {
         "source": "NHL.com projected lineup articles via scripts/snapshot_nhl_lineups.py",
         "capture_status": "capture_failed_or_unavailable",
-        "captured_at_utc": "2026-12-15T10:16:56.920580+00:00",
+        "captured_at_utc": "2026-12-15T15:55:12.252787+00:00",
         "teams_total": 22,
         "teams_with_projected_lineup": 0,
         "teams_with_projected_goalie": 0,
@@ -46,6 +46,25 @@
           "DAL": "source_unavailable"
         },
         "goalie_status": "projected_not_confirmed"
+      },
+      "issued_at_utc": "2026-12-15T15:57:36.701926+00:00",
+      "issued_at_et": "2026-12-15T10:57:36.701926-05:00",
+      "bundle_path": "outputs/per_game_forecast/frozen/daily_2026-12-15_20261215T155703Z",
+      "bundle_manifest_sha256": "ba54186d6f57ce4794911b8151d6ab8d9b527bb7d3f5463f7093bf5895b10ab2",
+      "games": 11,
+      "pregame_games": 11,
+      "late_games": [],
+      "rows": {
+        "player_projections.csv": 3591,
+        "team_projections.csv": 154,
+        "goalie_projections.csv": 100,
+        "game_team_coverage.csv": 22
+      },
+      "availability": "disabled_public_data_only",
+      "source_cutoffs": {
+        "statistical_history_last_game_date": "2026-12-14",
+        "moneypuck_latest_game_date": "2026-12-14",
+        "moneypuck_retrieved_at_utc": "2026-12-15T15:56:24.820577+00:00"
       }
     },
     "fantasy": {
