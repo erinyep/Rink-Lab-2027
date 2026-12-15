@@ -1,8 +1,8 @@
 {
   "date": "2026-12-15",
-  "view_created_utc": "2026-12-15T15:57:42.209027+00:00",
-  "forecast_issued_utc": "2026-12-15T15:57:33.694633+00:00",
-  "frozen_bundle_manifest_sha256": "ed7e79c8875213fd6304ad08b1fde910d03a14756ab49facd900a417c6933d33",
+  "view_created_utc": "2026-12-15T16:27:42.908810+00:00",
+  "forecast_issued_utc": "2026-12-15T16:27:34.681086+00:00",
+  "frozen_bundle_manifest_sha256": "4f801da4c03efe04d65974abb572853f3f1ea84b11a8382daad34fa68c63335b",
   "source_schedule_sha256": "92f5f868544dc8153058f40956f455c1f36f58b69f925457f757057a2789d739",
   "model_status": "frozen_all_player_sog_and_conditional_toi_selections",
   "primary_sog_model": "calibrated_opponent_sog_trial",
@@ -21,10 +21,10 @@
   },
   "files": {
     "goalie_scenarios.csv": "4dc517c9ccff0802d290d2ccee1f1dd475c9c4ed2bb9da23853139da441ab829",
-    "team_predictions.csv": "c89294612dd8dabb6d4e793f2627371f223469784ef4087304825bd1d58bc201",
+    "team_predictions.csv": "26018ddaabe66c91a2c65d9aa5d3386d56f1ff0d4d41d2f9e55e8c1cf5c6ae40",
     "game_predictions.csv": "262095faee78778d23f3ba75bda8582c26664c0f7f7160bc45b3ed23526ce7e6",
-    "index.html": "6ab303b44f980e4190aafbefe1275dd0a269ab9a5bbef355092b7d5798fcb293",
+    "index.html": "971cfaf9ec0df309509fa030f536acbf1efb3e8599baeca81b6499f57ee23b40",
     "README.md": "38576ae64e01f1349a4e5b6e973b70b77979668c66a9aae32428537c81882f16",
-    "outlook.json": "41695af34acfa7db1254e47c15759590673edd0c279d8a2288daca7bd5da2380"
+    "outlook.json": "d2c2031dfd39036e297edd0ec61264658b39dd7605cde9c3c4bd4f804dfdd020"
   }
 }

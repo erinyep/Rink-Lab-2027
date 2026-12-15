@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-15",
+  "released_at_utc": "2026-12-15T16:27:37.610903+00:00",
+  "statistical_history_last_game_date": "2026-12-14",
+  "games": 11,
+  "pregame_games": 11,
+  "late_games": [],
+  "models": [
+    "default",
+    "candidate",
+    "opponent_form_sog_trial",
+    "calibrated_opponent_sog_trial",
+    "usage_shot_context_trial",
+    "usage_toi_only_trial",
+    "pp_opportunity_trial"
+  ],
+  "primary_sog_model": "calibrated_opponent_sog_trial",
+  "primary_sog_effective_from": "2026-11-04",
+  "primary_toi_model": "usage_toi_only_trial",
+  "primary_toi_effective_from": "2026-11-14",
+  "availability": "disabled_public_data_only",
+  "injuries_as_of_utc": null,
+  "moneypuck_latest_game_date": "2026-12-14",
+  "moneypuck_retrieved_at_utc": "2026-12-15T16:26:20.909110+00:00",
+  "moneypuck_context_lag_explicitly_accepted": false,
+  "source_bundle_manifest_sha256": "4f801da4c03efe04d65974abb572853f3f1ea84b11a8382daad34fa68c63335b",
+  "source_files_sha256": {
+    "player_projections.csv": "4dd59607908aa2f9c48da49f3da4c9787bde3885997882178c774c2685b2c673",
+    "team_projections.csv": "148f28489df917f059e7b6a520fb7bedc6f126f3cc6e0c55e9fcc1c8575b7f80",
+    "goalie_projections.csv": "1c725790baa20fbc408cf2a6006dee8c70d82b403ea779a14f5c949d3c8f6abe",
+    "game_team_coverage.csv": "544087969c89cf938cbd656d61f5d89dc056467d737a4222fc75837f3072207c"
+  },
+  "privacy_note": "Public projection files omit fantasy-team names and ESPN player IDs. Raw snapshots, credentials and league ownership remain local.",
+  "rows": {
+    "player_projections.csv": 3591,
+    "team_projections.csv": 154,
+    "goalie_projections.csv": 100,
+    "game_team_coverage.csv": 22
+  },
+  "files": {
+    "player_projections.csv": "67b9831dcc1bdad18d0faf14b21e3f93fb84c98b220fdff66ba9d9998983b9f9",
+    "team_projections.csv": "74f55e8b716eaa9e6398ffd60c1c7ab5e4891d4685a64ab9db799f7887629860",
+    "README.md": "951975e8376aba52d360c757795733da410a77828fcdd4977ae7a3c83b09c4e6",
+    "game_team_coverage.csv": "544087969c89cf938cbd656d61f5d89dc056467d737a4222fc75837f3072207c",
+    "goalie_projections.csv": "72afde4fc5d07f6e8e5e33a99d17ab19791c6b4ee215e1c8eb27955ab6b78a10"
+  }
+}
