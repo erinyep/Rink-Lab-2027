@@ -15,6 +15,8 @@ from src.fantasy.decisions import active_slots, category_rules, fit_lineup, domi
 from src.fantasy.availability import excluded_by_status
 from src.fantasy.forecast_policy import select_fantasy_projections
 from src.fantasy.schedule import normalize_team, LEGACY_TEAM_ALIASES
+from src.fantasy.team_context import add_team_context, context_from_bundle, context_from_direct
+from src.fantasy.market_odds import add_market_display
 from scripts.validate_daily_bundle import validate
 
 
@@ -112,6 +114,8 @@ def main():
     parser.add_argument('--rules',required=True,type=Path)
     parser.add_argument('--future-roster',type=Path)
     parser.add_argument('--espn-snapshot',type=Path,help='Refresh roster/categories while preserving frozen forecast means')
+    parser.add_argument('--team-context-dir',type=Path,help='Direct-team release dir with team_win_probabilities.csv; default: sibling team_context_<bundle> if present, else frozen player-sum challenger')
+    parser.add_argument('--market-odds-csv',type=Path,help='Optional The Odds API market_consensus.csv for de-vigged display columns (benchmark only)')
     parser.add_argument('--team-id',type=int,required=True)
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
@@ -265,7 +269,20 @@ def main():
     add_window=acquisition_window_open([pd.Timestamp(g['startTimeUTC']) for g in fixtures.values()],now)
     watch['usable_starts_today']=watch.open_slot_fit.astype(int) if add_window else 0
     watch['action_status']='watchlist_only_transaction_timing_and_remaining_daily_allowance_unverified'
-    watch=watch.sort_values(['open_slot_fit','expected_pp_points_if_plays','expected_assists_if_plays'],ascending=False)
+    # Team context: prefer the direct-team (MoneyPuck xG) release when one
+    # accompanies this issuance; otherwise derive win probability from the
+    # frozen bundle's player-sum team goal means. Challenger columns only;
+    # selected player forecasts are unchanged. See src/fantasy/team_context.py.
+    team_context_dir=args.team_context_dir or (args.bundle.parent/('team_context_'+args.bundle.name))
+    direct_path=team_context_dir/'team_win_probabilities.csv'
+    if direct_path.is_file():
+        team_context=context_from_direct(pd.read_csv(direct_path))
+    else:
+        team_context=context_from_bundle(pd.read_csv(args.bundle/'team_projections.csv'))
+    watch=add_team_context(watch,team_context)
+    market_consensus=pd.read_csv(args.market_odds_csv) if args.market_odds_csv and args.market_odds_csv.is_file() else None
+    watch=add_market_display(watch,market_consensus,aliases)
+    watch=watch.sort_values(['open_slot_fit','expected_pp_points_if_plays_team_context_challenger','expected_assists_if_plays_team_context_challenger'],ascending=False)
     goalie=join_goalie_roster(goalie_projections,own)
     acq=rules['acquisitionSettings']
     transaction_note=('This is a category league: there is no single fantasy-points total. '
@@ -290,7 +307,8 @@ def main():
         limitations=[policy_note,'Conditional means assume the player dresses; ACTIVE and lineup selection do not confirm participation.',
                      'Matchup scores are the saved ESPN snapshot, not live scores or final projected results.',
                      'ATOI is average ice time; adding a player below the team average can reduce it. GAA and SV% require exposure-weighted aggregation.',
-                     'No calibrated category win probabilities or joint matchup simulation. Future calendar games are schedule opportunities, not predicted appearances.'])
+                     'No calibrated category win probabilities or joint matchup simulation. Future calendar games are schedule opportunities, not predicted appearances.',
+                     'Streamer team_win_probability/team_expected_goals show team context (direct-team MoneyPuck-xG model when its release accompanies the bundle, otherwise the frozen player-sum challenger; see team_context_source). Ranking uses bounded team-context challenger columns (factor 0.85-1.15) for goals/assists/PP points; selected player forecasts are unchanged and market prices (Kalshi/DraftKings) remain benchmarks, not inputs.'])
     if not historical_gp_available:
         payload['limitations'].append('Prior NHL game counts are unavailable in the sanitized forecast export; streamer GP is shown as unavailable.')
     if ambiguous_streamers:
@@ -316,7 +334,7 @@ def main():
     if args.future_roster:sources.append(args.future_roster/'metadata.json')
     manifest=dict(created_at_utc=now.isoformat(),date=m['date'],team_id=args.team_id,team_name=name,
         model=policy_name,bundle=str(args.bundle),espn_snapshot=str(snapshot),rules_snapshot=str(args.rules),
-        sources={str(p):sha(p) for p in sources},code_sha256={str(p):sha(p) for p in [Path(__file__),ROOT/'src/fantasy/decisions.py',ROOT/'src/fantasy/forecast_policy.py',ROOT/'templates/fantasy_today.html']},
+        sources={str(p):sha(p) for p in sources},code_sha256={str(p):sha(p) for p in [Path(__file__),ROOT/'src/fantasy/decisions.py',ROOT/'src/fantasy/forecast_policy.py',ROOT/'src/fantasy/team_context.py',ROOT/'templates/fantasy_today.html']},
         files={p.name:sha(p) for p in args.out.iterdir() if p.is_file()})
     (args.out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print('Today report:',args.out/'index.html')
