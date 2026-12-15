@@ -295,25 +295,25 @@ jobs:
               f.write(f'ESPN_SNAPSHOT={snapshot}\n')
               f.write(f'ESPN_RULES={rules}\n')
               f.write(f'ESPN_FUTURE_ROSTER={future}\n')
-          PY
+            PY
       - name: Capture market odds consensus (optional, degraded-safe)
         id: market_odds
         if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true'
         continue-on-error: true
         shell: bash
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+            ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
-          set -uo pipefail
-          # Benchmark/display only; no key or fetch failure skips gracefully
-          # (script exits 0) and never blocks publication.
-            out=$(python scripts/snapshot_market_odds.py --date "${{ steps.target.outputs.date }}" 2>/dev/null || true)
-            echo "$out"
-            snapshot=$(printf '%s\n' "$out" | sed -n 's/^Market odds snapshot: //p' | tail -1)
-            if [ -n "$snapshot" ] && [ -f "$snapshot/market_consensus.csv" ]; then
-              echo "MARKET_ODDS_CSV=$snapshot/market_consensus.csv" >> "$GITHUB_ENV"
+            set -uo pipefail
+            # Benchmark/display only; no key or fetch failure skips gracefully
+            # (script exits 0) and never blocks publication.
+              out=$(python scripts/snapshot_market_odds.py --date "${{ steps.target.outputs.date }}" 2>/dev/null || true)
+              echo "$out"
+              snapshot=$(printf '%s\n' "$out" | sed -n 's/^Market odds snapshot: //p' | tail -1)
+              if [ -n "$snapshot" ] && [ -f "$snapshot/market_consensus.csv" ]; then
+                echo "MARKET_ODDS_CSV=$snapshot/market_consensus.csv" >> "$GITHUB_ENV"
              fi
-       - name: Build current fantasy report
+      - name: Build current fantasy report
         id: fantasy_build
         if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_espn.outcome == 'success'
         continue-on-error: ${{ steps.target.outputs.full_slate == 'true' }}
