@@ -325,7 +325,7 @@ jobs:
           if [ -n "${TEAM_RELEASE:-}" ] && [ -f "$TEAM_RELEASE/team_win_probabilities.csv" ]; then
             context_args+=(--team-context-dir "$TEAM_RELEASE")
            fi
-           if [ -n "${MARKET_ODDS_CSV:-}" ] && [ -f "$MARKET_ODDS_CSV" ]; then
+          if [ -n "${MARKET_ODDS_CSV:-}" ] && [ -f "$MARKET_ODDS_CSV" ]; then
             context_args+=(--market-odds-csv "$MARKET_ODDS_CSV")
             fi
             if ! python scripts/build_today_report.py \
