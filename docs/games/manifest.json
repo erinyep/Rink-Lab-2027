@@ -1,30 +1,39 @@
 {
   "date": "2026-12-16",
-  "view_created_utc": "2026-12-16T17:27:18.971775+00:00",
-  "forecast_issued_utc": "2026-12-16T17:27:13.932313+00:00",
-  "frozen_bundle_manifest_sha256": "efefa304f1707d311f31d164640a4ff4763ec0b5ace6981355673792d0c1da58",
-  "source_schedule_sha256": "c8daf4de5578fa8ddee5d866752d9f0b67546b13d0412f3fc894a1e449617b61",
+  "view_created_utc": "2026-12-16T18:16:32.393890+00:00",
+  "forecast_issued_utc": "2026-12-16T18:16:25.867907+00:00",
+  "frozen_bundle_manifest_sha256": "6524058a44aed695c6d596eb722e9fc462ae8040bc01c73c9a301a0fc62b2aa7",
+  "source_schedule_sha256": "33f86a2c8036219359e4489b235218bda7adc71dbfdaa4b3b7dbab21e467f45f",
   "model_status": "frozen_all_player_sog_and_conditional_toi_selections",
   "primary_sog_model": "calibrated_opponent_sog_trial",
   "primary_toi_model": "usage_toi_only_trial",
   "model_review_manifest_sha256": "78015a7dfd054fc5e8fc66500f7b8c91055d1367c316a2974afbced17805bb2f",
   "kalshi_benchmark_manifest_sha256": null,
   "kalshi_benchmark": null,
+  "win_models_available": {
+    "direct_team": true,
+    "calibrated": true,
+    "player_sum": true,
+    "market_consensus": true
+  },
   "code_sha256": {
-    "scripts/build_nhl_outlook.py": "0ff5729d3de50c8981c66c44525e3bd0c221bad66c17cabb7ebd8b52bf4f9237",
+    "scripts/build_nhl_outlook.py": "e73fdbb025645ce3f7fe00631f697c41bcd790ecc66b14c62ed766241ebf3ee6",
     "src/fantasy/game_outlook.py": "f6bea656662359d3be3f5f8278a6a25a931308b479878119d8604187b98014da",
+    "src/fantasy/win_probabilities.py": "24eb276b1d3315904e97239f0434121cc60a7fb1db2032b740ba59ca3e5045ac",
+    "src/fantasy/kalshi_benchmark.py": "2d994f17847872a7c6e861733a3954292097f68ab30313341fbe60c8628c1895",
     "src/fantasy/model_policy.py": "b34632c519591da9907ade78d886bafad65ee6517000320f5e164483f767983e",
     "scripts/validate_daily_bundle.py": "739882d4720038dabf34630832030feb59a7969ef9f873950adae89efdd6c176",
-    "templates/nhl_outlook.html": "979792e9e145bcbddf8b1682d1bee269081cad70a4c77db03327b105e041dfb4",
+    "templates/nhl_outlook.html": "3bff84dda7ed33cca0780670d377335398eead4b856a87ae9065d084c6ca637c",
     "config/daily_forecast_trial.json": "1b50548fd83d4fbc595d57d844764e26098f1522f48978e0bbfb15f48ec2e069",
     "config/team_goal_model_active.json": "93d2431ee9218854c5601c45f492e993446fbdb6245f1c3e7d7dc80cdf0ebce6"
   },
   "files": {
     "goalie_scenarios.csv": "c3b70fb7d3301221e72586bb2914494c748bbb8e1c7bb5bec1ed39a4cc19638b",
-    "team_predictions.csv": "5a4a5a62c46bfc432c76b89d7b128aefae37ddf08b2dca28d47dda95e2f8105b",
+    "win_probabilities.csv": "a57400a6fbe0e8dd83691e90642d9472409fbec9c32f61b90c1712b1bc96f2e2",
+    "team_predictions.csv": "96e8645aa1e25ed1f78d7bfd6d0e9e2ae28e8c0a148d9a81aa152b82a21ab6bc",
     "game_predictions.csv": "b2e4d2d525b39c299edb6d4188842996880bb5ab4059cbc92edcc174ff898b7b",
-    "index.html": "c16d6f1f54dca9de5fdbae67225fafda8f8a9595a3a5d12c9afe43a81ba9370f",
+    "index.html": "0c7ef4f9221542457d525b8f55b6cd6a855a25fa1d2520847eebc4e3b7d01c3f",
     "README.md": "7811c1d39cfef10cfed10eb775fba367f2ade04cdc7e674a77d3805459e95b5b",
-    "outlook.json": "cb03be249800018005e6e6dd6ef914bb80c278c4813cadcc3ce034af7353e54a"
+    "outlook.json": "48f9d2b6e32332d7ea680355c21918a22c9efb7c15c1f2a3ca5f824b6417ff32"
   }
 }
