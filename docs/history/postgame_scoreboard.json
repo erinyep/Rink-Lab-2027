@@ -1,5 +1,14 @@
 {
   "schema_version": 1,
+  "market_benchmark": {
+    "dates_with_benchmark": [],
+    "paired_games": 0,
+    "metrics": {},
+    "promotion_gate_paired_games": 60,
+    "gate_met": false,
+    "pre_registered_margin": "blend Brier better than direct_team by >=0.005 with no log-loss regression",
+    "note": "Paired identical-games market/model comparison; no model-policy change before the gate and margin are met."
+  },
   "dates_scored": [
     "2026-12-07",
     "2026-12-08",

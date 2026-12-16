@@ -12,11 +12,17 @@ Scored frozen pregame issue `daily_2026-12-15_20261215T162704Z` (released 2026-1
 | goal_history_baseline | 11 | 0.247 | 0.687 | 0.364 | 1.447 | 67.9 | 66 |
 | original_player_sum | 11 | 0.276 | 0.747 | 0.455 | 1.564 | 69.5 | 66 |
 
+Team-model status: recovered_from_git_history — direct/calibrated/goal-history rows may be absent.
+
+## Market benchmark (paired, identical games only)
+
+No paired market score for this date (status: no_benchmark); historical prices are never backfilled.
+
 ## Skaters (selected vs default)
 
 | Category | Model | Rows | MAE | Bias | Pred total | Actual total |
 |---|---|---:|---:|---:|---:|---:|
-| shots | calibrated_opponent_sog_trial | 396 | 0.981 | -0.076 | 588.9 | 619.0 |
+| shots | calibrated_opponent_sog_trial | 396 | 0.979 | -0.091 | 588.9 | 625.0 |
 | assists | default | 396 | 0.411 | 0.019 | 117.3 | 110.0 |
 | goals | default | 396 | 0.269 | 0.011 | 70.2 | 66.0 |
 | hits | default | 396 | 0.861 | 0.010 | 472.1 | 468.0 |
@@ -24,9 +30,9 @@ Scored frozen pregame issue `daily_2026-12-15_20261215T162704Z` (released 2026-1
 | plus_minus | default | 396 | 1.017 | 0.008 | 4.1 | 1.0 |
 | points | default | 396 | 0.531 | 0.029 | 187.5 | 176.0 |
 | pp_points | default | 396 | 0.121 | 0.056 | 40.3 | 18.0 |
-| shots | default | 396 | 0.995 | 0.034 | 632.5 | 619.0 |
-| toi_minutes | default | 396 | 2.070 | -0.018 | 6622.8 | 6630.0 |
-| toi_minutes | usage_toi_only_trial | 396 | 1.979 | -0.039 | 6614.4 | 6630.0 |
+| shots | default | 396 | 0.992 | 0.019 | 632.5 | 625.0 |
+| toi_minutes | default | 396 | 2.071 | -0.018 | 6622.8 | 6630.0 |
+| toi_minutes | usage_toi_only_trial | 396 | 1.980 | -0.039 | 6614.4 | 6630.0 |
 
 ## Coverage
 

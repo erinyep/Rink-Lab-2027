@@ -20,11 +20,11 @@
       "manifest_sha256": "ba54186d6f57ce4794911b8151d6ab8d9b527bb7d3f5463f7093bf5895b10ab2"
     }
   ],
-  "team_model_status": "scored",
+  "team_model_status": "recovered_from_git_history",
   "actuals": {
     "final_games": 11,
     "pending_games": [],
-    "actuals_sha256": "3275e6a363e19f6c2f6c388fce915a473dfbda987f16f68a1c5aa8c10a3f7492",
+    "actuals_sha256": "82d67417a6bfab747774f10a94f266a89b8076bddb5d02e8c0074f6f4ddd82f3",
     "source": "NHL public API final boxscores + landing scoring summary"
   },
   "winner_metrics": {
@@ -142,17 +142,17 @@
       "model": "calibrated_opponent_sog_trial",
       "category": "shots",
       "rows": 396.0,
-      "mae": 0.9814095199695695,
-      "bias": -0.07591139189707516,
+      "mae": 0.9794500731569058,
+      "bias": -0.09106290704859031,
       "predicted_total": 588.9390888087582,
-      "actual_total": 619.0
+      "actual_total": 625.0
     },
     {
       "model": "calibrated_opponent_sog_trial",
       "category": "toi_minutes",
       "rows": 396.0,
-      "mae": 2.069905723641619,
-      "bias": -0.018155958801628316,
+      "mae": 2.070774499768127,
+      "bias": -0.018155958801628333,
       "predicted_total": 6622.826906981221,
       "actual_total": 6630.016666666666
     },
@@ -223,17 +223,17 @@
       "model": "candidate",
       "category": "shots",
       "rows": 396.0,
-      "mae": 0.9778315650299568,
-      "bias": -0.08433499743643028,
+      "mae": 0.9763038272066004,
+      "bias": -0.09948651258794543,
       "predicted_total": 585.6033410151736,
-      "actual_total": 619.0
+      "actual_total": 625.0
     },
     {
       "model": "candidate",
       "category": "toi_minutes",
       "rows": 396.0,
-      "mae": 2.069905723641619,
-      "bias": -0.018155958801628316,
+      "mae": 2.070774499768127,
+      "bias": -0.018155958801628333,
       "predicted_total": 6622.826906981221,
       "actual_total": 6630.016666666666
     },
@@ -304,17 +304,17 @@
       "model": "default",
       "category": "shots",
       "rows": 396.0,
-      "mae": 0.9951876851669216,
-      "bias": 0.03404694890814212,
+      "mae": 0.9920881095602851,
+      "bias": 0.01889543375662698,
       "predicted_total": 632.4825917676242,
-      "actual_total": 619.0
+      "actual_total": 625.0
     },
     {
       "model": "default",
       "category": "toi_minutes",
       "rows": 396.0,
-      "mae": 2.069905723641619,
-      "bias": -0.018155958801628316,
+      "mae": 2.070774499768127,
+      "bias": -0.018155958801628333,
       "predicted_total": 6622.826906981221,
       "actual_total": 6630.016666666666
     },
@@ -385,17 +385,17 @@
       "model": "opponent_form_sog_trial",
       "category": "shots",
       "rows": 396.0,
-      "mae": 0.999538881397367,
-      "bias": 0.04314488857208497,
+      "mae": 0.9966182215431566,
+      "bias": 0.027993373420569827,
       "predicted_total": 636.0853758745457,
-      "actual_total": 619.0
+      "actual_total": 625.0
     },
     {
       "model": "opponent_form_sog_trial",
       "category": "toi_minutes",
       "rows": 396.0,
-      "mae": 2.069905723641619,
-      "bias": -0.018155958801628316,
+      "mae": 2.070774499768127,
+      "bias": -0.018155958801628333,
       "predicted_total": 6622.826906981221,
       "actual_total": 6630.016666666666
     },
@@ -466,16 +466,16 @@
       "model": "pp_opportunity_trial",
       "category": "shots",
       "rows": 396.0,
-      "mae": 0.9814095199695695,
-      "bias": -0.07591139189707516,
+      "mae": 0.9794500731569058,
+      "bias": -0.09106290704859031,
       "predicted_total": 588.9390888087582,
-      "actual_total": 619.0
+      "actual_total": 625.0
     },
     {
       "model": "pp_opportunity_trial",
       "category": "toi_minutes",
       "rows": 396.0,
-      "mae": 1.9794472366913387,
+      "mae": 1.9797840083197011,
       "bias": -0.03948798370802436,
       "predicted_total": 6614.379425118289,
       "actual_total": 6630.016666666666
@@ -547,16 +547,16 @@
       "model": "usage_shot_context_trial",
       "category": "shots",
       "rows": 396.0,
-      "mae": 0.9801076712760205,
-      "bias": -0.0970849859537502,
+      "mae": 0.979787726699981,
+      "bias": -0.11223650110526533,
       "predicted_total": 580.5543455623149,
-      "actual_total": 619.0
+      "actual_total": 625.0
     },
     {
       "model": "usage_shot_context_trial",
       "category": "toi_minutes",
       "rows": 396.0,
-      "mae": 1.9794472366913387,
+      "mae": 1.9797840083197011,
       "bias": -0.03948798370802436,
       "predicted_total": 6614.379425118289,
       "actual_total": 6630.016666666666
@@ -628,16 +628,16 @@
       "model": "usage_toi_only_trial",
       "category": "shots",
       "rows": 396.0,
-      "mae": 0.9814095199695695,
-      "bias": -0.07591139189707516,
+      "mae": 0.9794500731569058,
+      "bias": -0.09106290704859031,
       "predicted_total": 588.9390888087582,
-      "actual_total": 619.0
+      "actual_total": 625.0
     },
     {
       "model": "usage_toi_only_trial",
       "category": "toi_minutes",
       "rows": 396.0,
-      "mae": 1.9794472366913387,
+      "mae": 1.9797840083197011,
       "bias": -0.03948798370802436,
       "predicted_total": 6614.379425118289,
       "actual_total": 6630.016666666666
@@ -652,6 +652,14 @@
     "selected_nonparticipants": 23.0,
     "selected_played": 373,
     "played_not_selected": 23
+  },
+  "market_benchmark": {
+    "status": "no_benchmark",
+    "paired_games": 0,
+    "metrics": {},
+    "promotion_gate_paired_games": 60,
+    "gate_met": false,
+    "pre_registered_margin": "blend Brier better than direct_team by >=0.005 with no log-loss regression"
   },
   "goalie_starters": {
     "provisional_brier": 0.3840861278845585,
