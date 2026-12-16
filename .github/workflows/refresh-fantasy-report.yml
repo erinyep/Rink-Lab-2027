@@ -27,10 +27,16 @@ on:
   # docs/status.json, so a no-op once today is published). The triggering cron is passed to resolve-mode (github.event.schedule): a legitimate primary/backup cron delivered hours late (e.g. after midnight ET) publishes Eastern today as a catch-up when today is unpublished, while the wrong-season cron still skips pre-10. The old
   # 11:17 UTC fantasy-only cron is replaced by this schedule, and the
   # push trigger is removed so merging a workflow change never publishes.
+  # Afternoon backups: 17:15-20:15 UTC crons retry hourly.
+  # Catch-up may run from the 06:00 ET floor if unpublished.
   schedule:
     - cron: '15 14 * * *'
     - cron: '15 15 * * *'
     - cron: '15 16 * * *'
+    - cron: '15 17 * * *'
+    - cron: '15 18 * * *'
+    - cron: '15 19 * * *'
+    - cron: '15 20 * * *'
 
 permissions:
   contents: write
