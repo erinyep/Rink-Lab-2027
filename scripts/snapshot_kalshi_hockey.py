@@ -19,8 +19,22 @@ import truststore
 BASE='https://external-api.kalshi.com/trade-api/v2'
 
 
+def normalize_market(series,m,sampled_at_utc):
+    """One normalized markets.csv row from a raw Kalshi market payload."""
+    bid=float(m.get('yes_bid_dollars') or 0); ask=float(m.get('yes_ask_dollars') or 0)
+    valid=0<bid<=ask<1
+    return dict(series=series,ticker=m['ticker'],event_ticker=m['event_ticker'],title=m['title'],
+        yes_bid=bid,yes_ask=ask,spread=ask-bid if valid else None,
+        quoted_midpoint=(ask+bid)/2 if valid else None,two_sided_quote=valid,
+        volume=float(m.get('volume_fp') or 0),open_interest=float(m.get('open_interest_fp') or 0),
+        close_time=m['close_time'],status=m['status'],
+        sampled_at_utc=sampled_at_utc,nhl_game_id=None,mapping_status='unmapped_do_not_use_in_forecast')
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--timeout',type=int,default=60,help='Per-request timeout seconds (bounded in CI)')
+    ap.add_argument('--retries',type=int,default=3,help='Attempts per page (small in CI so the slate is never delayed materially)')
     ap.add_argument('--series',nargs='+',default=['KXNHLGAME','KXNHLTOTAL','KXNHLTEAMTOTAL','KXNHLSAVES','KXNHLAST','KXNHLPTS','KXNHLANYGOAL'])
     a=ap.parse_args(); started=datetime.now(timezone.utc)
     raw=Path('data/raw/kalshi/snapshots')/started.strftime('hockey_%Y%m%dT%H%M%S%fZ'); raw.mkdir(parents=True)
@@ -31,24 +45,17 @@ def main():
             params=dict(series_ticker=series,status='open',limit=1000)
             if cursor: params['cursor']=cursor
             url=BASE+'/markets?'+urlencode(params)
-            for attempt in range(3):
+            for attempt in range(a.retries):
                 try:
-                    with urlopen(Request(url,headers={'User-Agent':'Rink-Lab/0.1 research'}),context=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT),timeout=60) as r: payload=r.read()
+                    with urlopen(Request(url,headers={'User-Agent':'Rink-Lab/0.1 research'}),context=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT),timeout=a.timeout) as r: payload=r.read()
                     break
                 except Exception:
-                    if attempt==2: raise
+                    if attempt==a.retries-1: raise
                     time.sleep(2**attempt)
             data=json.loads(payload); path=raw/f'{series}_{page}.json'; path.write_bytes(payload)
             sources.append(dict(file=path.name,url=url,sha256=hashlib.sha256(payload).hexdigest()))
             for m in data['markets']:
-                bid=float(m.get('yes_bid_dollars') or 0); ask=float(m.get('yes_ask_dollars') or 0)
-                valid=0<bid<=ask<1
-                rows.append(dict(series=series,ticker=m['ticker'],event_ticker=m['event_ticker'],title=m['title'],
-                    yes_bid=bid,yes_ask=ask,spread=ask-bid if valid else None,
-                    quoted_midpoint=(ask+bid)/2 if valid else None,two_sided_quote=valid,
-                    volume=float(m.get('volume_fp') or 0),open_interest=float(m.get('open_interest_fp') or 0),
-                    close_time=m['close_time'],status=m['status'],
-                    sampled_at_utc=datetime.now(timezone.utc).isoformat(),nhl_game_id=None,mapping_status='unmapped_do_not_use_in_forecast'))
+                rows.append(normalize_market(series,m,datetime.now(timezone.utc).isoformat()))
             cursor=data.get('cursor') or ''
             if not cursor: break
             if cursor in seen: raise ValueError('Kalshi pagination cursor repeated')

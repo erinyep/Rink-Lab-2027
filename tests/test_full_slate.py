@@ -229,6 +229,14 @@ class ResolveModeTests(unittest.TestCase):
         self.assertIn("SCHEDULE_CRON: ${{ github.event.schedule }}",
                       workflow)
         self.assertIn('--schedule-cron "$SCHEDULE_CRON"', workflow)
+        # Kalshi benchmark capture is degraded-safe and feeds status.json;
+        # this contract fails until the workflow file is applied via the
+        # GitHub web editor (App lacks Workflows permission).
+        self.assertIn("capture_kalshi_benchmark.py", workflow)
+        self.assertIn("--market-benchmark-json", workflow)
+        self.assertIn("tests.test_kalshi_benchmark", workflow)
+        self.assertIn("--team-model-dir", workflow)
+        self.assertIn("--market-odds-csv", workflow)
 
 
 class ScheduleTests(unittest.TestCase):
@@ -262,6 +270,8 @@ class PublicationGuardTests(unittest.TestCase):
             "docs/team-model/manifest.json",
             "docs/report/report.json",
             "outputs/per_game_forecast/frozen/daily_2026-12-07_20261207T140000Z/manifest.json",
+            "docs/history/kalshi_benchmark_2026-12-07/winner_benchmark.csv",
+            "docs/history/kalshi_benchmark_2026-12-07_151500/manifest.json",
         ]))
         for path in [".env", "data/raw/espn/snapshots/x.json",
                      "reports/today/x/report.json", "scripts/full_slate.py",
@@ -379,6 +389,24 @@ class StatusTests(unittest.TestCase):
                                  mode="full_slate_scheduled_primary")
         self.assertEqual(scheduled["mode"], "full_slate_scheduled_primary")
         self.assertEqual(status["surfaces"]["public"]["lineup_inputs"]["teams_total"], 4)
+
+    def test_status_records_market_benchmark_degraded(self):
+        benchmark = {"status": "partial_degraded", "games_mapped": 3,
+                     "games_total": 4,
+                     "artifact_path":
+                         "docs/history/kalshi_benchmark_2026-12-07",
+                     "median_spread": 0.02,
+                     "sampled_at_utc": "2026-12-07T15:20:00+00:00"}
+        status = build_status("2026-12-07", public_status="published",
+                              market_benchmark=benchmark)
+        recorded = status["surfaces"]["public"]["market_benchmark"]
+        self.assertEqual(recorded["status"], "partial_degraded")
+        self.assertEqual(recorded["games_mapped"], 3)
+        # Absent capture is explicit, never silent.
+        missing = build_status("2026-12-07", public_status="published")
+        self.assertEqual(
+            missing["surfaces"]["public"]["market_benchmark"]["status"],
+            "not_captured")
 
     def test_empty_slate_status(self):
         status = build_status(

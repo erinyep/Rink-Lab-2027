@@ -2,7 +2,7 @@
 
 Market prices (DraftKings/FanDuel/Pinnacle via The Odds API, Kalshi) are
 display/benchmark columns, never model inputs, until the paired-sample
-promotion gate (~100 games, pre-registered margin) is met. Capture is
+promotion gate (60 paired games, pre-registered margin) is met. Capture is
 optional and degraded-safe: no ODDS_API_KEY means skip, never block.
 """
 import math

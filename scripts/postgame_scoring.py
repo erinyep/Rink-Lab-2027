@@ -29,6 +29,10 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.fantasy.kalshi_benchmark import (  # noqa: E402
+    discover_benchmark, paired_probabilities, promotion_gate_progress,
+    score_paired)
 EASTERN = ZoneInfo("America/New_York")
 SEASON_ID = 20262027
 
@@ -306,8 +310,48 @@ def blend_starter_brier(bundle_dir, actuals_dir):
             "brier": sum(losses) / len(losses)}
 
 
+def market_paired_scoring(target_date, evaluate_dir, history_dir=None):
+    """Paired market/model scoring for one date, identical games only.
+
+    Joins the frozen Kalshi benchmark for the date (if any) with final
+    outcomes and player-sum probabilities from team_games.csv. A date
+    with no benchmark contributes no market score; historical prices are
+    never backfilled. Returns (summary, paired_rows).
+    """
+    history_dir = Path(history_dir) if history_dir else ROOT / "docs/history"
+    benchmark_dir = discover_benchmark(history_dir, target_date)
+    if benchmark_dir is None:
+        return {"status": "no_benchmark", "paired_games": 0,
+                "metrics": {}, **promotion_gate_progress(0)}, []
+    outcomes = {}
+    for row in _read_csv_rows(Path(evaluate_dir) / "team_games.csv"):
+        home_score, away_score = _float(row.get("home_score")), _float(row.get("away_score"))
+        if home_score is None or away_score is None or home_score == away_score:
+            continue
+        outcomes[str(row["game_id"])] = {
+            "home": row["home"],
+            "home_win": int(home_score > away_score),
+            "player_sum_home_probability":
+                _float(row.get("original_home_probability")),
+        }
+    benchmark_rows = _read_csv_rows(benchmark_dir / "winner_benchmark.csv")
+    paired = paired_probabilities(benchmark_rows, outcomes)
+    summary = {
+        "status": "scored" if paired else "no_paired_games",
+        "benchmark_path": f"docs/history/{benchmark_dir.name}",
+        "benchmark_games": len({r.get("game_id") for r in benchmark_rows}),
+        "paired_games": len(paired),
+        "metrics": score_paired(paired),
+        **promotion_gate_progress(len(paired)),
+        "note": "Identical games only; blends are fixed direct-team / "
+                "de-vigged-market weights. Market is a benchmark, not "
+                "a model input.",
+    }
+    return summary, paired
+
+
 def summarize_scorecard(target_date, bundle, evaluate_dir, actuals_meta,
-                        team_model_status, earlier_issues=()):
+                        team_model_status, earlier_issues=(), history_dir=None):
     """Build the machine-readable scorecard from evaluate_public_daily output."""
     evaluate_dir = Path(evaluate_dir)
     winners = {r["model"]: r for r in _read_csv_rows(evaluate_dir / "winner_metrics.csv")}
@@ -335,6 +379,8 @@ def summarize_scorecard(target_date, bundle, evaluate_dir, actuals_meta,
                                if (r["game_id"], r["player_id"]) in selected
                                and _float(r.get("actual_toi_minutes")) is not None})
     actual_participants = _float(coverage.get("actual_participants"))
+    market_benchmark, _paired = market_paired_scoring(
+        target_date, evaluate_dir, history_dir=history_dir)
     return {
         "schema_version": 1,
         "date": target_date,
@@ -380,6 +426,7 @@ def summarize_scorecard(target_date, bundle, evaluate_dir, actuals_meta,
                 if actual_participants is not None and selected_played is not None
                 else None),
         },
+        "market_benchmark": market_benchmark,
         "goalie_starters": {
             "provisional_brier": starter_brier,
             "team_games_scored": len(baseline_starters),
@@ -403,6 +450,8 @@ def actuals_only_scorecard(target_date, actuals_meta, status, note):
             "source": "NHL public API final boxscores",
         },
         "winner_metrics": {},
+        "market_benchmark": {"status": "no_benchmark", "paired_games": 0,
+                             "metrics": {}, **promotion_gate_progress(0)},
         "player_metrics": [],
         "coverage": {},
         "goalie_starters": {},
@@ -444,6 +493,29 @@ def render_summary_markdown(scorecard):
     if scorecard["team_model_status"] != "scored":
         lines += ["", f"Team-model status: {scorecard['team_model_status']} — "
                       "direct/calibrated/goal-history rows may be absent."]
+    market = scorecard.get("market_benchmark") or {}
+    lines += ["", "## Market benchmark (paired, identical games only)", ""]
+    if market.get("paired_games"):
+        lines += [
+            f"Kalshi benchmark `{market.get('benchmark_path')}`: "
+            f"{market['paired_games']} paired games. Blends are fixed "
+            "direct-team / de-vigged-market weights; market prices are a "
+            "benchmark, not a model input. Promotion gate: "
+            f"{market.get('promotion_gate_paired_games')} paired games "
+            f"({market.get('pre_registered_margin')}).",
+            "",
+            "| Series | Games | Brier | Log loss | Favorite acc. |",
+            "|---|---:|---:|---:|---:|",
+        ]
+        for series, m in market["metrics"].items():
+            lines.append(
+                f"| {series} | {_fmt(m['games'], 0)} | {_fmt(m['brier'])} | "
+                f"{_fmt(m['log_loss'])} | {_fmt(m['favorite_accuracy'])} |")
+    else:
+        lines.append(
+            "No paired market score for this date "
+            f"(status: {market.get('status', 'no_benchmark')}); historical "
+            "prices are never backfilled.")
     lines += ["", "## Skaters (selected vs default)", "",
               "| Category | Model | Rows | MAE | Bias | Pred total | Actual total |",
               "|---|---|---:|---:|---:|---:|---:|"]
@@ -522,8 +594,38 @@ def build_scoreboard(history_dir):
         return aggregate([c for c in scored
                           if (latest - date.fromisoformat(c["date"])).days < days])
 
+    market_cards = [c for c in scored
+                    if (c.get("market_benchmark") or {}).get("paired_games")]
+    market_totals = {}
+    for card in market_cards:
+        for series, m in card["market_benchmark"]["metrics"].items():
+            if m.get("brier") is None or not m.get("games"):
+                continue
+            entry = market_totals.setdefault(
+                series, {"games": 0, "_brier": 0.0, "_log": 0.0, "_fav": 0.0})
+            entry["games"] += m["games"]
+            entry["_brier"] += m["brier"] * m["games"]
+            if m.get("log_loss") is not None:
+                entry["_log"] += m["log_loss"] * m["games"]
+            if m.get("favorite_accuracy") is not None:
+                entry["_fav"] += m["favorite_accuracy"] * m["games"]
+    paired_total = max((e["games"] for e in market_totals.values()),
+                       default=0)
+    market_scoreboard = {
+        "dates_with_benchmark": [c["date"] for c in market_cards],
+        "paired_games": paired_total,
+        "metrics": {series: {
+            "games": e["games"], "brier": e["_brier"] / e["games"],
+            "log_loss": e["_log"] / e["games"],
+            "favorite_accuracy": e["_fav"] / e["games"]}
+            for series, e in sorted(market_totals.items())},
+        **promotion_gate_progress(paired_total),
+        "note": "Paired identical-games market/model comparison; no "
+                "model-policy change before the gate and margin are met.",
+    }
     scoreboard = {
         "schema_version": 1,
+        "market_benchmark": market_scoreboard,
         "dates_scored": [c["date"] for c in scored],
         "season_winner_metrics": aggregate(scored),
         "rolling_7_day_winner_metrics": rolling(7),
@@ -703,6 +805,13 @@ def main(argv=None):
             card["goalie_starters"]["projected_blend_trial"] = blend_starter_brier(
                 plan["bundle"]["path"], args.actuals_dir)
         args.out.mkdir(parents=True, exist_ok=True)
+        _summary, paired = market_paired_scoring(args.date, args.evaluate_dir)
+        if paired:
+            with (args.out / "market_paired_scores.csv").open(
+                    "w", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(paired[0]))
+                writer.writeheader()
+                writer.writerows(paired)
         (args.out / "scorecard.json").write_text(json.dumps(card, indent=2) + "\n")
         (args.out / "README.md").write_text(render_summary_markdown(card))
         print("Scorecard:", args.out / "scorecard.json")

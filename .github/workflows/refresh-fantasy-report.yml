@@ -102,7 +102,7 @@ jobs:
         id: full_tests
         if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true'
         continue-on-error: true
-        run: python -m unittest tests.test_full_slate tests.test_issue_daily_forecasts tests.test_game_outlook tests.test_published_lineups tests.test_goalies
+        run: python -m unittest tests.test_full_slate tests.test_issue_daily_forecasts tests.test_game_outlook tests.test_published_lineups tests.test_goalies tests.test_kalshi_benchmark
       - name: Capture projected lineups and goalies (degraded-safe)
         id: lineups
         if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true'
@@ -165,6 +165,54 @@ jobs:
               env.write(f'PUBLIC_BUNDLE={bundle}\n')
               env.write(f'TEAM_RELEASE={team}\n')
           PY
+      - name: Capture Kalshi winner benchmark (degraded-safe)
+        id: kalshi_benchmark
+        if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true' && steps.public_issue.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          # Benchmark only, captured after the public forecast froze so
+          # quotes cannot influence it. Any Kalshi failure quarantines
+          # games, records a degraded status, and never blocks the slate.
+          python scripts/capture_kalshi_benchmark.py \
+            --probabilities "$TEAM_RELEASE" \
+            --out-root docs/history \
+            --status-out "$private_temp/kalshi-benchmark-status.json" \
+            --timeout 20 --retries 2 || true
+          if [ ! -f "$private_temp/kalshi-benchmark-status.json" ]; then
+            echo '{"status": "degraded_capture_failed", "benchmark_only_not_model_input": true, "games_mapped": 0, "games_total": null, "artifact_path": null}' > "$private_temp/kalshi-benchmark-status.json"
+            echo "::warning::Kalshi benchmark capture failed; slate publication continues."
+          fi
+          python - "$private_temp/kalshi-benchmark-status.json" "$GITHUB_ENV" <<'PY'
+          import json, pathlib, sys
+          status = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          artifact = status.get("artifact_path")
+          if artifact and pathlib.Path(artifact, "winner_benchmark.csv").is_file():
+              with pathlib.Path(sys.argv[2]).open("a") as env:
+                  env.write(f"KALSHI_BENCHMARK_DIR={artifact}\n")
+          PY
+      - name: Capture market odds consensus (optional, degraded-safe)
+        id: market_odds
+        if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && (steps.target.outputs.include_fantasy == 'true' || steps.target.outputs.full_slate == 'true')
+        continue-on-error: true
+        shell: bash
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          set -uo pipefail
+          # Benchmark/display only; no key or fetch failure skips gracefully
+          # (script exits 0) and never blocks publication. Captured after
+          # the public forecast freezes and before public staging so the
+          # de-vigged consensus feeds both the games-page win-model
+          # selector and the fantasy report from one API call.
+          out=$(python scripts/snapshot_market_odds.py --date "${{ steps.target.outputs.date }}" 2>/dev/null || true)
+          echo "$out"
+          snapshot=$(printf '%s\n' "$out" | sed -n 's/^Market odds snapshot: //p' | tail -1)
+          if [ -n "$snapshot" ] && [ -f "$snapshot/market_consensus.csv" ]; then
+            echo "MARKET_ODDS_CSV=$snapshot/market_consensus.csv" >> "$GITHUB_ENV"
+          fi
       - name: Stage public games, team model and frozen bundle
         id: public_stage
         if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true' && steps.public_issue.outcome == 'success'
@@ -182,7 +230,13 @@ jobs:
             >"$private_temp/public-export.log" 2>&1
           frozen=$(sed -n 's/^Public frozen release: //p' "$private_temp/public-export.log")
           test -n "$frozen" && test -f "$frozen/manifest.json"
-          outlook_args=(--bundle "$PUBLIC_BUNDLE" --out "$staging/games")
+          outlook_args=(--bundle "$PUBLIC_BUNDLE" --out "$staging/games" --team-model-dir "$TEAM_RELEASE")
+          if [ -n "${MARKET_ODDS_CSV:-}" ] && [ -f "$MARKET_ODDS_CSV" ]; then
+            outlook_args+=(--market-odds-csv "$MARKET_ODDS_CSV")
+          fi
+          if [ -n "${KALSHI_BENCHMARK_DIR:-}" ] && [ -f "$KALSHI_BENCHMARK_DIR/winner_benchmark.csv" ]; then
+            outlook_args+=(--market-benchmark-dir "$KALSHI_BENCHMARK_DIR")
+          fi
           model_review="docs/history/november_model_review_2026-11-20"
           if [ -f "$model_review/summary.json" ] && python -c \
               'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("through","9999-12-31") < sys.argv[2] else 1)' \
@@ -302,23 +356,6 @@ jobs:
               f.write(f'ESPN_RULES={rules}\n')
               f.write(f'ESPN_FUTURE_ROSTER={future}\n')
           PY
-      - name: Capture market odds consensus (optional, degraded-safe)
-        id: market_odds
-        if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true'
-        continue-on-error: true
-        shell: bash
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: |
-          set -uo pipefail
-          # Benchmark/display only; no key or fetch failure skips gracefully
-          # (script exits 0) and never blocks publication.
-          out=$(python scripts/snapshot_market_odds.py --date "${{ steps.target.outputs.date }}" 2>/dev/null || true)
-          echo "$out"
-          snapshot=$(printf '%s\n' "$out" | sed -n 's/^Market odds snapshot: //p' | tail -1)
-          if [ -n "$snapshot" ] && [ -f "$snapshot/market_consensus.csv" ]; then
-            echo "MARKET_ODDS_CSV=$snapshot/market_consensus.csv" >> "$GITHUB_ENV"
-          fi
       - name: Build current fantasy report
         id: fantasy_build
         if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_espn.outcome == 'success'
@@ -486,6 +523,10 @@ jobs:
             frozen_manifest="$FROZEN_DEST/manifest.json"
             frozen_path="$FROZEN_DEST"
           fi
+          if [ -n "${KALSHI_BENCHMARK_DIR:-}" ] && [ -d "$KALSHI_BENCHMARK_DIR" ]; then
+            python scripts/full_slate.py scan-public "$KALSHI_BENCHMARK_DIR"
+            git add "$KALSHI_BENCHMARK_DIR"
+          fi
           fantasy_status=failed
           # Keep the previous report date visible in status when a refresh
           # fails, so a stale fantasy page is never mistaken for a fresh one.
@@ -518,6 +559,9 @@ jobs:
           fi
           if [ -f "$private_temp/lineup-coverage.json" ]; then
             status_args+=(--lineup-coverage-json "$private_temp/lineup-coverage.json")
+          fi
+          if [ -f "$private_temp/kalshi-benchmark-status.json" ]; then
+            status_args+=(--market-benchmark-json "$private_temp/kalshi-benchmark-status.json")
           fi
           python scripts/full_slate.py build-status "${status_args[@]}"
           git add docs/status.json
