@@ -2,9 +2,9 @@
   "schema_version": 2,
   "mode": "full_slate_scheduled_catchup",
   "target_date": "2026-12-16",
-  "generated_at_utc": "2026-12-16T07:26:53.565339+00:00",
-  "generated_at_et": "2026-12-16T02:26:53.565339-05:00",
-  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/49743168935",
+  "generated_at_utc": "2026-12-16T07:45:50.190166+00:00",
+  "generated_at_et": "2026-12-16T02:45:50.190166-05:00",
+  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/49745982178",
   "slate": {
     "games": 4,
     "empty": false,
@@ -17,7 +17,7 @@
       "lineup_inputs": {
         "source": "NHL.com projected lineup articles via scripts/snapshot_nhl_lineups.py",
         "capture_status": "capture_failed_or_unavailable",
-        "captured_at_utc": "2026-12-16T07:23:02.770726+00:00",
+        "captured_at_utc": "2026-12-16T07:41:34.762568+00:00",
         "teams_total": 8,
         "teams_with_projected_lineup": 0,
         "teams_with_projected_goalie": 0,
