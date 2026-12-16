@@ -1,5 +1,11 @@
 # Rink Lab — Next Steps
 
+## December 16 — afternoon backup crons + early catch-up floor (implemented, not yet merged)
+
+- Diagnosis: GitHub delivered the Dec. 16 scheduled runs ~14 hours late; catch-ups at 02:22/02:41 ET failed in `finalize_daily_bundle.py` (prior-day boxscores incomplete) and, with only three crons, no daytime attempt remained. A manual rescue dispatch published 11:47 AM ET.
+- Fix: seven hourly crons 14:15–20:15 UTC (EST: 09:15 wrong-season skip, 10:15 primary, 11:15 AM–3:15 PM status-gated backups; EDT: 10:15 primary, 11:15 AM–4:15 PM backups). Legitimate catch-up crons are now primary through primary+5 for the current offset. A legitimate catch-up arriving before 06:00 ET skips cleanly (`scheduled_skip_too_early_catchup`) instead of issuing into incomplete prior-day data; later crons remain attempts. Primary status gate, wrong-season skip, and manual dispatch unchanged.
+- Verify after merge: Phase 2 acceptance remains two consecutive unattended scheduled game days; overnight arrivals before 06:00 ET should log the too-early skip, and the first arrival at/after 06:00 ET (or daytime backup) should publish.
+
 ## December 15 — team context in streamer ranking (implemented, not yet merged)
 
 - Motivation: the Dec. 14 streamer pick (Ryan Nugent-Hopkins) was made from a watchlist sorted only by slot fit, expected PP points and assists. Team win likelihood/expected goals existed in the same issuance (direct-team MoneyPuck-xG release; player-sum team means in the frozen bundle) but were never joined onto streamer rows. Note EDM was still a slight direct-model favorite at MTL (51.5%), so context would not have vetoed that pick; the fix is visibility plus a bounded adjustment, not hindsight.

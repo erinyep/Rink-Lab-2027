@@ -61,10 +61,11 @@ class ResolveModeTests(unittest.TestCase):
         self.assertEqual(mode["trigger"], "scheduled_skip_wrong_season_cron")
 
     def test_delayed_legitimate_cron_catches_up_before_10_eastern(self):
-        # EST: primary 15:15 UTC / backup 16:15 UTC delivered after
-        # midnight ET the next day publishes Eastern today.
-        for cron in ("15 15 * * *", "15 16 * * *"):
-            mode = resolve_mode("schedule", now=eastern(2026, 12, 14, 1, 0),
+        # EST: primary 15:15 UTC and hourly backups through 20:15 UTC
+        # delivered late (but at/after 06:00 ET) publish Eastern today.
+        for cron in ("15 15 * * *", "15 16 * * *", "15 17 * * *",
+                     "15 18 * * *", "15 19 * * *", "15 20 * * *"):
+            mode = resolve_mode("schedule", now=eastern(2026, 12, 14, 7, 0),
                                 status=published_status("2026-12-13"),
                                 schedule_cron=cron)
             self.assertTrue(mode["proceed"], cron)
@@ -109,19 +110,55 @@ class ResolveModeTests(unittest.TestCase):
                              "scheduled_skip_wrong_season_cron")
 
     def test_edt_legitimate_crons_catch_up_before_10_eastern(self):
-        # EDT: primary 14:15 UTC / backup 15:15 UTC are legitimate;
-        # 16:15 UTC is the wrong-season cron in summer.
-        for cron in ("15 14 * * *", "15 15 * * *"):
-            mode = resolve_mode("schedule", now=eastern(2027, 6, 14, 1, 0),
+        # EDT: primary 14:15 UTC and hourly backups through 19:15 UTC
+        # are legitimate; 20:15 UTC is not a catch-up cron in summer
+        # (on time it lands 16:15 ET in the backup branch instead).
+        for cron in ("15 14 * * *", "15 15 * * *", "15 16 * * *",
+                     "15 17 * * *", "15 18 * * *", "15 19 * * *"):
+            mode = resolve_mode("schedule", now=eastern(2027, 6, 14, 7, 0),
                                 status=published_status("2027-06-13"),
                                 schedule_cron=cron)
             self.assertTrue(mode["proceed"], cron)
             self.assertEqual(mode["trigger"], "scheduled_catchup")
-        mode = resolve_mode("schedule", now=eastern(2027, 6, 14, 1, 0),
+        mode = resolve_mode("schedule", now=eastern(2027, 6, 14, 7, 0),
                             status=published_status("2027-06-13"),
-                            schedule_cron="15 16 * * *")
+                            schedule_cron="15 20 * * *")
         self.assertFalse(mode["proceed"])
         self.assertEqual(mode["trigger"], "scheduled_skip_wrong_season_cron")
+
+    def test_catchup_before_6_eastern_skips_too_early(self):
+        # Dec. 16: catch-ups at 02:22/02:41 ET failed on incomplete
+        # prior-day boxscores. Before 06:00 ET a legitimate cron skips
+        # cleanly so later crons remain attempts; at 06:00 it proceeds.
+        for hour in (0, 2, 5):
+            mode = resolve_mode("schedule",
+                                now=eastern(2026, 12, 16, hour, 41),
+                                status=published_status("2026-12-15"),
+                                schedule_cron="15 17 * * *")
+            self.assertFalse(mode["proceed"], hour)
+            self.assertEqual(mode["trigger"],
+                             "scheduled_skip_too_early_catchup")
+        mode = resolve_mode("schedule", now=eastern(2026, 12, 16, 6, 0),
+                            status=published_status("2026-12-15"),
+                            schedule_cron="15 17 * * *")
+        self.assertTrue(mode["proceed"])
+        self.assertEqual(mode["trigger"], "scheduled_catchup")
+
+    def test_afternoon_backups_are_status_gated(self):
+        # EST afternoon backups land 12:15-15:15 ET; EDT 13:15-16:15 ET.
+        # All fall in the backup branch: publish only if unpublished.
+        for now in (eastern(2026, 12, 16, 12), eastern(2026, 12, 16, 15),
+                    eastern(2027, 6, 16, 13), eastern(2027, 6, 16, 16)):
+            mode = resolve_mode("schedule", now=now,
+                                status=published_status("2020-01-01"))
+            self.assertTrue(mode["proceed"], now)
+            self.assertEqual(mode["trigger"], "scheduled_backup")
+            mode = resolve_mode(
+                "schedule", now=now,
+                status=published_status(now.date().isoformat()))
+            self.assertFalse(mode["proceed"], now)
+            self.assertEqual(mode["trigger"],
+                             "scheduled_backup_noop_already_published")
 
     def test_scheduled_primary_noops_when_today_already_published(self):
         # An early manual/rescue publish must not be duplicated by an
@@ -181,7 +218,9 @@ class ResolveModeTests(unittest.TestCase):
     def test_workflow_registers_phase2_crons_and_no_push_trigger(self):
         workflow = (Path(__file__).resolve().parents[1] /
                     ".github/workflows/refresh-fantasy-report.yml").read_text()
-        for cron in ("15 14 * * *", "15 15 * * *", "15 16 * * *"):
+        for cron in ("15 14 * * *", "15 15 * * *", "15 16 * * *",
+                     "15 17 * * *", "15 18 * * *", "15 19 * * *",
+                     "15 20 * * *"):
             self.assertIn(f"cron: '{cron}'", workflow)
         self.assertNotIn("17 11 * * *", workflow)
         self.assertNotIn("\n  push:", workflow)

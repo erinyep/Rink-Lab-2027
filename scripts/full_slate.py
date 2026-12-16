@@ -44,14 +44,14 @@ def _truthy(value):
 
 
 # Phase 2 schedule: GitHub cron is UTC-only, so the workflow registers
-# 14:15, 15:15 and 16:15 UTC and this guard resolves them by the Eastern
-# clock. 10:15 ET is 15:15 UTC in EST and 14:15 UTC in EDT (primary);
-# 11:15 ET is 16:15 UTC in EST and 15:15 UTC in EDT (backup). The
-# wrong-season cron lands at 09:15 ET (winter) or 12:15 ET (summer):
-# 09:15 is skipped as too early, while 12:15 falls into the backup branch
-# and is a harmless extra chance because the backup is gated on
-# docs/status.json. A delayed primary that starts after 11:00 ET also
-# lands in the backup branch and still publishes if nothing has.
+# hourly crons 14:15-20:15 UTC and this guard resolves them by the
+# Eastern clock. 10:15 ET is 15:15 UTC in EST and 14:15 UTC in EDT
+# (primary); the following five hourly crons are status-gated backups
+# (11:15-15:15 ET in EST, 11:15-15:15 ET in EDT, plus a 16:15 ET
+# summer backup from 20:15 UTC). The one wrong-season cron (14:15 UTC
+# in EST) lands at 09:15 ET and is skipped as too early. A delayed
+# primary that starts after 11:00 ET also lands in the backup branch
+# and still publishes if nothing has.
 #
 # Guard catch-up (Dec. 2026): GitHub delivered this repo's scheduled runs
 # 14-17 hours late, so a legitimate primary/backup cron arrived after
@@ -64,17 +64,35 @@ def _truthy(value):
 # (and fresher lineups). The primary branch is also gated on
 # docs/status.json so an early manual/rescue publish is never duplicated
 # by an on-time scheduled primary.
+#
+# Afternoon backups + early catch-up floor (Dec. 16, 2026): the Dec. 16
+# catch-ups arrived 02:22/02:41 ET and failed in finalize_daily_bundle
+# because prior-day (West Coast) boxscores were not yet complete, and
+# with only three crons no daytime attempt remained. Hourly afternoon
+# backup crons mean a moderately delayed delivery still lands in
+# daytime, and a heavily delayed one arrives spread across the small
+# hours toward morning instead of compressed at 02:00. A legitimate
+# catch-up arriving before 06:00 ET now skips cleanly
+# (scheduled_skip_too_early_catchup) instead of issuing into incomplete
+# prior-day data, publishing a failed status, and burning odds credits;
+# the later crons that day remain as attempts. From 06:00 ET a catch-up
+# proceeds as before.
 PRIMARY_ET_HOUR = 10
 BACKUP_ET_HOUR = 11
+EARLIEST_CATCHUP_ET_HOUR = 6
+# Primary plus five hourly status-gated backups.
+LEGITIMATE_CRON_COUNT = 6
 
 
 def _legitimate_cron_hours(now):
     """UTC hours of the primary/backup crons for now's Eastern offset."""
     offset_hours = now.utcoffset().total_seconds() / 3600
-    # EST (UTC-5): primary 15:15 UTC, backup 16:15 UTC.
-    # EDT (UTC-4): primary 14:15 UTC, backup 15:15 UTC.
-    primary_utc = PRIMARY_ET_HOUR - offset_hours
-    return {int(primary_utc), int(primary_utc) + 1}
+    # EST (UTC-5): primary 15:15 UTC, backups 16:15-20:15 UTC.
+    # EDT (UTC-4): primary 14:15 UTC, backups 15:15-19:15 UTC.
+    # (20:15 UTC in EDT lands 16:15 ET in the status-gated backup
+    # branch; it is not a legitimate catch-up cron pre-10.)
+    primary_utc = int(PRIMARY_ET_HOUR - offset_hours)
+    return set(range(primary_utc, primary_utc + LEGITIMATE_CRON_COUNT))
 
 
 def _is_legitimate_cron(schedule_cron, now):
@@ -122,9 +140,17 @@ def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
                         "trigger":
                             "scheduled_catchup_noop_already_published"}
             if _is_legitimate_cron(schedule_cron, now):
-                # A legitimate primary/backup cron delivered hours late
-                # (e.g. after midnight ET): publish Eastern today rather
-                # than discarding the run and losing the day's slate.
+                if now.hour < EARLIEST_CATCHUP_ET_HOUR:
+                    # Too early: prior-day boxscores may still be
+                    # incomplete (Dec. 16 02:22/02:41 ET failures).
+                    # Skip cleanly; later crons today remain attempts
+                    # and no failed status is published.
+                    return {"date": today.isoformat(), "full_slate": True,
+                            "include_fantasy": True, "proceed": False,
+                            "trigger": "scheduled_skip_too_early_catchup"}
+                # A legitimate primary/backup cron delivered hours late:
+                # publish Eastern today rather than discarding the run
+                # and losing the day's slate.
                 return {"date": today.isoformat(), "full_slate": True,
                         "include_fantasy": True, "proceed": True,
                         "trigger": "scheduled_catchup"}
