@@ -13,6 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import pandas as pd
 from src.fantasy.game_outlook import game_outlooks
+from src.fantasy.win_probabilities import WIN_MODELS, assemble_win_probabilities
 from src.fantasy.per_game import require
 from scripts.validate_daily_bundle import validate
 
@@ -28,6 +29,12 @@ def main():
         help='Optional hash-checked November review directory to summarize on the game page')
     parser.add_argument('--kalshi-benchmark',type=Path,
         help='Optional hash-checked, exact-fixture Kalshi winner quote benchmark; never used as a model input')
+    parser.add_argument('--team-model-dir',type=Path,
+        help='Optional team-model release dir (team_win_probabilities.csv) for the win-model selector')
+    parser.add_argument('--market-odds-csv',type=Path,
+        help='Optional de-vigged market consensus CSV (The Odds API capture); display only')
+    parser.add_argument('--market-benchmark-dir',type=Path,
+        help='Optional Kalshi benchmark dir; de-vigged midpoints fill the market selector when no consensus capture exists. Partial coverage is shown as unavailable per game')
     args=parser.parse_args();validate(args.bundle)
     manifest=json.loads((args.bundle/'manifest.json').read_text())
     current_config=json.loads((ROOT/'config/daily_forecast_trial.json').read_text())
@@ -53,6 +60,24 @@ def main():
         part=part.rename(columns={f'simulation_p{p}':f'{category}_p{p}' for p in [10,90]})
         team=team.merge(part,on=['game_id','team','model'],validate='one_to_one')
     outlook=game_outlooks(json.loads(team.to_json(orient='records')),games)
+    # Win-model selector data (display only). Every source is optional and
+    # tolerant: a missing team release or market capture shows unavailable
+    # for that model instead of failing the public page. Public data only.
+    def _optional_csv(path):
+        try:
+            return pd.read_csv(path).to_dict('records') if path and Path(path).is_file() else []
+        except Exception:
+            return []
+    direct_rows=_optional_csv(args.team_model_dir/'team_win_probabilities.csv') if args.team_model_dir else []
+    consensus_rows=_optional_csv(args.market_odds_csv)
+    benchmark_rows=_optional_csv(args.market_benchmark_dir/'winner_benchmark.csv') if args.market_benchmark_dir else []
+    schedule_games=[dict(id=g['id'],home=g['homeTeam']['abbrev'],away=g['awayTeam']['abbrev'],
+        home_name=(g['homeTeam'].get('placeName',{}).get('default','')+' '+g['homeTeam'].get('commonName',{}).get('default','')).strip(),
+        away_name=(g['awayTeam'].get('placeName',{}).get('default','')+' '+g['awayTeam'].get('commonName',{}).get('default','')).strip()) for g in games]
+    default_team_rows=team[team.model.eq('default')][['game_id','team','expected_goals']].to_dict('records') if 'default' in set(team.model) else []
+    win_probabilities=assemble_win_probabilities(schedule_games,team_rows=default_team_rows,
+        direct_rows=direct_rows,consensus_rows=consensus_rows,benchmark_rows=benchmark_rows)
+    win_models_available={model:any(row[model] is not None for row in win_probabilities.values()) for model in WIN_MODELS}
     goalie=pd.read_csv(args.bundle/'goalie_projections.csv')
     fields=['game_id','team','player_name','model','injury_status','excluded_from_start_scenario',
         'start_share_provisional','starter_status','saves_if_full_start','goals_against_if_full_start','save_percentage_projection','issue_timing']
@@ -72,7 +97,8 @@ def main():
         forecast_issued_local=pd.Timestamp(manifest['created_at_utc']).tz_convert('America/New_York').strftime('%b %-d, %-I:%M %p ET'),
         view_created_utc=created.isoformat(),pregame_games=pregame,total_games=len(games),
         primary_sog_model=primary_sog_model,primary_toi_model=primary_toi_model,
-        models=model_order,games=outlook,
+        models=model_order,games=outlook,win_probabilities=[win_probabilities[g['id']] for g in games],
+        win_models=list(WIN_MODELS),win_models_available=win_models_available,
         goalies=json.loads(goalie.to_json(orient='records')),leaders=json.loads(leaders.to_json(orient='records')),
         limitations=[
             'Projected goals are sums of player scoring means in an unconfirmed lineup scenario, not MoneyPuck shot-quality xG.',
@@ -81,11 +107,13 @@ def main():
             f'{primary_sog_model} is selected for NHL-wide player shots and {primary_toi_model} for conditional ATOI; fantasy category policies remain separate.',
             'Goalie numbers are separate full-60-minute scenarios, not confirmed starters. They are not reconciled with the skater team-goal forecasts.',
             'p10–p90 simulation ranges are provisional Poisson count ranges, not calibrated 80% confidence intervals. Outcomes can fall outside them.',
+            'Win probabilities are shown per saved model (direct-team selected; calibrated, player-sum and market consensus are challengers/benchmarks, never inputs). Market consensus is de-vigged and may be unavailable for some games.',
             'This is a saved forecast, not live scores or an update after puck drop. Late-issued games are excluded by default and must not be scored as prospective predictions.'
         ])
     args.out.mkdir(parents=True,exist_ok=True)
     (args.out/'outlook.json').write_text(json.dumps(payload,separators=(',',':'),allow_nan=False)+'\n')
     pd.DataFrame(outlook).to_csv(args.out/'game_predictions.csv',index=False)
+    pd.DataFrame([win_probabilities[g['id']] for g in games]).to_csv(args.out/'win_probabilities.csv',index=False)
     team.to_csv(args.out/'team_predictions.csv',index=False)
     goalie.to_csv(args.out/'goalie_scenarios.csv',index=False)
     template=(ROOT/'templates/nhl_outlook.html').read_text()
@@ -220,9 +248,9 @@ and manifest for limitations and source hashes.
         source_schedule_sha256=digest(schedule_path),model_status='frozen_all_player_sog_and_conditional_toi_selections',
         primary_sog_model=primary_sog_model,primary_toi_model=primary_toi_model,
         model_review_manifest_sha256=review_hash,
-        kalshi_benchmark_manifest_sha256=kalshi_hash,kalshi_benchmark=kalshi_meta,
+        kalshi_benchmark_manifest_sha256=kalshi_hash,kalshi_benchmark=kalshi_meta,win_models_available=win_models_available,
         code_sha256={str(p.resolve().relative_to(ROOT)):digest(p) for p in [Path(__file__),
-            ROOT/'src/fantasy/game_outlook.py',ROOT/'src/fantasy/model_policy.py',
+            ROOT/'src/fantasy/game_outlook.py',ROOT/'src/fantasy/win_probabilities.py',ROOT/'src/fantasy/kalshi_benchmark.py',ROOT/'src/fantasy/model_policy.py',
             ROOT/'scripts/validate_daily_bundle.py',ROOT/'templates/nhl_outlook.html',
             ROOT/'config/daily_forecast_trial.json',ROOT/'config/team_goal_model_active.json']+
             ([ROOT/'scripts/map_kalshi_winner_benchmark.py'] if args.kalshi_benchmark else [])},

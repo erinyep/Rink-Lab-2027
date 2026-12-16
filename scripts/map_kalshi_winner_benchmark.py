@@ -9,6 +9,7 @@ import sys
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts.evaluate_daily_forecasts import verify_manifest_files,digest
+from src.fantasy.kalshi_benchmark import map_games
 
 
 def main():
@@ -24,28 +25,13 @@ def main():
         p=raw/s['file']
         if digest(p)!=s['sha256']:raise ValueError('Changed contract source')
         for m in json.loads(p.read_text())['markets']:contracts[m['ticker']]=m
-    codes={'LAK':'LA','NJD':'NJ','SJS':'SJ','TBL':'TB'}
-    rows=[]
-    for f in forecast.itertuples():
-        day=pd.Timestamp(f.date).strftime('%y%b%d').upper()
-        home=codes.get(f.home,f.home);away=codes.get(f.away,f.away)
-        # Explicit aliases, both official teams, and exact date; no fuzzy matching.
-        events={f'KXNHLGAME-{day}{home}{away}',f'KXNHLGAME-{day}{away}{home}'}
-        for team,code,prob in [(f.home,home,f.home_win_probability),(f.away,away,f.away_win_probability)]:
-            candidates=market[market.event_ticker.isin(events)&market.ticker.str.endswith('-'+code)]
-            if len(candidates)!=1:raise ValueError(f'Ambiguous/missing winner market: {f.game_id} {team}')
-            q=candidates.iloc[0];c=contracts[q.ticker]
-            if pd.Timestamp(q.sampled_at_utc)>=pd.Timestamp(f.start_time_utc):raise ValueError('Live quote cannot be pregame')
-            if 'official final result' not in c.get('rules_secondary','').lower():
-                raise ValueError('Settlement rules require review')
-            rows.append(dict(game_id=f.game_id,date=f.date,start_time_utc=f.start_time_utc,team=team,
-                ticker=q.ticker,contract_title=q.title,yes_sub_title=c.get('yes_sub_title'),
-                sampled_at_utc=q.sampled_at_utc,model_issued_at_utc=f.issued_at_utc,
-                model_probability=prob,yes_bid=q.yes_bid,yes_ask=q.yes_ask,quoted_midpoint=q.quoted_midpoint,
-                spread=q.spread,volume=q.volume,open_interest=q.open_interest,two_sided_quote=q.two_sided_quote,
-                rules_primary=c.get('rules_primary'),rules_secondary=c.get('rules_secondary'),
-                market_updated_at=c.get('updated_time'),last_trade_time=None,orderbook_depth=None,
-                status='pregame_quote_benchmark_not_model_input'))
+    # Exact-fixture mapping shared with CI capture; this manual mapper
+    # stays strict: any quarantined game fails the whole benchmark.
+    mapped,quarantined=map_games(forecast.to_dict('records'),
+        market.to_dict('records'),contracts)
+    if quarantined:
+        raise ValueError(f"Ambiguous/missing winner market: {quarantined}")
+    rows=mapped
     out=pd.DataFrame(rows)
     if out.duplicated(['game_id','team']).any():raise ValueError('Duplicate mapped contract')
     quote_time=pd.to_datetime(out.sampled_at_utc,utc=True)
@@ -109,7 +95,7 @@ cutoff; final settlement prices cannot substitute for pregame probabilities.
         market_status='read_only_benchmark_not_model_input',median_minutes_after_model_issue=delay,
         minimum_minutes_before_game=earliest,median_spread=float(out.spread.median()),
         code_sha256={name:digest(name) for name in ['scripts/map_kalshi_winner_benchmark.py',
-            'scripts/evaluate_daily_forecasts.py']},
+            'scripts/evaluate_daily_forecasts.py','src/fantasy/kalshi_benchmark.py']},
         files={p.name:digest(p) for p in a.out.iterdir() if p.is_file()}),indent=2)+'\n')
     print('Mapped games:',out.game_id.nunique(),'Contracts:',len(out),'Median spread:',out.spread.median())
 

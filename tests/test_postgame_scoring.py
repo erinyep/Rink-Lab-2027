@@ -13,7 +13,8 @@ from scripts.postgame_scoring import (
     acquire_actuals, actuals_only_scorecard, blend_starter_brier,
     build_scoreboard, discover_bundles, parse_schedule_games,
     preserve_previous_vintage, render_summary_markdown, resolve_target_date,
-    safe_failure_summary, summarize_scorecard, team_model_for_date,
+    market_paired_scoring, safe_failure_summary, summarize_scorecard,
+    team_model_for_date,
     validate_allowlisted,
 )
 
@@ -160,6 +161,80 @@ class SummarizeTest(unittest.TestCase):
         self.assertEqual(card["winner_metrics"], {})
         self.assertIn("No forecast was reconstructed",
                       render_summary_markdown(card))
+
+
+class MarketPairedTest(unittest.TestCase):
+    def _benchmark(self, history, day="2026-12-07"):
+        folder = history / f"kalshi_benchmark_{day}"
+        write_csv(folder / "winner_benchmark.csv", [
+            {"game_id": 1, "team": "COL", "quoted_midpoint": 0.63,
+             "devigged_probability": 0.63, "model_probability": 0.60,
+             "calibrated_probability": 0.58,
+             "goal_history_probability": 0.55},
+            {"game_id": 1, "team": "NYI", "quoted_midpoint": 0.37,
+             "devigged_probability": 0.37, "model_probability": 0.40,
+             "calibrated_probability": 0.42,
+             "goal_history_probability": 0.45},
+        ])
+        return folder
+
+    def test_paired_scoring_identical_games_and_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            history, evaluate = root / "history", root / "evaluate"
+            self._benchmark(history)
+            write_csv(evaluate / "team_games.csv", [
+                {"game_id": 1, "home": "COL", "away": "NYI",
+                 "home_score": 4, "away_score": 2,
+                 "original_home_probability": 0.57}])
+            summary, paired = market_paired_scoring(
+                "2026-12-07", evaluate, history_dir=history)
+            self.assertEqual(summary["status"], "scored")
+            self.assertEqual(summary["paired_games"], 1)
+            self.assertEqual(summary["promotion_gate_paired_games"], 60)
+            self.assertFalse(summary["gate_met"])
+            for series in ("market_midpoint", "market_devigged",
+                           "direct_team", "calibrated", "goal_history",
+                           "player_sum", "blend_75_25", "blend_50_50"):
+                self.assertEqual(summary["metrics"][series]["games"], 1)
+            self.assertAlmostEqual(
+                summary["metrics"]["blend_50_50"]["brier"],
+                (0.5 * 0.60 + 0.5 * 0.63 - 1) ** 2)
+            self.assertEqual(len(paired), 1)
+
+    def test_missing_benchmark_contributes_no_market_score(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            evaluate = root / "evaluate"
+            write_csv(evaluate / "team_games.csv", [
+                {"game_id": 1, "home": "COL", "away": "NYI",
+                 "home_score": 4, "away_score": 2,
+                 "original_home_probability": 0.57}])
+            summary, paired = market_paired_scoring(
+                "2026-12-07", evaluate, history_dir=root / "history")
+            self.assertEqual(summary["status"], "no_benchmark")
+            self.assertEqual(summary["paired_games"], 0)
+            self.assertEqual(paired, [])
+
+    def test_scoreboard_aggregates_paired_market_metrics(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            history = Path(tmp)
+            folder = history / "postgame_2026-12-07"
+            folder.mkdir()
+            (folder / "scorecard.json").write_text(json.dumps({
+                "date": "2026-12-07", "status": "scored",
+                "winner_metrics": {},
+                "market_benchmark": {
+                    "paired_games": 4,
+                    "metrics": {"direct_team": {
+                        "games": 4, "brier": 0.24, "log_loss": 0.68,
+                        "favorite_accuracy": 0.5}}}}))
+            _index, board = build_scoreboard(history)
+            market = board["market_benchmark"]
+            self.assertEqual(market["paired_games"], 4)
+            self.assertEqual(market["promotion_gate_paired_games"], 60)
+            self.assertAlmostEqual(
+                market["metrics"]["direct_team"]["brier"], 0.24)
 
 
 class BlendTest(unittest.TestCase):

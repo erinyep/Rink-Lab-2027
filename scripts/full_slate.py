@@ -33,6 +33,9 @@ ALLOWED_PREFIXES = (
     "docs/games/",
     "docs/team-model/",
     "docs/report/",
+    # Frozen public-safe Kalshi benchmark artifacts (market quotes +
+    # public model probabilities only; scan-public still applies).
+    "docs/history/kalshi_benchmark_",
     "outputs/per_game_forecast/frozen/daily_",
 )
 FORBIDDEN_TOKENS = (b"espn_s2", b"swid", b"league_id", b"data/raw/espn")
@@ -407,13 +410,21 @@ def build_status(target_date, schedule=None, public_status="skipped",
                  frozen_manifest_path=None, frozen_bundle_path=None,
                  fantasy_manifest_path=None, fantasy_coverage=None,
                  workflow_run_url=None, generated_at=None, lineup_inputs=None,
+                 market_benchmark=None,
                  mode="full_slate_manual_dispatch"):
     """Build docs/status.json content; each surface reports its own state."""
     generated = generated_at or datetime.now(timezone.utc)
     schedule = schedule or {}
     frozen = _read_json(frozen_manifest_path) or {}
     fantasy_manifest = _read_json(fantasy_manifest_path) or {}
-    public = {"status": public_status, "lineup_inputs": lineup_inputs}
+    public = {"status": public_status, "lineup_inputs": lineup_inputs,
+              # Kalshi benchmark capture is degraded-safe; its status is
+              # always recorded so a missing capture is never silent.
+              "market_benchmark": market_benchmark or {
+                  "status": "not_captured",
+                  "benchmark_only_not_model_input": True,
+                  "games_mapped": 0, "games_total": None,
+                  "artifact_path": None}}
     if frozen:
         public.update({
             "issued_at_utc": frozen.get("released_at_utc"),
@@ -517,6 +528,9 @@ def main(argv=None):
     p.add_argument("--fantasy-manifest", type=Path)
     p.add_argument("--fantasy-log", type=Path)
     p.add_argument("--lineup-coverage-json", type=Path)
+    p.add_argument("--market-benchmark-json", type=Path,
+                   help="Kalshi benchmark capture status JSON from "
+                        "scripts/capture_kalshi_benchmark.py")
     p.add_argument("--workflow-run-url")
     p.add_argument("--mode", default="full_slate_manual_dispatch")
     p.add_argument("--out", required=True, type=Path)
@@ -577,6 +591,7 @@ def main(argv=None):
             fantasy_manifest_path=args.fantasy_manifest,
             fantasy_coverage=coverage,
             lineup_inputs=_read_json(args.lineup_coverage_json),
+            market_benchmark=_read_json(args.market_benchmark_json),
             workflow_run_url=args.workflow_run_url or None,
             mode=args.mode,
         )
