@@ -22,6 +22,68 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _toi_seconds(value):
+    parts=str(value).split(':'); return int(parts[0])*60+int(parts[1]) if len(parts)==2 else 0
+
+def fallback_frame(boxscore_snapshot, season, cutoff):
+    """Degraded-safe TOI when Stats API is unavailable.
+
+    Total TOI and shifts are exact from official boxscores. EV/PP/SH splits
+    are estimated from each player's component shares in the most recent
+    saved TOI snapshot before the cutoff (position-group shares if the
+    player is absent), and labelled as estimated in the manifest. No
+    target-day outcomes are used: only final games before the cutoff.
+    """
+    saved=sorted((ROOT/'data/processed/nhl').glob('game_toi_*/player_game_toi.csv'))
+    shares={}
+    group_shares={}
+    source=None
+    for path in reversed(saved):
+        frame=pd.read_csv(path)
+        frame=frame[(frame.season_id==season)&(frame.game_date<cutoff)]
+        if frame.empty: continue
+        source=str(path.relative_to(ROOT))
+        totals=frame.groupby('player_id')[['toi_seconds','ev_toi_seconds','pp_toi_seconds','sh_toi_seconds']].sum()
+        for pid,row in totals.iterrows():
+            if row.toi_seconds>0:
+                shares[int(pid)]=(row.ev_toi_seconds/row.toi_seconds,row.pp_toi_seconds/row.toi_seconds,row.sh_toi_seconds/row.toi_seconds)
+        frame['group']=frame.position.eq('D').map({True:'D',False:'F'})
+        gt=frame.groupby('group')[['toi_seconds','ev_toi_seconds','pp_toi_seconds','sh_toi_seconds']].sum()
+        for group,row in gt.iterrows():
+            group_shares[group]=(row.ev_toi_seconds/row.toi_seconds,row.pp_toi_seconds/row.toi_seconds,row.sh_toi_seconds/row.toi_seconds)
+        break
+    rows=[]
+    for path in sorted(boxscore_snapshot.glob('boxscore_*.json')):
+        box=json.loads(path.read_text())
+        if (box.get('season')!=season or box.get('gameType')!=2
+                or box.get('gameDate',cutoff)>=cutoff
+                or box.get('gameState') not in {'OFF','FINAL'}):
+            continue
+        for side,other in [('homeTeam','awayTeam'),('awayTeam','homeTeam')]:
+            team=box[side]['abbrev']; opp=box[other]['abbrev']
+            players=box.get('playerByGameStats',{}).get(side,{})
+            for group in ('forwards','defense'):
+                for player in players.get(group,[]):
+                    total=_toi_seconds(player.get('toi','00:00'))
+                    if total<=0: continue
+                    ev,pp,sh=shares.get(player['playerId'],group_shares.get('D' if group=='defense' else 'F',(1.0,0.0,0.0)))
+                    pp_s=round(total*pp); sh_s=round(total*sh); ev_s=total-pp_s-sh_s
+                    rows.append(dict(player_id=player['playerId'],game_id=box['id'],
+                        game_date=box['gameDate'],player_name=player['name']['default'],
+                        team=team,opponent=opp,home_road='H' if side=='homeTeam' else 'R',
+                        position=player.get('position',''),toi_seconds=total,
+                        ev_toi_seconds=ev_s,pp_toi_seconds=pp_s,sh_toi_seconds=sh_s,
+                        ot_toi_seconds=0,shifts=player.get('shifts',0),season_id=season))
+    if not rows: raise ValueError('No final boxscores available for TOI fallback')
+    frame=pd.DataFrame(rows).drop_duplicates(['game_id','player_id'])
+    metadata={'source_url':'official NHL boxscores (api-web) + saved TOI snapshot shares',
+        'season_id':season,'game_type':2,'before_game_date':cutoff,
+        'degraded_fallback':True,'component_splits_estimated':True,
+        'component_share_source':source,
+        'method':'Stats API unavailable; exact total TOI/shifts from boxscores, EV/PP/SH estimated from saved snapshot shares'}
+    return frame,metadata
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--before", required=True, type=date.fromisoformat,
@@ -32,6 +94,7 @@ def main() -> None:
                         help="Cross-check positive-TOI player/game keys against saved NHL boxscores")
     args = parser.parse_args()
     cutoff = args.before.isoformat()
+    frame = None
     if args.raw_snapshot:
         raw = args.raw_snapshot.resolve()
         metadata = json.loads((raw / "metadata.json").read_text())
@@ -45,96 +108,114 @@ def main() -> None:
             pages.append(json.loads(path.read_text()))
     else:
         truststore.inject_into_ssl()
-        started = datetime.now(timezone.utc)
-        params = {
-            "isAggregate": "false", "isGame": "true", "limit": 100,
-            "sort": json.dumps([{"property": "gameId", "direction": "ASC"},
-                                {"property": "playerId", "direction": "ASC"}]),
+        probe_ok = True
+        try:
+            probe = requests.get(URL, params={"isAggregate": "false", "isGame": "true", "limit": 1},
+                                 timeout=30, headers={"User-Agent": "Rink-Lab/0.1 research"})
+            probe.raise_for_status()
+            if not isinstance(probe.json().get("data"), list):
+                raise ValueError("Invalid NHL time-on-ice response")
+        except Exception:
+            probe_ok = False
+        if not probe_ok and args.boxscore_snapshot:
+            frame, metadata = fallback_frame(args.boxscore_snapshot, args.season, cutoff)
+            label = f"game_toi_{args.season}_fallback_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+            raw = ROOT / "data/raw/nhl/snapshots" / label
+            raw.mkdir(parents=True, exist_ok=True)
+            (raw / "metadata.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")
+            pages = []
+        else:
+            started = datetime.now(timezone.utc)
+            params = {
+                "isAggregate": "false", "isGame": "true", "limit": 100,
+                "sort": json.dumps([{"property": "gameId", "direction": "ASC"},
+                                    {"property": "playerId", "direction": "ASC"}]),
+            }
+
+            # The Stats API caps an unbounded season query at 10,000 rows. It still
+            # reports that capped total as if pagination were complete. Partition
+            # by calendar month, recursively splitting any saturated range, so a
+            # successful response cannot silently omit the newest player-games.
+            range_pages = []
+            partitions = []
+
+            def acquire_range(start_date: date, end_date: date) -> None:
+                expression = (f'seasonId={args.season} and gameTypeId=2 and '
+                              f'gameDate>="{start_date}" and gameDate<"{end_date}"')
+                range_params = {**params, "cayenneExp": expression}
+
+                def fetch_range(offset: int) -> dict:
+                    response = requests.get(URL, params={**range_params, "start": offset}, timeout=60,
+                                            headers={"User-Agent": "Rink-Lab/0.1 research"})
+                    response.raise_for_status()
+                    payload = response.json()
+                    if not isinstance(payload.get("data"), list) or "total" not in payload:
+                        raise ValueError("Invalid NHL time-on-ice response")
+                    return payload
+
+                first = fetch_range(0)
+                if first["total"] >= 10000:
+                    days = (end_date - start_date).days
+                    if days <= 1:
+                        raise ValueError(f"NHL TOI query reached API row cap for {start_date}")
+                    midpoint = start_date + timedelta(days=days // 2)
+                    acquire_range(start_date, midpoint)
+                    acquire_range(midpoint, end_date)
+                    return
+                offsets = list(range(0, first["total"], 100))
+
+                with ThreadPoolExecutor(max_workers=4) as pool:
+                    pages_for_range = [first, *pool.map(fetch_range, offsets[1:])]
+                if any(page["total"] != first["total"] for page in pages_for_range):
+                    raise ValueError("NHL pagination total changed during acquisition")
+                range_pages.extend(pages_for_range)
+                partitions.append({"start_date": start_date.isoformat(),
+                                   "end_date_exclusive": end_date.isoformat(),
+                                   "api_total": first["total"], "pages": len(pages_for_range),
+                                   "request_parameters": range_params})
+
+            season_start = date(int(str(args.season)[:4]), 7, 1)
+            cursor = season_start
+            while cursor < args.before:
+                next_month = (cursor.replace(day=28) + timedelta(days=4)).replace(day=1)
+                end_date = min(next_month, args.before)
+                acquire_range(cursor, end_date)
+                cursor = end_date
+            pages = range_pages
+            completed = datetime.now(timezone.utc)
+            label = f"game_toi_{args.season}_{completed.strftime('%Y%m%dT%H%M%SZ')}"
+            raw = ROOT / "data/raw/nhl/snapshots" / label
+            raw.mkdir(parents=True, exist_ok=False)
+            hashes = {}
+            for index, page in enumerate(pages):
+                path = raw / f"page_{index:06d}.json"
+                path.write_text(json.dumps(page, indent=2, sort_keys=True) + "\n")
+                hashes[path.name] = digest(path)
+            metadata = {
+                "source_url": URL, "request_parameters": params,
+                "season_id": args.season, "game_type": 2, "before_game_date": cutoff,
+                "retrieval_started_at_utc": started.isoformat(),
+                "retrieval_completed_at_utc": completed.isoformat(),
+                "api_total": sum(part["api_total"] for part in partitions),
+                "pages": len(pages), "partitions": partitions, "source_sha256": hashes,
+                "method": "NHL Stats API JSON, date-partitioned queries with stable gameId/playerId ordering, pages of 100",
+            }
+            (raw / "metadata.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")
+    if frame is None:
+        rows = [row for page in pages for row in page["data"]]
+        source = pd.DataFrame(rows)
+        if len(source) != metadata["api_total"] or source.empty:
+            raise ValueError("Incomplete or empty NHL pagination")
+        rename = {
+            "playerId": "player_id", "gameId": "game_id", "gameDate": "game_date",
+            "skaterFullName": "player_name", "teamAbbrev": "team",
+            "opponentTeamAbbrev": "opponent", "homeRoad": "home_road",
+            "positionCode": "position", "timeOnIce": "toi_seconds",
+            "evTimeOnIce": "ev_toi_seconds", "ppTimeOnIce": "pp_toi_seconds",
+            "shTimeOnIce": "sh_toi_seconds", "otTimeOnIce": "ot_toi_seconds", "shifts": "shifts",
         }
-
-        # The Stats API caps an unbounded season query at 10,000 rows. It still
-        # reports that capped total as if pagination were complete. Partition
-        # by calendar month, recursively splitting any saturated range, so a
-        # successful response cannot silently omit the newest player-games.
-        range_pages = []
-        partitions = []
-
-        def acquire_range(start_date: date, end_date: date) -> None:
-            expression = (f'seasonId={args.season} and gameTypeId=2 and '
-                          f'gameDate>="{start_date}" and gameDate<"{end_date}"')
-            range_params = {**params, "cayenneExp": expression}
-
-            def fetch_range(offset: int) -> dict:
-                response = requests.get(URL, params={**range_params, "start": offset}, timeout=60,
-                                        headers={"User-Agent": "Rink-Lab/0.1 research"})
-                response.raise_for_status()
-                payload = response.json()
-                if not isinstance(payload.get("data"), list) or "total" not in payload:
-                    raise ValueError("Invalid NHL time-on-ice response")
-                return payload
-
-            first = fetch_range(0)
-            if first["total"] >= 10000:
-                days = (end_date - start_date).days
-                if days <= 1:
-                    raise ValueError(f"NHL TOI query reached API row cap for {start_date}")
-                midpoint = start_date + timedelta(days=days // 2)
-                acquire_range(start_date, midpoint)
-                acquire_range(midpoint, end_date)
-                return
-            offsets = list(range(0, first["total"], 100))
-
-            with ThreadPoolExecutor(max_workers=4) as pool:
-                pages_for_range = [first, *pool.map(fetch_range, offsets[1:])]
-            if any(page["total"] != first["total"] for page in pages_for_range):
-                raise ValueError("NHL pagination total changed during acquisition")
-            range_pages.extend(pages_for_range)
-            partitions.append({"start_date": start_date.isoformat(),
-                               "end_date_exclusive": end_date.isoformat(),
-                               "api_total": first["total"], "pages": len(pages_for_range),
-                               "request_parameters": range_params})
-
-        season_start = date(int(str(args.season)[:4]), 7, 1)
-        cursor = season_start
-        while cursor < args.before:
-            next_month = (cursor.replace(day=28) + timedelta(days=4)).replace(day=1)
-            end_date = min(next_month, args.before)
-            acquire_range(cursor, end_date)
-            cursor = end_date
-        pages = range_pages
-        completed = datetime.now(timezone.utc)
-        label = f"game_toi_{args.season}_{completed.strftime('%Y%m%dT%H%M%SZ')}"
-        raw = ROOT / "data/raw/nhl/snapshots" / label
-        raw.mkdir(parents=True, exist_ok=False)
-        hashes = {}
-        for index, page in enumerate(pages):
-            path = raw / f"page_{index:06d}.json"
-            path.write_text(json.dumps(page, indent=2, sort_keys=True) + "\n")
-            hashes[path.name] = digest(path)
-        metadata = {
-            "source_url": URL, "request_parameters": params,
-            "season_id": args.season, "game_type": 2, "before_game_date": cutoff,
-            "retrieval_started_at_utc": started.isoformat(),
-            "retrieval_completed_at_utc": completed.isoformat(),
-            "api_total": sum(part["api_total"] for part in partitions),
-            "pages": len(pages), "partitions": partitions, "source_sha256": hashes,
-            "method": "NHL Stats API JSON, date-partitioned queries with stable gameId/playerId ordering, pages of 100",
-        }
-        (raw / "metadata.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")
-    rows = [row for page in pages for row in page["data"]]
-    source = pd.DataFrame(rows)
-    if len(source) != metadata["api_total"] or source.empty:
-        raise ValueError("Incomplete or empty NHL pagination")
-    rename = {
-        "playerId": "player_id", "gameId": "game_id", "gameDate": "game_date",
-        "skaterFullName": "player_name", "teamAbbrev": "team",
-        "opponentTeamAbbrev": "opponent", "homeRoad": "home_road",
-        "positionCode": "position", "timeOnIce": "toi_seconds",
-        "evTimeOnIce": "ev_toi_seconds", "ppTimeOnIce": "pp_toi_seconds",
-        "shTimeOnIce": "sh_toi_seconds", "otTimeOnIce": "ot_toi_seconds", "shifts": "shifts",
-    }
-    frame = source[list(rename)].rename(columns=rename)
-    frame["season_id"] = args.season
+        frame = source[list(rename)].rename(columns=rename)
+        frame["season_id"] = args.season
     if frame[["game_id", "player_id", "game_date"]].isna().any().any():
         raise ValueError("Missing player/game/date key")
     if frame.duplicated(["game_id", "player_id"]).any():
