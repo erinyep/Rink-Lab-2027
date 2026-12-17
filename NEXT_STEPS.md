@@ -1,5 +1,11 @@
 # Rink Lab — Next Steps
 
+## December 17 — NHL Stats API TOI outage fallback
+
+- Diagnosis: `api.nhle.com/stats/rest/en/skater/timeonice` began returning HTTP 400 `Unsupported request (SEASON/GAME_TYPE/GAME_DATE)` for every query form, failing runs #85/#86/#89 in `acquire_game_toi.py` and blocking both surfaces.
+- Fix: probe the Stats API first; if unavailable and a boxscore snapshot is supplied, build TOI from official boxscores — exact total TOI/shifts, EV/PP/SH splits estimated from each player's component shares in the most recent saved TOI snapshot (position-group shares otherwise), labelled `degraded_fallback`/`component_splits_estimated` in the manifest. Cutoff safety preserved (final games before target date only); population validation against boxscores still enforced.
+- Follow-up: if the Stats API stays down, derive exact strength splits from shift charts + play-by-play situation codes, or re-probe the API periodically; estimated splits should not become the silent default.
+
 ## December 16 — Kalshi benchmark capture in CI + win-model selector + 60-game gate (implemented, not yet merged)
 
 - `scripts/capture_kalshi_benchmark.py` runs after the public forecast freezes: KXNHLGAME-only snapshot via `scripts/snapshot_kalshi_hockey.py` (bounded timeout/retries), exact-fixture mapping shared with the strict manual mapper (`src/fantasy/kalshi_benchmark.py`), per-game quarantine for missing/ambiguous/live/rule-changed quotes, frozen public-safe artifacts under `docs/history/kalshi_benchmark_<date>/` (timestamped suffix on rerun, never overwrite), and capture status in `docs/status.json` (`surfaces.public.market_benchmark`). Degraded-safe: any Kalshi failure records a degraded status and exits 0; slate publication never blocks. Workflow step requires web-editor application (GitHub App lacks Workflows permission).
