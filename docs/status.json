@@ -2,9 +2,9 @@
   "schema_version": 2,
   "mode": "full_slate_scheduled_backup",
   "target_date": "2026-12-17",
-  "generated_at_utc": "2026-12-17T19:45:50.260233+00:00",
-  "generated_at_et": "2026-12-17T14:45:50.260233-05:00",
-  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/50141316389",
+  "generated_at_utc": "2026-12-17T20:34:28.744774+00:00",
+  "generated_at_et": "2026-12-17T15:34:28.744774-05:00",
+  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/50151017657",
   "slate": {
     "games": 8,
     "empty": false,
@@ -17,15 +17,13 @@
       "lineup_inputs": {
         "source": "NHL.com projected lineup articles via scripts/snapshot_nhl_lineups.py",
         "capture_status": "partial_degraded",
-        "captured_at_utc": "2026-12-17T19:43:16.632828+00:00",
+        "captured_at_utc": "2026-12-17T20:32:23.473356+00:00",
         "teams_total": 16,
-        "teams_with_projected_lineup": 12,
-        "teams_with_projected_goalie": 12,
+        "teams_with_projected_lineup": 14,
+        "teams_with_projected_goalie": 14,
         "degraded_teams": {
           "TOR": "source_unavailable",
-          "NJD": "source_unavailable",
-          "CAR": "source_unavailable",
-          "UTA": "source_unavailable"
+          "NJD": "source_unavailable"
         },
         "goalie_status": "projected_not_confirmed"
       },
