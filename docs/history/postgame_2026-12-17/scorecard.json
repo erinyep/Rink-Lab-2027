@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "status": "no_saved_forecast",
+  "note": "No saved forecast \u2014 actuals only. Forecasts are never reconstructed after puck drop.",
+  "bundle": null,
+  "earlier_issues_same_date": [],
+  "team_model_status": "not_applicable",
+  "actuals": {
+    "final_games": 8,
+    "pending_games": [],
+    "actuals_sha256": "e565fae156da70c147ad9ac0e8cf1f17484387edc6a6174becd871c801c13582",
+    "source": "NHL public API final boxscores"
+  },
+  "winner_metrics": {},
+  "market_benchmark": {
+    "status": "no_benchmark",
+    "paired_games": 0,
+    "metrics": {},
+    "promotion_gate_paired_games": 60,
+    "gate_met": false,
+    "pre_registered_margin": "blend Brier better than direct_team by >=0.005 with no log-loss regression"
+  },
+  "player_metrics": [],
+  "coverage": {},
+  "goalie_starters": {}
+}
