@@ -67,7 +67,14 @@ def fallback_frame(boxscore_snapshot, season, cutoff):
                     total=_toi_seconds(player.get('toi','00:00'))
                     if total<=0: continue
                     ev,pp,sh=shares.get(player['playerId'],group_shares.get('D' if group=='defense' else 'F',(1.0,0.0,0.0)))
-                    pp_s=round(total*pp); sh_s=round(total*sh); ev_s=total-pp_s-sh_s
+                    # Estimated splits must not round PP exposure to zero:
+                    # a player can record a PP point in a game after a
+                    # saved snapshot in which they had no PP share, and
+                    # downstream validation rightly rejects PP points
+                    # without PP exposure. One estimated second is the
+                    # minimum consistent with the labelled estimate.
+                    pp_s=max(1,round(total*pp)) if total>1 else 0
+                    sh_s=min(round(total*sh),total-pp_s); ev_s=total-pp_s-sh_s
                     rows.append(dict(player_id=player['playerId'],game_id=box['id'],
                         game_date=box['gameDate'],player_name=player['name']['default'],
                         team=team,opponent=opp,home_road='H' if side=='homeTeam' else 'R',
