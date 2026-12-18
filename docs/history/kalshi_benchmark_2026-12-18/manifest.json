@@ -1,0 +1,29 @@
+{
+  "created_at_utc": "2026-12-18T14:55:46.034518+00:00",
+  "date": "2026-12-18",
+  "snapshot": "data/processed/forecasts/hockey_20261218T145545445411Z",
+  "snapshot_sha256": "a300f67a51b6b1a9b47da4444c6ac26f1f8c6d2de01e37b7b43104cda2daacba",
+  "raw_snapshot_sha256": {
+    "KXNHLGAME_0.json": "25b7e4cc271de2a6cd6c219187e12562c7e06ffe3f00539991944507d26abab3"
+  },
+  "probabilities": "outputs/per_game_forecast/team_context_daily_2026-12-18_20261218T145514Z",
+  "probabilities_sha256": "743c18a477cd905479d6b72a0fde9894aa9cae168143de4eef82b38059a7387f",
+  "market_status": "read_only_benchmark_not_model_input",
+  "games_mapped": 8,
+  "games_total": 8,
+  "quarantined": [],
+  "median_minutes_after_model_issue": 0.0326744,
+  "minimum_minutes_before_game": 184.23403851666666,
+  "median_spread": 0.010000000000000009,
+  "promotion_gate_paired_games": 60,
+  "code_sha256": {
+    "scripts/capture_kalshi_benchmark.py": "947f40d20ce11264a79753e8ff1f44f83b069e5d0ac78ee7e35dc0c121d00714",
+    "scripts/snapshot_kalshi_hockey.py": "fb6dc1e3a95ae04546c63f2eb1f7ea2c73b50c5cfcadc9ce805f1f867c7c2481",
+    "src/fantasy/kalshi_benchmark.py": "2d994f17847872a7c6e861733a3954292097f68ab30313341fbe60c8628c1895"
+  },
+  "files": {
+    "README.md": "618fda5eb4cef31a1171d1e09d77f2f5002e548513d90f457226c8dd46809fe5",
+    "index.html": "c73eb72e68563283315de089ab8e0c50dacf3bf2fb9dbae209a504b41d45dc0c",
+    "winner_benchmark.csv": "efc5ece9ef4e4446b318abe7ae92b16a21748f156814e5c902f4e0ae86d3de80"
+  }
+}

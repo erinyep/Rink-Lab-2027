@@ -1,24 +1,24 @@
 player_name,lineup_slot,injury_status,decision_state,start_local,is_goalie,has_game,locked,blocked,expected_pp_points_if_plays,expected_toi_minutes_if_plays,expected_goals_if_plays,expected_shots_if_plays,expected_assists_if_plays,expected_plus_minus_if_plays,expected_hits_if_plays,expected_penalty_minutes_if_plays
-Quinn Hughes,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Tage Thompson,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Kirill Kaprizov,IR,INJURY_RESERVE,no game today,,False,False,False,True,,,,,,,,
+Quinn Hughes,Defense,ACTIVE,upcoming,8:00 PM,False,True,False,False,0.4479495268,27.4939083441,0.1719242902,2.6104100946,0.9321766562,0.1482649842,0.1750788644,0.403785489
+Tage Thompson,Forward,ACTIVE,upcoming,7:30 PM,False,True,False,False,0.2635431918,20.1203067235,0.5226939971,3.3411420205,0.4553440703,-0.0014641288,0.9414348463,0.4407027818
+Kirill Kaprizov,IR,INJURY_RESERVE,injury exclusion,8:00 PM,False,True,False,True,0.4247933884,21.7411040038,0.5950413223,3.3107438017,0.6809917355,0.3123966942,0.573553719,0.3504132231
 Alex Tuch,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Jesper Wallstedt,Goalie,ACTIVE,no game today,,True,False,False,False,,,,,,,,
-Beckett Sennecke,Forward,ACTIVE,upcoming,9:00 PM,False,True,False,False,0.2477876106,17.8200813008,0.3539823009,2.4247787611,0.4955752212,-0.0973451327,1.0707964602,0.814159292
+Jesper Wallstedt,Goalie,ACTIVE,starter unconfirmed,8:00 PM,True,True,False,False,,,,,,,,
+Beckett Sennecke,Forward,ACTIVE,upcoming,8:00 PM,False,True,False,False,0.2543859649,17.7378590786,0.3596491228,2.4298245614,0.5,-0.0877192982,1.0701754386,0.8070175439
 Luke Hughes,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
 Logan Cooley,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Joel Eriksson Ek,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+Joel Eriksson Ek,Forward,ACTIVE,upcoming,8:00 PM,False,True,False,False,0.2377740304,19.6966196486,0.3136593592,2.9932546374,0.4384485666,0.323777403,1.6256323777,0.5666104553
 Cole Hutson,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Pyotr Kochetkov,Goalie,ACTIVE,no game today,,True,False,False,False,,,,,,,,
-Mikael Granlund,Forward,ACTIVE,upcoming,9:00 PM,False,True,False,False,0.2868988391,19.7060623364,0.2786069652,1.9834162521,0.5572139303,-0.1177446103,0.5505804312,0.3051409619
+Pyotr Kochetkov,Bench,ACTIVE,starter unconfirmed,9:00 PM,True,True,False,False,,,,,,,,
+Mikael Granlund,Forward,ACTIVE,upcoming,8:00 PM,False,True,False,False,0.2850082372,19.3260623364,0.2767710049,1.9703459638,0.5535420099,-0.1103789127,0.5469522241,0.3031301483
 JJ Peterka,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Filip Gustavsson,Bench,ACTIVE,no game today,,True,False,False,False,,,,,,,,
-Brandon Bussi,Bench,ACTIVE,no game today,,True,False,False,False,,,,,,,,
-Simon Edvinsson,Defense,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+Filip Gustavsson,Bench,ACTIVE,starter unconfirmed,8:00 PM,True,True,False,False,,,,,,,,
+Brandon Bussi,Goalie,ACTIVE,starter unconfirmed,9:00 PM,True,True,False,False,,,,,,,,
+Simon Edvinsson,Defense,ACTIVE,upcoming,7:00 PM,False,True,False,False,0.0084033613,21.6604813665,0.1071428571,1.1785714286,0.2542016807,0.1848739496,1.231092437,0.9369747899
 Jimmy Snuggerud,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-Arseny Gritsyuk,Forward,ACTIVE,no game today,,False,False,False,False,,,,,,,,
-J.T. Miller,Forward,ACTIVE,upcoming,7:30 PM,False,True,False,False,0.3159557662,19.7689447798,0.2922590837,2.0789889415,0.6224328594,-0.1579778831,1.8530805687,0.7077409163
-Stian Solberg,Defense,ACTIVE,upcoming,9:00 PM,False,True,False,False,0.0722852537,19.7591393793,0.1660964764,1.8542371029,0.5170553577,0.3384174208,1.4558889181,0.476578666
-Will Cuylle,Forward,ACTIVE,upcoming,7:30 PM,False,True,False,False,0.0733427362,16.3039034322,0.2609308886,1.922425952,0.2284908322,-0.0606488011,3.6657263752,0.7447108604
-Nazem Kadri,Util,ACTIVE,upcoming,9:00 PM,False,True,False,False,0.2594752187,18.8891456077,0.2900874636,2.9548104956,0.4577259475,-0.2069970845,0.6224489796,0.5991253644
-Ivar Stenberg,Forward,ACTIVE,upcoming,10:00 PM,False,True,False,False,0.3199355283,16.0092907931,0.309854831,1.7799508696,0.3882900714,-0.2858639816,0.5214849042,0.335775805
+Arseny Gritsyuk,Util,ACTIVE,no game today,,False,False,False,False,,,,,,,,
+J.T. Miller,Forward,ACTIVE,upcoming,7:00 PM,False,True,False,False,0.3202511774,20.0378336687,0.2904238619,2.0847723705,0.6248037677,-0.1632653061,1.8477237049,0.7032967033
+Stian Solberg,Defense,ACTIVE,upcoming,8:00 PM,False,True,False,False,0.0684593752,19.7446949348,0.1624841605,1.8610251609,0.5421530107,0.3729699351,1.4837605539,0.5562827554
+Will Cuylle,Forward,ACTIVE,upcoming,7:00 PM,False,True,False,False,0.0729312763,16.0650145433,0.2594670407,1.9228611501,0.2272089762,-0.0603085554,3.667601683,0.762973352
+Nazem Kadri,Forward,ACTIVE,upcoming,9:00 PM,False,True,False,False,0.2579710145,18.4713678299,0.2884057971,2.9492753623,0.4550724638,-0.2057971014,0.6246376812,0.6188405797
+Ivar Stenberg,Bench,ACTIVE,no game today,,False,False,False,False,,,,,,,,
