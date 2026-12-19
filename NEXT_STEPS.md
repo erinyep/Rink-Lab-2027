@@ -1,5 +1,11 @@
 # Rink Lab — Next Steps
 
+## December 19 — Walk-forward refit challenger for direct team model
+
+- Why coefficients were frozen through 2026-10-26: training was a manual one-off (`scripts/train_team_goal_model.py`) producing a frozen release daily issuance loads; feature inputs update daily, coefficients never refit. No automation was ever wired to retrain.
+- Change: issuance now also refits the same frozen specification (`goal_xg_home_rest`, no reselection) on expanding history through yesterday (`src/fantasy/walk_forward.py`), emitting `walkforward_*` challenger columns in `team_win_probabilities.csv`, degraded-safe (failure labelled, selected issuance untouched). Postgame scoring scores `walkforward_refit_challenger` paired on identical games with a training-leakage guard.
+- Promotion: challenger only. Compare prospectively vs frozen direct; promote only on the pre-registered margin (Brier >=0.005 better, no log-loss regression) over a paired sample Erin approves. Selected raw direct unchanged until then.
+
 ## December 17 — NHL Stats API TOI outage fallback
 
 - Diagnosis: `api.nhle.com/stats/rest/en/skater/timeonice` began returning HTTP 400 `Unsupported request (SEASON/GAME_TYPE/GAME_DATE)` for every query form, failing runs #85/#86/#89 in `acquire_game_toi.py` and blocking both surfaces.
