@@ -48,5 +48,10 @@
     "date": "2026-12-17",
     "status": "no_saved_forecast",
     "path": "postgame_2026-12-17/"
+  },
+  {
+    "date": "2026-12-18",
+    "status": "scored",
+    "path": "postgame_2026-12-18/"
   }
 ]

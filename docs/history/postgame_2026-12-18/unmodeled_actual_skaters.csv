@@ -1,0 +1,3 @@
+game_id,game_date,player_id,name,team,position,goals,assists,points,shots,hits,penalty_minutes,plus_minus,pp_goals,pp_assists,pp_points,toi_seconds,toi_minutes,modeled
+2026020563,2026-12-18,8485351,B. Zonnon,PIT,R,0,0,0,3,0,0,0,0,0,0,718,11.966666666666669,
+2026020565,2026-12-18,8482763,F. Lysell,COL,R,0,0,0,1,0,0,0,0,0,0,411,6.85,
