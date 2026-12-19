@@ -250,6 +250,10 @@ def main():
             require(r.probability_calibration_training_through < r.date, 'Calibration training leakage')
             require(np.isclose(r.calibrated_home_win_probability+r.calibrated_away_win_probability,1), 'Calibration probabilities do not sum to one')
             models_to_score.append(('calibrated_team_trial',r.calibrated_home_win_probability,r.home_goal_mean,r.away_goal_mean))
+        if a.team and hasattr(r,'walkforward_home_win_probability') and np.isfinite(r.walkforward_home_win_probability):
+            require(r.walkforward_training_through < r.date, 'Walk-forward training leakage')
+            require(np.isclose(r.walkforward_home_win_probability+r.walkforward_away_win_probability,1), 'Walk-forward probabilities do not sum to one')
+            models_to_score.append(('walkforward_refit_challenger',r.walkforward_home_win_probability,r.walkforward_home_goals,r.walkforward_away_goals))
         for name, prob, h, aw in models_to_score:
             require(np.isfinite(prob) and 0 <= prob <= 1, 'Invalid winner probability')
             scores.append(dict(game_id=r.game_id,model=name,brier=(prob-y)**2,

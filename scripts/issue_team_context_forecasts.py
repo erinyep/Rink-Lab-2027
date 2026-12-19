@@ -13,6 +13,7 @@ import truststore
 from scipy.stats import poisson
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from src.fantasy.team_goal_model import load_history,build_features,predict_goals
+from src.fantasy.walk_forward import walk_forward_refit
 from src.fantasy.team_probability import scoring_win_probability
 from src.fantasy.probability_calibration import calibrated_probability
 from src.fantasy.history import archive_snapshot
@@ -63,17 +64,32 @@ def main():
             fixtures.append(dict(game_id=g['id'],date=a.date,season=2026,team=g[side]['abbrev'],opponent=g[opp]['abbrev'],is_home=int(side=='homeTeam')))
     features=build_features(history,pd.DataFrame(fixtures),model['config']['recent_games'],model['config']['prior_games'])
     means=features.baseline.to_numpy() if model['model'] is None else predict_goals(features,model['model'])
+    # Walk-forward challenger: same frozen specification, coefficients refit
+    # on expanding history through yesterday. Degraded-safe: failure leaves
+    # selected issuance untouched and is labelled in the CSV/manifest.
+    wf_means=None;wf_status='unavailable';wf_through=None
+    try:
+        wf_model=walk_forward_refit(history,model['config'],model['selected_model'],cutoff)
+        wf_means=predict_goals(features,wf_model);wf_status='challenger_only';wf_through=cutoff
+    except Exception as exc:
+        wf_status='unavailable:'+type(exc).__name__
+    features['expected_goals_walkforward']=wf_means if wf_means is not None else np.nan
     features['expected_goals']=means;features['poisson_p10']=poisson.ppf(.1,means).astype(int);features['poisson_p90']=poisson.ppf(.9,means).astype(int)
     rows=[]
     for g in games:
         f=features[features.game_id.eq(g['id'])].set_index('team');h=g['homeTeam']['abbrev'];away=g['awayTeam']['abbrev']
         prob=scoring_win_probability(f.loc[h,'expected_goals'],f.loc[away,'expected_goals'])
+        wf_prob=(scoring_win_probability(f.loc[h,'expected_goals_walkforward'],f.loc[away,'expected_goals_walkforward'])
+                 if wf_means is not None else np.nan)
         base=scoring_win_probability(f.loc[h,'baseline'],f.loc[away,'baseline'])
         rows.append(dict(game_id=g['id'],date=a.date,start_time_utc=g['startTimeUTC'],home=h,away=away,
             home_goal_mean=f.loc[h,'expected_goals'],away_goal_mean=f.loc[away,'expected_goals'],home_win_probability=prob,away_win_probability=1-prob,
             baseline_home_goals=f.loc[h,'baseline'],baseline_away_goals=f.loc[away,'baseline'],baseline_home_win_probability=base,
             probability_change_vs_baseline=prob-base,issued_at_utc=now.isoformat(),model=model['version'],specification=model['selected_model'],
-            training_through=model['training_through'],status='updated_team_model_pending_prospective_validation',actual_home_win=None))
+            training_through=model['training_through'],status='updated_team_model_pending_prospective_validation',actual_home_win=None,
+            walkforward_home_goals=f.loc[h,'expected_goals_walkforward'],walkforward_away_goals=f.loc[away,'expected_goals_walkforward'],
+            walkforward_home_win_probability=wf_prob,walkforward_away_win_probability=1-wf_prob if wf_means is not None else np.nan,
+            walkforward_status=wf_status,walkforward_training_through=wf_through))
     predictions=pd.DataFrame(rows)
     calibration=None
     if a.probability_calibration_release:
