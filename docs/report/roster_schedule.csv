@@ -1,55 +1,41 @@
 player_name,date,opponent
-Quinn Hughes,2026-12-18,ANA
-Tage Thompson,2026-12-18,MTL
-Kirill Kaprizov,2026-12-18,ANA
-Jesper Wallstedt,2026-12-18,ANA
-Beckett Sennecke,2026-12-18,MIN
-Joel Eriksson Ek,2026-12-18,ANA
-Pyotr Kochetkov,2026-12-18,COL
-Mikael Granlund,2026-12-18,MIN
-Filip Gustavsson,2026-12-18,ANA
-Brandon Bussi,2026-12-18,COL
-Simon Edvinsson,2026-12-18,PHI
-J.T. Miller,2026-12-18,NSH
-Stian Solberg,2026-12-18,MIN
-Will Cuylle,2026-12-18,NSH
-Nazem Kadri,2026-12-18,CAR
 Quinn Hughes,2026-12-19,MTL
+Kirill Kaprizov,2026-12-19,MTL
+Alex Tuch,2026-12-19,STL
+Jesper Wallstedt,2026-12-19,MTL
+Luke Hughes,2026-12-19,BOS
+Logan Cooley,2026-12-19,EDM
+Joel Eriksson Ek,2026-12-19,MTL
+Cole Hutson,2026-12-19,STL
+JJ Peterka,2026-12-19,NJD
+Filip Gustavsson,2026-12-19,MTL
+Jimmy Snuggerud,2026-12-19,WSH
+Arseny Gritsyuk,2026-12-19,BOS
+Ivar Stenberg,2026-12-19,VAN
 Quinn Hughes,2026-12-22,LAK
 Tage Thompson,2026-12-20,LAK
 Tage Thompson,2026-12-22,PIT
-Kirill Kaprizov,2026-12-19,MTL
 Kirill Kaprizov,2026-12-22,LAK
-Alex Tuch,2026-12-19,STL
 Alex Tuch,2026-12-21,TOR
-Jesper Wallstedt,2026-12-19,MTL
 Jesper Wallstedt,2026-12-22,LAK
 Beckett Sennecke,2026-12-20,EDM
 Beckett Sennecke,2026-12-22,VGK
-Luke Hughes,2026-12-19,BOS
 Luke Hughes,2026-12-20,NSH
 Luke Hughes,2026-12-22,NYR
-Logan Cooley,2026-12-19,EDM
 Logan Cooley,2026-12-21,VAN
-Joel Eriksson Ek,2026-12-19,MTL
 Joel Eriksson Ek,2026-12-22,LAK
-Cole Hutson,2026-12-19,STL
 Cole Hutson,2026-12-21,TOR
 Pyotr Kochetkov,2026-12-21,VGK
 Mikael Granlund,2026-12-20,EDM
 Mikael Granlund,2026-12-22,VGK
-JJ Peterka,2026-12-19,NJD
 JJ Peterka,2026-12-20,PHI
 JJ Peterka,2026-12-22,NYI
-Filip Gustavsson,2026-12-19,MTL
 Filip Gustavsson,2026-12-22,LAK
 Brandon Bussi,2026-12-21,VGK
 Simon Edvinsson,2026-12-20,TBL
 Simon Edvinsson,2026-12-22,TOR
-Jimmy Snuggerud,2026-12-19,WSH
 Jimmy Snuggerud,2026-12-21,FLA
 Jimmy Snuggerud,2026-12-22,TBL
-Arseny Gritsyuk,2026-12-19,BOS
 Arseny Gritsyuk,2026-12-20,NSH
 Arseny Gritsyuk,2026-12-22,NYR
 J.T. Miller,2026-12-20,NYI
@@ -59,5 +45,4 @@ Stian Solberg,2026-12-22,VGK
 Will Cuylle,2026-12-20,NYI
 Will Cuylle,2026-12-22,NJD
 Nazem Kadri,2026-12-20,SEA
-Ivar Stenberg,2026-12-19,VAN
 Ivar Stenberg,2026-12-22,SEA

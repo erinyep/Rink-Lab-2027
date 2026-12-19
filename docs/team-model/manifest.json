@@ -1,17 +1,34 @@
 {
-  "created_at_utc": "2026-12-18T14:55:43.997225+00:00",
-  "date": "2026-12-18",
+  "created_at_utc": "2026-12-19T18:23:41.386598+00:00",
+  "date": "2026-12-19",
   "method": "team_goal_context_v2",
-  "scheduled_games": 8,
-  "excluded_games": [],
+  "scheduled_games": 9,
+  "excluded_games": [
+    {
+      "game_id": 2026020567,
+      "away": "BOS",
+      "home": "NJD",
+      "start_time_utc": "2026-12-19T17:00:00Z",
+      "game_state": "LIVE",
+      "reason": "started_or_within_10_minute_lead"
+    },
+    {
+      "game_id": 2026020568,
+      "away": "CGY",
+      "home": "FLA",
+      "start_time_utc": "2026-12-19T18:00:00Z",
+      "game_state": "LIVE",
+      "reason": "started_or_within_10_minute_lead"
+    }
+  ],
   "model_release": "outputs/per_game_forecast/team_model_update_through_2026-10-26",
   "model_release_sha256": "872d85803e972e98369907cd7d39e7125ff74ce740f038cf374b27114c4bc521",
-  "moneypuck": "data/raw/moneypuck/snapshots/team_games_20261218T145428816674Z",
-  "moneypuck_sha256": "7632a7d76844d218e15aa92755bd333984dd1c8ca3a25eed3edb4ff749e6c563",
-  "boxscores": "data/raw/nhl/snapshots/current_game_history_20262027_20261218T145259Z",
-  "boxscores_sha256": "b065b4d93e8267585e43849f9d603f00ca1fe076000df6c38baf2f219634de24",
-  "schedule_snapshot": "data/raw/nhl/snapshots/team_model_schedule_20261218T145543997225Z",
-  "schedule_sha256": "c9e039833c6f37643b797fee4dbee06ec60b9e6796dbd6207fe7e13b85d09039",
+  "moneypuck": "data/raw/moneypuck/snapshots/team_games_20261219T182240207232Z",
+  "moneypuck_sha256": "2ca26aed36260209096c5e7c8d7d0cb41eff2020d1b40d9b5d0acd2072166336",
+  "boxscores": "data/raw/nhl/snapshots/current_game_history_20262027_20261219T182148Z",
+  "boxscores_sha256": "d33913d97eba8d193bb5d928337a0bf607253e8ab9d76be4d7bf304836630cd7",
+  "schedule_snapshot": "data/raw/nhl/snapshots/team_model_schedule_20261219T182341386598Z",
+  "schedule_sha256": "87d5876656bb5ad86839b04cbab79c97aa7227a6dc7ca92dd994defbe5fb4598",
   "probability_calibration_release": "outputs/per_game_forecast/model_challengers_2026-11-08",
   "probability_calibration_manifest_sha256": "2c9ab26cfec36921d7a2089622ecab5c43c4a51b03c3fe5dd5bfde313cdafdbd",
   "probability_calibration_code_sha256": "488b6fc73842ac69037317cbf1ef5cf45c61b45a3b2cc1b57e7ed16dfc768ab9",
@@ -24,10 +41,10 @@
     "config/team_goal_model_active.json": "93d2431ee9218854c5601c45f492e993446fbdb6245f1c3e7d7dc80cdf0ebce6"
   },
   "files": {
-    "index.html": "234975fa6b63332133edf69d3cf2951512e1544079e62ddf0677bda0b1b663df",
-    "input_reconciliation.csv": "c9e2ffad2dc3b2526040274d5a2f5d3846fdef5562044fdb97eeef0455eb16f8",
-    "README.md": "746903e1a0cde73ca91ef10950370245a3af80b8cf0e700a3fa53f8c81b32970",
-    "team_goal_forecasts.csv": "bbbfc4dc6524660af5da41669e2574577d0b745ba537b2e2764f83b25d1d1410",
-    "team_win_probabilities.csv": "f0861e4afe23daefe917ce97c6d70ab3e19429f673713e1d100f87691869e510"
+    "index.html": "2fb3afbed41ac646ee3a5af2224e552fdbc9820a5fdf07cdf983323c3de43eee",
+    "input_reconciliation.csv": "4fcd66bb485183485a33fce39ca3ed62d919dc302c7fdf3233a19f922bc76edc",
+    "README.md": "9979df3c7bf306a9f2602cebef0286e877a600b01479ffccd5fff7e239a7d91b",
+    "team_goal_forecasts.csv": "4536a16585a33b5ae1b7a763c5bb0549f6739230a8e878a511e605ae2c677493",
+    "team_win_probabilities.csv": "c8cda7d1dc800438f55893dcf9d695ab1cd3c022d07d991edee5fbd2e30ce4aa"
   }
 }
