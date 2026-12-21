@@ -1,5 +1,12 @@
 # Rink Lab — Next Steps
 
+## December 21 — slate-aware publication watchdog (issue #13, PR for review)
+
+- Early-slate guard: `resolve-mode` now accepts the official first puck drop (`--first-puck-drop-et`, configurable `--warning-lead-minutes`, default 90). When first puck is before noon ET, pre-10 scheduled crons at/after the 06:00 ET floor publish as `scheduled_early_slate` instead of skipping as wrong-season (Dec. 20 first puck was 08:00 ET; the fixed 10:15 primary could not cover it). Ordinary/afternoon slates keep 10:15 timing and fresher lineups; unknown schedule (source failure) preserves ordinary guard behaviour and never blocks the primary. Already-published no-op, catch-up, backup, and manual dispatch are unchanged; frozen bundles are never overwritten and missing lineups still degrade, not block.
+- Watchdog audit: `scripts/publication_watchdog.py` read-only classification of `docs/status.json` vs the official schedule — `published`, `no_games`, `waiting`, `missing_warning` (inside the 90-minute lead), `missing_late`, `late_games`, `partial_public_fantasy_stale` (fantasy flagged separately, never a reason to re-issue a frozen bundle), `source_failure` (distinguished from confirmed missing), plus stale-status, early-slate, and minutes-to-first-puck fields. Emits GitHub warning/error annotations; `--fail-on-alert` for CI use.
+- Workflow (requires web-editor application; GitHub App lacks Workflows permission): add early crons 11:15/12:15/13:15 UTC (06:15–08:15 EST), a degraded-safe pre-resolve schedule fetch passing first puck drop to `resolve-mode`, and the watchdog tests in the full-slate test step. Prepared file must be diff-verified before merge.
+- Acceptance still open: two consecutive unattended game days including an early slate with all eligible games archived before puck drop. Selected model unchanged; challengers remain challenger-only.
+
 ## December 21 — paired prospective winner-model comparisons
 
 - Implemented review question: do calibration, player-sum, goal-history, walk-forward refitting or fixed market blends improve on the selected raw direct-team model on identical future games?

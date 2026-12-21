@@ -30,6 +30,13 @@ on:
   # Afternoon backups: 17:15-20:15 UTC crons retry hourly.
   # Catch-up may run from the 06:00 ET floor if unpublished.
   schedule:
+    # Issue #13 early-slate crons: 11:15-13:15 UTC = 06:15-08:15 EST /
+    # 07:15-09:15 EDT. resolve-mode publishes from these only when the
+    # official first puck drop is before noon ET (early slate) or a
+    # legitimate delayed cron catches up; ordinary slates skip.
+    - cron: '15 11 * * *'
+    - cron: '15 12 * * *'
+    - cron: '15 13 * * *'
     - cron: '15 14 * * *'
     - cron: '15 15 * * *'
     - cron: '15 16 * * *'
@@ -63,6 +70,19 @@ jobs:
           cache-dependency-path: |
             requirements-forecast.txt
             requirements-espn.txt
+      - name: Fetch official schedule for early-slate guard
+        id: preschedule
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          today_et=$(TZ=America/New_York date +%F)
+          # Source failure leaves first_puck_drop_et empty: ordinary
+          # guard behaviour applies and the primary is never blocked.
+          python scripts/full_slate.py check-schedule \
+            --date "$today_et" \
+            --out "$RUNNER_TEMP/preschedule.json" >> "$GITHUB_OUTPUT" || true
       - name: Select target date and mode
         id: target
         env:
@@ -71,6 +91,7 @@ jobs:
           FULL_SLATE_INPUT: ${{ inputs.full_slate }}
           INCLUDE_FANTASY_INPUT: ${{ inputs.include_fantasy }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
+          FIRST_PUCK_DROP_ET: ${{ steps.preschedule.outputs.first_puck_drop_et }}
         run: |
           python scripts/full_slate.py resolve-mode \
             --event "$EVENT_NAME" \
@@ -78,6 +99,7 @@ jobs:
             --full-slate "$FULL_SLATE_INPUT" \
             --include-fantasy "$INCLUDE_FANTASY_INPUT" \
             --schedule-cron "$SCHEDULE_CRON" \
+            --first-puck-drop-et "$FIRST_PUCK_DROP_ET" \
             --status-json docs/status.json >> "$GITHUB_OUTPUT"
       - name: Scheduled run skipped by Eastern-time/status guard
         if: steps.target.outputs.proceed != 'true'
@@ -102,7 +124,7 @@ jobs:
         id: full_tests
         if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true'
         continue-on-error: true
-        run: python -m unittest tests.test_full_slate tests.test_issue_daily_forecasts tests.test_game_outlook tests.test_published_lineups tests.test_goalies tests.test_kalshi_benchmark
+        run: python -m unittest tests.test_full_slate tests.test_issue_daily_forecasts tests.test_game_outlook tests.test_published_lineups tests.test_goalies tests.test_kalshi_benchmark tests.test_publication_watchdog
       - name: Capture projected lineups and goalies (degraded-safe)
         id: lineups
         if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true'
