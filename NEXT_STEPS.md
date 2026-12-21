@@ -1,5 +1,18 @@
 # Rink Lab — Next Steps
 
+## December 21 — paired prospective winner-model comparisons
+
+- Implemented review question: do calibration, player-sum, goal-history, walk-forward refitting or fixed market blends improve on the selected raw direct-team model on identical future games?
+- `src/fantasy/challenger_review.py` now runs from the existing postgame scoreboard command. `docs/history/postgame_scoreboard.json` gains `challenger_comparisons`: baseline/challenger Brier, log loss and pick accuracy, paired deltas, game IDs/date range, and deterministic 4,000-draw game-level bootstrap 95% intervals. Pick comparisons omit 50/50 ties on either side and expose the smaller denominator.
+- Each current scored date contributes once; older releases, vintage subfolders, pending and actuals-only dates do not count. Missing challenger games are not imputed. Duplicate game/model keys, inconsistent market reference losses and changed archived loss-file hashes fail validation. Missing historical loss files are reported as coverage gaps.
+- Historical results remain descriptive. The new non-market prospective window begins December 21, 2026. Preserve the pre-registered market trial's December 16 start and 60 paired-game blend gate, including its already accrued games. Other minimum sample thresholds require Erin's approval. Report the >=0.005 Brier improvement/no log-loss-regression criterion separately from sample sufficiency; no model is automatically promoted or refitted by this report.
+- Intervals are exploratory, not sequentially valid or adjusted for multiple challenger comparisons; repeated weekly looks do not establish a promotion decision. Next validation: accumulate paired future games, inspect losses and intervals, and review sample adequacy before any selected-policy change. No historical forecasts or market prices are reconstructed.
+
+## December 21 — prioritized follow-up investigations (requested)
+
+1. **Publication reliability — highest impact, moderate effort.** December 17 lost eight completed games with no saved forecast; December 19's late release excluded two games. Investigate actual cron arrival versus intended time, source readiness and first-puck-drop coverage. Next validation: two consecutive unattended game days, including an early slate, with every eligible game archived before start; design a pre-puck-drop missing/stale-artifact alert and separately report public/fantasy surface failures. Keep the existing status-gated backups and audit their actual outcomes.
+2. **Availability, lineup/goalie coverage and TOI fallback — high impact, moderate effort.** The December 20 release had projected lineup/goalie inputs for only 4/18 teams; public injury availability was disabled. The December 17 fallback estimates EV/PP/SH TOI splits from historical shares. Next validation: compare fallback splits against exact official splits when available; stratify player and starter errors by source freshness, degraded/covered lineup status, confirmed/projected goalie status and fallback use. Classify injured/inactive/healthy-scratch nonparticipants separately from conditional forecast errors. Treat line-combination effects as hypotheses until timestamped inputs support an out-of-sample test.
+
 ## December 19 — Walk-forward refit challenger for direct team model
 
 - Why coefficients were frozen through 2026-10-26: training was a manual one-off (`scripts/train_team_goal_model.py`) producing a frozen release daily issuance loads; feature inputs update daily, coefficients never refit. No automation was ever wired to retrain.

@@ -30,6 +30,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.fantasy.challenger_review import build_challenger_review  # noqa: E402
 from src.fantasy.kalshi_benchmark import (  # noqa: E402
     discover_benchmark, paired_probabilities, promotion_gate_progress,
     score_paired)
@@ -625,6 +626,7 @@ def build_scoreboard(history_dir):
     }
     scoreboard = {
         "schema_version": 1,
+        "challenger_comparisons": build_challenger_review(history_dir),
         "market_benchmark": market_scoreboard,
         "dates_scored": [c["date"] for c in scored],
         "season_winner_metrics": aggregate(scored),

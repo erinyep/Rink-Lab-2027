@@ -1,5 +1,896 @@
 {
   "schema_version": 1,
+  "challenger_comparisons": {
+    "schema_version": 1,
+    "baseline": "direct_team",
+    "prospective_from": "2026-12-21",
+    "bootstrap": {
+      "unit": "game",
+      "draws": 4000,
+      "seed": 20261221,
+      "interval": "paired percentile 95%"
+    },
+    "missing_loss_file_dates": [],
+    "direct_games_available": 72,
+    "comparisons": {
+      "calibrated_team_trial": {
+        "historical_descriptive": {
+          "games": 72,
+          "date_from": "2026-12-07",
+          "date_through": "2026-12-19",
+          "game_ids": [
+            "2026020482",
+            "2026020483",
+            "2026020484",
+            "2026020485",
+            "2026020486",
+            "2026020487",
+            "2026020488",
+            "2026020489",
+            "2026020490",
+            "2026020491",
+            "2026020492",
+            "2026020493",
+            "2026020494",
+            "2026020495",
+            "2026020496",
+            "2026020497",
+            "2026020498",
+            "2026020507",
+            "2026020508",
+            "2026020509",
+            "2026020510",
+            "2026020511",
+            "2026020512",
+            "2026020513",
+            "2026020514",
+            "2026020515",
+            "2026020516",
+            "2026020517",
+            "2026020518",
+            "2026020519",
+            "2026020520",
+            "2026020521",
+            "2026020522",
+            "2026020523",
+            "2026020524",
+            "2026020525",
+            "2026020526",
+            "2026020531",
+            "2026020532",
+            "2026020533",
+            "2026020534",
+            "2026020535",
+            "2026020536",
+            "2026020537",
+            "2026020538",
+            "2026020539",
+            "2026020540",
+            "2026020541",
+            "2026020542",
+            "2026020543",
+            "2026020544",
+            "2026020545",
+            "2026020546",
+            "2026020547",
+            "2026020548",
+            "2026020549",
+            "2026020550",
+            "2026020559",
+            "2026020560",
+            "2026020561",
+            "2026020562",
+            "2026020563",
+            "2026020564",
+            "2026020565",
+            "2026020566",
+            "2026020569",
+            "2026020570",
+            "2026020571",
+            "2026020572",
+            "2026020573",
+            "2026020574",
+            "2026020575"
+          ],
+          "metrics": {
+            "brier": {
+              "games": 72,
+              "baseline": 0.23445027593935583,
+              "challenger": 0.23290949962826948,
+              "delta": -0.0015407763110863427,
+              "delta_ci95": [
+                -0.005451509419238789,
+                0.0023499891913495293
+              ]
+            },
+            "log_loss": {
+              "games": 72,
+              "baseline": 0.6608809135627859,
+              "challenger": 0.6575136590026275,
+              "delta": -0.0033672545601584453,
+              "delta_ci95": [
+                -0.011308589454640385,
+                0.004597525917066458
+              ]
+            },
+            "favorite_correct": {
+              "games": 72,
+              "baseline": 0.6111111111111112,
+              "challenger": 0.5972222222222222,
+              "delta": -0.013888888888888888,
+              "delta_ci95": [
+                -0.06944444444444445,
+                0.027777777777777776
+              ]
+            }
+          }
+        },
+        "prospective_from": "2026-12-21",
+        "prospective": {
+          "games": 0,
+          "date_from": null,
+          "date_through": null,
+          "game_ids": [],
+          "metrics": {
+            "brier": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            },
+            "log_loss": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            },
+            "favorite_correct": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            }
+          }
+        },
+        "minimum_paired_games": null,
+        "sample_gate_met": false,
+        "point_estimate_margin_met": false,
+        "promotion_status": "challenger_only_human_review_required"
+      },
+      "original_player_sum": {
+        "historical_descriptive": {
+          "games": 72,
+          "date_from": "2026-12-07",
+          "date_through": "2026-12-19",
+          "game_ids": [
+            "2026020482",
+            "2026020483",
+            "2026020484",
+            "2026020485",
+            "2026020486",
+            "2026020487",
+            "2026020488",
+            "2026020489",
+            "2026020490",
+            "2026020491",
+            "2026020492",
+            "2026020493",
+            "2026020494",
+            "2026020495",
+            "2026020496",
+            "2026020497",
+            "2026020498",
+            "2026020507",
+            "2026020508",
+            "2026020509",
+            "2026020510",
+            "2026020511",
+            "2026020512",
+            "2026020513",
+            "2026020514",
+            "2026020515",
+            "2026020516",
+            "2026020517",
+            "2026020518",
+            "2026020519",
+            "2026020520",
+            "2026020521",
+            "2026020522",
+            "2026020523",
+            "2026020524",
+            "2026020525",
+            "2026020526",
+            "2026020531",
+            "2026020532",
+            "2026020533",
+            "2026020534",
+            "2026020535",
+            "2026020536",
+            "2026020537",
+            "2026020538",
+            "2026020539",
+            "2026020540",
+            "2026020541",
+            "2026020542",
+            "2026020543",
+            "2026020544",
+            "2026020545",
+            "2026020546",
+            "2026020547",
+            "2026020548",
+            "2026020549",
+            "2026020550",
+            "2026020559",
+            "2026020560",
+            "2026020561",
+            "2026020562",
+            "2026020563",
+            "2026020564",
+            "2026020565",
+            "2026020566",
+            "2026020569",
+            "2026020570",
+            "2026020571",
+            "2026020572",
+            "2026020573",
+            "2026020574",
+            "2026020575"
+          ],
+          "metrics": {
+            "brier": {
+              "games": 72,
+              "baseline": 0.23445027593935583,
+              "challenger": 0.23488816375238603,
+              "delta": 0.00043788781303020206,
+              "delta_ci95": [
+                -0.019409669770465005,
+                0.020396686879939296
+              ]
+            },
+            "log_loss": {
+              "games": 72,
+              "baseline": 0.6608809135627859,
+              "challenger": 0.6620286675046069,
+              "delta": 0.0011477539418209444,
+              "delta_ci95": [
+                -0.04000855049188372,
+                0.04214118497898216
+              ]
+            },
+            "favorite_correct": {
+              "games": 72,
+              "baseline": 0.6111111111111112,
+              "challenger": 0.5972222222222222,
+              "delta": -0.013888888888888888,
+              "delta_ci95": [
+                -0.1388888888888889,
+                0.1111111111111111
+              ]
+            }
+          }
+        },
+        "prospective_from": "2026-12-21",
+        "prospective": {
+          "games": 0,
+          "date_from": null,
+          "date_through": null,
+          "game_ids": [],
+          "metrics": {
+            "brier": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            },
+            "log_loss": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            },
+            "favorite_correct": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            }
+          }
+        },
+        "minimum_paired_games": null,
+        "sample_gate_met": false,
+        "point_estimate_margin_met": false,
+        "promotion_status": "challenger_only_human_review_required"
+      },
+      "goal_history_baseline": {
+        "historical_descriptive": {
+          "games": 72,
+          "date_from": "2026-12-07",
+          "date_through": "2026-12-19",
+          "game_ids": [
+            "2026020482",
+            "2026020483",
+            "2026020484",
+            "2026020485",
+            "2026020486",
+            "2026020487",
+            "2026020488",
+            "2026020489",
+            "2026020490",
+            "2026020491",
+            "2026020492",
+            "2026020493",
+            "2026020494",
+            "2026020495",
+            "2026020496",
+            "2026020497",
+            "2026020498",
+            "2026020507",
+            "2026020508",
+            "2026020509",
+            "2026020510",
+            "2026020511",
+            "2026020512",
+            "2026020513",
+            "2026020514",
+            "2026020515",
+            "2026020516",
+            "2026020517",
+            "2026020518",
+            "2026020519",
+            "2026020520",
+            "2026020521",
+            "2026020522",
+            "2026020523",
+            "2026020524",
+            "2026020525",
+            "2026020526",
+            "2026020531",
+            "2026020532",
+            "2026020533",
+            "2026020534",
+            "2026020535",
+            "2026020536",
+            "2026020537",
+            "2026020538",
+            "2026020539",
+            "2026020540",
+            "2026020541",
+            "2026020542",
+            "2026020543",
+            "2026020544",
+            "2026020545",
+            "2026020546",
+            "2026020547",
+            "2026020548",
+            "2026020549",
+            "2026020550",
+            "2026020559",
+            "2026020560",
+            "2026020561",
+            "2026020562",
+            "2026020563",
+            "2026020564",
+            "2026020565",
+            "2026020566",
+            "2026020569",
+            "2026020570",
+            "2026020571",
+            "2026020572",
+            "2026020573",
+            "2026020574",
+            "2026020575"
+          ],
+          "metrics": {
+            "brier": {
+              "games": 72,
+              "baseline": 0.23445027593935583,
+              "challenger": 0.24245419812454994,
+              "delta": 0.0080039221851941,
+              "delta_ci95": [
+                -0.003068931633750277,
+                0.018577321329493718
+              ]
+            },
+            "log_loss": {
+              "games": 72,
+              "baseline": 0.6608809135627859,
+              "challenger": 0.6778636039117409,
+              "delta": 0.01698269034895503,
+              "delta_ci95": [
+                -0.006005496545921679,
+                0.039004844511572136
+              ]
+            },
+            "favorite_correct": {
+              "games": 72,
+              "baseline": 0.6111111111111112,
+              "challenger": 0.5555555555555556,
+              "delta": -0.05555555555555555,
+              "delta_ci95": [
+                -0.1388888888888889,
+                0.013888888888888888
+              ]
+            }
+          }
+        },
+        "prospective_from": "2026-12-21",
+        "prospective": {
+          "games": 0,
+          "date_from": null,
+          "date_through": null,
+          "game_ids": [],
+          "metrics": {
+            "brier": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            },
+            "log_loss": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            },
+            "favorite_correct": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            }
+          }
+        },
+        "minimum_paired_games": null,
+        "sample_gate_met": false,
+        "point_estimate_margin_met": false,
+        "promotion_status": "challenger_only_human_review_required"
+      },
+      "walkforward_refit_challenger": {
+        "historical_descriptive": {
+          "games": 0,
+          "date_from": null,
+          "date_through": null,
+          "game_ids": [],
+          "metrics": {
+            "brier": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            },
+            "log_loss": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            },
+            "favorite_correct": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            }
+          }
+        },
+        "prospective_from": "2026-12-21",
+        "prospective": {
+          "games": 0,
+          "date_from": null,
+          "date_through": null,
+          "game_ids": [],
+          "metrics": {
+            "brier": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            },
+            "log_loss": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            },
+            "favorite_correct": {
+              "games": 0,
+              "baseline": null,
+              "challenger": null,
+              "delta": null,
+              "delta_ci95": null
+            }
+          }
+        },
+        "minimum_paired_games": null,
+        "sample_gate_met": false,
+        "point_estimate_margin_met": false,
+        "promotion_status": "challenger_only_human_review_required"
+      },
+      "market_devigged": {
+        "historical_descriptive": {
+          "games": 19,
+          "date_from": "2026-12-16",
+          "date_through": "2026-12-19",
+          "game_ids": [
+            "2026020547",
+            "2026020548",
+            "2026020549",
+            "2026020550",
+            "2026020559",
+            "2026020560",
+            "2026020561",
+            "2026020562",
+            "2026020563",
+            "2026020564",
+            "2026020565",
+            "2026020566",
+            "2026020569",
+            "2026020570",
+            "2026020571",
+            "2026020572",
+            "2026020573",
+            "2026020574",
+            "2026020575"
+          ],
+          "metrics": {
+            "brier": {
+              "games": 19,
+              "baseline": 0.2383753435499926,
+              "challenger": 0.25466251566189024,
+              "delta": 0.01628717211189766,
+              "delta_ci95": [
+                -0.005667854261862103,
+                0.04025398859425345
+              ]
+            },
+            "log_loss": {
+              "games": 19,
+              "baseline": 0.6692863294277868,
+              "challenger": 0.7060878668402247,
+              "delta": 0.03680153741243799,
+              "delta_ci95": [
+                -0.010758680036040235,
+                0.09048843113437482
+              ]
+            },
+            "favorite_correct": {
+              "games": 19,
+              "baseline": 0.631578947368421,
+              "challenger": 0.5789473684210527,
+              "delta": -0.05263157894736842,
+              "delta_ci95": [
+                -0.21052631578947367,
+                0.10526315789473684
+              ]
+            }
+          }
+        },
+        "prospective_from": "2026-12-16",
+        "prospective": {
+          "games": 19,
+          "date_from": "2026-12-16",
+          "date_through": "2026-12-19",
+          "game_ids": [
+            "2026020547",
+            "2026020548",
+            "2026020549",
+            "2026020550",
+            "2026020559",
+            "2026020560",
+            "2026020561",
+            "2026020562",
+            "2026020563",
+            "2026020564",
+            "2026020565",
+            "2026020566",
+            "2026020569",
+            "2026020570",
+            "2026020571",
+            "2026020572",
+            "2026020573",
+            "2026020574",
+            "2026020575"
+          ],
+          "metrics": {
+            "brier": {
+              "games": 19,
+              "baseline": 0.2383753435499926,
+              "challenger": 0.25466251566189024,
+              "delta": 0.01628717211189766,
+              "delta_ci95": [
+                -0.005667854261862103,
+                0.04025398859425345
+              ]
+            },
+            "log_loss": {
+              "games": 19,
+              "baseline": 0.6692863294277868,
+              "challenger": 0.7060878668402247,
+              "delta": 0.03680153741243799,
+              "delta_ci95": [
+                -0.010758680036040235,
+                0.09048843113437482
+              ]
+            },
+            "favorite_correct": {
+              "games": 19,
+              "baseline": 0.631578947368421,
+              "challenger": 0.5789473684210527,
+              "delta": -0.05263157894736842,
+              "delta_ci95": [
+                -0.21052631578947367,
+                0.10526315789473684
+              ]
+            }
+          }
+        },
+        "minimum_paired_games": null,
+        "sample_gate_met": false,
+        "point_estimate_margin_met": false,
+        "promotion_status": "challenger_only_human_review_required"
+      },
+      "blend_75_25": {
+        "historical_descriptive": {
+          "games": 19,
+          "date_from": "2026-12-16",
+          "date_through": "2026-12-19",
+          "game_ids": [
+            "2026020547",
+            "2026020548",
+            "2026020549",
+            "2026020550",
+            "2026020559",
+            "2026020560",
+            "2026020561",
+            "2026020562",
+            "2026020563",
+            "2026020564",
+            "2026020565",
+            "2026020566",
+            "2026020569",
+            "2026020570",
+            "2026020571",
+            "2026020572",
+            "2026020573",
+            "2026020574",
+            "2026020575"
+          ],
+          "metrics": {
+            "brier": {
+              "games": 19,
+              "baseline": 0.2383753435499926,
+              "challenger": 0.24200744838667282,
+              "delta": 0.0036321048366802266,
+              "delta_ci95": [
+                -0.0018547727969906,
+                0.009479463860239604
+              ]
+            },
+            "log_loss": {
+              "games": 19,
+              "baseline": 0.6692863294277868,
+              "challenger": 0.6772187025170181,
+              "delta": 0.007932373089231268,
+              "delta_ci95": [
+                -0.003597814940386853,
+                0.02055063137800559
+              ]
+            },
+            "favorite_correct": {
+              "games": 19,
+              "baseline": 0.631578947368421,
+              "challenger": 0.5789473684210527,
+              "delta": -0.05263157894736842,
+              "delta_ci95": [
+                -0.15789473684210525,
+                0.0
+              ]
+            }
+          }
+        },
+        "prospective_from": "2026-12-16",
+        "prospective": {
+          "games": 19,
+          "date_from": "2026-12-16",
+          "date_through": "2026-12-19",
+          "game_ids": [
+            "2026020547",
+            "2026020548",
+            "2026020549",
+            "2026020550",
+            "2026020559",
+            "2026020560",
+            "2026020561",
+            "2026020562",
+            "2026020563",
+            "2026020564",
+            "2026020565",
+            "2026020566",
+            "2026020569",
+            "2026020570",
+            "2026020571",
+            "2026020572",
+            "2026020573",
+            "2026020574",
+            "2026020575"
+          ],
+          "metrics": {
+            "brier": {
+              "games": 19,
+              "baseline": 0.2383753435499926,
+              "challenger": 0.24200744838667282,
+              "delta": 0.0036321048366802266,
+              "delta_ci95": [
+                -0.0018547727969906,
+                0.009479463860239604
+              ]
+            },
+            "log_loss": {
+              "games": 19,
+              "baseline": 0.6692863294277868,
+              "challenger": 0.6772187025170181,
+              "delta": 0.007932373089231268,
+              "delta_ci95": [
+                -0.003597814940386853,
+                0.02055063137800559
+              ]
+            },
+            "favorite_correct": {
+              "games": 19,
+              "baseline": 0.631578947368421,
+              "challenger": 0.5789473684210527,
+              "delta": -0.05263157894736842,
+              "delta_ci95": [
+                -0.15789473684210525,
+                0.0
+              ]
+            }
+          }
+        },
+        "minimum_paired_games": 60,
+        "sample_gate_met": false,
+        "point_estimate_margin_met": false,
+        "promotion_status": "challenger_only_human_review_required"
+      },
+      "blend_50_50": {
+        "historical_descriptive": {
+          "games": 19,
+          "date_from": "2026-12-16",
+          "date_through": "2026-12-19",
+          "game_ids": [
+            "2026020547",
+            "2026020548",
+            "2026020549",
+            "2026020550",
+            "2026020559",
+            "2026020560",
+            "2026020561",
+            "2026020562",
+            "2026020563",
+            "2026020564",
+            "2026020565",
+            "2026020566",
+            "2026020569",
+            "2026020570",
+            "2026020571",
+            "2026020572",
+            "2026020573",
+            "2026020574",
+            "2026020575"
+          ],
+          "metrics": {
+            "brier": {
+              "games": 19,
+              "baseline": 0.2383753435499926,
+              "challenger": 0.24593267868421587,
+              "delta": 0.007557335134223232,
+              "delta_ci95": [
+                -0.0033955200879709872,
+                0.019299632984142737
+              ]
+            },
+            "log_loss": {
+              "games": 19,
+              "baseline": 0.6692863294277868,
+              "challenger": 0.6859505856877688,
+              "delta": 0.016664256259981986,
+              "delta_ci95": [
+                -0.006509169003227272,
+                0.04233533857178741
+              ]
+            },
+            "favorite_correct": {
+              "games": 19,
+              "baseline": 0.631578947368421,
+              "challenger": 0.5263157894736842,
+              "delta": -0.10526315789473684,
+              "delta_ci95": [
+                -0.2631578947368421,
+                0.0
+              ]
+            }
+          }
+        },
+        "prospective_from": "2026-12-16",
+        "prospective": {
+          "games": 19,
+          "date_from": "2026-12-16",
+          "date_through": "2026-12-19",
+          "game_ids": [
+            "2026020547",
+            "2026020548",
+            "2026020549",
+            "2026020550",
+            "2026020559",
+            "2026020560",
+            "2026020561",
+            "2026020562",
+            "2026020563",
+            "2026020564",
+            "2026020565",
+            "2026020566",
+            "2026020569",
+            "2026020570",
+            "2026020571",
+            "2026020572",
+            "2026020573",
+            "2026020574",
+            "2026020575"
+          ],
+          "metrics": {
+            "brier": {
+              "games": 19,
+              "baseline": 0.2383753435499926,
+              "challenger": 0.24593267868421587,
+              "delta": 0.007557335134223232,
+              "delta_ci95": [
+                -0.0033955200879709872,
+                0.019299632984142737
+              ]
+            },
+            "log_loss": {
+              "games": 19,
+              "baseline": 0.6692863294277868,
+              "challenger": 0.6859505856877688,
+              "delta": 0.016664256259981986,
+              "delta_ci95": [
+                -0.006509169003227272,
+                0.04233533857178741
+              ]
+            },
+            "favorite_correct": {
+              "games": 19,
+              "baseline": 0.631578947368421,
+              "challenger": 0.5263157894736842,
+              "delta": -0.10526315789473684,
+              "delta_ci95": [
+                -0.2631578947368421,
+                0.0
+              ]
+            }
+          }
+        },
+        "minimum_paired_games": 60,
+        "sample_gate_met": false,
+        "point_estimate_margin_met": false,
+        "promotion_status": "challenger_only_human_review_required"
+      }
+    },
+    "note": "Deltas are challenger minus direct-team on identical games. Negative loss deltas favor the challenger. Historical results are descriptive; new prospective tracking starts 2026-12-21, preserving the market trial's 2026-12-16 start. Intervals are exploratory, not sequentially or multiplicity adjusted. No automatic promotion. Non-blend sample thresholds require owner approval; all model policies remain unchanged."
+  },
   "market_benchmark": {
     "dates_with_benchmark": [
       "2026-12-16",
