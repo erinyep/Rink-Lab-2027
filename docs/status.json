@@ -1,15 +1,15 @@
 {
   "schema_version": 2,
   "mode": "full_slate_manual_dispatch",
-  "target_date": "2026-12-20",
-  "generated_at_utc": "2026-12-20T12:16:45.332872+00:00",
-  "generated_at_et": "2026-12-20T07:16:45.332872-05:00",
-  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/50623456964",
+  "target_date": "2026-12-21",
+  "generated_at_utc": "2026-12-21T15:09:06.293250+00:00",
+  "generated_at_et": "2026-12-21T10:09:06.293250-05:00",
+  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/50829188462",
   "slate": {
-    "games": 9,
+    "games": 5,
     "empty": false,
-    "first_puck_drop_utc": "2026-12-20T13:00:00Z",
-    "first_puck_drop_et": "2026-12-20T08:00:00-05:00"
+    "first_puck_drop_utc": "2026-12-21T19:00:00Z",
+    "first_puck_drop_et": "2026-12-21T14:00:00-05:00"
   },
   "surfaces": {
     "public": {
@@ -17,72 +17,66 @@
       "lineup_inputs": {
         "source": "NHL.com projected lineup articles via scripts/snapshot_nhl_lineups.py",
         "capture_status": "partial_degraded",
-        "captured_at_utc": "2026-12-20T12:12:27.691349+00:00",
-        "teams_total": 18,
-        "teams_with_projected_lineup": 4,
-        "teams_with_projected_goalie": 4,
+        "captured_at_utc": "2026-12-21T15:04:17.680911+00:00",
+        "teams_total": 10,
+        "teams_with_projected_lineup": 2,
+        "teams_with_projected_goalie": 2,
         "degraded_teams": {
-          "TBL": "source_unavailable",
-          "DET": "source_unavailable",
-          "DAL": "source_unavailable",
-          "WPG": "source_unavailable",
-          "LAK": "source_unavailable",
-          "BUF": "source_unavailable",
-          "NSH": "source_unavailable",
-          "NJD": "source_unavailable",
-          "NYR": "source_unavailable",
-          "NYI": "source_unavailable",
-          "ANA": "source_unavailable",
-          "EDM": "source_unavailable",
-          "SEA": "source_unavailable",
-          "COL": "source_unavailable"
+          "STL": "source_unavailable",
+          "FLA": "source_unavailable",
+          "CBJ": "source_unavailable",
+          "PHI": "source_unavailable",
+          "UTA": "source_unavailable",
+          "VAN": "source_unavailable",
+          "CAR": "source_unavailable",
+          "VGK": "source_unavailable"
         },
         "goalie_status": "projected_not_confirmed"
       },
       "market_benchmark": {
         "source": "Kalshi KXNHLGAME public quotes via scripts/capture_kalshi_benchmark.py",
-        "status": "captured",
+        "status": "degraded_capture_failed",
         "benchmark_only_not_model_input": true,
-        "games_mapped": 9,
-        "games_total": 9,
+        "games_mapped": 0,
+        "games_total": 5,
         "games_quarantined": 0,
         "quarantined": [],
-        "median_spread": 0.010000000000000009,
-        "sampled_at_utc": "2026-12-20T12:14:51.100128+00:00",
-        "artifact_path": "docs/history/kalshi_benchmark_2026-12-20",
+        "median_spread": null,
+        "sampled_at_utc": null,
+        "artifact_path": null,
         "promotion_gate_paired_games": 60,
-        "error": null
+        "error": "RuntimeError: capture unavailable"
       },
-      "issued_at_utc": "2026-12-20T12:14:35.734807+00:00",
-      "issued_at_et": "2026-12-20T07:14:35.734807-05:00",
-      "bundle_path": "outputs/per_game_forecast/frozen/daily_2026-12-20_20261220T121418Z",
-      "bundle_manifest_sha256": "496c65ed52b10122a4baf52164cea1136c4f774dba8a722c9fcd2bcad34edb24",
-      "games": 9,
-      "pregame_games": 9,
+      "issued_at_utc": "2026-12-21T15:06:22.543216+00:00",
+      "issued_at_et": "2026-12-21T10:06:22.543216-05:00",
+      "bundle_path": "outputs/per_game_forecast/frozen/daily_2026-12-21_20261221T150610Z",
+      "bundle_manifest_sha256": "1d3202a21fb91c688f5b2ffae4c5dc00899427040153ab6a7e429c89b533d9c5",
+      "games": 5,
+      "pregame_games": 5,
       "late_games": [],
       "rows": {
-        "player_projections.csv": 2870,
-        "team_projections.csv": 126,
-        "goalie_projections.csv": 92,
-        "game_team_coverage.csv": 18
+        "player_projections.csv": 1561,
+        "team_projections.csv": 70,
+        "goalie_projections.csv": 44,
+        "game_team_coverage.csv": 10
       },
       "availability": "disabled_public_data_only",
       "source_cutoffs": {
-        "statistical_history_last_game_date": "2026-12-19",
-        "moneypuck_latest_game_date": "2026-12-19",
-        "moneypuck_retrieved_at_utc": "2026-12-20T12:13:44.937300+00:00"
+        "statistical_history_last_game_date": "2026-12-20",
+        "moneypuck_latest_game_date": "2026-12-20",
+        "moneypuck_retrieved_at_utc": "2026-12-21T15:05:27.319867+00:00"
       }
     },
     "fantasy": {
       "status": "published",
       "included": true,
-      "report_date": "2026-12-20",
-      "report_created_at": "Dec 20, 7:16 AM ET",
+      "report_date": "2026-12-21",
+      "report_created_at": "Dec 21, 10:09 AM ET",
       "coverage": {
-        "skaters_matched": 10,
-        "skaters_eligible": 10,
-        "goalies_matched": 0,
-        "goalies_eligible": 0,
+        "skaters_matched": 4,
+        "skaters_eligible": 4,
+        "goalies_matched": 2,
+        "goalies_eligible": 2,
         "nhl_identity_source": "present"
       }
     }
