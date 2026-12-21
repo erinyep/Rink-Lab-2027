@@ -40,6 +40,8 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements-forecast.txt
+      - name: Install forecast dependencies
+        run: python -m pip install -r requirements-forecast.txt
       - name: Select target date
         id: target
         env:
@@ -49,8 +51,6 @@ jobs:
           python scripts/postgame_scoring.py resolve-date \
             --event "$EVENT_NAME" \
             --date-input "$DATE_INPUT" >> "$GITHUB_OUTPUT"
-      - name: Install forecast dependencies
-        run: python -m pip install -r requirements-forecast.txt
       - name: Create run workspace
         run: mkdir -p "$RUNNER_TEMP/rink-lab-postgame-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
       - name: Run postgame unit tests
