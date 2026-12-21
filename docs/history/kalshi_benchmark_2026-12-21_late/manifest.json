@@ -1,0 +1,44 @@
+{
+  "created_at_utc": "2026-12-21T22:03:44.807529+00:00",
+  "date": "2026-12-21",
+  "snapshot": "data/processed/forecasts/hockey_20261221T220343418995Z",
+  "snapshot_sha256": "c8931759dbdfa548f94c3c6831bf6067b76ae864b2aa2deef14792fd44cf9dfb",
+  "raw_snapshot_sha256": {
+    "KXNHLGAME_0.json": "88a64e0ca77c7d483c9efe5d8312ffb01a45330018f3c25ea1f2ffabc1e40a2d"
+  },
+  "probabilities": "/tmp/kalshi-probs",
+  "probabilities_sha256": "bcbcd3cd72040eaac10a4b70a6e0ffbb3aa3a9615739742f98cd6c28ee5882bf",
+  "market_status": "read_only_benchmark_not_model_input",
+  "games_mapped": 4,
+  "games_total": 4,
+  "quarantined": [],
+  "median_minutes_after_model_issue": 417.33579645000003,
+  "minimum_minutes_before_game": 116.25461931666668,
+  "median_spread": 0.010000000000000009,
+  "promotion_gate_paired_games": 60,
+  "code_sha256": {
+    "scripts/capture_kalshi_benchmark.py": "947f40d20ce11264a79753e8ff1f44f83b069e5d0ac78ee7e35dc0c121d00714",
+    "scripts/snapshot_kalshi_hockey.py": "fb6dc1e3a95ae04546c63f2eb1f7ea2c73b50c5cfcadc9ce805f1f867c7c2481",
+    "src/fantasy/kalshi_benchmark.py": "2d994f17847872a7c6e861733a3954292097f68ab30313341fbe60c8628c1895"
+  },
+  "files": {
+    "README.md": "d4a8b0e37dd911c51fa3e96085129018f4a7f6befe2942eef05544c684257dc7",
+    "index.html": "ab91ee4135e1ed9e53a043b9256305bae654a16da8efdf3ee927b72065b2ee68",
+    "winner_benchmark.csv": "d68b8aebb7238761f9823d27690ea5a843aeeed4a0256876325e478f819b84e9"
+  },
+  "capture_label": "late_partial",
+  "excluded_from_gate": true,
+  "captured_at_et": "2026-12-21T17:03:44-05:00",
+  "games_total_slate": 5,
+  "games_excluded_started": [
+    "WSH@TOR (2026-12-21T19:00:00Z start, in play at capture)"
+  ],
+  "games_included": [
+    "STL@FLA",
+    "CBJ@PHI",
+    "UTA@VAN",
+    "CAR@VGK"
+  ],
+  "probabilities_source": "docs/team-model/team_win_probabilities.csv (frozen Dec 21 release, filtered to 4 unstarted games)",
+  "note": "Late capture after morning CI Kalshi failure; reference only, excluded from promotion gate. Frozen bundle and status.json unchanged."
+}
