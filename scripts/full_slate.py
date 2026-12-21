@@ -13,7 +13,7 @@ reaches the staging directory this module syncs into ``docs/report/``.
 """
 import argparse
 import csv
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -83,6 +83,13 @@ def _truthy(value):
 PRIMARY_ET_HOUR = 10
 BACKUP_ET_HOUR = 11
 EARLIEST_CATCHUP_ET_HOUR = 6
+# Issue #13: a fixed 10:15 ET primary cannot cover an early slate
+# (Dec. 20 first puck 08:00 ET). When the official schedule's first
+# puck drop is before noon ET, pre-10 scheduled crons at/after the
+# 06:00 floor publish as scheduled_early_slate instead of skipping
+# as wrong-season. Ordinary evening slates keep 10:15 timing.
+EARLY_SLATE_FIRST_PUCK_ET_HOUR = 12
+DEFAULT_WARNING_LEAD_MINUTES = 90
 # Primary plus five hourly status-gated backups.
 LEGITIMATE_CRON_COUNT = 6
 
@@ -123,8 +130,39 @@ def status_published_for(status, target_date):
     return public.get("status") in {"published", "skipped_no_games"}
 
 
+def _parse_first_puck(value):
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(EASTERN)
+
+
+def is_early_slate(first_puck_drop, now=None,
+                   warning_lead_minutes=DEFAULT_WARNING_LEAD_MINUTES):
+    """True when first puck is too early for the 10:15 ET primary.
+
+    Early means first puck before noon ET, or within the warning lead
+    of the primary issuance window. Unknown schedule is not early:
+    ordinary guard behaviour (and its fresher lineups) is preserved,
+    and a schedule-source failure never blocks the primary.
+    """
+    first = _parse_first_puck(first_puck_drop)
+    if first is None:
+        return False
+    primary = first.replace(hour=PRIMARY_ET_HOUR, minute=15, second=0,
+                            microsecond=0)
+    return first.hour < EARLY_SLATE_FIRST_PUCK_ET_HOUR or \
+        first - primary <= timedelta(minutes=warning_lead_minutes)
+
+
 def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
-                 today=None, now=None, status=None, schedule_cron=""):
+                 today=None, now=None, status=None, schedule_cron="",
+                 first_puck_drop="", warning_lead_minutes=DEFAULT_WARNING_LEAD_MINUTES):
     """Resolve workflow inputs and, for scheduled runs, the Phase 2 guard.
 
     Manual ``workflow_dispatch`` keeps Phase 1 behaviour: the caller may
@@ -142,6 +180,17 @@ def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
                         "include_fantasy": True, "proceed": False,
                         "trigger":
                             "scheduled_catchup_noop_already_published"}
+            if is_early_slate(first_puck_drop, now, warning_lead_minutes):
+                if now.hour < EARLIEST_CATCHUP_ET_HOUR:
+                    return {"date": today.isoformat(), "full_slate": True,
+                            "include_fantasy": True, "proceed": False,
+                            "trigger": "scheduled_skip_too_early_catchup"}
+                # Early slate: publish now, independent of whether this
+                # cron is the wrong-season one. Missing lineups degrade
+                # downstream; they never block early issuance.
+                return {"date": today.isoformat(), "full_slate": True,
+                        "include_fantasy": True, "proceed": True,
+                        "trigger": "scheduled_early_slate"}
             if _is_legitimate_cron(schedule_cron, now):
                 if now.hour < EARLIEST_CATCHUP_ET_HOUR:
                     # Too early: prior-day boxscores may still be
@@ -488,6 +537,11 @@ def main(argv=None):
                    help="Triggering cron (github.event.schedule), used to "
                         "tell a delayed legitimate cron from the "
                         "wrong-season cron in the pre-10 catch-up branch")
+    p.add_argument("--first-puck-drop-et", default="",
+                   help="Official schedule first puck drop (ISO, ET or UTC); "
+                        "enables the issue #13 early-slate path pre-10 ET")
+    p.add_argument("--warning-lead-minutes", type=int,
+                   default=DEFAULT_WARNING_LEAD_MINUTES)
 
     p = sub.add_parser("check-schedule")
     p.add_argument("--date", required=True)
@@ -540,7 +594,9 @@ def main(argv=None):
         _emit_outputs(resolve_mode(args.event, args.date_input,
                                    args.full_slate, args.include_fantasy,
                                    status=_read_json(args.status_json),
-                                   schedule_cron=args.schedule_cron))
+                                   schedule_cron=args.schedule_cron,
+                                   first_puck_drop=args.first_puck_drop_et,
+                                   warning_lead_minutes=args.warning_lead_minutes))
     elif args.command == "check-schedule":
         date.fromisoformat(args.date)  # validate before any network call
         if args.schedule_file:
