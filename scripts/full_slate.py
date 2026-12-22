@@ -416,6 +416,9 @@ def lineup_coverage_summary(snapshot_dir=None, schedule=None):
         "teams_total": teams_total,
         "teams_with_projected_lineup": 0,
         "teams_with_projected_goalie": 0,
+        "teams_with_fallback_goalie": 0,
+        "teams_with_carry_forward_lines": 0,
+        "fallback_goalie_sources": {},
         "degraded_teams": {},
         "degraded_team_details": {},
         "goalie_status": "projected_not_confirmed",
@@ -449,6 +452,13 @@ def lineup_coverage_summary(snapshot_dir=None, schedule=None):
                             if row.get("projected_status") == "projected_goalie"
                             and row.get("match_status") == "matched"}
         summary["teams_with_projected_goalie"] = len(goalie_teams)
+    if coverage_path.is_file():
+        for row in coverage:
+            if row.get("goalie_source"):
+                summary["teams_with_fallback_goalie"] += 1
+                summary["fallback_goalie_sources"][row.get("team")] = row["goalie_source"]
+            if row.get("lineup_source") == "carry_forward_last_game":
+                summary["teams_with_carry_forward_lines"] += 1
     covered = summary["teams_with_projected_lineup"]
     if teams_total and covered == teams_total:
         summary["capture_status"] = "complete"
