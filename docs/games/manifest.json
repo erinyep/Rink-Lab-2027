@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-21",
-  "view_created_utc": "2026-12-21T15:06:43.458799+00:00",
-  "forecast_issued_utc": "2026-12-21T15:06:21.136694+00:00",
-  "frozen_bundle_manifest_sha256": "204f13c7784b98618f8acfd8b8c2f52a890feb1883814404cb5cea57a387ed9a",
-  "source_schedule_sha256": "2635d27583960b8096836ee053f84f1273d17bd08681a70a5d35ecc405575703",
+  "date": "2026-12-22",
+  "view_created_utc": "2026-12-22T14:40:34.705037+00:00",
+  "forecast_issued_utc": "2026-12-22T14:40:00.491773+00:00",
+  "frozen_bundle_manifest_sha256": "94bf63f8e8e7a6e79bbe03e37b1a072dcc5a4af810dbe22b8e6616cba139e98e",
+  "source_schedule_sha256": "ff4a87be240220c813d35cec37393fa247f456cda95fcccba1bdbc2647420087",
   "model_status": "frozen_all_player_sog_and_conditional_toi_selections",
   "primary_sog_model": "calibrated_opponent_sog_trial",
   "primary_toi_model": "usage_toi_only_trial",
@@ -28,12 +28,12 @@
     "config/team_goal_model_active.json": "93d2431ee9218854c5601c45f492e993446fbdb6245f1c3e7d7dc80cdf0ebce6"
   },
   "files": {
-    "README.md": "cdcd7556772e5d77d58033a22ba827339061cfebfc8793e04aebb4bc3270a13d",
-    "outlook.json": "d60aba9b670390e9ab68b4de6d554e4027a73c414e63261bb2d5b1e35b62f16c",
-    "index.html": "cd9e7de68ed743374166a8164b1ea1c9cb481564b6f31c087eaddf2df8d0daf1",
-    "game_predictions.csv": "24212c01e6355e3092e59007209daea394a0f183e8fdea7967e3544e3db02446",
-    "goalie_scenarios.csv": "2499d546c53d1bfae66509f30df31ea18e894ed94106a16cfa3f03180dda53a1",
-    "team_predictions.csv": "61e8e02131c89cba5adee1642758666a7784d42ec679fb26c70feed209967713",
-    "win_probabilities.csv": "48e2b201bc97416b7f150ceba21df4d535707b817ca13ee4adb02e2303924665"
+    "game_predictions.csv": "6bdfb6814030cdf275d8ad46cadd3734850b01c807b96bf664e27e1dc060b255",
+    "index.html": "b39a1925f5f63f1270f57aa1216824970e5ec8b3a3584ce31e241421ae2cc1c3",
+    "win_probabilities.csv": "22717019ccb30c04a35f26a086fbaf4cdb3962011c8e457de6449dc3985cbae4",
+    "README.md": "fc8190feb53472db413c448655031327af408410a6f934eedc1f4c8103fc8679",
+    "team_predictions.csv": "3437cd620570aaa27053621ea74a11ecaff7290e4a67765d8edb4f2ac74574a5",
+    "goalie_scenarios.csv": "79e680791982ee4ab9c1b2ed143f03b425897e01b26170e55418dbfb6dde754c",
+    "outlook.json": "3bd829f122cbee40072e04f6a07fd400b9d516baf4cf6b0d03c2353837f69dd2"
   }
 }
