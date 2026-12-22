@@ -64,3 +64,114 @@ class PublishedLineupTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CaptureHardeningTests(unittest.TestCase):
+    """Dec 22 hardening: error classification, slug variants, salvage."""
+
+    def _game(self):
+        return {'id': 2026020001,
+                'awayTeam': {'abbrev': 'STL', 'placeName': {'default': 'St. Louis'},
+                             'commonName': {'default': 'Blues'}},
+                'homeTeam': {'abbrev': 'FLA', 'placeName': {'default': 'Florida'},
+                             'commonName': {'default': 'Panthers'}}}
+
+    def _article(self, teams=('Blues', 'Panthers')):
+        parts = ['<article>']
+        for team in teams:
+            parts.append(f'<p>{team} projected lineup</p>')
+            parts += [f'<p>F{i} -- F{i+1} -- F{i+2}</p>' for i in range(0, 12, 3)]
+            parts += ['<p>D1 -- D2</p>', '<p>D3 -- D4</p>',
+                      '<p>Goalie One</p>', '<p>Goalie Two</p>']
+        parts.append('<p>Status report</p></article>')
+        return ''.join(parts).encode()
+
+    def _roster(self):
+        names = [f'F{i}' for i in range(12)] + ['D1', 'D2', 'D3', 'D4',
+                                                'Goalie One', 'Goalie Two']
+        players = [{'id': 100 + i,
+                    'firstName': {'default': n.rsplit(' ', 1)[0] if ' ' in n else n},
+                    'lastName': {'default': n.rsplit(' ', 1)[-1] if ' ' in n else ''}}
+                   for i, n in enumerate(names)]
+        import json as _json
+        return _json.dumps({'forwards': players, 'defensemen': [],
+                            'goalies': []}).encode()
+
+    def test_classify_404_vs_parse_vs_http(self):
+        from urllib.error import HTTPError, URLError
+        from scripts.snapshot_nhl_lineups import classify_capture_error
+        self.assertEqual(classify_capture_error(HTTPError('u', 404, 'x', {}, None)),
+                         ('not_published_yet', 'HTTPError 404'))
+        self.assertEqual(classify_capture_error(HTTPError('u', 503, 'x', {}, None)),
+                         ('source_http_error', 'HTTPError 503'))
+        self.assertEqual(classify_capture_error(ValueError('secret detail')),
+                         ('parse_failed', 'ValueError'))
+        self.assertEqual(classify_capture_error(URLError('secret'))[0],
+                         'source_unavailable')
+
+    def test_slug_variants_include_year_typo_and_nickname(self):
+        from scripts.snapshot_nhl_lineups import article_candidate_urls
+        urls = article_candidate_urls(
+            {'STL': ('St. Louis', 'Blues'), 'FLA': ('Florida', 'Panthers')},
+            '2026-12-21')
+        self.assertIn('st-louis-blues-florida-panthers-game-preview-december-21-2026', urls[0])
+        self.assertTrue(any('december-21-2025' in u for u in urls))
+        self.assertTrue(any('/blues-panthers-game-preview-' in u for u in urls))
+
+    def test_404_on_primary_falls_through_to_year_variant(self):
+        from urllib.error import HTTPError
+        from scripts.snapshot_nhl_lineups import acquire_game
+        calls = []
+        def fetch(url, filename):
+            calls.append(url)
+            if 'roster' in url:
+                return self._roster(), {'retrieved_at_utc': 't'}
+            if 'december-21-2026' in url:
+                raise HTTPError(url, 404, 'not found', {}, None)
+            return self._article(), {'retrieved_at_utc': 't'}
+        rows, coverage, _ = acquire_game(self._game(), '2026-12-21', fetch,
+                                         sleep=lambda s: None)
+        self.assertTrue(rows)
+        self.assertTrue(all(c['status'] == 'projected_lineup_available'
+                            for c in coverage))
+        self.assertIn('december-21-2025', coverage[0]['source_url'])
+
+    def test_all_404_reports_not_published_yet_with_detail(self):
+        from urllib.error import HTTPError
+        from scripts.snapshot_nhl_lineups import acquire_game
+        def fetch(url, filename):
+            raise HTTPError(url, 404, 'not found', {}, None)
+        rows, coverage, _ = acquire_game(self._game(), '2026-12-22', fetch,
+                                         sleep=lambda s: None)
+        self.assertEqual(rows, [])
+        self.assertEqual({c['status'] for c in coverage}, {'not_published_yet'})
+        self.assertEqual({c['detail'] for c in coverage}, {'HTTPError 404'})
+
+    def test_transient_error_retried_once(self):
+        from urllib.error import HTTPError
+        from scripts.snapshot_nhl_lineups import acquire_game
+        attempts = {'n': 0}
+        def fetch(url, filename):
+            if 'roster' in url:
+                return self._roster(), {'retrieved_at_utc': 't'}
+            attempts['n'] += 1
+            if attempts['n'] == 1:
+                raise HTTPError(url, 503, 'busy', {}, None)
+            return self._article(), {'retrieved_at_utc': 't'}
+        rows, coverage, _ = acquire_game(self._game(), '2026-12-22', fetch,
+                                         sleep=lambda s: None)
+        self.assertTrue(rows)
+        self.assertEqual(attempts['n'], 2)
+
+    def test_missing_team_section_salvages_opponent(self):
+        from scripts.snapshot_nhl_lineups import acquire_game
+        def fetch(url, filename):
+            if 'roster' in url:
+                return self._roster(), {'retrieved_at_utc': 't'}
+            return self._article(teams=('Blues',)), {'retrieved_at_utc': 't'}
+        rows, coverage, _ = acquire_game(self._game(), '2026-12-22', fetch,
+                                         sleep=lambda s: None)
+        by_team = {c['team']: c['status'] for c in coverage}
+        self.assertEqual(by_team['STL'], 'projected_lineup_available')
+        self.assertEqual(by_team['FLA'], 'parse_failed')
+        self.assertTrue(rows and all(r['team'] == 'STL' for r in rows))

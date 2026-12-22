@@ -9,7 +9,9 @@ import json
 from pathlib import Path
 import re
 import ssl
+import time
 import unicodedata
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import pandas as pd
@@ -69,9 +71,9 @@ def parse_lineups(paragraphs, teams):
         if text.lower().endswith(' projected lineup'):
             label = text[:-len(' projected lineup')].lower()
             matches = [team for team, name in teams.items() if name.lower().endswith(label)]
-            if len(matches) != 1:
-                raise ValueError('Unresolved lineup team: ' + text)
-            current = matches[0]
+            # Per-team salvage: an unresolved section quarantines only that
+            # section; the opponent's parsed lineup stays usable.
+            current = matches[0] if len(matches) == 1 else None
             unit = goalies = 0
         elif text.lower() == 'status report':
             current = None
@@ -109,6 +111,156 @@ def partition_ambiguous_teams(rows):
     return [row for row in rows if row['team'] not in ambiguous], ambiguous
 
 
+def classify_capture_error(error):
+    """Map a capture failure to a safe, public status/detail pair.
+
+    Only the HTTP status or exception class is surfaced (never messages,
+    URLs with credentials, or response bodies), so docs/status.json can
+    distinguish 'article not published yet' from a parser break.
+    """
+    if isinstance(error, HTTPError):
+        if error.code == 404:
+            return 'not_published_yet', 'HTTPError 404'
+        return 'source_http_error', f'HTTPError {error.code}'
+    if isinstance(error, (URLError, TimeoutError, ConnectionError)):
+        return 'source_unavailable', type(error).__name__
+    if isinstance(error, ValueError):
+        return 'parse_failed', 'ValueError'
+    return 'source_unavailable', type(error).__name__
+
+
+def _slug(text):
+    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
+
+
+def article_candidate_urls(teams, date):
+    """Guessed NHL.com preview URLs, most likely first.
+
+    NHL.com has typo'd the year in a slug before (december-21-2025 for a
+    2026 game), and some previews use nickname-only slugs, so fall back
+    through year +/-1 and nickname variants before giving up.
+    teams: ordered {abbrev: (place, common)} or {abbrev: full_name}.
+    """
+    full, nick = [], []
+    for value in teams.values():
+        if isinstance(value, (tuple, list)):
+            place, common = value
+            full.append(f'{place} {common}')
+            nick.append(common)
+        else:
+            full.append(value)
+            nick.append(value.rsplit(' ', 1)[-1])
+    day = pd.Timestamp(date)
+    urls = []
+    for names in (full, nick):
+        slug = '-'.join(_slug(name) for name in names)
+        for year in (day.year, day.year - 1, day.year + 1):
+            date_slug = day.strftime(f'%B-%-d-{year}').lower()
+            url = f'https://www.nhl.com/news/{slug}-game-preview-{date_slug}'
+            if url not in urls:
+                urls.append(url)
+    return urls
+
+
+def fetch_article(fetch, game_id, urls, sleep=time.sleep):
+    """Fetch the first candidate that exists; one retry on transient errors.
+
+    404 means that slug variant does not exist (usually: not published
+    yet), so move to the next variant without retrying. Transient
+    failures (5xx, network, timeout) get exactly one retry with backoff
+    on the same URL. Returns (html, source, url); re-raises the last
+    error when every candidate fails.
+    """
+    last_error = None
+    for url in urls:
+        for attempt in range(2):
+            try:
+                html, source = fetch(url, f'lineup_{game_id}.html')
+                return html, source, url
+            except HTTPError as error:
+                last_error = error
+                if error.code == 404:
+                    break
+                if attempt == 0 and error.code >= 500:
+                    sleep(2)
+                    continue
+                break
+            except (URLError, TimeoutError, ConnectionError) as error:
+                last_error = error
+                if attempt == 0:
+                    sleep(2)
+                    continue
+                break
+    raise last_error
+
+
+def acquire_game(game, date, fetch, sleep=time.sleep):
+    """Acquire one game's projected lineups, degraded-safe per team."""
+    team_parts = {game[side]['abbrev']: (game[side]['placeName']['default'],
+                                         game[side]['commonName']['default'])
+                  for side in ['awayTeam', 'homeTeam']}
+    names = {team: f'{place} {common}' for team, (place, common) in team_parts.items()}
+    urls = article_candidate_urls(team_parts, date)
+    url = urls[0]
+    try:
+        html, article_source, url = fetch_article(fetch, game['id'], urls, sleep=sleep)
+        article = ArticleParagraphs()
+        article.feed(html.decode())
+        parsed = parse_lineups(article.paragraphs, names)
+        if not parsed:
+            raise ValueError('No lineup sections parsed from article')
+    except Exception as error:
+        status, detail = classify_capture_error(error)
+        return [], [dict(game_id=game['id'], team=team, status=status,
+                         detail=detail, source_url=url) for team in names], []
+    # Per-team salvage: keep teams whose section parsed; record the rest
+    # as incomplete instead of discarding the whole game.
+    parsed_teams = {row['team'] for row in parsed}
+    missing = {team for team in names if team not in parsed_teams}
+    parsed, ambiguous_teams = partition_ambiguous_teams(parsed)
+    game_sources = [article_source]
+    roster_failed = set()
+    for team in names:
+        if team in ambiguous_teams or team in missing:
+            continue
+        try:
+            roster_data, roster_source = fetch(f'https://api-web.nhle.com/v1/roster/{team}/current', f'roster_{team}.json')
+        except Exception:
+            # Identity source unavailable: quarantine this team only.
+            roster_failed.add(team)
+            parsed = [row for row in parsed if row['team'] != team]
+            continue
+        game_sources.append(roster_source)
+        roster = json.loads(roster_data)
+        identities = {}
+        for group in ['forwards', 'defensemen', 'goalies']:
+            for player in roster[group]:
+                name = player['firstName']['default'] + ' ' + player['lastName']['default']
+                identities.setdefault(normalized_name(name), []).append(player['id'])
+        for row in parsed:
+            if row['team'] != team:
+                continue
+            identity_name = ROSTER_NAME_ALIASES.get((team, row['player_name']), row['player_name'])
+            matches = identities.get(normalized_name(identity_name), [])
+            row.update(game_id=game['id'], date=date, player_id=matches[0] if len(matches) == 1 else None,
+                       match_status='matched' if len(matches) == 1 else 'unresolved', source_url=url,
+                       identity_name=identity_name, match_method='explicit_roster_spelling_alias' if identity_name != row['player_name'] else 'normalized_exact_name',
+                       retrieved_at_utc=article_source['retrieved_at_utc'], source_status='projected_not_confirmed')
+    coverage = []
+    for team in names:
+        if team in ambiguous_teams:
+            status, detail = 'ambiguous_player_names_or_statuses', None
+        elif team in roster_failed:
+            status, detail = 'roster_identity_unavailable', None
+        elif team in missing:
+            status, detail = 'parse_failed', 'team section missing from article'
+        else:
+            status, detail = 'projected_lineup_available', None
+        coverage.append(dict(game_id=game['id'], team=team, status=status,
+                             detail=detail, source_url=url))
+    return parsed, coverage, game_sources
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--date', required=True)
@@ -133,57 +285,8 @@ def main():
         raise ValueError('No official games for requested date')
     rows, coverage = [], []
 
-    def acquire_game(game):
-        names = {game[side]['abbrev']: game[side]['placeName']['default'] + ' ' + game[side]['commonName']['default'] for side in ['awayTeam', 'homeTeam']}
-        slug = '-'.join(re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-') for name in names.values())
-        date_slug = pd.Timestamp(args.date).strftime('%B-%-d-%Y').lower()
-        url = f'https://www.nhl.com/news/{slug}-game-preview-{date_slug}'
-        try:
-            html, article_source = fetch(url, f'lineup_{game["id"]}.html')
-            article = ArticleParagraphs()
-            article.feed(html.decode())
-            parsed = parse_lineups(article.paragraphs, names)
-            if not parsed or not all(team in {r['team'] for r in parsed} for team in names):
-                raise ValueError('Incomplete article lineup coverage')
-        except Exception as error:
-            return [], [dict(game_id=game['id'], team=team, status='source_unavailable', detail=str(error), source_url=url) for team in names], []
-        parsed, ambiguous_teams = partition_ambiguous_teams(parsed)
-        game_sources = [article_source]
-        roster_failed = set()
-        for team in names:
-            if team in ambiguous_teams:
-                continue
-            try:
-                roster_data, roster_source = fetch(f'https://api-web.nhle.com/v1/roster/{team}/current', f'roster_{team}.json')
-            except Exception:
-                # Identity source unavailable: quarantine this team only.
-                roster_failed.add(team)
-                parsed = [row for row in parsed if row['team'] != team]
-                continue
-            game_sources.append(roster_source)
-            roster = json.loads(roster_data)
-            identities = {}
-            for group in ['forwards', 'defensemen', 'goalies']:
-                for player in roster[group]:
-                    name = player['firstName']['default'] + ' ' + player['lastName']['default']
-                    identities.setdefault(normalized_name(name), []).append(player['id'])
-            for row in parsed:
-                if row['team'] != team:
-                    continue
-                identity_name = ROSTER_NAME_ALIASES.get((team, row['player_name']), row['player_name'])
-                matches = identities.get(normalized_name(identity_name), [])
-                row.update(game_id=game['id'], date=args.date, player_id=matches[0] if len(matches) == 1 else None,
-                           match_status='matched' if len(matches) == 1 else 'unresolved', source_url=url,
-                           identity_name=identity_name, match_method='explicit_roster_spelling_alias' if identity_name != row['player_name'] else 'normalized_exact_name',
-                           retrieved_at_utc=article_source['retrieved_at_utc'], source_status='projected_not_confirmed')
-        return parsed, [dict(game_id=game['id'], team=team,
-                            status=('ambiguous_player_names_or_statuses' if team in ambiguous_teams
-                                    else 'roster_identity_unavailable' if team in roster_failed
-                                    else 'projected_lineup_available'),
-                            source_url=url) for team in names], game_sources
-
     with ThreadPoolExecutor(max_workers=6) as pool:
-        for game_rows, game_coverage, game_sources in pool.map(acquire_game, games):
+        for game_rows, game_coverage, game_sources in pool.map(lambda game: acquire_game(game, args.date, fetch), games):
             rows.extend(game_rows)
             coverage.extend(game_coverage)
             sources.extend(game_sources)
