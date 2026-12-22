@@ -175,3 +175,65 @@ class CaptureHardeningTests(unittest.TestCase):
         self.assertEqual(by_team['STL'], 'projected_lineup_available')
         self.assertEqual(by_team['FLA'], 'parse_failed')
         self.assertTrue(rows and all(r['team'] == 'STL' for r in rows))
+
+
+class FallbackTests(unittest.TestCase):
+    def setUp(self):
+        from scripts.snapshot_nhl_lineups import apply_fallbacks
+        self.apply = apply_fallbacks
+        self.games = [dict(id=2026020001)]
+        self.coverage = [dict(game_id=2026020001, team='MIN', status='not_published_yet', detail='HTTPError 404'),
+                         dict(game_id=2026020001, team='COL', status='projected_lineup_available', detail=None)]
+        self.payload = {'data': {'games': [dict(game_id='2026020001',
+            away=dict(team='MIN', goalie=dict(name='Goalie A', player_id=111, status='expected')),
+            home=dict(team='COL', goalie=dict(name='Goalie B', player_id=222, status='confirmed'))),
+            dict(game_id='999', away=dict(team='XXX', goalie=dict(name='Nope', player_id=1, status='confirmed')),
+                 home=dict(team='YYY', goalie=None))]}}
+
+    def boxscore(self):
+        def players(prefix, n):
+            return [dict(playerId=1000 + i, name=dict(default=f'{prefix}{i}'), toi=f'{20 - i}:00') for i in range(n)]
+        return dict(awayTeam=dict(abbrev='MIN'), homeTeam=dict(abbrev='COL'),
+                    playerByGameStats=dict(awayTeam=dict(forwards=players('F', 14), defense=players('D', 8)),
+                                           homeTeam=dict(forwards=[], defense=[])))
+
+    def test_puckapi_fills_miss_preserves_status_and_skips_offslate(self):
+        rows, coverage = self.apply([], [dict(c) for c in self.coverage], self.games,
+                                    '2026-12-22', 't', puckapi_payload=self.payload)
+        goalies = [r for r in rows if r['projected_status'] == 'projected_goalie']
+        self.assertEqual({r['team'] for r in goalies}, {'MIN', 'COL'})
+        self.assertEqual({r['source_status'] for r in goalies}, {'puckapi_expected', 'puckapi_confirmed'})
+        self.assertTrue(all(r['source'] == 'puckapi_goalies' for r in goalies))
+        self.assertEqual(coverage[0]['goalie_source'], 'puckapi_expected')
+
+    def test_nhl_goalie_not_overridden_and_unresolved_quarantined(self):
+        existing = [dict(game_id=2026020001, team='MIN', projected_status='projected_goalie', match_status='matched')]
+        payload = {'games': [dict(game_id=2026020001,
+            away=dict(team='MIN', goalie=dict(name='Other', player_id=999, status='confirmed')),
+            home=dict(team='COL', goalie=dict(name='No Id', player_id=None, status='likely')))]}
+        rows, _ = self.apply(existing, [dict(c) for c in self.coverage], self.games,
+                             '2026-12-22', 't', puckapi_payload=payload)
+        self.assertEqual(len([r for r in rows if r['team'] == 'MIN']), 1)
+        col = [r for r in rows if r['team'] == 'COL'][0]
+        self.assertEqual((col['match_status'], col['player_id']), ('unresolved', None))
+
+    def test_carry_forward_labelled_stale_top_toi_only_for_misses(self):
+        rows, coverage = self.apply([], [dict(c) for c in self.coverage], self.games,
+                                    '2026-12-22', 't',
+                                    carry_fetch=lambda team: (self.boxscore(), '2026-12-20'))
+        carried = [r for r in rows if r['source'] == 'carry_forward_last_game']
+        self.assertEqual(len(carried), 18)
+        self.assertTrue(all(r['team'] == 'MIN' for r in carried))
+        self.assertTrue(all(r['projected_status'] == 'carry_forward_skater' for r in carried))
+        self.assertTrue(all(r['source_as_of_date'] == '2026-12-20' for r in carried))
+        self.assertEqual(coverage[0]['lineup_source'], 'carry_forward_last_game')
+        self.assertIsNone(coverage[1]['lineup_source'])
+
+    def test_fallback_failures_degrade(self):
+        def boom(team):
+            raise RuntimeError('down')
+        rows, coverage = self.apply([], [dict(c) for c in self.coverage], self.games,
+                                    '2026-12-22', 't', puckapi_payload={'data': None},
+                                    carry_fetch=boom)
+        self.assertEqual(rows, [])
+        self.assertEqual(coverage[0]['status'], 'not_published_yet')

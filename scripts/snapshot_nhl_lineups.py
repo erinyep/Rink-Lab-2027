@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import ssl
@@ -245,7 +246,8 @@ def acquire_game(game, date, fetch, sleep=time.sleep):
             row.update(game_id=game['id'], date=date, player_id=matches[0] if len(matches) == 1 else None,
                        match_status='matched' if len(matches) == 1 else 'unresolved', source_url=url,
                        identity_name=identity_name, match_method='explicit_roster_spelling_alias' if identity_name != row['player_name'] else 'normalized_exact_name',
-                       retrieved_at_utc=article_source['retrieved_at_utc'], source_status='projected_not_confirmed')
+                       retrieved_at_utc=article_source['retrieved_at_utc'], source_status='projected_not_confirmed',
+                       source='nhl_com_projected_lineup', source_as_of_date=date)
     coverage = []
     for team in names:
         if team in ambiguous_teams:
@@ -259,6 +261,150 @@ def acquire_game(game, date, fetch, sleep=time.sleep):
         coverage.append(dict(game_id=game['id'], team=team, status=status,
                              detail=detail, source_url=url))
     return parsed, coverage, game_sources
+
+
+
+PUCKAPI_GOALIES_URL = 'https://mcp.puckapi.com/v1/get_starting_goalies'
+PUCKAPI_GOALIE_STATUSES = {'confirmed', 'expected', 'likely', 'unknown'}
+
+
+def puckapi_goalie_rows(payload, games, date, retrieved_at_utc):
+    """Rows for PuckAPI starting-goalie picks, NHL.com misses only (caller filters).
+
+    The source's own status is preserved verbatim in source_status
+    (puckapi_confirmed/expected/likely/unknown); it is never upgraded to a
+    league confirmation. Rows without a player_id stay unresolved so
+    downstream blending quarantines them.
+    """
+    data = payload.get('data', payload) if isinstance(payload, dict) else {}
+    if not isinstance(data, dict):
+        data = {}
+    slate = {int(game['id']): game for game in games}
+    rows = []
+    for game in data.get('games') or []:
+        try:
+            game_id = int(game.get('game_id'))
+        except (TypeError, ValueError):
+            continue
+        if game_id not in slate:
+            continue
+        for side in ('away', 'home'):
+            entry = game.get(side) or {}
+            goalie = entry.get('goalie')
+            team = entry.get('team')
+            if not goalie or not team:
+                continue
+            status = str(goalie.get('status') or 'unknown').lower()
+            if status not in PUCKAPI_GOALIE_STATUSES:
+                status = 'unknown'
+            player_id = goalie.get('player_id')
+            rows.append(dict(
+                team=team, player_name=goalie.get('name'),
+                projected_status='projected_goalie', unit=1, role='G',
+                game_id=game_id, date=date,
+                player_id=int(player_id) if player_id else None,
+                match_status='matched' if player_id else 'unresolved',
+                source_url=PUCKAPI_GOALIES_URL,
+                identity_name=goalie.get('name'),
+                match_method='puckapi_player_id' if player_id else 'unresolved',
+                retrieved_at_utc=retrieved_at_utc,
+                source_status=f'puckapi_{status}',
+                source='puckapi_goalies', source_as_of_date=date))
+    return rows
+
+
+def _toi_seconds(value):
+    try:
+        minutes, seconds = str(value).split(':')
+        return int(minutes) * 60 + int(seconds)
+    except (ValueError, AttributeError):
+        return 0
+
+
+def carry_forward_rows(boxscore, team, game_id, date, last_game_date, retrieved_at_utc):
+    """Last-game skaters by TOI, labelled stale -- never a projection.
+
+    projected_status is carry_forward_skater (not projected_skater), so
+    downstream selection keeps its heuristic and cannot present these as
+    today's projected lineup. A same-day demotion/scratch is invisible
+    here by construction.
+    """
+    stats = (boxscore.get('playerByGameStats') or {})
+    side = None
+    for key in ('awayTeam', 'homeTeam'):
+        if (boxscore.get(key) or {}).get('abbrev') == team:
+            side = key
+    if side is None:
+        return []
+    rows = []
+    for group, role, slots in (('forwards', 'F', 12), ('defense', 'D', 6)):
+        players = sorted(stats.get(side, {}).get(group) or [],
+                         key=lambda p: _toi_seconds(p.get('toi')), reverse=True)
+        for player in players[:slots]:
+            name = (player.get('name') or {}).get('default')
+            player_id = player.get('playerId')
+            if not name or not player_id:
+                continue
+            rows.append(dict(
+                team=team, player_name=name,
+                projected_status='carry_forward_skater', unit=None, role=role,
+                game_id=game_id, date=date, player_id=int(player_id),
+                match_status='matched',
+                source_url='https://api-web.nhle.com/v1/gamecenter/boxscore',
+                identity_name=name, match_method='nhl_boxscore_player_id',
+                retrieved_at_utc=retrieved_at_utc,
+                source_status='stale_last_game_not_projected',
+                source='carry_forward_last_game',
+                source_as_of_date=last_game_date))
+    return rows
+
+
+def apply_fallbacks(rows, coverage, games, date, retrieved_at_utc,
+                    puckapi_payload=None, carry_fetch=None):
+    """Fill NHL.com misses only; every failure degrades, never blocks.
+
+    Goalies: PuckAPI rows for teams with no matched NHL.com projected
+    goalie. Lines: carry-forward rows for teams whose NHL.com section was
+    not captured. Coverage rows gain goalie_source / lineup_source /
+    source_as_of_date annotations; the NHL.com status is preserved.
+    """
+    rows = list(rows)
+    have_goalie = {(row['game_id'], row['team']) for row in rows
+                   if row.get('projected_status') == 'projected_goalie'
+                   and row.get('match_status') == 'matched'}
+    have_lineup = {(row['game_id'], row['team']) for row in coverage
+                   if row.get('status') == 'projected_lineup_available'}
+    annotations = {}
+    if puckapi_payload is not None:
+        for row in puckapi_goalie_rows(puckapi_payload, games, date, retrieved_at_utc):
+            key = (row['game_id'], row['team'])
+            if key in have_goalie:
+                continue
+            rows.append(row)
+            have_goalie.add(key)
+            annotations.setdefault(key, {})['goalie_source'] = row['source_status']
+    if carry_fetch is not None:
+        for entry in coverage:
+            key = (entry['game_id'], entry['team'])
+            if key in have_lineup:
+                continue
+            try:
+                boxscore, last_game_date = carry_fetch(entry['team'])
+                carried = carry_forward_rows(boxscore, entry['team'], entry['game_id'],
+                                             date, last_game_date, retrieved_at_utc)
+            except Exception:
+                carried = []
+            if carried:
+                rows.extend(carried)
+                note = annotations.setdefault(key, {})
+                note['lineup_source'] = 'carry_forward_last_game'
+                note['source_as_of_date'] = last_game_date
+    for entry in coverage:
+        note = annotations.get((entry['game_id'], entry['team']), {})
+        entry.setdefault('goalie_source', note.get('goalie_source'))
+        entry.setdefault('lineup_source', note.get('lineup_source'))
+        entry.setdefault('source_as_of_date', note.get('source_as_of_date'))
+    return rows, coverage
 
 
 def main():
@@ -290,11 +436,58 @@ def main():
             rows.extend(game_rows)
             coverage.extend(game_coverage)
             sources.extend(game_sources)
+
+    # Fallbacks fill NHL.com misses only and degrade silently: a missing
+    # PUCKAPI_API_KEY (free tier, GitHub secret) or any fetch failure just
+    # leaves the NHL.com result as-is.
+    retrieved = datetime.now(timezone.utc).isoformat()
+    puckapi_payload = None
+    puckapi_key = os.environ.get('PUCKAPI_API_KEY')
+    if puckapi_key:
+        try:
+            request = Request(PUCKAPI_GOALIES_URL,
+                              data=json.dumps({'date': args.date}).encode(),
+                              headers={'Content-Type': 'application/json',
+                                       'x-api-key': puckapi_key,
+                                       'User-Agent': 'Rink-Lab/0.1 research'})
+            with urlopen(request, context=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT), timeout=30) as response:
+                puckapi_bytes = response.read()
+            (raw / 'puckapi_goalies.json').write_bytes(puckapi_bytes)
+            puckapi_payload = json.loads(puckapi_bytes)
+            sources.append(dict(file='puckapi_goalies.json', url=PUCKAPI_GOALIES_URL,
+                                retrieved_at_utc=retrieved,
+                                sha256=hashlib.sha256(puckapi_bytes).hexdigest()))
+        except Exception:
+            puckapi_payload = None
+
+    def carry_fetch(team):
+        day = pd.Timestamp(args.date)
+        season = f'{day.year if day.month >= 7 else day.year - 1}{day.year + 1 if day.month >= 7 else day.year}'
+        schedule_data, schedule_source = fetch(
+            f'https://api-web.nhle.com/v1/club-schedule-season/{team}/{season}',
+            f'club_schedule_{team}.json')
+        sources.append(schedule_source)
+        prior = [g for g in json.loads(schedule_data).get('games', [])
+                 if g.get('gameType') == 2 and str(g.get('gameDate', '')) < args.date
+                 and g.get('gameState') in {'OFF', 'FINAL'}]
+        if not prior:
+            raise ValueError('No prior completed game')
+        last = max(prior, key=lambda g: g['gameDate'])
+        boxscore_data, boxscore_source = fetch(
+            f"https://api-web.nhle.com/v1/gamecenter/{last['id']}/boxscore",
+            f'boxscore_{team}_{last["id"]}.json')
+        sources.append(boxscore_source)
+        return json.loads(boxscore_data), last['gameDate']
+
+    rows, coverage = apply_fallbacks(rows, coverage, games, args.date, retrieved,
+                                     puckapi_payload=puckapi_payload,
+                                     carry_fetch=carry_fetch)
     out = Path('data/processed/forecasts') / raw.name
     out.mkdir(parents=True)
     columns = ['team', 'player_name', 'projected_status', 'unit', 'role',
                'game_id', 'date', 'player_id', 'match_status', 'source_url',
-               'identity_name', 'match_method', 'retrieved_at_utc', 'source_status']
+               'identity_name', 'match_method', 'retrieved_at_utc', 'source_status',
+               'source', 'source_as_of_date']
     frame = pd.DataFrame(rows, columns=columns)
     if frame.empty and not args.allow_empty:
         raise ValueError('No projected lineups acquired')
@@ -303,7 +496,7 @@ def main():
     frame.to_csv(out / 'projected_lineups.csv', index=False)
     pd.DataFrame(coverage).to_csv(out / 'coverage.csv', index=False)
     metadata = dict(date=args.date, retrieved_at_utc=datetime.now(timezone.utc).isoformat(), raw_snapshot=str(raw), sources=sources,
-                    interpretation='Published projected lineups. First-listed goalies are projected, including any game-time decisions; ordering does not establish confirmation.',
+                    interpretation='NHL.com projected lineups are primary. Fallback rows are labelled by source: puckapi_goalies (source_status preserves the source claim, e.g. puckapi_confirmed; not a league confirmation) and carry_forward_last_game skaters (stale last-game TOI order, source_as_of_date is that game; never a projection).',
                     files={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.glob('*.csv')})
     (raw / 'metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
     (out / 'manifest.json').write_text(json.dumps(metadata, indent=2) + '\n')
