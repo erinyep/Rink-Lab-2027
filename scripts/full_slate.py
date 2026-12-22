@@ -417,6 +417,7 @@ def lineup_coverage_summary(snapshot_dir=None, schedule=None):
         "teams_with_projected_lineup": 0,
         "teams_with_projected_goalie": 0,
         "degraded_teams": {},
+        "degraded_team_details": {},
         "goalie_status": "projected_not_confirmed",
     }
     if not snapshot_dir or not Path(snapshot_dir).is_dir():
@@ -437,6 +438,10 @@ def lineup_coverage_summary(snapshot_dir=None, schedule=None):
                 summary["teams_with_projected_lineup"] += 1
             else:
                 summary["degraded_teams"][row.get("team")] = row.get("status")
+                if row.get("detail"):
+                    # Safe detail only (HTTP status / exception class),
+                    # written by snapshot_nhl_lineups.classify_capture_error.
+                    summary["degraded_team_details"][row.get("team")] = row["detail"]
     lineups_path = snapshot_dir / "projected_lineups.csv"
     if lineups_path.is_file():
         with lineups_path.open(newline="") as handle:
