@@ -54,7 +54,7 @@ jobs:
       - name: Create run workspace
         run: mkdir -p "$RUNNER_TEMP/rink-lab-postgame-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
       - name: Run postgame unit tests
-        run: python -m unittest tests.test_postgame_scoring tests.test_full_slate
+        run: python -m unittest tests.test_postgame_scoring tests.test_full_slate tests.test_surprise_review
       - name: Plan scoring (bundle and team-model discovery)
         id: plan
         shell: bash
@@ -161,6 +161,16 @@ jobs:
           python scripts/full_slate.py scan-public \
             "$dest" docs/history/postgame_index.json \
             docs/history/postgame_scoreboard.json
+          # Surprise analytics are independent of selected forecasts and must
+          # not block publishing an otherwise valid postgame scorecard.
+          if python scripts/publish_surprise_review.py --history-dir docs/history --out-dir "$work/surprise" &&
+             python scripts/full_slate.py scan-public "$work/surprise"; then
+            mkdir -p docs/surprise
+            cp "$work/surprise/index.html" "$work/surprise/review.json" docs/surprise/
+            git add docs/surprise/index.html docs/surprise/review.json
+          else
+            echo "::warning::Surprise review unavailable; existing report unchanged."
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$dest" docs/history/postgame_index.json \

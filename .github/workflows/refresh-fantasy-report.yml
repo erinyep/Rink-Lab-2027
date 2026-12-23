@@ -395,6 +395,29 @@ jobs:
               f.write(f'ESPN_RULES={rules}\n')
               f.write(f'ESPN_FUTURE_ROSTER={future}\n')
           PY
+      - name: Capture private remaining-matchup inputs (shadow only)
+        if: steps.target.outputs.proceed == 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_espn.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 4
+        shell: bash
+        env:
+          ESPN_LEAGUE_ID: ${{ secrets.ESPN_LEAGUE_ID }}
+          ESPN_SEASON_ID: ${{ secrets.ESPN_SEASON_ID }}
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+        run: |
+          set -euo pipefail
+          private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          scenario_inputs="data/processed/espn/matchup_inputs_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.json"
+          if python scripts/acquire_matchup_scenario_inputs.py \
+            --snapshot "$ESPN_SNAPSHOT" \
+            --team-id "$(python -c 'import json; print(json.load(open("config/fantasy_report.json"))["team_id"])')" \
+            --out "$scenario_inputs" >"$private_temp/matchup-inputs.log" 2>&1; then
+            echo "MATCHUP_INPUTS=$scenario_inputs" >> "$GITHUB_ENV"
+            echo "Private matchup input capture complete; scenario forecasts require independent frozen future inputs."
+          else
+            echo "::warning::Private matchup input acquisition unavailable; report continues without weekly probabilities."
+          fi
       - name: Build current fantasy report
         id: fantasy_build
         if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_espn.outcome == 'success'

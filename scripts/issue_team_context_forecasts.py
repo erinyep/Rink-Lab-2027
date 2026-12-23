@@ -103,6 +103,23 @@ def main():
         predictions['probability_calibration_training_through']=calibration['training_through']
     a.out.mkdir(parents=True)
     predictions.to_csv(a.out/'team_win_probabilities.csv',index=False)
+    # Freeze a parallel, unselected volatility forecast alongside this issue.
+    # Missing/inconsistent archive or context evidence must never block the
+    # selected direct-team release. Do not generate shadow rows after puck drop.
+    volatility_status='unavailable'
+    try:
+        from src.fantasy.surprise_review import pregame_shadow
+        shadow=pregame_shadow(a.out/'team_win_probabilities.csv',Path('docs/history'))
+        if any(pd.Timestamp(g['startTimeUTC'])<=pd.Timestamp(datetime.now(timezone.utc))
+               for g in games):
+            # A delayed diagnostic is not prospective; omit any started rows.
+            still_pregame={str(g['id']) for g in games if pd.Timestamp(g['startTimeUTC'])>pd.Timestamp(datetime.now(timezone.utc))}
+            shadow['games']=[row for row in shadow['games'] if row['game_id'] in still_pregame]
+        shadow['shadow_generated_at_utc']=datetime.now(timezone.utc).isoformat()
+        (a.out/'volatility_shadow.json').write_text(json.dumps(shadow,indent=2,allow_nan=False)+'\n')
+        volatility_status='shadow_only'
+    except Exception as exc:
+        volatility_status='unavailable:'+type(exc).__name__
     features.to_csv(a.out/'team_goal_forecasts.csv',index=False)
     audit.to_csv(a.out/'input_reconciliation.csv',index=False)
     view=predictions[['away','home','away_goal_mean','home_goal_mean','home_win_probability','baseline_home_win_probability','probability_change_vs_baseline']].copy()
@@ -111,7 +128,7 @@ def main():
     body=f'<p>{len(games)} of {len(scheduled)} scheduled games issued with at least ten minutes before puck drop. Fitted through {model["training_through"]}; uses official history through yesterday where available. Team offense, opposing defense, home ice, rest and lagged xG now affect goal means.</p><main>'+view.round(3).to_html(index=False)+'</main>'
     if excluded:
         body+='<p>Excluded from prospective forecasts: '+', '.join(f"{g['away']} at {g['home']} ({g['reason']})" for g in excluded)+'.</p>'
-    body+='<p>Win probabilities are derived from the goal model, not a second independently fitted model. Positive change means higher home-win probability than the simple goal-history baseline. Lineups and starters are not confirmed inputs; p10–p90 goal ranges remain uncalibrated.</p><p><a href="team_win_probabilities.csv">Probability CSV</a> · <a href="team_goal_forecasts.csv">Goals and feature inputs CSV</a> · <a href="../history/'+a.model_release.name+'/README.md">Training and validation results</a></p>'
+    body+='<p>Win probabilities are derived from the goal model, not a second independently fitted model. Positive change means higher home-win probability than the simple goal-history baseline. Lineups and starters are not confirmed inputs; p10–p90 goal ranges remain uncalibrated.</p><p><a href="team_win_probabilities.csv">Probability CSV</a> · <a href="../surprise/">Game surprise review</a> · <a href="team_goal_forecasts.csv">Goals and feature inputs CSV</a> · <a href="../history/'+a.model_release.name+'/README.md">Training and validation results</a></p>'
     (a.out/'index.html').write_text(page('Updated team model — '+a.date,body))
     excluded_label=', '.join(f"{g['away']} at {g['home']}" for g in excluded) or 'none'
     (a.out/'README.md').write_text(f'''# Updated team model — {a.date}
@@ -141,6 +158,7 @@ Probability calibration challenger: {'saved separately in the probability CSV; r
         probability_calibration_manifest_sha256=digest(a.probability_calibration_release/'manifest.json') if calibration else None,
         probability_calibration_code_sha256=digest('src/fantasy/probability_calibration.py'),
         selected_probability_model='raw_direct_team',probability_calibration_status='challenger_only',
+        volatility_shadow_status=volatility_status,
         code_sha256={name:digest(name) for name in ['scripts/issue_team_context_forecasts.py',
             'src/fantasy/model_policy.py','src/fantasy/team_probability.py',
             'config/team_goal_model_active.json']},
