@@ -42,6 +42,8 @@ ALLOWED_PREFIX = "docs/history/postgame_"
 ALLOWED_EXACT = {
     "docs/history/postgame_index.json",
     "docs/history/postgame_scoreboard.json",
+    "docs/surprise/index.html",
+    "docs/surprise/review.json",
 }
 
 

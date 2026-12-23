@@ -43,3 +43,7 @@ The current 13-date review (through Dec 21) is descriptive: 33 upsets in 86 non-
 
 A future postgame workflow can call `write_review(history_dir, out_dir)` after saving scorecards; public pregame workflow can call `pregame_shadow(...)` only for a fresh frozen release. If the report is generated outside an automated workflow, its date is the last saved scorecard, not today's date.
 
+
+## December 22 scorecard update
+
+97 scored games, 39 observed upsets vs 40.91 expected. Shadow historical cohort now 60 games; winner shrinkage still selects zero. The dashboard is rebuilt after the postgame scorer; selected team probabilities are unchanged.
