@@ -1,98 +1,33 @@
 {
   "schema_version": 2,
-  "mode": "full_slate_manual_dispatch",
-  "target_date": "2026-12-22",
-  "generated_at_utc": "2026-12-22T14:42:47.232434+00:00",
-  "generated_at_et": "2026-12-22T09:42:47.232434-05:00",
-  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/51084410875",
+  "mode": "full_slate_scheduled_backup",
+  "target_date": "2026-12-23",
+  "generated_at_utc": "2026-12-23T17:56:11.660584+00:00",
+  "generated_at_et": "2026-12-23T12:56:11.660584-05:00",
+  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/51400142362",
   "slate": {
-    "games": 11,
-    "empty": false,
-    "first_puck_drop_utc": "2026-12-23T00:00:00Z",
-    "first_puck_drop_et": "2026-12-22T19:00:00-05:00"
+    "games": 0,
+    "empty": true,
+    "first_puck_drop_utc": null,
+    "first_puck_drop_et": null
   },
   "surfaces": {
     "public": {
-      "status": "published",
-      "lineup_inputs": {
-        "source": "NHL.com projected lineup articles via scripts/snapshot_nhl_lineups.py",
-        "capture_status": "capture_failed_or_unavailable",
-        "captured_at_utc": "2026-12-22T14:37:53.668885+00:00",
-        "teams_total": 22,
-        "teams_with_projected_lineup": 0,
-        "teams_with_projected_goalie": 0,
-        "degraded_teams": {
-          "STL": "source_unavailable",
-          "TBL": "source_unavailable",
-          "BOS": "source_unavailable",
-          "NYI": "source_unavailable",
-          "NJD": "source_unavailable",
-          "NYR": "source_unavailable",
-          "BUF": "source_unavailable",
-          "PIT": "source_unavailable",
-          "MTL": "source_unavailable",
-          "CBJ": "source_unavailable",
-          "TOR": "source_unavailable",
-          "DET": "source_unavailable",
-          "WPG": "source_unavailable",
-          "NSH": "source_unavailable",
-          "CGY": "source_unavailable",
-          "DAL": "source_unavailable",
-          "LAK": "source_unavailable",
-          "MIN": "source_unavailable",
-          "VGK": "source_unavailable",
-          "ANA": "source_unavailable",
-          "SJS": "source_unavailable",
-          "SEA": "source_unavailable"
-        },
-        "goalie_status": "projected_not_confirmed"
-      },
+      "status": "skipped_no_games",
+      "lineup_inputs": null,
       "market_benchmark": {
-        "source": "Kalshi KXNHLGAME public quotes via scripts/capture_kalshi_benchmark.py",
-        "status": "captured",
+        "status": "not_captured",
         "benchmark_only_not_model_input": true,
-        "games_mapped": 11,
-        "games_total": 11,
-        "games_quarantined": 0,
-        "quarantined": [],
-        "median_spread": 0.010000000000000009,
-        "sampled_at_utc": "2026-12-22T14:40:32.546421+00:00",
-        "artifact_path": "docs/history/kalshi_benchmark_2026-12-22",
-        "promotion_gate_paired_games": 60,
-        "error": null
-      },
-      "issued_at_utc": "2026-12-22T14:40:03.496079+00:00",
-      "issued_at_et": "2026-12-22T09:40:03.496079-05:00",
-      "bundle_path": "outputs/per_game_forecast/frozen/daily_2026-12-22_20261222T143930Z",
-      "bundle_manifest_sha256": "b5c5329da1c37328cde2ab061d45ae8dfaf50b57a255bb974fb45ccc01a26650",
-      "games": 11,
-      "pregame_games": 11,
-      "late_games": [],
-      "rows": {
-        "player_projections.csv": 3500,
-        "team_projections.csv": 154,
-        "goalie_projections.csv": 102,
-        "game_team_coverage.csv": 22
-      },
-      "availability": "disabled_public_data_only",
-      "source_cutoffs": {
-        "statistical_history_last_game_date": "2026-12-21",
-        "moneypuck_latest_game_date": "2026-12-21",
-        "moneypuck_retrieved_at_utc": "2026-12-22T14:38:53.049869+00:00"
+        "games_mapped": 0,
+        "games_total": null,
+        "artifact_path": null
       }
     },
     "fantasy": {
       "status": "published",
       "included": true,
-      "report_date": "2026-12-22",
-      "report_created_at": "Dec 22, 9:42 AM ET",
-      "coverage": {
-        "skaters_matched": 16,
-        "skaters_eligible": 16,
-        "goalies_matched": 1,
-        "goalies_eligible": 1,
-        "nhl_identity_source": "present"
-      }
+      "report_date": "2026-12-23",
+      "report_created_at": "Dec 23, 12:56 PM ET"
     }
   }
 }
