@@ -13,6 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .kalshi_benchmark import card_market_gate_exclusion
+
 PROSPECTIVE_FROM = "2026-12-21"
 CHALLENGERS = ("calibrated_team_trial", "original_player_sum",
                "goal_history_baseline", "walkforward_refit_challenger",
@@ -87,7 +89,7 @@ game/model keys, and uses the exact same games for each paired comparison.
 Missing challenger rows remain coverage gaps, never imputed predictions.
 """
     pairs = {model: [] for model in CHALLENGERS}
-    seen_games, missing = set(), []
+    seen_games, missing, excluded_market_dates = set(), [], {}
     for path in sorted(Path(history_dir).glob("postgame_*/scorecard.json")):
         card = json.loads(path.read_text())
         if card.get("status") != "scored":
@@ -126,6 +128,14 @@ Missing challenger rows remain coverage gaps, never imputed predictions.
         market_path = path.parent / "market_paired_scores.csv"
         if not market_path.exists():
             continue
+        exclusion = card_market_gate_exclusion(history_dir, card)
+        if exclusion:
+            excluded_market_dates[day] = exclusion
+            continue
+        if manifest_path.exists():
+            expected = json.loads(manifest_path.read_text()).get("files", {}).get("market_paired_scores.csv")
+            if expected and hashlib.sha256(market_path.read_bytes()).hexdigest() != expected:
+                raise ValueError("Changed archived market scores: " + day)
         market_seen = set()
         for row in _rows(market_path):
             gid = row["game_id"]
@@ -164,6 +174,7 @@ Missing challenger rows remain coverage gaps, never imputed predictions.
         "bootstrap": {"unit": "game", "draws": 4000, "seed": 20261221,
                       "interval": "paired percentile 95%"},
         "missing_loss_file_dates": missing,
+        "excluded_market_dates": excluded_market_dates,
         "direct_games_available": len(seen_games), "comparisons": comparisons,
         "note": "Deltas are challenger minus direct-team on identical games. "
                 "Negative loss deltas favor the challenger. Historical results "

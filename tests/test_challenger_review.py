@@ -100,6 +100,27 @@ class PairedReviewTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "differ"):
                 build_challenger_review(root)
 
+    def test_archived_late_market_provenance_excludes_only_market_series(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            day = "2026-12-21"
+            loss = _losses(.6, 1)
+            f = card(root, day, [score(1, "direct_team", *loss),
+                score(1, "calibrated_team_trial", *loss)])
+            capture = root / ("kalshi_benchmark_" + day + "_late")
+            capture.mkdir()
+            (capture / "manifest.json").write_text(json.dumps({"excluded_from_gate": True}))
+            (f / "scorecard.json").write_text(json.dumps({
+                "date": day, "status": "scored", "winner_metrics": {},
+                "market_benchmark": {"benchmark_path": "docs/history/" + capture.name}}))
+            write_rows(f / "market_paired_scores.csv", [dict(
+                game_id="1", home_win=1, direct_team=.6,
+                market_devigged=.8, blend_75_25=.65, blend_50_50=.7)])
+            review = build_challenger_review(root)
+            self.assertEqual(review["comparisons"]["blend_75_25"]["prospective"]["games"], 0)
+            self.assertEqual(review["comparisons"]["calibrated_team_trial"]["prospective"]["games"], 1)
+            self.assertIn(day, review["excluded_market_dates"])
+
     def test_missing_files_and_invalid_probabilities(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

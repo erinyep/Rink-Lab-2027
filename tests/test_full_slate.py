@@ -12,6 +12,7 @@ from scripts.full_slate import (
     parse_fantasy_coverage,
     parse_schedule,
     resolve_mode,
+    refresh_fantasy_surface,
     status_published_for,
     scan_public_paths,
     sync_directory,
@@ -191,6 +192,23 @@ class ResolveModeTests(unittest.TestCase):
             status=published_status(public="skipped_no_games"))
         self.assertFalse(mode["proceed"])
 
+    def test_stale_fantasy_only_guard_preserves_public_release(self):
+        for public in ("published", "skipped_no_games"):
+            status = published_status(public=public)
+            mode = resolve_mode("schedule", now=eastern(2026, 12, 9, 12),
+                                status=status, fantasy_report={"date": "2026-12-08"})
+            self.assertTrue(mode["proceed"])
+            self.assertFalse(mode["full_slate"])
+            self.assertTrue(mode["include_fantasy"])
+            fresh = resolve_mode("schedule", now=eastern(2026, 12, 9, 12),
+                                 status=status, fantasy_report={"date": "2026-12-09"})
+            self.assertFalse(fresh["proceed"])
+            refreshed = refresh_fantasy_surface(status, {"date": "2026-12-09"},
+                                                "2026-12-09")
+            self.assertEqual(refreshed["surfaces"]["public"], status["surfaces"]["public"])
+            self.assertEqual(refreshed["surfaces"]["fantasy"]["report_date"], "2026-12-09")
+        self.assertIsNone(refresh_fantasy_surface(published_status(), {"date":"2026-12-10"}, "2026-12-10"))
+
     def test_status_published_for_requires_matching_date_and_surface(self):
         self.assertTrue(status_published_for(published_status(), "2026-12-09"))
         self.assertFalse(status_published_for(published_status(), "2026-12-10"))
@@ -260,6 +278,8 @@ class ScheduleTests(unittest.TestCase):
     def test_malformed_schedule_fails_closed(self):
         with self.assertRaises(ValueError):
             parse_schedule({}, "2026-12-07")
+        with self.assertRaises(ValueError):
+            parse_schedule({"gameWeek": []}, "2026-12-07")
 
 
 class PublicationGuardTests(unittest.TestCase):

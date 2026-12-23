@@ -1,0 +1,24 @@
+name: Publication watchdog
+on:
+  workflow_dispatch:
+  schedule:
+    # Audit independently from issuer/no-op guard, during ET game-prep and
+    # early-evening hours. GitHub cron itself can be delayed; an off-platform
+    # alert remains the independent fallback if scheduling stops entirely.
+    - cron: '37 11-23 * * *'
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Audit schedule and publication freshness
+        run: |
+          today_et=$(TZ=America/New_York date +%F)
+          python scripts/publication_watchdog.py --date "$today_et" --status-json docs/status.json --fantasy-manifest docs/report/manifest.json --fail-on-alert

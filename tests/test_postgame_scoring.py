@@ -13,7 +13,7 @@ from scripts.postgame_scoring import (
     acquire_actuals, actuals_only_scorecard, blend_starter_brier,
     build_scoreboard, discover_bundles, parse_schedule_games,
     preserve_previous_vintage, render_summary_markdown, resolve_target_date,
-    market_paired_scoring, safe_failure_summary, summarize_scorecard,
+    market_paired_scoring, safe_failure_summary, summarize_scorecard, finalize_scorecard_manifest,
     team_model_for_date,
     validate_allowlisted,
 )
@@ -152,6 +152,21 @@ class SummarizeTest(unittest.TestCase):
             self.assertIn("direct_team", markdown)
             self.assertIn("calibrated_opponent_sog_trial", markdown)
 
+    def test_final_manifest_hashes_summary_and_market_artifacts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "manifest.json").write_text(json.dumps({
+                "inputs": {"bundle": "original"}, "files": {"README.md": "obsolete"}}))
+            for name in ("README.md", "scorecard.json", "market_paired_scores.csv"):
+                (folder / name).write_text("final " + name)
+            result = finalize_scorecard_manifest(folder)
+            self.assertEqual(result["inputs"]["bundle"], "original")
+            self.assertEqual(set(result["files"]), {"README.md", "scorecard.json", "market_paired_scores.csv"})
+            self.assertNotEqual(result["files"]["README.md"], "obsolete")
+            for name, digest in result["files"].items():
+                import hashlib
+                self.assertEqual(hashlib.sha256((folder/name).read_bytes()).hexdigest(), digest)
+
     def test_actuals_only_never_reconstructs(self):
         card = actuals_only_scorecard(
             "2026-11-28", {"final_games": 9, "pending_games": [],
@@ -176,6 +191,7 @@ class MarketPairedTest(unittest.TestCase):
              "calibrated_probability": 0.42,
              "goal_history_probability": 0.45},
         ])
+        (folder / "manifest.json").write_text(json.dumps({"date": day}))
         return folder
 
     def test_paired_scoring_identical_games_and_gate(self):
@@ -191,6 +207,8 @@ class MarketPairedTest(unittest.TestCase):
                 "2026-12-07", evaluate, history_dir=history)
             self.assertEqual(summary["status"], "scored")
             self.assertEqual(summary["paired_games"], 1)
+            self.assertEqual(summary["gate_eligible_paired_games"], 1)
+            self.assertFalse(summary["excluded_from_gate"])
             self.assertEqual(summary["promotion_gate_paired_games"], 60)
             self.assertFalse(summary["gate_met"])
             for series in ("market_midpoint", "market_devigged",
@@ -201,6 +219,37 @@ class MarketPairedTest(unittest.TestCase):
                 summary["metrics"]["blend_50_50"]["brier"],
                 (0.5 * 0.60 + 0.5 * 0.63 - 1) ** 2)
             self.assertEqual(len(paired), 1)
+
+    def test_excluded_reference_capture_remains_descriptive_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            history, evaluate = root / "history", root / "evaluate"
+            benchmark = self._benchmark(history)
+            (benchmark / "manifest.json").write_text(json.dumps({
+                "excluded_from_gate": True, "capture_label": "late_partial"}))
+            write_csv(evaluate / "team_games.csv", [
+                {"game_id": 1, "home": "COL", "away": "NYI",
+                 "home_score": 4, "away_score": 2,
+                 "original_home_probability": 0.57}])
+            summary, paired = market_paired_scoring(
+                "2026-12-07", evaluate, history_dir=history)
+            self.assertEqual(len(paired), 1)
+            self.assertEqual(summary["paired_games"], 1)
+            self.assertTrue(summary["excluded_from_gate"])
+            self.assertEqual(summary["gate_eligible_paired_games"], 0)
+            self.assertFalse(summary["gate_met"])
+            # Emulate a historical card that did not yet carry the new flag.
+            summary.pop("excluded_from_gate")
+            summary.pop("gate_exclusion_reason")
+            card = history / "postgame_2026-12-07"
+            card.mkdir()
+            (card / "scorecard.json").write_text(json.dumps({
+                "date": "2026-12-07", "status": "scored",
+                "winner_metrics": {}, "market_benchmark": summary}))
+            _, board = build_scoreboard(history)
+            market = board["market_benchmark"]
+            self.assertEqual(market["paired_games"], 0)
+            self.assertEqual(market["excluded_reference_captures"][0]["paired_games"], 1)
 
     def test_missing_benchmark_contributes_no_market_score(self):
         with tempfile.TemporaryDirectory() as tmp:

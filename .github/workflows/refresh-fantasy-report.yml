@@ -100,7 +100,7 @@ jobs:
             --include-fantasy "$INCLUDE_FANTASY_INPUT" \
             --schedule-cron "$SCHEDULE_CRON" \
             --first-puck-drop-et "$FIRST_PUCK_DROP_ET" \
-            --status-json docs/status.json >> "$GITHUB_OUTPUT"
+            --status-json docs/status.json --fantasy-manifest docs/report/manifest.json >> "$GITHUB_OUTPUT"
       - name: Scheduled run skipped by Eastern-time/status guard
         if: steps.target.outputs.proceed != 'true'
         run: echo "Skipping (${{ steps.target.outputs.trigger }}); no publication for ${{ steps.target.outputs.date }}."
@@ -110,9 +110,9 @@ jobs:
       - name: Create run-specific private workspace
         if: steps.target.outputs.proceed == 'true'
         run: mkdir -p "$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-      - name: Check NHL schedule for full slate
+      - name: Check NHL schedule for target date
         id: schedule
-        if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate == 'true'
+        if: steps.target.outputs.proceed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -337,9 +337,26 @@ jobs:
             echo "::error::Today's NHL forecast failed release validation; detailed logs were suppressed."
             exit 1
           fi
+      - name: Refresh private ESPN snapshot for no-games day
+        id: offday_espn
+        if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty == 'true' && steps.target.outputs.include_fantasy == 'true'
+        continue-on-error: ${{ steps.target.outputs.full_slate == 'true' }}
+        shell: bash
+        env:
+          ESPN_LEAGUE_ID: ${{ secrets.ESPN_LEAGUE_ID }}
+          ESPN_SEASON_ID: ${{ secrets.ESPN_SEASON_ID }}
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+        run: |
+          set -euo pipefail
+          private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          if ! python scripts/refresh_espn_snapshot.py >"$private_temp/offday-espn.log" 2>&1; then
+            echo "::error::Off-day ESPN snapshot failed; private details suppressed."
+            exit 1
+          fi
       - name: Refresh private ESPN rules and future roster
         id: fantasy_espn
-        if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_validate.outcome == 'success'
+        if: steps.target.outputs.proceed == 'true' && steps.target.outputs.include_fantasy == 'true' && ((steps.schedule.outputs.empty != 'true' && steps.fantasy_validate.outcome == 'success') || (steps.schedule.outputs.empty == 'true' && steps.offday_espn.outcome == 'success'))
         continue-on-error: ${{ steps.target.outputs.full_slate == 'true' }}
         shell: bash
         env:
@@ -435,9 +452,26 @@ jobs:
               raise SystemExit('Fantasy forecast coverage summary missing; refusing publication.')
           print(coverage.group(0))
           PY
+      - name: Build standings and roster report with no forecasts
+        id: offday_build
+        if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty == 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_espn.outcome == 'success'
+        continue-on-error: ${{ steps.target.outputs.full_slate == 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          if ! python scripts/build_offday_report.py \
+            --date "${{ steps.target.outputs.date }}" \
+            --rules "$ESPN_RULES" --future-roster "$ESPN_FUTURE_ROSTER" --espn-snapshot "$ESPN_SNAPSHOT" \
+            --team-id "$(python -c 'import json; print(json.load(open("config/fantasy_report.json"))["team_id"])')" \
+            --out "reports/today/${{ steps.target.outputs.date }}_github_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}" \
+            >"$private_temp/offday-report.log" 2>&1; then
+            echo "::error::Off-day report build failed; private details suppressed."
+            exit 1
+          fi
       - name: Export and verify the public report fields
         id: fantasy_export
-        if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_build.outcome == 'success'
+        if: steps.target.outputs.proceed == 'true' && steps.target.outputs.include_fantasy == 'true' && (steps.fantasy_build.outcome == 'success' || steps.offday_build.outcome == 'success')
         continue-on-error: ${{ steps.target.outputs.full_slate == 'true' }}
         shell: bash
         run: |
@@ -472,15 +506,18 @@ jobs:
                       raise SystemExit('Private filesystem path found in public fantasy report')
           PY
       - name: Publish sanitized report to GitHub Pages
-        if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate != 'true' && steps.target.outputs.include_fantasy == 'true'
+        if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_export.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
           public_report="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/public-report"
-          cp -R "$public_report/." docs/report/
+          python scripts/full_slate.py sync-dir --source "$public_report" --dest docs/report
+          python scripts/full_slate.py refresh-fantasy-status --date "${{ steps.target.outputs.date }}" \
+            --status-json docs/status.json --fantasy-manifest docs/report/manifest.json \
+            --workflow-run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/report
+          git add docs/report docs/status.json
           if git diff --cached --quiet; then
             echo "The sanitized fantasy report is already current."
             exit 0
@@ -512,9 +549,23 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$SCHEDULE_EMPTY" = "true" ]; then
+            fantasy_status=skipped_not_requested
+            fantasy_args=()
+            if [ -f docs/report/manifest.json ]; then
+              fantasy_args+=(--fantasy-manifest docs/report/manifest.json)
+            fi
+            if [ "$INCLUDE_FANTASY" = "true" ]; then
+              fantasy_status=failed
+              if [ "$FANTASY_EXPORT_OUTCOME" = "success" ]; then
+                python scripts/full_slate.py sync-dir --source "$private_temp/public-report" --dest docs/report
+                git add docs/report
+                fantasy_status=published
+                fantasy_args=(--fantasy-manifest docs/report/manifest.json)
+              fi
+            fi
             python scripts/full_slate.py build-status \
               --date "$TARGET_DATE" --schedule-json "$private_temp/schedule.json" \
-              --public-status skipped_no_games --fantasy-status skipped_no_games \
+              --public-status skipped_no_games --fantasy-status "$fantasy_status" "${fantasy_args[@]}" \
               --include-fantasy "$INCLUDE_FANTASY" \
               --mode "full_slate_${TRIGGER}" \
               --workflow-run-url "$run_url" --out docs/status.json
@@ -528,7 +579,11 @@ jobs:
             git commit -m "Record no-slate status for $TARGET_DATE"
             git pull --rebase origin main
             git push origin HEAD:main
-            echo "No NHL games on $TARGET_DATE; recorded status and skipped publication."
+            echo "No NHL games on $TARGET_DATE; public skipped, fantasy=$fantasy_status."
+            if [ "$INCLUDE_FANTASY" = "true" ] && [ "$fantasy_status" != "published" ]; then
+              echo "::error::No-game-day fantasy report could not refresh; public slate remains untouched."
+              exit 1
+            fi
             exit 0
           fi
           public_status=failed
