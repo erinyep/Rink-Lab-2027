@@ -112,7 +112,7 @@ def require_fantasy_forecast_coverage(own, goalie_projections, identity_sources)
 def validate_matchup_scenario(scenario,metadata_path,target_date,team_id,ownmatch,other,caps,own,opponent,gaps,minimum,fixtures):
     meta=json.loads(metadata_path.read_text())
     if (scenario['snapshot_sha256']!=sha(metadata_path)
-        or scenario['as_of_utc']!=meta['retrieval_completed_at_utc']
+        or scenario.get('snapshot_as_of_utc',scenario['as_of_utc'])!=meta['retrieval_completed_at_utc']
         or scenario['date']!=target_date
         or int(scenario['matchup_period'])!=int(ownmatch.matchup_period.iloc[0])
         or int(scenario['team_ids']['own'])!=int(team_id)
@@ -136,6 +136,10 @@ def validate_matchup_scenario(scenario,metadata_path,target_date,team_id,ownmatc
         gs=match[match.category.eq('GS')]
         if len(gs)!=1 or finite(current.get('GS'))!=finite(gs.score.iloc[0]):
             raise ValueError('Scenario start count differs from snapshot')
+    cutoff=datetime.fromisoformat(scenario['as_of_utc'])
+    saved_asof=datetime.fromisoformat(meta['retrieval_completed_at_utc'])
+    if cutoff.tzinfo is None or not saved_asof<=cutoff<=datetime.now(timezone.utc):
+        raise ValueError('Scenario issuance cutoff is invalid')
     frames={'own':own,'opponent':opponent}
     by_side={side:{normalize_espn_id(r['espn_player_id']):r for r in frame.to_dict('records')}
              for side,frame in frames.items()}
@@ -395,6 +399,14 @@ def main():
         # only aggregates are added to the private/public report, not inputs.
         try:
             scenario=json.loads(args.matchup_scenario.read_text())
+            if scenario.get('status')=='inputs_incomplete' and scenario.get('complete') is False:
+                # A producer's missingness is intended to be actionable, but
+                # only known safe code/count fields need enter public output.
+                shadow['missingness']=[dict(code=r['code'],count=r['count'])
+                    for r in scenario.get('missingness',[])
+                    if isinstance(r.get('code'),str) and r['code'].replace('_','').isalnum()
+                    and isinstance(r.get('count'),int) and r['count']>=0]
+                raise ValueError('Scenario producer reports incomplete inputs')
             opponent=roster[roster.fantasy_team_id.eq(other.team_id.iloc[0])].merge(cw,on='espn_player_id',how='left',validate='one_to_one')
             opponent['schedule_team']=opponent.nhl_team.map(lambda x:aliases.get(normalize_team(x)))
             opponent['eligible']=opponent.eligible_slots.fillna('').str.split('|')
@@ -409,8 +421,10 @@ def main():
         except (ValueError,KeyError,TypeError,OverflowError,OSError):
             # This optional input must never block selected forecast publication
             # or leak private source paths/records in Pages diagnostics.
-            shadow['status']='inputs_rejected'
-            shadow['note']='Private scenario failed cutoff, snapshot, exposure or lineup validation. No weekly probabilities published.'
+            shadow['status']='inputs_incomplete' if shadow.get('missingness') else 'inputs_rejected'
+            shadow['note']=('Private scenario inputs are incomplete; no weekly probabilities published.'
+                            if shadow.get('missingness') else
+                            'Private scenario failed cutoff, snapshot, exposure or lineup validation. No weekly probabilities published.')
     payload['matchup_challenger']=shadow
     if not historical_gp_available:
         payload['limitations'].append('Prior NHL game counts are unavailable in the sanitized forecast export; streamer GP is shown as unavailable.')

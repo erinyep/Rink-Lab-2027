@@ -34,6 +34,8 @@ def main():
         shadow=data['matchup_challenger']
         safe={k:shadow[k] for k in ('status','note','scope','draws','seed',
              'own_goalie_starts','opponent_goalie_starts') if k in shadow}
+        safe['missingness']=[dict(code=r['code'],count=r['count'])
+                             for r in shadow.get('missingness',[])]
         category_names={c['name'] for c in data['categories']}
         def clean_category_rows(rows):
             return {k:{f:v.get(f) for f in ('win','tie','loss','comparison_fraction')}
