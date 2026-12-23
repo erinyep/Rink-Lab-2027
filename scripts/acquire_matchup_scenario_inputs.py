@@ -18,6 +18,7 @@ sys.path.insert(0,str(ROOT))
 from src.fantasy.espn_client import ESPNConfig, connect_espn
 from src.fantasy.espn_snapshot import _roster_rows
 from src.fantasy.matchup_challenger import finite, matchup_ratio
+from espn_api.hockey.constant import PRO_TEAM_MAP
 
 # Names/positions from the existing read-only integration, only these fields.
 ROSTER_FIELDS=('fantasy_team_id','espn_player_id','player_name','primary_position',
@@ -152,6 +153,36 @@ def reconcile_current_totals(rows,saved):
     return out
 
 
+def extract_period_games(data, periods):
+    """Exact ESPN period -> pro-team fixtures, corroborated by both teams.
+
+    A period with zero entries is an off-day only if every current NHL team's
+    schedule is present and responds with mutually consistent game records.
+    """
+    teams=data['settings']['proTeams']
+    expected=set(PRO_TEAM_MAP)-{24}  # retired Arizona ID; active Utah is distinct
+    indexed={t['id']:t for t in teams if t.get('id') in expected}
+    if set(indexed)!=expected or any(not isinstance(t.get('proGamesByScoringPeriod'),dict) for t in indexed.values()):
+        raise ValueError('ESPN pro-team schedule coverage incomplete')
+    games=[];complete=[]
+    for period in periods:
+        observed={}
+        for tid,t in indexed.items():
+            for g in t['proGamesByScoringPeriod'].get(str(period),[]):
+                home,away=g['homeProTeamId'],g['awayProTeamId']
+                if tid not in (home,away) or home==away or not {home,away}<=expected:
+                    raise ValueError('ESPN schedule fixture sides invalid')
+                key=(home,away,int(g['date']))
+                observed.setdefault(key,set()).add(tid)
+        for (home,away,stamp),sides in observed.items():
+            if sides!={home,away}:
+                raise ValueError('ESPN pro-game fixture lacks two-side corroboration')
+            games.append(dict(scoring_period=period,home_team=PRO_TEAM_MAP[home],away_team=PRO_TEAM_MAP[away],
+                              start_utc=datetime.fromtimestamp(stamp/1000,timezone.utc).isoformat()))
+        complete.append(period)
+    return games,complete
+
+
 def acquire(league,snapshot,team_id):
     meta,m,ids=read_matchup(snapshot,team_id)
     matchup=int(m['matchup_period'])
@@ -165,6 +196,11 @@ def acquire(league,snapshot,team_id):
     if current not in periods:
         raise ValueError('Current period is not within ESPN matchup schedule')
     historical=[];future=[];missing=[]
+    try:
+        period_games,period_schedule_complete=extract_period_games(league.espn_request.get_pro_schedule(),periods)
+    except (ValueError,KeyError,TypeError,OverflowError):
+        period_games,period_schedule_complete=[],[]
+        missing.append(dict(kind='period_pro_schedule_unavailable'))
     filters={'schedule':{'filterMatchupPeriodIds':{'value':[matchup]}}}
     for period in periods:
         if period>current:
@@ -207,6 +243,7 @@ def acquire(league,snapshot,team_id):
                 snapshot_sha256=_sha(snapshot/'metadata.json'),matchup_period=matchup,
                 team_ids={'own':team_id,'opponent':next(x for x in ids if x!=team_id)},
                 scoring_periods=periods,current_scoring_period=current,
+                period_games=period_games,period_schedule_complete=period_schedule_complete,
                 historical_player_periods=historical,future_rosters=future,missing=missing,reconciled_current=reconciled,
                 status='requires_exposure_reconciliation_and_future_forecasts',
                 notes=['Future lineups are saved assumptions, not verified future participation.',

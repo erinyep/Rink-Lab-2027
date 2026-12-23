@@ -35,7 +35,7 @@ function streams(){const key='expected_'+el('streamMetric').value+'_if_plays',fi
 el('goalies').innerHTML=table(['Player','Saved slot','Status','Start ET','Provisional start share','SV / full start','GA / full start','SV%'],data.goalies.map(r=>[esc(r.player_name),esc(r.lineup_slot),esc(r.injury_status),esc(r.start_local),fmt(r.start_share_provisional),fmt(r.saves_if_full_start,1),fmt(r.goals_against_if_full_start,1),fmt(r.save_percentage_projection,3)]));
 const shadow=data.matchup_challenger;
 if(shadow){
-  el('shadowNote').textContent=shadow.note+' Goalies: '+fmt(shadow.own_goalie_starts,0)+' starts / opponent '+fmt(shadow.opponent_goalie_starts,0)+'.';
+  el('shadowNote').textContent=shadow.note+(shadow.missingness?.length?' Missing inputs: '+shadow.missingness.map(r=>r.code.replaceAll('_',' ')+' ('+r.count+')').join('; ')+'.':'')+' Goalies: '+fmt(shadow.own_goalie_starts,0)+' starts / opponent '+fmt(shadow.opponent_goalie_starts,0)+'.';
   if(shadow.hold){
     const prob=v=>v==null?'—':fmt(v*100,1)+'%';
     el('shadowHold').innerHTML=table(['Category','Win','Tie','Loss','Comparable draws'],Object.entries(shadow.hold.categories).map(([c,r])=>[esc(c),prob(r.win),prob(r.tie),prob(r.loss),prob(r.comparison_fraction)]));
