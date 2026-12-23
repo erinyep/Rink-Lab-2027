@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT))
 from src.fantasy.challenger_review import build_challenger_review  # noqa: E402
 from src.fantasy.kalshi_benchmark import (  # noqa: E402
     discover_benchmark, paired_probabilities, promotion_gate_progress,
+    benchmark_gate_exclusion, card_market_gate_exclusion,
     score_paired)
 EASTERN = ZoneInfo("America/New_York")
 SEASON_ID = 20262027
@@ -337,13 +338,18 @@ def market_paired_scoring(target_date, evaluate_dir, history_dir=None):
         }
     benchmark_rows = _read_csv_rows(benchmark_dir / "winner_benchmark.csv")
     paired = paired_probabilities(benchmark_rows, outcomes)
+    exclusion = benchmark_gate_exclusion(benchmark_dir)
+    eligible = 0 if exclusion else len(paired)
     summary = {
+        **promotion_gate_progress(eligible),
         "status": "scored" if paired else "no_paired_games",
         "benchmark_path": f"docs/history/{benchmark_dir.name}",
         "benchmark_games": len({r.get("game_id") for r in benchmark_rows}),
         "paired_games": len(paired),
         "metrics": score_paired(paired),
-        **promotion_gate_progress(len(paired)),
+        "gate_eligible_paired_games": eligible,
+        "excluded_from_gate": bool(exclusion),
+        "gate_exclusion_reason": exclusion,
         "note": "Identical games only; blends are fixed direct-team / "
                 "de-vigged-market weights. Market is a benchmark, not "
                 "a model input.",
@@ -497,6 +503,9 @@ def render_summary_markdown(scorecard):
     market = scorecard.get("market_benchmark") or {}
     lines += ["", "## Market benchmark (paired, identical games only)", ""]
     if market.get("paired_games"):
+        if market.get("excluded_from_gate"):
+            lines += ["Reference-only capture, excluded from the prospective promotion gate: " +
+                      str(market.get("gate_exclusion_reason")), ""]
         lines += [
             f"Kalshi benchmark `{market.get('benchmark_path')}`: "
             f"{market['paired_games']} paired games. Blends are fixed "
@@ -554,6 +563,22 @@ def render_summary_markdown(scorecard):
     return "\n".join(lines)
 
 
+def finalize_scorecard_manifest(folder):
+    """Hash final staged bytes after summary rewrites and paired CSV creation.
+
+    Retain the evaluator's provenance, but do not reuse an obsolete README hash
+    or omit the scorecard/benchmark artifacts. Historical vintages are untouched.
+    """
+    folder = Path(folder)
+    path = folder / "manifest.json"
+    manifest = json.loads(path.read_text()) if path.exists() else {}
+    manifest["files"] = {file.name: sha256_file(file) for file in sorted(folder.iterdir())
+                         if file.is_file() and file.name != "manifest.json"}
+    manifest["postgame_scoring_code_sha256"] = sha256_file(Path(__file__))
+    path.write_text(json.dumps(manifest, indent=2) + "\n")
+    return manifest
+
+
 def build_scoreboard(history_dir):
     """Aggregate every published postgame scorecard into index + scoreboard."""
     history_dir = Path(history_dir)
@@ -595,8 +620,11 @@ def build_scoreboard(history_dir):
         return aggregate([c for c in scored
                           if (latest - date.fromisoformat(c["date"])).days < days])
 
-    market_cards = [c for c in scored
-                    if (c.get("market_benchmark") or {}).get("paired_games")]
+    all_market_cards = [c for c in scored
+                        if (c.get("market_benchmark") or {}).get("paired_games")]
+    exclusions = {c["date"]: reason for c in all_market_cards
+                  if (reason := card_market_gate_exclusion(history_dir, c))}
+    market_cards = [c for c in all_market_cards if c["date"] not in exclusions]
     market_totals = {}
     for card in market_cards:
         for series, m in card["market_benchmark"]["metrics"].items():
@@ -614,6 +642,10 @@ def build_scoreboard(history_dir):
                        default=0)
     market_scoreboard = {
         "dates_with_benchmark": [c["date"] for c in market_cards],
+        "excluded_reference_captures": [
+            {"date": c["date"], "paired_games": c["market_benchmark"]["paired_games"],
+             "reason": exclusions[c["date"]]}
+            for c in all_market_cards if c["date"] in exclusions],
         "paired_games": paired_total,
         "metrics": {series: {
             "games": e["games"], "brier": e["_brier"] / e["games"],
@@ -816,6 +848,7 @@ def main(argv=None):
                 writer.writerows(paired)
         (args.out / "scorecard.json").write_text(json.dumps(card, indent=2) + "\n")
         (args.out / "README.md").write_text(render_summary_markdown(card))
+        finalize_scorecard_manifest(args.out)
         print("Scorecard:", args.out / "scorecard.json")
     elif args.command == "actuals-only":
         meta = json.loads(args.actuals_meta.read_text())
@@ -826,6 +859,7 @@ def main(argv=None):
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "scorecard.json").write_text(json.dumps(card, indent=2) + "\n")
         (args.out / "README.md").write_text(render_summary_markdown(card))
+        finalize_scorecard_manifest(args.out)
         print("Scorecard:", args.out / "scorecard.json")
     elif args.command == "scoreboard":
         index, scoreboard = build_scoreboard(args.history_dir)

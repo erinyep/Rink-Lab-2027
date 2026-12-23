@@ -162,7 +162,8 @@ def is_early_slate(first_puck_drop, now=None,
 
 def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
                  today=None, now=None, status=None, schedule_cron="",
-                 first_puck_drop="", warning_lead_minutes=DEFAULT_WARNING_LEAD_MINUTES):
+                 first_puck_drop="", warning_lead_minutes=DEFAULT_WARNING_LEAD_MINUTES,
+                 fantasy_report=None):
     """Resolve workflow inputs and, for scheduled runs, the Phase 2 guard.
 
     Manual ``workflow_dispatch`` keeps Phase 1 behaviour: the caller may
@@ -174,6 +175,15 @@ def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
     now = now or datetime.now(EASTERN)
     today = today or now.date()
     if event_name == "schedule":
+        # The frozen public release and the mutable private report have
+        # independent freshness. Recover only the stale fantasy surface,
+        # including on a confirmed no-games day, never re-issue public.
+        if (fantasy_report is not None and now.hour >= EARLIEST_CATCHUP_ET_HOUR
+                and status_published_for(status, today.isoformat())
+                and fantasy_report.get("date") != today.isoformat()):
+            return {"date": today.isoformat(), "full_slate": False,
+                    "include_fantasy": True, "proceed": True,
+                    "trigger": "scheduled_fantasy_only_stale"}
         if now.hour < PRIMARY_ET_HOUR:
             if status_published_for(status, today.isoformat()):
                 return {"date": today.isoformat(), "full_slate": True,
@@ -243,6 +253,8 @@ def parse_schedule(payload, target_date, season_id=SEASON_ID):
     """Extract one date's regular-season games from an NHL schedule payload."""
     if not isinstance(payload.get("gameWeek"), list):
         raise ValueError("Malformed NHL schedule response")
+    if sum(d.get("date") == target_date for d in payload["gameWeek"]) != 1:
+        raise ValueError("Official schedule omitted or duplicated target date")
     games = []
     for day in payload["gameWeek"]:
         if day.get("date") != target_date:
@@ -532,6 +544,23 @@ def build_status(target_date, schedule=None, public_status="skipped",
     }
 
 
+def refresh_fantasy_surface(status, report_manifest, target_date, run_url=None):
+    """Update only fantasy metadata on an existing same-date public status."""
+    if not status or status.get("target_date") != target_date:
+        return None
+    if not report_manifest or report_manifest.get("date") != target_date:
+        raise ValueError("Fantasy report manifest date mismatch")
+    # Retain the frozen public status and its original workflow metadata.
+    status = json.loads(json.dumps(status))
+    status.setdefault("surfaces", {})["fantasy"] = {
+        "status": "published", "included": True,
+        "report_date": report_manifest["date"],
+        "report_created_at": report_manifest.get("report_created_at"),
+        "refresh_workflow_run_url": run_url,
+    }
+    return status
+
+
 def _emit_outputs(values):
     for key, value in values.items():
         print(f"{key}={str(value).lower() if isinstance(value, bool) else value}")
@@ -548,6 +577,8 @@ def main(argv=None):
     p.add_argument("--include-fantasy", default="")
     p.add_argument("--status-json", type=Path,
                    help="Existing docs/status.json for the backup guard")
+    p.add_argument("--fantasy-manifest", type=Path,
+                   help="Existing report manifest for independent fantasy freshness")
     p.add_argument("--schedule-cron", default="",
                    help="Triggering cron (github.event.schedule), used to "
                         "tell a delayed legitimate cron from the "
@@ -586,6 +617,12 @@ def main(argv=None):
     p.add_argument("--schedule-json", type=Path)
     p.add_argument("--out", required=True, type=Path)
 
+    p = sub.add_parser("refresh-fantasy-status")
+    p.add_argument("--status-json", type=Path, required=True)
+    p.add_argument("--fantasy-manifest", type=Path, required=True)
+    p.add_argument("--date", required=True)
+    p.add_argument("--workflow-run-url")
+
     p = sub.add_parser("build-status")
     p.add_argument("--date", required=True)
     p.add_argument("--schedule-json", type=Path)
@@ -611,7 +648,9 @@ def main(argv=None):
                                    status=_read_json(args.status_json),
                                    schedule_cron=args.schedule_cron,
                                    first_puck_drop=args.first_puck_drop_et,
-                                   warning_lead_minutes=args.warning_lead_minutes))
+                                   warning_lead_minutes=args.warning_lead_minutes,
+                                   fantasy_report=(_read_json(args.fantasy_manifest) or {}
+                                                   if args.fantasy_manifest else None)))
     elif args.command == "check-schedule":
         date.fromisoformat(args.date)  # validate before any network call
         if args.schedule_file:
@@ -646,6 +685,12 @@ def main(argv=None):
                        "teams_with_projected_lineup": summary["teams_with_projected_lineup"],
                        "teams_total": summary["teams_total"] or "",
                        "teams_with_projected_goalie": summary["teams_with_projected_goalie"]})
+    elif args.command == "refresh-fantasy-status":
+        status = refresh_fantasy_surface(_read_json(args.status_json),
+                                         _read_json(args.fantasy_manifest),
+                                         args.date, args.workflow_run_url)
+        if status is not None:
+            args.status_json.write_text(json.dumps(status, indent=2) + "\n")
     elif args.command == "build-status":
         coverage = None
         if args.fantasy_log and args.fantasy_log.is_file():

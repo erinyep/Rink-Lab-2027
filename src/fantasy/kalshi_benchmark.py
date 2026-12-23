@@ -9,6 +9,7 @@ games plus a pre-registered margin (blend Brier better than direct-team
 by >= 0.005 with no log-loss regression).
 """
 import math
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 import statistics
@@ -230,6 +231,48 @@ def discover_benchmark(history_dir, target_date):
         p for p in history_dir.glob(f"kalshi_benchmark_{target_date}_*")
         if (p / "winner_benchmark.csv").is_file())
     return candidates[-1] if candidates else None
+
+
+def benchmark_gate_exclusion(benchmark_dir):
+    """Inspect the saved capture manifest, never infer gate eligibility from a path suffix.
+
+    A late/reference-only capture may be scored descriptively but cannot contribute
+    to the prospective market trial. Missing or malformed provenance is not evidence
+    of gate eligibility.
+    """
+    manifest = Path(benchmark_dir) / "manifest.json"
+    try:
+        metadata = json.loads(manifest.read_text())
+    except (OSError, ValueError):
+        return "missing_or_invalid_benchmark_manifest"
+    if not isinstance(metadata, dict):
+        return "missing_or_invalid_benchmark_manifest"
+    if _truthy(metadata.get("excluded_from_gate")):
+        return "capture_manifest_excluded_from_gate"
+    if str(metadata.get("capture_label", "")).startswith("late"):
+        return "late_reference_capture"
+    return None
+
+
+def card_market_gate_exclusion(history_dir, card):
+    """Honor provenance on both new and already-published scorecards.
+
+    Do not rewrite archived scorecards or re-discover another capture: use precisely
+    the benchmark path recorded when the scorecard was built.
+    """
+    market = card.get("market_benchmark") or {}
+    if _truthy(market.get("excluded_from_gate")):
+        return market.get("gate_exclusion_reason") or "scorecard_excluded_from_gate"
+    ref = market.get("benchmark_path")
+    if not ref:
+        # Older synthetic/local scorecards may have no recorded provenance.
+        return None
+    name = Path(ref).name
+    day = str(card.get("date", ""))
+    prefix = f"kalshi_benchmark_{day}"
+    if name != prefix and not name.startswith(prefix + "_"):
+        return "invalid_benchmark_path"
+    return benchmark_gate_exclusion(Path(history_dir) / name)
 
 
 def paired_probabilities(benchmark_rows, outcomes):

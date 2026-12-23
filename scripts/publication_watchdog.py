@@ -39,7 +39,7 @@ from full_slate import (  # noqa: E402
 
 def audit_publication(status, schedule, now=None,
                       warning_lead_minutes=DEFAULT_WARNING_LEAD_MINUTES,
-                      schedule_source_failed=False):
+                      schedule_source_failed=False, fantasy_manifest=None):
     now = now or datetime.now(EASTERN)
     schedule = schedule or {}
     target_date = schedule.get("date") or now.date().isoformat()
@@ -71,7 +71,12 @@ def audit_publication(status, schedule, now=None,
         return result
     if schedule.get("empty") or games == 0:
         result.update(state="no_games", alert="none",
-                      message="No games scheduled; nothing to publish.")
+                      message="No games scheduled; public release not required.")
+        if fantasy_manifest is not None:
+            result["fantasy_current"] = fantasy_manifest.get("date") == target_date
+            if not result["fantasy_current"] and now.astimezone(EASTERN).hour >= 12:
+                result.update(state="no_games_fantasy_stale", alert="warning",
+                              message="No games scheduled; fantasy roster/matchup report is stale.")
         return result
 
     surfaces = (status or {}).get("surfaces") or {}
@@ -86,6 +91,9 @@ def audit_publication(status, schedule, now=None,
         not fantasy_included or
         (fantasy.get("status") == "published" and
          fantasy.get("report_date") == target_date))
+
+    if fantasy_manifest is not None:
+        result["fantasy_current"] = fantasy_manifest.get("date") == target_date
 
     if status_published_for(status, target_date):
         if public.get("status") == "skipped_no_games":
@@ -130,6 +138,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--status-json", type=Path,
                         default=Path("docs/status.json"))
+    parser.add_argument("--fantasy-manifest", type=Path,
+                        help="Check actual fantasy artifact freshness, including no-game days")
     parser.add_argument("--schedule-json", type=Path,
                         help="check-schedule output JSON")
     parser.add_argument("--date", help="Target date; fetches schedule "
@@ -155,11 +165,17 @@ def main(argv=None):
         except Exception:  # source failure != confirmed missing slate
             source_failed = True
             schedule = {"date": args.date}
+    fantasy_manifest = None
+    if args.fantasy_manifest:
+        try:
+            fantasy_manifest = json.loads(args.fantasy_manifest.read_text())
+        except (OSError, ValueError):
+            fantasy_manifest = {}
     now = _parse_first_puck(args.now_et) if args.now_et else None
     result = audit_publication(
         status, schedule, now=now,
         warning_lead_minutes=args.warning_lead_minutes,
-        schedule_source_failed=source_failed)
+        schedule_source_failed=source_failed, fantasy_manifest=fantasy_manifest)
     text = json.dumps(result, indent=2)
     print(text)
     # GitHub Actions outputs / annotations when run in CI.
