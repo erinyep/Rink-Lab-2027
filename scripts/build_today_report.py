@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import pandas as pd
-from src.fantasy.decisions import active_slots, category_rules, fit_lineup, dominates, acquisition_window_open, category_comparison, goalie_qualification
+from src.fantasy.decisions import active_slots, category_rules, fit_lineup, dominates, acquisition_window_open, matchup_category_rows, goalie_qualification
 from src.fantasy.availability import excluded_by_status
 from src.fantasy.forecast_policy import select_fantasy_projections
 from src.fantasy.schedule import normalize_team, LEGACY_TEAM_ALIASES
@@ -302,14 +302,11 @@ def main():
     other_gs=other[other.category.eq('GS')]
     own_gs=finite(gs.score.iloc[0]) if len(gs)==1 else None
     opp_gs=finite(other_gs.score.iloc[0]) if len(other_gs)==1 else None
-    gaps=[]
-    for c in cats:
-        a=ownmatch[ownmatch.category.eq(c['name'])];b=other[other.category.eq(c['name'])]
-        if len(a)!=1 or len(b)!=1:raise ValueError('Missing scored matchup category')
-        gaps.append(category_comparison(c['name'], a.score.iloc[0], b.score.iloc[0], c['lower_is_better'],
-                                        own_goalie_starts=own_gs,opponent_goalie_starts=opp_gs,goalie_starts_known=True))
+    if other.team_id.nunique() != 1:
+        raise ValueError('Ambiguous current opponent')
     qualification_rule=rules['scoringSettings'].get('statQualificationMinimum',{})
     minimum=qualification_rule.get('limitValue') if qualification_rule.get('statId')==0 else None
+    gaps=matchup_category_rows(cats, ownmatch, other, minimum)
     qualification=goalie_qualification(own_gs,minimum,caps.get('Goalie',0),own.to_dict('records'))
     goalie_note=qualification['summary']
     if qualification['active_names']:
