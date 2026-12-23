@@ -2,24 +2,24 @@
   "date": "2026-12-22",
   "inputs": {
     "bundle": "daily_2026-12-22_20261222T143930Z",
-    "actuals": "fantasy_game_details_20261223T171750Z",
+    "actuals": "fantasy_game_details_20261223T193642Z",
     "boxscores": "boxscores",
     "team": "team-model"
   },
   "code_sha256": {
-    "scripts/evaluate_public_daily.py": "e6f8ba1d1a45959f8893031f6a4e4491283923b934e933f70e7cddd11efe59b3",
-    "scripts/evaluate_daily_forecasts.py": "f0a81e638e854e247c9842dcea9d1c7226449366d6786ab1813c161146c051ce",
-    "scripts/validate_daily_bundle.py": "739882d4720038dabf34630832030feb59a7969ef9f873950adae89efdd6c176",
-    "src/fantasy/model_policy.py": "b34632c519591da9907ade78d886bafad65ee6517000320f5e164483f767983e",
-    "src/fantasy/team_probability.py": "5e69d43071076a5145f81fd99fdc2821b2035e4bbf6dc18618ab29a205f947e0"
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/scripts/evaluate_public_daily.py": "e6f8ba1d1a45959f8893031f6a4e4491283923b934e933f70e7cddd11efe59b3",
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/scripts/evaluate_daily_forecasts.py": "f0a81e638e854e247c9842dcea9d1c7226449366d6786ab1813c161146c051ce",
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/scripts/validate_daily_bundle.py": "739882d4720038dabf34630832030feb59a7969ef9f873950adae89efdd6c176",
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/src/fantasy/model_policy.py": "b34632c519591da9907ade78d886bafad65ee6517000320f5e164483f767983e",
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/src/fantasy/team_probability.py": "5e69d43071076a5145f81fd99fdc2821b2035e4bbf6dc18618ab29a205f947e0"
   },
   "source_manifest_hashes": {
-    "outputs/per_game_forecast/frozen/daily_2026-12-22_20261222T143930Z/manifest.json": "b5c5329da1c37328cde2ab061d45ae8dfaf50b57a255bb974fb45ccc01a26650",
-    "docs/team-model/manifest.json": "3cba29c81edd22c44549ea79d30fd4771d224ae01c6c3b98334d1286b7fe73df",
-    "data/processed/forecasts/fantasy_game_details_20261223T171750Z/manifest.json": "f15568dfcd3913a252397b4365f8840c1a4f9df1c102565d849294648e599d9b"
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/outputs/per_game_forecast/frozen/daily_2026-12-22_20261222T143930Z/manifest.json": "b5c5329da1c37328cde2ab061d45ae8dfaf50b57a255bb974fb45ccc01a26650",
+    "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/docs/team-model/manifest.json": "3cba29c81edd22c44549ea79d30fd4771d224ae01c6c3b98334d1286b7fe73df",
+    "data/processed/forecasts/fantasy_game_details_20261223T193642Z/manifest.json": "0bf2da3ccf5712a9675148445522beb585b5a6eacd418fbd7a852e14851064a3"
   },
   "team_model_included": true,
-  "boxscore_metadata_sha256": "f0061628ab3042e7e7bf59daf7c6de7ec2933f6a66e44e7ab63a5e6056c116c1",
+  "boxscore_metadata_sha256": "745c566b3803d042266ea153dc9a2c9ec0e6ebae278a9f652fb3bc09d4f13eb7",
   "model_policy": {
     "primary_sog_model": "calibrated_opponent_sog_trial",
     "primary_toi_model": "usage_toi_only_trial",
@@ -41,12 +41,13 @@
     "player_metrics.csv": "e3f390f818ab9f548e7e98b84eae6077f53c690000b795408f594a0e17f2e92d",
     "player_projections_scored.csv": "a98ad0ab5f1896a108deeff61e09ceeb21efccabd7bd17673c12a8221e42b880",
     "player_shots_by_game.csv": "ed29c1933e7ba17c3dc76a2a3791d863284cafe002571f7a535f98ba91ddc16f",
-    "scorecard.json": "f14c044ab172f10a7846bf4b675c2faf7d754c92a26e41f98b9be556c0abf727",
+    "scorecard.json": "02dee26b48fa732f23df96e44dcdb00aa133685c48891b07a0d80f39c87debdf",
     "team_category_scores.csv": "e1e8e4c12993a96e004409188ef346840aebd23bacd8e8b05e87c95ed8dd45cb",
     "team_games.csv": "a52abd499a27f320890f1838b680b859e36b0c0d092d748e37f1ada03020c489",
     "team_metrics.csv": "cf01caae154ced2e94d068c8a8fe223189a176cf85a001b627e2e9580f5cfbb7",
     "unmodeled_actual_skaters.csv": "868f758e509725c5c37885e8da90f85e07a4d5011e6b4da7e81204603f168a1c",
     "winner_metrics.csv": "39dbb4ea7376c194e22024158e549cbacd1cabd63b24ebb72898d7d126ba154f",
     "winner_scores.csv": "ec5edf446027d17d6ed0b854600a7457853118a6ea46a127d9f1373303999f9d"
-  }
+  },
+  "postgame_scoring_code_sha256": "1fa1e5d7f46369df3d1a341106912a976738b78d376682d3a66dc5da3b2d2ca3"
 }

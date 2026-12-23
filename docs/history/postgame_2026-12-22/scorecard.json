@@ -3,7 +3,7 @@
   "date": "2026-12-22",
   "status": "scored",
   "bundle": {
-    "path": "outputs/per_game_forecast/frozen/daily_2026-12-22_20261222T143930Z",
+    "path": "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/outputs/per_game_forecast/frozen/daily_2026-12-22_20261222T143930Z",
     "name": "daily_2026-12-22_20261222T143930Z",
     "released_at_utc": "2026-12-22T14:40:03.496079+00:00",
     "games": 11,
@@ -654,10 +654,13 @@
     "played_not_selected": 18
   },
   "market_benchmark": {
+    "paired_games": 11,
+    "promotion_gate_paired_games": 60,
+    "gate_met": false,
+    "pre_registered_margin": "blend Brier better than direct_team by >=0.005 with no log-loss regression",
     "status": "scored",
     "benchmark_path": "docs/history/kalshi_benchmark_2026-12-22",
     "benchmark_games": 11,
-    "paired_games": 11,
     "metrics": {
       "market_midpoint": {
         "games": 11,
@@ -708,9 +711,9 @@
         "favorite_accuracy": 0.45454545454545453
       }
     },
-    "promotion_gate_paired_games": 60,
-    "gate_met": false,
-    "pre_registered_margin": "blend Brier better than direct_team by >=0.005 with no log-loss regression",
+    "gate_eligible_paired_games": 11,
+    "excluded_from_gate": false,
+    "gate_exclusion_reason": null,
     "note": "Identical games only; blends are fixed direct-team / de-vigged-market weights. Market is a benchmark, not a model input."
   },
   "goalie_starters": {
