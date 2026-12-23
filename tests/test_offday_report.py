@@ -41,6 +41,16 @@ class OffdayReportTests(unittest.TestCase):
         self.assertEqual(out["goalie_qualification"]["recorded"], 2)
         self.assertEqual(out["matchup"][0]["status"], "pending")
         self.assertEqual(out["matchup"][1]["status"], "ahead")
+        # Both teams have a recorded rate, but ESPN calls the unqualified
+        # ratio category a tie. The off-day builder must preserve the verdict.
+        matches.loc[(matches.team_id==2)&matches.category.eq("GS"),"score"]=1
+        matches.loc[(matches.team_id==2)&matches.category.eq("SV%"),"score"]=.96
+        matches["result"]=["", "WIN", "TIE", "", "LOSS", "TIE"]
+        result = make_payload(day, week, rules, roster, matches, 1,
+                              "2026-12-23T16:00:00+00:00", now)
+        self.assertEqual(result["matchup"][0]["status"], "tied")
+        self.assertEqual(result["matchup"][0]["status_source"], "espn_result")
+        self.assertLess(result["matchup"][0]["advantage"], 0)
         self.assertEqual(out["streamers"], [])
         self.assertEqual(out["goalies"], [])
         self.assertEqual(out["model_policy"], "no_games_no_forecasts")

@@ -70,7 +70,7 @@ def main():
     for i, row in enumerate(data['matchup']):
         y = 78 + i*37
         if row['own'] is None or row['opponent'] is None:
-            svg.append(f'<text x="18" y="{y+4}" font-size="13">{escape(row["category"])} · unavailable (no finite saved rate)</text>')
+            svg.append(f'<text x="18" y="{y+4}" font-size="13">{escape(row["category"])} · {escape(row["status"])} (no finite saved rate)</text>')
             continue
         low, high = min(0,row['own'],row['opponent']), max(1,row['own'],row['opponent'])
         x = lambda value: 115 + 240*(value-low)/(high-low)

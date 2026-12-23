@@ -119,8 +119,9 @@ def acquisition_window_open(game_starts, as_of):
 
 def category_comparison(category, own, opponent, lower_is_better=False, *,
                         own_goalie_starts=None, opponent_goalie_starts=None,
-                        goalie_starts_known=False):
-    """Missing/nonfinite ESPN rates are unavailable, never an invented lead."""
+                        goalie_starts_known=False, goalie_minimum=None,
+                        own_result=None, opponent_result=None):
+    """Use ESPN category results for standings; raw rates remain diagnostic."""
     import math
     def finite(value):
         try:
@@ -137,9 +138,40 @@ def category_comparison(category, own, opponent, lower_is_better=False, *,
         if gs2 is None or gs2 <= 0:
             opponent=None
             pending=True
+    if category in ('GAA','SV%') and goalie_starts_known and finite(goalie_minimum) is not None:
+        if gs1 is None or gs2 is None or min(gs1, gs2) < float(goalie_minimum):
+            pending = True
     if category == 'ATOI':
         own = own / 60 if own is not None else None
         opponent = opponent / 60 if opponent is not None else None
     delta = None if own is None or opponent is None else (opponent-own if lower_is_better else own-opponent)
     status = 'pending' if pending else 'unavailable' if delta is None else 'tied' if abs(delta)<1e-9 else 'ahead' if delta>0 else 'behind'
-    return dict(category=category,own=own,opponent=opponent,advantage=delta,lower_is_better=lower_is_better,status=status)
+    # ESPN already supplies its category verdict, including provisional ties for
+    # goalie minimums. Do not infer official standings from raw numeric values.
+    mapping = {'WIN': 'ahead', 'LOSS': 'behind', 'TIE': 'tied'}
+    inverse = {'WIN': 'behind', 'LOSS': 'ahead', 'TIE': 'tied'}
+    own_status = mapping.get(str(own_result).strip().upper())
+    opp_status = inverse.get(str(opponent_result).strip().upper())
+    source = 'raw_comparison'
+    if own_status and opp_status and own_status != opp_status:
+        status, source = 'unavailable', 'espn_results_conflict'
+    elif own_status or opp_status:
+        status, source = own_status or opp_status, 'espn_result'
+    return dict(category=category,own=own,opponent=opponent,advantage=delta,
+                lower_is_better=lower_is_better,status=status,status_source=source)
+
+
+def matchup_category_rows(categories, ownmatch, opponentmatch, minimum=None):
+    """Apply the same ESPN standings policy on game days and off-days."""
+    def field(frame, category, key):
+        rows = frame[frame.category.eq(category)]
+        return rows[key].iloc[0] if len(rows) == 1 and key in rows else None
+    own_gs = field(ownmatch, 'GS', 'score')
+    opp_gs = field(opponentmatch, 'GS', 'score')
+    return [category_comparison(c['name'], field(ownmatch, c['name'], 'score'),
+                                field(opponentmatch, c['name'], 'score'), c['lower_is_better'],
+                                own_goalie_starts=own_gs, opponent_goalie_starts=opp_gs,
+                                goalie_starts_known=True, goalie_minimum=minimum,
+                                own_result=field(ownmatch, c['name'], 'result'),
+                                opponent_result=field(opponentmatch, c['name'], 'result'))
+            for c in categories]

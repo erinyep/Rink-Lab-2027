@@ -33,6 +33,26 @@ class DecisionsTests(unittest.TestCase):
         self.assertEqual(row['status'],'unavailable')
         self.assertEqual(category_comparison('GAA',2.4,3.1,True)['status'],'ahead')
 
+    def test_espn_goalie_tie_overrides_raw_rate(self):
+        row=category_comparison('GAA',4.66062512,1.84615385,True,
+            own_goalie_starts=2,opponent_goalie_starts=1,goalie_starts_known=True,
+            goalie_minimum=3,own_result='TIE',opponent_result='TIE')
+        self.assertEqual(row['status'],'tied')
+        self.assertEqual(row['status_source'],'espn_result')
+        self.assertLess(row['advantage'],0)
+        self.assertEqual(category_comparison('SV%',.825,.9487,own_goalie_starts=2,
+            opponent_goalie_starts=1,goalie_starts_known=True,goalie_minimum=3)['status'],'pending')
+        self.assertEqual(category_comparison('SV%',.825,.9487,own_goalie_starts=3,
+            opponent_goalie_starts=3,goalie_starts_known=True,goalie_minimum=3,
+            own_result='LOSS',opponent_result='WIN')['status'],'behind')
+
+    def test_result_conflict_and_missing_are_not_official_standings(self):
+        conflict=category_comparison('G',3,8,own_result='WIN',opponent_result='WIN')
+        self.assertEqual(conflict['status'],'unavailable')
+        self.assertEqual(conflict['status_source'],'espn_results_conflict')
+        self.assertEqual(category_comparison('G',3,8)['status_source'],'raw_comparison')
+        self.assertEqual(category_comparison('G',3,8,opponent_result='WIN')['status'],'behind')
+
     def test_acquisitions_close_at_first_game_even_for_later_players(self):
         first=datetime(2026,10,17,17,tzinfo=timezone.utc)
         late=datetime(2026,10,17,23,tzinfo=timezone.utc)

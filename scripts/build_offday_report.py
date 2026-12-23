@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.full_slate import EASTERN, SEASON_ID, parse_schedule
 from scripts.build_today_report import read_verified, records, sha
 from src.fantasy.availability import excluded_by_status
-from src.fantasy.decisions import active_slots, category_rules, category_comparison, goalie_qualification
+from src.fantasy.decisions import active_slots, category_rules, matchup_category_rows, goalie_qualification
 from src.fantasy.schedule import normalize_team, LEGACY_TEAM_ALIASES
 
 
@@ -48,29 +48,15 @@ def make_payload(target_date, week, rules, roster, matches, team_id, ownership_a
         rows = frame[frame.category.eq(cat)]
         return rows.score.iloc[0] if len(rows) == 1 else float("nan")
     own_starts, other_starts = score(ownmatch, "GS"), score(other, "GS")
-    gaps = []
-    for cat in cats:
-        label = cat["name"]
-        a, b = score(ownmatch, label), score(other, label)
-        if label in {"GAA", "SV%"}:
-            # A zero-start rate is not a real zero; missing qualification
-            # denominators also prevent claiming an advantage.
-            if not own_starts > 0:
-                a = float("nan")
-            if not other_starts > 0:
-                b = float("nan")
-        gap = category_comparison(label, a, b, cat["lower_is_better"])
-        if label in {"GAA", "SV%"} and not (own_starts > 0 and other_starts > 0):
-            gap["status"] = "pending"
-        gaps.append(gap)
+    minimum_rule = rules["scoringSettings"].get("statQualificationMinimum", {})
+    minimum = minimum_rule.get("limitValue") if minimum_rule.get("statId") == 0 else None
+    gaps = matchup_category_rows(cats, ownmatch, other, minimum)
     own["has_game"] = False
     own["locked"] = False
     own["blocked"] = own.injury_status.map(excluded_by_status)
     own["is_goalie"] = own.primary_position.eq("Goalie")
     own["decision_state"] = "no game today"
     own["start_local"] = ""
-    minimum_rule = rules["scoringSettings"].get("statQualificationMinimum", {})
-    minimum = minimum_rule.get("limitValue") if minimum_rule.get("statId") == 0 else None
     qualification = goalie_qualification(float(own_starts), minimum, caps.get("Goalie", 0), records(own))
     actions = ["No NHL games today. Hold lineup moves; review the next scoring period and schedule.", qualification["summary"]]
     future_note = "Next-period transaction roster was not supplied."
