@@ -99,6 +99,14 @@ class ProducerTests(unittest.TestCase):
         self.assertEqual(model['status'],'shadow_scenario')
         self.assertIsNotNone(model['hold']['categories']['ATOI']['win'])
 
+    def test_private_finalized_bundle_manifest_is_supported(self):
+        manifest=self.bundles[0]/'manifest.json'
+        data=json.loads(manifest.read_text())
+        data['finalized_at_utc']=data.pop('released_at_utc')
+        manifest.write_text(json.dumps(data))
+        result=self.build()
+        self.assertEqual(result['status'],'scenario_ready',result['missingness'])
+
     def test_missing_future_issue_and_assumptions_not_estimated(self):
         result=self.build(bundle_dirs=self.bundles[:1],assumptions_dir=None)
         self.assertFalse(result['complete'])

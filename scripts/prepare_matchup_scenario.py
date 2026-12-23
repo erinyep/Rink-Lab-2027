@@ -249,7 +249,7 @@ def prepare(*,meta,snapshot_sha,acquired,rules,current_rosters,crosswalk,
         try:
             manifest_path=direct/'manifest.json'
             manifest=json.loads(manifest_path.read_text())
-            release=utc(manifest['released_at_utc'])
+            release=utc(manifest.get('released_at_utc') or manifest['finalized_at_utc'])
             day=manifest['date']
             if release>cutoff:
                 raise ValueError('Bundle issued after cutoff')
