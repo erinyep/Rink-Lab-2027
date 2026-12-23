@@ -30,6 +30,29 @@ def main():
     }
     for key,allowed in fields.items():
         data[key]=[{k:r.get(k) for k in allowed} for r in data[key]]
+    if 'matchup_challenger' in data:
+        shadow=data['matchup_challenger']
+        safe={k:shadow[k] for k in ('status','note','scope','draws','seed',
+             'own_goalie_starts','opponent_goalie_starts') if k in shadow}
+        category_names={c['name'] for c in data['categories']}
+        def clean_category_rows(rows):
+            return {k:{f:v.get(f) for f in ('win','tie','loss','comparison_fraction')}
+                    for k,v in rows.items() if k in category_names}
+        safe['conditional_actions']=[{k:r.get(k) for k in (
+            'start','bench','atoi_direction','conditional_toi_minutes_delta',*sorted(category_names))}
+            for r in shadow.get('conditional_actions',[])]
+        if shadow.get('hold'):
+            safe['hold']={'categories':clean_category_rows(shadow['hold']['categories']),
+                          'qualification_probability':{k:shadow['hold']['qualification_probability'].get(k)
+                                                       for k in ('own','opponent')}}
+            safe['actions']=[{'start':r.get('start'),'bench':r.get('bench'),
+                              'categories':clean_category_rows(r['categories']),
+                              'qualification_probability':{k:r['qualification_probability'].get(k)
+                                                           for k in ('own','opponent')},
+                              'win_probability_delta':{k:v for k,v in r['win_probability_delta'].items()
+                                                       if k in category_names}}
+                             for r in shadow.get('actions',[])]
+        data['matchup_challenger']=safe
     args.out.mkdir(parents=True,exist_ok=True)
     payload=json.dumps(data,separators=(',',':'),allow_nan=False)
     (args.out/'report.json').write_text(payload+'\n')

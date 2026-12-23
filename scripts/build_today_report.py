@@ -17,6 +17,7 @@ from src.fantasy.forecast_policy import select_fantasy_projections
 from src.fantasy.schedule import normalize_team, LEGACY_TEAM_ALIASES
 from src.fantasy.team_context import add_team_context, context_from_bundle, context_from_direct
 from src.fantasy.market_odds import add_market_display
+from src.fantasy.matchup_challenger import conditional_action_delta, simulate_matchup, finite, matchup_ratio
 from scripts.validate_daily_bundle import validate
 
 
@@ -108,6 +109,67 @@ def require_fantasy_forecast_coverage(own, goalie_projections, identity_sources)
     return summary
 
 
+def validate_matchup_scenario(scenario,metadata_path,target_date,team_id,ownmatch,other,caps,own,opponent,gaps,minimum,fixtures):
+    meta=json.loads(metadata_path.read_text())
+    if (scenario['snapshot_sha256']!=sha(metadata_path)
+        or scenario['as_of_utc']!=meta['retrieval_completed_at_utc']
+        or scenario['date']!=target_date
+        or int(scenario['matchup_period'])!=int(ownmatch.matchup_period.iloc[0])
+        or int(scenario['team_ids']['own'])!=int(team_id)
+        or other.team_id.nunique()!=1
+        or int(scenario['team_ids']['opponent'])!=int(other.team_id.iloc[0])
+        or scenario.get('goalie_minimum')!=minimum):
+        raise ValueError('Scenario snapshot binding mismatch')
+    for side,match in [('own',ownmatch),('opponent',other)]:
+        current=scenario['current'][side]
+        for gap in gaps:
+            c=gap['category']
+            saved=gap[side]
+            if c in ('ATOI','GAA','SV%'):
+                v=matchup_ratio(c,current)
+                # Require exact additive totals if a ratio is supplied; rounded
+                # displayed scores may differ slightly due to ESPN serialization.
+                if v is not None and (saved is None or abs(v-saved) > (0.017 if c=='ATOI' else .001)):
+                    raise ValueError('Scenario ratio differs from snapshot')
+            elif finite(saved) is None or finite(current.get(c))!=saved:
+                raise ValueError('Scenario current count differs from snapshot')
+        gs=match[match.category.eq('GS')]
+        if len(gs)!=1 or finite(current.get('GS'))!=finite(gs.score.iloc[0]):
+            raise ValueError('Scenario start count differs from snapshot')
+    frames={'own':own,'opponent':opponent}
+    by_side={side:{normalize_espn_id(r['espn_player_id']):r for r in frame.to_dict('records')}
+             for side,frame in frames.items()}
+    seen={'own':set(),'opponent':set()}
+    for r in scenario['players']:
+        if r['date']!=target_date:
+            # Future rows are assumptions, never today's actionable moves.
+            r['action_eligible']=False
+            continue
+        mapping=by_side[r['side']]
+        pid=normalize_espn_id(r.get('espn_player_id'))
+        saved=mapping.get(pid)
+        if saved is None or not saved['has_game'] or saved['locked'] or saved['blocked']:
+            raise ValueError("Today's scenario includes unavailable player")
+        if (normalize_espn_id(r['player_id'])!=normalize_espn_id(saved['nhl_player_id'])
+            or set(r['eligible'])!=set(saved['eligible'])
+            or str(r['game_id'])!=str(fixtures[saved['schedule_team']]['id'])
+            or bool(r['active'])!=bool(saved['is_current_active'])
+            or bool(r['is_goalie'])!=bool(saved['is_goalie'])):
+            raise ValueError("Today's scenario roster/slot mismatch")
+        seen[r['side']].add(pid)
+        r['player_name']=saved['player_name'] if r['side']=='own' else 'Opponent'
+        r['action_eligible']=r['side']=='own' and saved['lineup_slot'] in ('Bench',*caps)
+    for side,frame in frames.items():
+        # Cannot combine in-progress partial boxscores with full-game draws.
+        if (frame.has_game & frame.is_current_active & frame.locked).any():
+            raise ValueError('Scenario requires no already locked active game')
+        required={normalize_espn_id(r['espn_player_id']) for r in frame.to_dict('records')
+                  if r['has_game'] and r['is_current_active'] and not r['blocked']}
+        if not required.issubset(seen[side]):
+            raise ValueError("Today's active scenario coverage incomplete")
+
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bundle',required=True,type=Path)
@@ -116,6 +178,7 @@ def main():
     parser.add_argument('--espn-snapshot',type=Path,help='Refresh roster/categories while preserving frozen forecast means')
     parser.add_argument('--team-context-dir',type=Path,help='Direct-team release dir with team_win_probabilities.csv; default: sibling team_context_<bundle> if present, else frozen player-sum challenger')
     parser.add_argument('--market-odds-csv',type=Path,help='Optional The Odds API market_consensus.csv for de-vigged display columns (benchmark only)')
+    parser.add_argument('--matchup-scenario',type=Path,help='Optional private complete remaining-matchup shadow inputs bound to current snapshot hash')
     parser.add_argument('--team-id',type=int,required=True)
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
@@ -209,17 +272,19 @@ def main():
                              fixed_slot=row['lineup_slot'] if row['locked'] else None))
     skater_caps={k:v for k,v in caps.items() if k!='Goalie'}
     if fit_lineup(baseline,skater_caps) is None:raise ValueError('Saved active scenario does not fit league slots')
-    actions=[];comparisons=[]
+    actions=[];comparisons=[];conditional_actions=[]
     bench=own[~own.is_goalie & own.lineup_slot.eq('Bench') & own.has_game & ~own.blocked & ~own.locked & own.player_id.notna()]
     for candidate in bench.to_dict('records'):
         item=dict(id=candidate['espn_player_id'],eligible=candidate['eligible'])
         assignment=fit_lineup(baseline+[item],skater_caps)
         if assignment:
+            conditional_actions.append((candidate,None))
             actions.append(f"START {candidate['player_name']} in {assignment[item['id']]}: an active slot is usable after benching off-day/injury-excluded players. Confirm dressing in ESPN.")
         else:
             for incumbent in own[~own.is_goalie & own.is_current_active & own.has_game & ~own.blocked & ~own.locked & own.player_id.notna()].to_dict('records'):
                 test=[p for p in baseline if p['id']!=incumbent['espn_player_id']]+[item]
                 if fit_lineup(test,skater_caps) is not None:
+                    conditional_actions.append((candidate,incumbent))
                     comparisons.append(dict(bench_player=candidate['player_name'],active_player=incumbent['player_name'],
                         category_dominant=dominates(candidate,incumbent,cats),
                         **{c['name']:candidate['expected_'+c['model_event']+'_if_plays']-incumbent['expected_'+c['model_event']+'_if_plays'] for c in cats if c['model_event']}))
@@ -229,15 +294,19 @@ def main():
     ownmatch=matches[matches.team_id.eq(args.team_id)]
     if ownmatch.matchup_number.nunique()!=1:raise ValueError('Ambiguous current matchup')
     other=matches[(matches.matchup_number.eq(ownmatch.matchup_number.iloc[0])) & ~matches.team_id.eq(args.team_id)]
+    gs=ownmatch[ownmatch.category.eq('GS')]
+    other_gs=other[other.category.eq('GS')]
+    own_gs=finite(gs.score.iloc[0]) if len(gs)==1 else None
+    opp_gs=finite(other_gs.score.iloc[0]) if len(other_gs)==1 else None
     gaps=[]
     for c in cats:
         a=ownmatch[ownmatch.category.eq(c['name'])];b=other[other.category.eq(c['name'])]
         if len(a)!=1 or len(b)!=1:raise ValueError('Missing scored matchup category')
-        gaps.append(category_comparison(c['name'], a.score.iloc[0], b.score.iloc[0], c['lower_is_better']))
-    gs=ownmatch[ownmatch.category.eq('GS')]
+        gaps.append(category_comparison(c['name'], a.score.iloc[0], b.score.iloc[0], c['lower_is_better'],
+                                        own_goalie_starts=own_gs,opponent_goalie_starts=opp_gs,goalie_starts_known=True))
     qualification_rule=rules['scoringSettings'].get('statQualificationMinimum',{})
     minimum=qualification_rule.get('limitValue') if qualification_rule.get('statId')==0 else None
-    qualification=goalie_qualification(float(gs.score.iloc[0]) if len(gs)==1 else None,minimum,caps.get('Goalie',0),own.to_dict('records'))
+    qualification=goalie_qualification(own_gs,minimum,caps.get('Goalie',0),own.to_dict('records'))
     goalie_note=qualification['summary']
     if qualification['active_names']:
         goalie_note+=' Upcoming active goalies: '+', '.join(qualification['active_names'])+'. Starts remain unconfirmed.'
@@ -307,8 +376,42 @@ def main():
         limitations=[policy_note,'Conditional means assume the player dresses; ACTIVE and lineup selection do not confirm participation.',
                      'Matchup scores are the saved ESPN snapshot, not live scores or final projected results.',
                      'ATOI is average ice time; adding a player below the team average can reduce it. GAA and SV% require exposure-weighted aggregation.',
-                     'No calibrated category win probabilities or joint matchup simulation. Future calendar games are schedule opportunities, not predicted appearances.',
+                     'No calibrated category win probabilities. Optional remaining-matchup shadow scenarios require full input coverage and exact rate exposures; future calendar games alone are only opportunities.',
                      'Streamer team_win_probability/team_expected_goals show team context (direct-team MoneyPuck-xG model when its release accompanies the bundle, otherwise the frozen player-sum challenger; see team_context_source). Ranking uses bounded team-context challenger columns (factor 0.85-1.15) for goals/assists/PP points; selected player forecasts are unchanged and market prices (Kalshi/DraftKings) remain benchmarks, not inputs.'])
+    current_atoi=next((r['own'] for r in gaps if r['category']=='ATOI'),None)
+    # Daily roster comparisons are useful now even though exact cumulative
+    # exposures and future-day forecasts are absent in the normal ESPN export.
+    # Do not silently replace missing exposures by the number of roster rows.
+    shadow=dict(status='inputs_incomplete',note=(
+        'Weekly probabilities withheld: the saved ESPN export lacks exact ratio exposures and '
+        'the daily frozen bundle lacks future-game forecasts and future opponent lineups. '
+        'Conditional today deltas are versus holding; full matchup impact is unknown.'),
+        conditional_actions=[dict(start=a['player_name'],bench=b['player_name'] if b else None,
+                                  **conditional_action_delta(a,b,current_atoi))
+                             for a,b in conditional_actions],
+        opponent_goalie_starts=opp_gs, own_goalie_starts=own_gs)
+    if args.matchup_scenario:
+        # Optional scenarios contain sensitive full roster and exposure data;
+        # only aggregates are added to the private/public report, not inputs.
+        try:
+            scenario=json.loads(args.matchup_scenario.read_text())
+            opponent=roster[roster.fantasy_team_id.eq(other.team_id.iloc[0])].merge(cw,on='espn_player_id',how='left',validate='one_to_one')
+            opponent['schedule_team']=opponent.nhl_team.map(lambda x:aliases.get(normalize_team(x)))
+            opponent['eligible']=opponent.eligible_slots.fillna('').str.split('|')
+            opponent['is_goalie']=opponent.primary_position.eq('Goalie')
+            opponent['blocked']=opponent.injury_status.map(excluded_by_status)
+            opponent['has_game']=opponent.schedule_team.isin(fixtures)
+            opponent['is_current_active']=opponent.lineup_slot.isin(caps)
+            opponent['locked']=opponent.schedule_team.map(lambda t: t in fixtures and (pd.Timestamp(fixtures[t]['startTimeUTC'])<=now or fixtures[t]['gameState'] not in ['FUT','PRE']))
+            validate_matchup_scenario(scenario, snapshot/'metadata.json', m['date'],
+                                      args.team_id, ownmatch, other, caps, own, opponent,gaps,minimum,fixtures)
+            shadow.update(simulate_matchup(scenario,[c['name'] for c in cats],caps))
+        except (ValueError,KeyError,TypeError,OverflowError,OSError):
+            # This optional input must never block selected forecast publication
+            # or leak private source paths/records in Pages diagnostics.
+            shadow['status']='inputs_rejected'
+            shadow['note']='Private scenario failed cutoff, snapshot, exposure or lineup validation. No weekly probabilities published.'
+    payload['matchup_challenger']=shadow
     if not historical_gp_available:
         payload['limitations'].append('Prior NHL game counts are unavailable in the sanitized forecast export; streamer GP is shown as unavailable.')
     if ambiguous_streamers:
@@ -332,9 +435,10 @@ def main():
     (args.out/'README.md').write_text('\n'.join(lines))
     sources=[args.bundle/'manifest.json',rules_path,snapshot/'metadata.json',crosswalk_path,raw_schedule,history_path,policy_path]
     if args.future_roster:sources.append(args.future_roster/'metadata.json')
+    if args.matchup_scenario and args.matchup_scenario.is_file():sources.append(args.matchup_scenario)
     manifest=dict(created_at_utc=now.isoformat(),date=m['date'],team_id=args.team_id,team_name=name,
         model=policy_name,bundle=str(args.bundle),espn_snapshot=str(snapshot),rules_snapshot=str(args.rules),
-        sources={str(p):sha(p) for p in sources},code_sha256={str(p):sha(p) for p in [Path(__file__),ROOT/'src/fantasy/decisions.py',ROOT/'src/fantasy/forecast_policy.py',ROOT/'src/fantasy/team_context.py',ROOT/'templates/fantasy_today.html']},
+        sources={str(p):sha(p) for p in sources},code_sha256={str(p):sha(p) for p in [Path(__file__),ROOT/'src/fantasy/decisions.py',ROOT/'src/fantasy/matchup_challenger.py',ROOT/'src/fantasy/forecast_policy.py',ROOT/'src/fantasy/team_context.py',ROOT/'templates/fantasy_today.html']},
         files={p.name:sha(p) for p in args.out.iterdir() if p.is_file()})
     (args.out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print('Today report:',args.out/'index.html')

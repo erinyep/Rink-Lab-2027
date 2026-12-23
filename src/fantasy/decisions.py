@@ -117,14 +117,29 @@ def acquisition_window_open(game_starts, as_of):
     return as_of < min(game_starts)
 
 
-def category_comparison(category, own, opponent, lower_is_better=False):
+def category_comparison(category, own, opponent, lower_is_better=False, *,
+                        own_goalie_starts=None, opponent_goalie_starts=None,
+                        goalie_starts_known=False):
     """Missing/nonfinite ESPN rates are unavailable, never an invented lead."""
     import math
-    own = float(own) if math.isfinite(float(own)) else None
-    opponent = float(opponent) if math.isfinite(float(opponent)) else None
+    def finite(value):
+        try:
+            return float(value) if math.isfinite(float(value)) else None
+        except (TypeError, ValueError):
+            return None
+    own, opponent = finite(own), finite(opponent)
+    pending = False
+    if category in ('GAA','SV%') and goalie_starts_known:
+        gs1,gs2=finite(own_goalie_starts),finite(opponent_goalie_starts)
+        if gs1 is None or gs1 <= 0:
+            own=None
+            pending=True
+        if gs2 is None or gs2 <= 0:
+            opponent=None
+            pending=True
     if category == 'ATOI':
         own = own / 60 if own is not None else None
         opponent = opponent / 60 if opponent is not None else None
     delta = None if own is None or opponent is None else (opponent-own if lower_is_better else own-opponent)
-    status = 'unavailable' if delta is None else 'tied' if abs(delta)<1e-9 else 'ahead' if delta>0 else 'behind'
+    status = 'pending' if pending else 'unavailable' if delta is None else 'tied' if abs(delta)<1e-9 else 'ahead' if delta>0 else 'behind'
     return dict(category=category,own=own,opponent=opponent,advantage=delta,lower_is_better=lower_is_better,status=status)
