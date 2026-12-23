@@ -124,7 +124,7 @@ jobs:
         id: full_tests
         if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true'
         continue-on-error: true
-        run: python -m unittest tests.test_full_slate tests.test_issue_daily_forecasts tests.test_game_outlook tests.test_published_lineups tests.test_goalies tests.test_kalshi_benchmark tests.test_publication_watchdog
+        run: python -m unittest tests.test_full_slate tests.test_issue_daily_forecasts tests.test_game_outlook tests.test_published_lineups tests.test_goalies tests.test_kalshi_benchmark tests.test_publication_watchdog tests.test_matchup_challenger tests.test_matchup_scenario_producer tests.test_surprise_review
       - name: Capture projected lineups and goalies (degraded-safe)
         id: lineups
         if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true'
@@ -418,6 +418,32 @@ jobs:
           else
             echo "::warning::Private matchup input acquisition unavailable; report continues without weekly probabilities."
           fi
+      - name: Prepare private matchup scenario or explicit missingness
+        if: steps.target.outputs.proceed == 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_espn.outcome == 'success' && steps.schedule.outputs.empty != 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${MATCHUP_INPUTS:-}" ] || [ ! -f "$MATCHUP_INPUTS" ]; then
+            echo "Private inputs unavailable; skip shadow preparation."
+            exit 0
+          fi
+          private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          scenario="data/processed/espn/matchup_scenario_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.json"
+          args=()
+          if [ -n "${FORECAST_BUNDLE:-}" ] && [ -d "$FORECAST_BUNDLE" ]; then
+            args+=(--bundle "$FORECAST_BUNDLE")
+          fi
+          if python scripts/prepare_matchup_scenario.py \
+            --snapshot "$ESPN_SNAPSHOT" --acquired "$MATCHUP_INPUTS" \
+            --rules "$ESPN_RULES" \
+            --crosswalk "data/processed/espn/$(basename "$ESPN_SNAPSHOT")/espn_nhl_crosswalk.csv" \
+            --out "$scenario" "${args[@]}" >"$private_temp/matchup-scenario.log" 2>&1; then
+            echo "MATCHUP_SCENARIO=$scenario" >> "$GITHUB_ENV"
+            echo "Private matchup scenario coverage evaluated; only aggregate missingness or validated results will publish."
+          else
+            echo "::warning::Private scenario preparation unavailable; withholding weekly probabilities."
+          fi
       - name: Build current fantasy report
         id: fantasy_build
         if: steps.target.outputs.proceed == 'true' && steps.schedule.outputs.empty != 'true' && steps.target.outputs.include_fantasy == 'true' && steps.fantasy_espn.outcome == 'success'
@@ -427,6 +453,9 @@ jobs:
           set -euo pipefail
           private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           context_args=()
+          if [ -n "${MATCHUP_SCENARIO:-}" ] && [ -f "$MATCHUP_SCENARIO" ]; then
+            context_args+=(--matchup-scenario "$MATCHUP_SCENARIO")
+          fi
           if [ -n "${TEAM_RELEASE:-}" ] && [ -f "$TEAM_RELEASE/team_win_probabilities.csv" ]; then
             context_args+=(--team-context-dir "$TEAM_RELEASE")
           fi
