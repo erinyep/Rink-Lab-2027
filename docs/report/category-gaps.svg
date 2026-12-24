@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 487" font-family="system-ui,sans-serif" role="img" aria-label="Saved category comparison">
 <rect width="100%" height="100%" fill="white"/>
-<text x="18" y="28" font-size="18">Category comparison — 2026-12-23</text>
+<text x="18" y="28" font-size="18">Category comparison — 2026-12-24</text>
 <text x="18" y="49" font-size="12" fill="#536874">You: teal · Opponent: gold · Saved standings, not forecasts</text>
 <text x="18" y="82" font-size="13">PPP</text>
 <line x1="115" x2="355" y1="78" y2="78" stroke="#d5e1e6"/>
@@ -13,7 +13,7 @@
 <circle cx="342.69" cy="115" r="5" fill="#ce8722"/>
 <circle cx="313.00" cy="115" r="5" fill="#087e83"/>
 <text x="380" y="119" font-size="12">0.825 / 0.949</text>
-<text x="565" y="119" font-size="12">behind</text>
+<text x="565" y="119" font-size="12">tied</text>
 <text x="18" y="156" font-size="13">ATOI</text>
 <line x1="115" x2="355" y1="152" y2="152" stroke="#d5e1e6"/>
 <circle cx="355.00" cy="152" r="5" fill="#ce8722"/>
@@ -35,8 +35,8 @@
 <text x="18" y="267" font-size="13">A</text>
 <line x1="115" x2="355" y1="263" y2="263" stroke="#d5e1e6"/>
 <circle cx="355.00" cy="263" r="5" fill="#ce8722"/>
-<circle cx="286.43" cy="263" r="5" fill="#087e83"/>
-<text x="380" y="267" font-size="12">10.000 / 14.000</text>
+<circle cx="275.00" cy="263" r="5" fill="#087e83"/>
+<text x="380" y="267" font-size="12">10.000 / 15.000</text>
 <text x="565" y="267" font-size="12">behind</text>
 <text x="18" y="304" font-size="13">+/-</text>
 <line x1="115" x2="355" y1="300" y2="300" stroke="#d5e1e6"/>
@@ -67,5 +67,5 @@
 <circle cx="210.07" cy="448" r="5" fill="#ce8722"/>
 <circle cx="355.00" cy="448" r="5" fill="#087e83"/>
 <text x="380" y="452" font-size="12">4.661 / 1.846</text>
-<text x="565" y="452" font-size="12">behind</text>
+<text x="565" y="452" font-size="12">tied</text>
 </svg>
