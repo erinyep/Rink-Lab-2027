@@ -236,6 +236,11 @@
       "games_without_direct_score": 0,
       "late_games": 2,
       "final_games": 9
+    },
+    {
+      "date": "2026-12-23",
+      "status": "skipped_no_games",
+      "final_games": 0
     }
   ],
   "context_strata": [

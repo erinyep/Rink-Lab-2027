@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-23",
+  "status": "skipped_no_games",
+  "note": "No NHL regular-season games were scheduled on this date.",
+  "bundle": null,
+  "earlier_issues_same_date": [],
+  "team_model_status": "not_applicable",
+  "actuals": {
+    "final_games": 0,
+    "pending_games": [],
+    "actuals_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "NHL public API final boxscores"
+  },
+  "winner_metrics": {},
+  "market_benchmark": {
+    "status": "no_benchmark",
+    "paired_games": 0,
+    "metrics": {},
+    "promotion_gate_paired_games": 60,
+    "gate_met": false,
+    "pre_registered_margin": "blend Brier better than direct_team by >=0.005 with no log-loss regression"
+  },
+  "player_metrics": [],
+  "coverage": {},
+  "goalie_starters": {}
+}

@@ -73,5 +73,10 @@
     "date": "2026-12-22",
     "status": "scored",
     "path": "postgame_2026-12-22/"
+  },
+  {
+    "date": "2026-12-23",
+    "status": "skipped_no_games",
+    "path": "postgame_2026-12-23/"
   }
 ]
