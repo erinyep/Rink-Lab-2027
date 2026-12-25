@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "mode": "full_slate_scheduled_backup",
-  "target_date": "2026-12-24",
-  "generated_at_utc": "2026-12-24T17:48:06.977767+00:00",
-  "generated_at_et": "2026-12-24T12:48:06.977767-05:00",
-  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/51637534378",
+  "target_date": "2026-12-25",
+  "generated_at_utc": "2026-12-25T17:49:25.002889+00:00",
+  "generated_at_et": "2026-12-25T12:49:25.002889-05:00",
+  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/51824455396",
   "slate": {
     "games": 0,
     "empty": true,
@@ -26,8 +26,8 @@
     "fantasy": {
       "status": "published",
       "included": true,
-      "report_date": "2026-12-24",
-      "report_created_at": "Dec 24, 12:48 PM ET"
+      "report_date": "2026-12-25",
+      "report_created_at": "Dec 25, 12:49 PM ET"
     }
   }
 }
