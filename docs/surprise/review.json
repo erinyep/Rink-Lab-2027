@@ -241,6 +241,11 @@
       "date": "2026-12-23",
       "status": "skipped_no_games",
       "final_games": 0
+    },
+    {
+      "date": "2026-12-24",
+      "status": "skipped_no_games",
+      "final_games": 0
     }
   ],
   "context_strata": [
