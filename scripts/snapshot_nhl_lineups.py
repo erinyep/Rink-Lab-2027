@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import ssl
+import traceback
 import time
 import unicodedata
 from urllib.error import HTTPError, URLError
@@ -226,18 +227,19 @@ def acquire_game(game, date, fetch, sleep=time.sleep):
             continue
         try:
             roster_data, roster_source = fetch(f'https://api-web.nhle.com/v1/roster/{team}/current', f'roster_{team}.json')
+            roster = json.loads(roster_data)
+            identities = {}
+            for group in ['forwards', 'defensemen', 'goalies']:
+                for player in roster[group]:
+                    name = player['firstName']['default'] + ' ' + player['lastName']['default']
+                    identities.setdefault(normalized_name(name), []).append(player['id'])
         except Exception:
-            # Identity source unavailable: quarantine this team only.
+            # Identity source unavailable or malformed (e.g. a missing
+            # roster group): quarantine this team only, never the slate.
             roster_failed.add(team)
             parsed = [row for row in parsed if row['team'] != team]
             continue
         game_sources.append(roster_source)
-        roster = json.loads(roster_data)
-        identities = {}
-        for group in ['forwards', 'defensemen', 'goalies']:
-            for player in roster[group]:
-                name = player['firstName']['default'] + ' ' + player['lastName']['default']
-                identities.setdefault(normalized_name(name), []).append(player['id'])
         for row in parsed:
             if row['team'] != team:
                 continue
@@ -407,6 +409,166 @@ def apply_fallbacks(rows, coverage, games, date, retrieved_at_utc,
     return rows, coverage
 
 
+def quarantine_duplicate_teams(rows):
+    """Drop only teams with a true duplicate player; keep the rest.
+
+    Identity is player_id where present, so abbreviated carry-forward
+    names shared by distinct players (two "E. Pettersson"s) are not
+    duplicates. Unresolved rows fall back to normalized name. A team
+    with a repeated identity is quarantined whole (ambiguous which row
+    wins), but no other team is discarded.
+    """
+    seen, quarantined = set(), set()
+    for row in rows:
+        player_id = row.get('player_id')
+        identity = ('id', player_id) if player_id else ('name', normalized_name(row.get('player_name') or ''))
+        key = (row.get('game_id'), row.get('team'), identity)
+        if key in seen:
+            quarantined.add((row.get('game_id'), row.get('team')))
+        seen.add(key)
+    kept = [row for row in rows if (row.get('game_id'), row.get('team')) not in quarantined]
+    return kept, quarantined
+
+
+def safe_failure_summary(error):
+    """Exception class + deepest file:line only; never the message.
+
+    Messages can carry URLs, credentials, or private payloads, so the
+    public status records just enough to locate the break.
+    """
+    frames = traceback.extract_tb(error.__traceback__)
+    location = None
+    if frames:
+        # Prefer the deepest frame in this script: it locates our break
+        # without naming caller/test files.
+        own = [f for f in frames if Path(f.filename).name == 'snapshot_nhl_lineups.py']
+        frame = own[-1] if own else frames[-1]
+        location = f'{Path(frame.filename).name}:{frame.lineno}'
+    return dict(exception_class=type(error).__name__, location=location)
+
+
+LINEUP_COLUMNS = ['team', 'player_name', 'projected_status', 'unit', 'role',
+                  'game_id', 'date', 'player_id', 'match_status', 'source_url',
+                  'identity_name', 'match_method', 'retrieved_at_utc', 'source_status',
+                  'source', 'source_as_of_date']
+COVERAGE_COLUMNS = ['game_id', 'team', 'status', 'detail', 'source_url',
+                    'goalie_source', 'lineup_source', 'source_as_of_date']
+
+
+def write_snapshot(rows, coverage, raw, out, date, sources, capture_failure=None):
+    """Write rows/coverage/manifest, quarantining duplicate teams.
+
+    Always writes manifest.json + coverage.csv + projected_lineups.csv
+    (possibly empty) so a degraded capture is recorded, not silent.
+    Returns (frame, quarantined_teams).
+    """
+    rows, quarantined = quarantine_duplicate_teams(rows)
+    coverage = [dict(entry) for entry in coverage]
+    for entry in coverage:
+        if (entry.get('game_id'), entry.get('team')) in quarantined:
+            if entry.get('status') == 'projected_lineup_available':
+                entry['status'] = 'duplicate_player_quarantined'
+            entry['detail'] = 'duplicate player rows quarantined for this team'
+            # Fallback annotations must not claim rows that were dropped.
+            if not any(r.get('team') == entry.get('team')
+                       and r.get('source') == 'carry_forward_last_game' for r in rows):
+                entry['lineup_source'] = None
+                entry['source_as_of_date'] = None
+            if not any(r.get('team') == entry.get('team')
+                       and r.get('source') == 'puckapi_goalies' for r in rows):
+                entry['goalie_source'] = None
+    raw.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    frame = pd.DataFrame(rows, columns=LINEUP_COLUMNS)
+    frame.to_csv(out / 'projected_lineups.csv', index=False)
+    pd.DataFrame(coverage, columns=COVERAGE_COLUMNS).to_csv(out / 'coverage.csv', index=False)
+    metadata = dict(date=date, retrieved_at_utc=datetime.now(timezone.utc).isoformat(), raw_snapshot=str(raw), sources=sources,
+                    capture_failure=capture_failure,
+                    quarantined_teams=sorted(team for _, team in quarantined if team),
+                    interpretation='NHL.com projected lineups are primary. Fallback rows are labelled by source: puckapi_goalies (source_status preserves the source claim, e.g. puckapi_confirmed; not a league confirmation) and carry_forward_last_game skaters (stale last-game TOI order, source_as_of_date is that game; never a projection).',
+                    files={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.glob('*.csv')})
+    (raw / 'metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
+    (out / 'manifest.json').write_text(json.dumps(metadata, indent=2) + '\n')
+    return frame, quarantined
+
+
+def run_snapshot(date, allow_empty, raw, out, fetch, puckapi_payload=None,
+                 puckapi_source=None):
+    """Acquire + fallbacks + write; degraded-safe when allow_empty.
+
+    On an unexpected failure with allow_empty, still writes an empty
+    snapshot whose manifest records a safe capture_failure summary, so
+    publication proceeds with trial lineups and status shows why.
+    """
+    sources = []
+    try:
+        data, source = fetch('https://api-web.nhle.com/v1/schedule/' + date, 'schedule.json')
+        sources.append(source)
+        games = [g for day in json.loads(data)['gameWeek'] if day['date'] == date for g in day['games'] if g['gameType'] == 2]
+        if not games:
+            raise ValueError('No official games for requested date')
+        rows, coverage = [], []
+
+        def acquire(game):
+            try:
+                return acquire_game(game, date, fetch)
+            except Exception as error:
+                # One game's unexpected break quarantines that game only.
+                teams = [game[side]['abbrev'] for side in ('awayTeam', 'homeTeam')]
+                return [], [dict(game_id=game['id'], team=team,
+                                 status='source_unavailable',
+                                 detail=type(error).__name__, source_url=None)
+                            for team in teams], []
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for game_rows, game_coverage, game_sources in pool.map(acquire, games):
+                rows.extend(game_rows)
+                coverage.extend(game_coverage)
+                sources.extend(game_sources)
+
+        retrieved = datetime.now(timezone.utc).isoformat()
+        if puckapi_source:
+            sources.append(puckapi_source)
+
+        def carry_fetch(team):
+            day = pd.Timestamp(date)
+            season = f'{day.year if day.month >= 7 else day.year - 1}{day.year + 1 if day.month >= 7 else day.year}'
+            schedule_data, schedule_source = fetch(
+                f'https://api-web.nhle.com/v1/club-schedule-season/{team}/{season}',
+                f'club_schedule_{team}.json')
+            sources.append(schedule_source)
+            prior = [g for g in json.loads(schedule_data).get('games', [])
+                     if g.get('gameType') == 2 and str(g.get('gameDate', '')) < date
+                     and g.get('gameState') in {'OFF', 'FINAL'}]
+            if not prior:
+                raise ValueError('No prior completed game')
+            last = max(prior, key=lambda g: g['gameDate'])
+            boxscore_data, boxscore_source = fetch(
+                f"https://api-web.nhle.com/v1/gamecenter/{last['id']}/boxscore",
+                f'boxscore_{team}_{last["id"]}.json')
+            sources.append(boxscore_source)
+            return json.loads(boxscore_data), last['gameDate']
+
+        try:
+            rows, coverage = apply_fallbacks(rows, coverage, games, date, retrieved,
+                                             puckapi_payload=puckapi_payload,
+                                             carry_fetch=carry_fetch)
+        except Exception:
+            # Fallbacks are optional; NHL.com rows/coverage stand as-is.
+            pass
+        frame, _ = write_snapshot(rows, coverage, raw, out, date, sources)
+        if frame.empty and not allow_empty:
+            raise ValueError('No projected lineups acquired')
+        return frame
+    except Exception as error:
+        if not allow_empty:
+            raise
+        frame, _ = write_snapshot([], [], raw, out, date, sources,
+                                  capture_failure=safe_failure_summary(error))
+        return frame
+
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--date', required=True)
@@ -416,7 +578,7 @@ def main():
     now = datetime.now(timezone.utc)
     raw = Path('data/raw/nhl/snapshots') / now.strftime('projected_lineups_%Y%m%dT%H%M%SZ')
     raw.mkdir(parents=True)
-    sources = []
+    out = Path('data/processed/forecasts') / raw.name
 
     def fetch(url, filename):
         with urlopen(Request(url, headers={'User-Agent': 'Rink-Lab/0.1 research'}), context=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT), timeout=60) as response:
@@ -424,24 +586,10 @@ def main():
         (raw / filename).write_bytes(data)
         return data, dict(file=filename, url=url, retrieved_at_utc=datetime.now(timezone.utc).isoformat(), sha256=hashlib.sha256(data).hexdigest())
 
-    data, source = fetch('https://api-web.nhle.com/v1/schedule/' + args.date, 'schedule.json')
-    sources.append(source)
-    games = [g for day in json.loads(data)['gameWeek'] if day['date'] == args.date for g in day['games'] if g['gameType'] == 2]
-    if not games:
-        raise ValueError('No official games for requested date')
-    rows, coverage = [], []
-
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for game_rows, game_coverage, game_sources in pool.map(lambda game: acquire_game(game, args.date, fetch), games):
-            rows.extend(game_rows)
-            coverage.extend(game_coverage)
-            sources.extend(game_sources)
-
     # Fallbacks fill NHL.com misses only and degrade silently: a missing
     # PUCKAPI_API_KEY (free tier, GitHub secret) or any fetch failure just
     # leaves the NHL.com result as-is.
-    retrieved = datetime.now(timezone.utc).isoformat()
-    puckapi_payload = None
+    puckapi_payload, puckapi_source = None, None
     puckapi_key = os.environ.get('PUCKAPI_API_KEY')
     if puckapi_key:
         try:
@@ -454,52 +602,15 @@ def main():
                 puckapi_bytes = response.read()
             (raw / 'puckapi_goalies.json').write_bytes(puckapi_bytes)
             puckapi_payload = json.loads(puckapi_bytes)
-            sources.append(dict(file='puckapi_goalies.json', url=PUCKAPI_GOALIES_URL,
-                                retrieved_at_utc=retrieved,
-                                sha256=hashlib.sha256(puckapi_bytes).hexdigest()))
+            puckapi_source = dict(file='puckapi_goalies.json', url=PUCKAPI_GOALIES_URL,
+                                  retrieved_at_utc=datetime.now(timezone.utc).isoformat(),
+                                  sha256=hashlib.sha256(puckapi_bytes).hexdigest())
         except Exception:
-            puckapi_payload = None
+            puckapi_payload, puckapi_source = None, None
 
-    def carry_fetch(team):
-        day = pd.Timestamp(args.date)
-        season = f'{day.year if day.month >= 7 else day.year - 1}{day.year + 1 if day.month >= 7 else day.year}'
-        schedule_data, schedule_source = fetch(
-            f'https://api-web.nhle.com/v1/club-schedule-season/{team}/{season}',
-            f'club_schedule_{team}.json')
-        sources.append(schedule_source)
-        prior = [g for g in json.loads(schedule_data).get('games', [])
-                 if g.get('gameType') == 2 and str(g.get('gameDate', '')) < args.date
-                 and g.get('gameState') in {'OFF', 'FINAL'}]
-        if not prior:
-            raise ValueError('No prior completed game')
-        last = max(prior, key=lambda g: g['gameDate'])
-        boxscore_data, boxscore_source = fetch(
-            f"https://api-web.nhle.com/v1/gamecenter/{last['id']}/boxscore",
-            f'boxscore_{team}_{last["id"]}.json')
-        sources.append(boxscore_source)
-        return json.loads(boxscore_data), last['gameDate']
-
-    rows, coverage = apply_fallbacks(rows, coverage, games, args.date, retrieved,
-                                     puckapi_payload=puckapi_payload,
-                                     carry_fetch=carry_fetch)
-    out = Path('data/processed/forecasts') / raw.name
-    out.mkdir(parents=True)
-    columns = ['team', 'player_name', 'projected_status', 'unit', 'role',
-               'game_id', 'date', 'player_id', 'match_status', 'source_url',
-               'identity_name', 'match_method', 'retrieved_at_utc', 'source_status',
-               'source', 'source_as_of_date']
-    frame = pd.DataFrame(rows, columns=columns)
-    if frame.empty and not args.allow_empty:
-        raise ValueError('No projected lineups acquired')
-    if frame.duplicated(['game_id', 'team', 'player_name']).any():
-        raise ValueError('Duplicate player in projected lineup source')
-    frame.to_csv(out / 'projected_lineups.csv', index=False)
-    pd.DataFrame(coverage).to_csv(out / 'coverage.csv', index=False)
-    metadata = dict(date=args.date, retrieved_at_utc=datetime.now(timezone.utc).isoformat(), raw_snapshot=str(raw), sources=sources,
-                    interpretation='NHL.com projected lineups are primary. Fallback rows are labelled by source: puckapi_goalies (source_status preserves the source claim, e.g. puckapi_confirmed; not a league confirmation) and carry_forward_last_game skaters (stale last-game TOI order, source_as_of_date is that game; never a projection).',
-                    files={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.glob('*.csv')})
-    (raw / 'metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
-    (out / 'manifest.json').write_text(json.dumps(metadata, indent=2) + '\n')
+    frame = run_snapshot(args.date, args.allow_empty, raw, out, fetch,
+                         puckapi_payload=puckapi_payload,
+                         puckapi_source=puckapi_source)
     print('Projected lineups:', out)
     if frame.empty:
         print('Degraded snapshot: no projected lineups acquired; coverage records the failure per team.')

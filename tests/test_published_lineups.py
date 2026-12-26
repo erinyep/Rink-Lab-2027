@@ -237,3 +237,101 @@ class FallbackTests(unittest.TestCase):
                                     carry_fetch=boom)
         self.assertEqual(rows, [])
         self.assertEqual(coverage[0]['status'], 'not_published_yet')
+
+
+class QuarantineSafeFailureTests(unittest.TestCase):
+    """Dec 26: one bad team/failure must not discard the whole snapshot."""
+
+    def test_abbreviated_duplicate_names_distinct_ids_kept(self):
+        from scripts.snapshot_nhl_lineups import quarantine_duplicate_teams
+        rows = [dict(game_id=1, team='VAN', player_name='E. Pettersson', player_id=10),
+                dict(game_id=1, team='VAN', player_name='E. Pettersson', player_id=11),
+                dict(game_id=1, team='UTA', player_name='Other', player_id=12)]
+        kept, quarantined = quarantine_duplicate_teams(rows)
+        self.assertEqual(quarantined, set())
+        self.assertEqual(len(kept), 3)
+
+    def test_true_duplicate_quarantines_only_that_team(self):
+        from scripts.snapshot_nhl_lineups import quarantine_duplicate_teams
+        rows = [dict(game_id=1, team='VAN', player_name='E. Pettersson', player_id=10),
+                dict(game_id=1, team='VAN', player_name='Elias Pettersson', player_id=10),
+                dict(game_id=1, team='UTA', player_name='Other', player_id=12)]
+        kept, quarantined = quarantine_duplicate_teams(rows)
+        self.assertEqual(quarantined, {(1, 'VAN')})
+        self.assertEqual([r['team'] for r in kept], ['UTA'])
+
+    def test_roster_missing_group_quarantines_team_not_game(self):
+        import json as _json
+        from scripts.snapshot_nhl_lineups import acquire_game
+        hardening = CaptureHardeningTests()
+        def fetch(url, filename):
+            if 'roster/STL' in url:
+                # Missing 'goalies' group: shape surprise.
+                return _json.dumps({'forwards': [], 'defensemen': []}).encode(), {'retrieved_at_utc': 't'}
+            if 'roster' in url:
+                return hardening._roster(), {'retrieved_at_utc': 't'}
+            return hardening._article(), {'retrieved_at_utc': 't'}
+        rows, coverage, _ = acquire_game(hardening._game(), '2026-12-26', fetch,
+                                         sleep=lambda s: None)
+        by_team = {c['team']: c['status'] for c in coverage}
+        self.assertEqual(by_team['STL'], 'roster_identity_unavailable')
+        self.assertEqual(by_team['FLA'], 'projected_lineup_available')
+        self.assertTrue(rows and all(r['team'] == 'FLA' for r in rows))
+
+    def test_run_snapshot_partial_fallback_failure_writes_manifest_coverage(self):
+        import json as _json, tempfile
+        from pathlib import Path
+        from urllib.error import HTTPError
+        from scripts.snapshot_nhl_lineups import run_snapshot
+        game = CaptureHardeningTests()._game()
+        schedule = {'gameWeek': [{'date': '2026-12-26', 'games': [dict(game, gameType=2)]}]}
+        club = {'games': [{'gameType': 2, 'gameDate': '2026-12-21',
+                           'gameState': 'OFF', 'id': 2026020588}]}
+        def skaters(prefix):
+            return [dict(playerId=2000 + i, name=dict(default='E. Pettersson' if i < 2 else f'{prefix}{i}'),
+                         toi=f'{20 - i}:00') for i in range(14)]
+        boxscore = dict(awayTeam=dict(abbrev='STL'), homeTeam=dict(abbrev='FLA'),
+                        playerByGameStats=dict(
+                            awayTeam=dict(forwards=skaters('F'), defense=[]),
+                            homeTeam=dict(forwards=[], defense=[])))
+        def fetch(url, filename):
+            if 'schedule/2026-12-26' in url:
+                return _json.dumps(schedule).encode(), {'file': filename}
+            if 'club-schedule-season/STL' in url:
+                return _json.dumps(club).encode(), {'file': filename}
+            if 'club-schedule-season/FLA' in url:
+                raise RuntimeError('down')
+            if 'boxscore' in url:
+                return _json.dumps(boxscore).encode(), {'file': filename}
+            raise HTTPError(url, 404, 'not found', {}, None)
+        with tempfile.TemporaryDirectory() as tmp:
+            raw, out = Path(tmp) / 'raw', Path(tmp) / 'out'
+            frame = run_snapshot('2026-12-26', True, raw, out, fetch)
+            self.assertTrue((out / 'manifest.json').is_file())
+            self.assertTrue((out / 'coverage.csv').is_file())
+            manifest = _json.loads((out / 'manifest.json').read_text())
+            self.assertIsNone(manifest['capture_failure'])
+            carried = frame[frame.source == 'carry_forward_last_game']
+            self.assertEqual(set(carried.team), {'STL'})
+            self.assertTrue((carried.source_status == 'stale_last_game_not_projected').all())
+            # Both abbreviated-name Petterssons (distinct ids) survive.
+            self.assertEqual(int((carried.player_name == 'E. Pettersson').sum()), 2)
+            coverage = pd.read_csv(out / 'coverage.csv')
+            self.assertEqual(set(coverage.team), {'STL', 'FLA'})
+
+    def test_run_snapshot_failure_writes_safe_capture_failure(self):
+        import json as _json, tempfile
+        from pathlib import Path
+        from scripts.snapshot_nhl_lineups import run_snapshot
+        def fetch(url, filename):
+            raise RuntimeError('secret-token-in-message')
+        with tempfile.TemporaryDirectory() as tmp:
+            raw, out = Path(tmp) / 'raw', Path(tmp) / 'out'
+            frame = run_snapshot('2026-12-26', True, raw, out, fetch)
+            self.assertTrue(frame.empty)
+            manifest = _json.loads((out / 'manifest.json').read_text())
+            self.assertEqual(manifest['capture_failure']['exception_class'], 'RuntimeError')
+            self.assertIn('snapshot_nhl_lineups.py:', manifest['capture_failure']['location'])
+            self.assertNotIn('secret-token', (out / 'manifest.json').read_text())
+            self.assertTrue((out / 'coverage.csv').is_file())
+            self.assertTrue((out / 'projected_lineups.csv').is_file())
