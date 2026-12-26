@@ -399,6 +399,24 @@ class StatusTests(unittest.TestCase):
         self.assertEqual(missing["teams_total"], 8)
         self.assertEqual(missing["teams_with_projected_lineup"], 0)
 
+    def test_lineup_coverage_surfaces_safe_capture_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            snap = Path(tmp) / "projected_lineups_x"
+            snap.mkdir()
+            (snap / "manifest.json").write_text(json.dumps({
+                "retrieved_at_utc": "2026-12-26T16:53:00+00:00",
+                "capture_failure": {"exception_class": "KeyError",
+                                    "location": "snapshot_nhl_lineups.py:493",
+                                    "message": "must not surface"}}))
+            (snap / "coverage.csv").write_text("game_id,team,status,detail,source_url\n")
+            (snap / "projected_lineups.csv").write_text("team,projected_status,match_status\n")
+            summary = lineup_coverage_summary(snap, schedule={"game_count": 11})
+            self.assertEqual(summary["capture_failure"],
+                             {"exception_class": "KeyError",
+                              "location": "snapshot_nhl_lineups.py:493"})
+            self.assertEqual(summary["capture_status"],
+                             "capture_failed_or_unavailable")
+
     def test_status_records_lineup_inputs_schema_v2(self):
         lineup = lineup_coverage_summary(None, schedule={"game_count": 2})
         status = build_status("2026-12-08", public_status="published",

@@ -433,6 +433,7 @@ def lineup_coverage_summary(snapshot_dir=None, schedule=None):
         "fallback_goalie_sources": {},
         "degraded_teams": {},
         "degraded_team_details": {},
+        "capture_failure": None,
         "goalie_status": "projected_not_confirmed",
     }
     if not snapshot_dir or not Path(snapshot_dir).is_dir():
@@ -441,6 +442,13 @@ def lineup_coverage_summary(snapshot_dir=None, schedule=None):
     snapshot_dir = Path(snapshot_dir)
     manifest = _read_json(snapshot_dir / "manifest.json") or {}
     summary["captured_at_utc"] = manifest.get("retrieved_at_utc")
+    failure = manifest.get("capture_failure")
+    if isinstance(failure, dict):
+        # Safe summary only: exception class + file:line, never a message.
+        summary["capture_failure"] = {
+            "exception_class": failure.get("exception_class"),
+            "location": failure.get("location"),
+        }
     coverage_path = snapshot_dir / "coverage.csv"
     if coverage_path.is_file():
         with coverage_path.open(newline="") as handle:
