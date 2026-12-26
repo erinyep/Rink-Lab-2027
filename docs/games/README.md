@@ -1,4 +1,4 @@
-# NHL game outlook — 2026-12-22
+# NHL game outlook — 2026-12-26
 
 [Interactive matchups](index.html) · [Game predictions CSV](game_predictions.csv)
 

@@ -1,0 +1,446 @@
+{
+  "label": "shadow_only_unvalidated_no_selected_policy_change",
+  "games": [
+    {
+      "game_id": "2026020601",
+      "date": "2026-12-26",
+      "home": "FLA",
+      "away": "TBL",
+      "issued_at_utc": "2026-12-26T16:55:47.221390+00:00",
+      "home_probability_selected": 0.497662354918395,
+      "upset_probability_selected": 0.497662354918395,
+      "shadow_home_probability": 0.497662354918395,
+      "shadow_total_interval": [
+        3.0883953757459186,
+        9.291557119880228
+      ],
+      "shadow_margin_interval": [
+        -3.403034270739684,
+        3.373255240839107
+      ],
+      "shadow_parameters": {
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956
+      },
+      "context": {
+        "days_from_christmas": 1,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 1,
+          "canadian_thanksgiving": 75,
+          "us_thanksgiving": 30,
+          "new_years_day": -6
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "game_id": "2026020602",
+      "date": "2026-12-26",
+      "home": "BOS",
+      "away": "NYI",
+      "issued_at_utc": "2026-12-26T16:55:47.221390+00:00",
+      "home_probability_selected": 0.5127656796332946,
+      "upset_probability_selected": 0.48723432036670544,
+      "shadow_home_probability": 0.5127656796332946,
+      "shadow_total_interval": [
+        3.2305808915360594,
+        9.433742635670368
+      ],
+      "shadow_margin_interval": [
+        -3.3059346480606875,
+        3.4703548635181036
+      ],
+      "shadow_parameters": {
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956
+      },
+      "context": {
+        "days_from_christmas": 1,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 1,
+          "canadian_thanksgiving": 75,
+          "us_thanksgiving": 30,
+          "new_years_day": -6
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "game_id": "2026020603",
+      "date": "2026-12-26",
+      "home": "BUF",
+      "away": "NJD",
+      "issued_at_utc": "2026-12-26T16:55:47.221390+00:00",
+      "home_probability_selected": 0.5042299737827509,
+      "upset_probability_selected": 0.4957700262172491,
+      "shadow_home_probability": 0.5042299737827509,
+      "shadow_total_interval": [
+        3.414605442623897,
+        9.617767186758206
+      ],
+      "shadow_margin_interval": [
+        -3.3605315403755736,
+        3.4157579712032176
+      ],
+      "shadow_parameters": {
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956
+      },
+      "context": {
+        "days_from_christmas": 1,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 1,
+          "canadian_thanksgiving": 75,
+          "us_thanksgiving": 30,
+          "new_years_day": -6
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "game_id": "2026020604",
+      "date": "2026-12-26",
+      "home": "MTL",
+      "away": "TOR",
+      "issued_at_utc": "2026-12-26T16:55:47.221390+00:00",
+      "home_probability_selected": 0.6000286644821327,
+      "upset_probability_selected": 0.39997133551786734,
+      "shadow_home_probability": 0.6000286644821327,
+      "shadow_total_interval": [
+        3.0433861433194065,
+        9.246547887453715
+      ],
+      "shadow_margin_interval": [
+        -2.747251335258701,
+        4.02903817632009
+      ],
+      "shadow_parameters": {
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956
+      },
+      "context": {
+        "days_from_christmas": 1,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 1,
+          "canadian_thanksgiving": 75,
+          "us_thanksgiving": 30,
+          "new_years_day": -6
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "game_id": "2026020606",
+      "date": "2026-12-26",
+      "home": "CAR",
+      "away": "PIT",
+      "issued_at_utc": "2026-12-26T16:55:47.221390+00:00",
+      "home_probability_selected": 0.6530294050386448,
+      "upset_probability_selected": 0.3469705949613552,
+      "shadow_home_probability": 0.6530294050386448,
+      "shadow_total_interval": [
+        3.349779281600068,
+        9.552941025734377
+      ],
+      "shadow_margin_interval": [
+        -2.3712254326315683,
+        4.405064078947223
+      ],
+      "shadow_parameters": {
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956
+      },
+      "context": {
+        "days_from_christmas": 1,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 1,
+          "canadian_thanksgiving": 75,
+          "us_thanksgiving": 30,
+          "new_years_day": -6
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "game_id": "2026020607",
+      "date": "2026-12-26",
+      "home": "NSH",
+      "away": "DET",
+      "issued_at_utc": "2026-12-26T16:55:47.221390+00:00",
+      "home_probability_selected": 0.5522256680437561,
+      "upset_probability_selected": 0.44777433195624394,
+      "shadow_home_probability": 0.5522256680437561,
+      "shadow_total_interval": [
+        2.9356916265630955,
+        9.138853370697404
+      ],
+      "shadow_margin_interval": [
+        -3.0586120369829892,
+        3.717677474595802
+      ],
+      "shadow_parameters": {
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956
+      },
+      "context": {
+        "days_from_christmas": 1,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 1,
+          "canadian_thanksgiving": 75,
+          "us_thanksgiving": 30,
+          "new_years_day": -6
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "game_id": "2026020608",
+      "date": "2026-12-26",
+      "home": "MIN",
+      "away": "WPG",
+      "issued_at_utc": "2026-12-26T16:55:47.221390+00:00",
+      "home_probability_selected": 0.6069932804470483,
+      "upset_probability_selected": 0.39300671955295174,
+      "shadow_home_probability": 0.6069932804470483,
+      "shadow_total_interval": [
+        3.0814319364258442,
+        9.284593680560153
+      ],
+      "shadow_margin_interval": [
+        -2.699649777423117,
+        4.076639734155674
+      ],
+      "shadow_parameters": {
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956
+      },
+      "context": {
+        "days_from_christmas": 1,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 1,
+          "canadian_thanksgiving": 75,
+          "us_thanksgiving": 30,
+          "new_years_day": -6
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "game_id": "2026020605",
+      "date": "2026-12-26",
+      "home": "WSH",
+      "away": "CBJ",
+      "issued_at_utc": "2026-12-26T16:55:47.221390+00:00",
+      "home_probability_selected": 0.5781568165745782,
+      "upset_probability_selected": 0.4218431834254218,
+      "shadow_home_probability": 0.5781568165745782,
+      "shadow_total_interval": [
+        3.1675825063649428,
+        9.370744250499252
+      ],
+      "shadow_margin_interval": [
+        -2.884430291582238,
+        3.891859219996553
+      ],
+      "shadow_parameters": {
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956
+      },
+      "context": {
+        "days_from_christmas": 1,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 1,
+          "canadian_thanksgiving": 75,
+          "us_thanksgiving": 30,
+          "new_years_day": -6
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "game_id": "2026020609",
+      "date": "2026-12-26",
+      "home": "CGY",
+      "away": "VAN",
+      "issued_at_utc": "2026-12-26T16:55:47.221390+00:00",
+      "home_probability_selected": 0.5393678517646133,
+      "upset_probability_selected": 0.4606321482353867,
+      "shadow_home_probability": 0.5393678517646133,
+      "shadow_total_interval": [
+        3.0866355577738793,
+        9.289797301908187
+      ],
+      "shadow_margin_interval": [
+        -3.137068448025515,
+        3.639221063553276
+      ],
+      "shadow_parameters": {
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956
+      },
+      "context": {
+        "days_from_christmas": 1,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 1,
+          "canadian_thanksgiving": 75,
+          "us_thanksgiving": 30,
+          "new_years_day": -6
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "game_id": "2026020610",
+      "date": "2026-12-26",
+      "home": "LAK",
+      "away": "UTA",
+      "issued_at_utc": "2026-12-26T16:55:47.221390+00:00",
+      "home_probability_selected": 0.505676021142986,
+      "upset_probability_selected": 0.49432397885701396,
+      "shadow_home_probability": 0.505676021142986,
+      "shadow_total_interval": [
+        2.777726655908556,
+        8.980888400042865
+      ],
+      "shadow_margin_interval": [
+        -3.3528683242966855,
+        3.4234211872821056
+      ],
+      "shadow_parameters": {
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956
+      },
+      "context": {
+        "days_from_christmas": 1,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 1,
+          "canadian_thanksgiving": 75,
+          "us_thanksgiving": 30,
+          "new_years_day": -6
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "game_id": "2026020611",
+      "date": "2026-12-26",
+      "home": "SJS",
+      "away": "VGK",
+      "issued_at_utc": "2026-12-26T16:55:47.221390+00:00",
+      "home_probability_selected": 0.4582691656663665,
+      "upset_probability_selected": 0.4582691656663665,
+      "shadow_home_probability": 0.4582691656663665,
+      "shadow_total_interval": [
+        3.1898035162342873,
+        9.392965260368596
+      ],
+      "shadow_margin_interval": [
+        -3.6564521635229,
+        3.119837348055891
+      ],
+      "shadow_parameters": {
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956
+      },
+      "context": {
+        "days_from_christmas": 1,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 1,
+          "canadian_thanksgiving": 75,
+          "us_thanksgiving": 30,
+          "new_years_day": -6
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    }
+  ],
+  "shadow_generated_at_utc": "2026-12-26T16:56:04.293811+00:00"
+}

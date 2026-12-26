@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-26",
+  "released_at_utc": "2026-12-26T16:55:44.838011+00:00",
+  "statistical_history_last_game_date": "2026-12-22",
+  "games": 11,
+  "pregame_games": 11,
+  "late_games": [],
+  "models": [
+    "default",
+    "candidate",
+    "opponent_form_sog_trial",
+    "calibrated_opponent_sog_trial",
+    "usage_shot_context_trial",
+    "usage_toi_only_trial",
+    "pp_opportunity_trial"
+  ],
+  "primary_sog_model": "calibrated_opponent_sog_trial",
+  "primary_sog_effective_from": "2026-11-04",
+  "primary_toi_model": "usage_toi_only_trial",
+  "primary_toi_effective_from": "2026-11-14",
+  "availability": "disabled_public_data_only",
+  "injuries_as_of_utc": null,
+  "moneypuck_latest_game_date": "2026-12-22",
+  "moneypuck_retrieved_at_utc": "2026-12-26T16:54:18.973098+00:00",
+  "moneypuck_context_lag_explicitly_accepted": false,
+  "source_bundle_manifest_sha256": "13d212e617d8b8eea89e2564122b2bd87bc85a49bed1be6fc01ac491d6159b57",
+  "source_files_sha256": {
+    "player_projections.csv": "ec75734aa829b88ffe2281e82c2cab159805609ee306349c2f144f099321d610",
+    "team_projections.csv": "3754be7bf82c3cf60f3d08fda1e0dfa2634175b005b625cc72b239ed6fe6b576",
+    "goalie_projections.csv": "1537ca264e1102a06117f4e9daab59141c0595094ff053daf34cd3ff15c25172",
+    "game_team_coverage.csv": "420a40fcfd71139310f5476aefcb5c3c7143da9eee505842a2341cee203aa719"
+  },
+  "privacy_note": "Public projection files omit fantasy-team names and ESPN player IDs. Raw snapshots, credentials and league ownership remain local.",
+  "rows": {
+    "player_projections.csv": 3458,
+    "team_projections.csv": 154,
+    "goalie_projections.csv": 104,
+    "game_team_coverage.csv": 22
+  },
+  "files": {
+    "goalie_projections.csv": "deb8b2e22e66458718258dfbe910fba40e262779db78f7520a2179c58204cc91",
+    "README.md": "91282a729ff89c33cd0b9d5f718b818685f22f7a96e2438aa23ce1e9b9a48666",
+    "player_projections.csv": "f23e55fc62910c857f2e0eca1757a6de7c165d52933ac1cb4b9d1c928181ca97",
+    "team_projections.csv": "1369f10fed1f9b9765f68cb556113c7a7d12b992c096a633c0599c61af030521",
+    "game_team_coverage.csv": "420a40fcfd71139310f5476aefcb5c3c7143da9eee505842a2341cee203aa719"
+  }
+}
