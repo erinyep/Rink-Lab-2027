@@ -160,7 +160,7 @@ jobs:
             --history-dir docs/history
           python scripts/full_slate.py scan-public \
             "$dest" docs/history/postgame_index.json \
-            docs/history/postgame_scoreboard.json
+            docs/history/postgame_scoreboard.json docs/model-scoreboard/index.html
           # Surprise analytics are independent of selected forecasts and must
           # not block publishing an otherwise valid postgame scorecard.
           if python scripts/publish_surprise_review.py --history-dir docs/history --out-dir "$work/surprise" &&
@@ -174,7 +174,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$dest" docs/history/postgame_index.json \
-            docs/history/postgame_scoreboard.json
+            docs/history/postgame_scoreboard.json docs/model-scoreboard/index.html
           git diff --cached --name-only > "$work/staged.txt"
           python scripts/postgame_scoring.py check-staged \
             --paths-file "$work/staged.txt"
