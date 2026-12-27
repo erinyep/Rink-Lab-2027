@@ -1,17 +1,17 @@
 {
-  "created_at_utc": "2026-12-27T17:26:57.344251+00:00",
+  "created_at_utc": "2026-12-27T19:11:34.762290+00:00",
   "date": "2026-12-27",
   "method": "team_goal_context_v2",
   "scheduled_games": 7,
   "excluded_games": [],
   "model_release": "outputs/per_game_forecast/team_model_update_through_2026-10-26",
   "model_release_sha256": "872d85803e972e98369907cd7d39e7125ff74ce740f038cf374b27114c4bc521",
-  "moneypuck": "data/raw/moneypuck/snapshots/team_games_20261227T172603676943Z",
+  "moneypuck": "data/raw/moneypuck/snapshots/team_games_20261227T191035198649Z",
   "moneypuck_sha256": "b2434969e440c1cd07e95698c7296bfc642679f7b616b7e61e5d2cdfd90a1ae1",
-  "boxscores": "data/raw/nhl/snapshots/current_game_history_20262027_20261227T172443Z",
-  "boxscores_sha256": "c8e493168d96db7ab5951d6be3bbc3d8ce832da3ebce79b823cdcf92884d7b2b",
-  "schedule_snapshot": "data/raw/nhl/snapshots/team_model_schedule_20261227T172657344251Z",
-  "schedule_sha256": "34a3507a287ff492721169fcb04253415eec4e370f09153204122d808ad2a169",
+  "boxscores": "data/raw/nhl/snapshots/current_game_history_20262027_20261227T190906Z",
+  "boxscores_sha256": "db539d784bca90953f3ab5b2b55f7c658407c314e968b594b622c60aa78cce8b",
+  "schedule_snapshot": "data/raw/nhl/snapshots/team_model_schedule_20261227T191134762290Z",
+  "schedule_sha256": "7e440a146bf38a40211857f4f95c201127222573299ffe3ac482f70c5c303c57",
   "probability_calibration_release": "outputs/per_game_forecast/model_challengers_2026-11-08",
   "probability_calibration_manifest_sha256": "2c9ab26cfec36921d7a2089622ecab5c43c4a51b03c3fe5dd5bfde313cdafdbd",
   "probability_calibration_code_sha256": "488b6fc73842ac69037317cbf1ef5cf45c61b45a3b2cc1b57e7ed16dfc768ab9",
@@ -29,7 +29,7 @@
     "input_reconciliation.csv": "4793da7169afac6d4e3efba11ff47c85bc8da9b5d9a545dee4623f9823e4f5c7",
     "README.md": "ae8bbbea894ddd726afd73e6ea6d455d92dc03c12de23bb65f82818bbfc79410",
     "team_goal_forecasts.csv": "9645594d00290694e2ca7cae2c87c5d0485f914d38a30cc7ab1bcef46c69f6d8",
-    "team_win_probabilities.csv": "a41eb209c7a217a50540af34a7dd7678389ebaf09f718c537a63e81e4921836b",
-    "volatility_shadow.json": "1d89a4d0bd1365cee2d9c1c0d16b55a2adb22b9354ce6651839501997ffd67ed"
+    "team_win_probabilities.csv": "351ff2694695e14c326668da1f22970fac877b6e491d2f2bf65531df80511a4d",
+    "volatility_shadow.json": "29d6987bc491c7256073d894e91b94fdf10a008029bb45e5b548ea55360cebb4"
   }
 }
