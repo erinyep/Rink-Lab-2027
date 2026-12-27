@@ -1,0 +1,24 @@
+[
+  {
+    "game_id": 2026020614,
+    "season": 20262027,
+    "game_date": "2026-12-27",
+    "start_time_utc": "2026-12-27T22:00:00+00:00",
+    "home": "STL",
+    "away": "NYR",
+    "state": "PRE",
+    "refs": [
+      "ben betker",
+      "wes mccauley"
+    ],
+    "ref_numbers": [
+      42,
+      4
+    ],
+    "retrieved_at_utc": "2026-12-27T21:35:58.100352+00:00",
+    "crew_status": "pregame_observed",
+    "source": "NHL right-rail",
+    "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020614/right-rail",
+    "source_sha256": "7296e6befd66693741a7d4c17e3588351ddc5368375a4712696ccc507eeaf47e"
+  }
+]

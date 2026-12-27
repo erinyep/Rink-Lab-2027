@@ -1,0 +1,56 @@
+{
+  "status": "published_shadow",
+  "date": "2026-12-27",
+  "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+  "public_bundle": "outputs/per_game_forecast/frozen/daily_2026-12-27_20261227T191119Z",
+  "public_bundle_manifest_sha256": "a91f6e439742343451fe33d52c5eb1e250a7b21800babc3100e2836da2171abc",
+  "public_bundle_issue_utc": "2026-12-27T19:11:33.105439+00:00",
+  "history_rows": 97,
+  "history_rows_sha256": "e7e755b3b297ae42599743ebb55db4a9fc32770d533651d9ac39d236f4b4dc25",
+  "game_count": 6,
+  "available_team_rows": 2,
+  "team_rows": 12,
+  "player_rows": 216,
+  "missing_fixture_ids": [],
+  "capture_gaps": [
+    {
+      "game_id": 2026020613,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020615,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020616,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020617,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020618,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    }
+  ],
+  "history_gaps": [],
+  "player_gaps": [],
+  "model_policy": "shadow_only_no_selected_policy_change",
+  "signature": "22d18b8114b7b21ee8540045532bb73b5f243732f428126ffc6cfec690332771",
+  "files": {
+    "assignments.json": "25f8fcaab5f07095ad66e668afdf6ebb912bf52f13f9cf58336ee441e2c8b629",
+    "player_context.json": "c6ce1e18c770e36fb53fb8000271ae6072d6d8b104e17b9d84b2543072d6ab52",
+    "team_context.json": "214368ca7f4f011eb4448708645717e5e0002bc25117e8547917c32e9079ce36"
+  }
+}

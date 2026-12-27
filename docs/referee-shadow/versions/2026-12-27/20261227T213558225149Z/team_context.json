@@ -1,0 +1,142 @@
+[
+  {
+    "game_id": 2026020613,
+    "team": "CBJ",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020613,
+    "team": "EDM",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020614,
+    "team": "STL",
+    "side": "home",
+    "status": "pregame_crew_shadow",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.005395647411544,
+    "ref_pim_factor": 0.9428676050762634,
+    "pp_opportunities_baseline": 3.282529823850273,
+    "pp_opportunities_crew": 3.3002411973976464,
+    "pim_baseline": 9.138086372572022,
+    "pim_crew": 8.616005613087022
+  },
+  {
+    "game_id": 2026020614,
+    "team": "NYR",
+    "side": "away",
+    "status": "pregame_crew_shadow",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.0056818983775158,
+    "ref_pim_factor": 0.95140383902099,
+    "pp_opportunities_baseline": 3.1171577473931684,
+    "pp_opportunities_crew": 3.134869120940542,
+    "pim_baseline": 10.743251091593384,
+    "pim_crew": 10.221170332108388
+  },
+  {
+    "game_id": 2026020615,
+    "team": "MTL",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020615,
+    "team": "DAL",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020616,
+    "team": "NJD",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020616,
+    "team": "BOS",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020617,
+    "team": "NYI",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020617,
+    "team": "OTT",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020618,
+    "team": "ANA",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020618,
+    "team": "COL",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-27T21:35:58.225149+00:00",
+    "training_games": 97,
+    "training_before_date": "2026-12-27",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  }
+]
