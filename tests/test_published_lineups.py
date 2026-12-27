@@ -147,6 +147,59 @@ class CaptureHardeningTests(unittest.TestCase):
         self.assertEqual({c['status'] for c in coverage}, {'not_published_yet'})
         self.assertEqual({c['detail'] for c in coverage}, {'HTTPError 404'})
 
+    def _soft_not_found(self):
+        # Sanitized shape of NHL.com's missing-article page, captured
+        # 2026-12-27: HTTP 200 after redirect to /errors/not-found, no
+        # <article> body and no projected-lineup headings. The DAL@MTL
+        # and OTT@NYI previews published after that day's capture, so
+        # both games were misreported parse_failed/ValueError.
+        return (b'<html><head><title>Official Site of the National '
+                b'Hockey League | NHL.com</title>'
+                b'<link rel="canonical" '
+                b'href="https://www.nhl.com/errors/not-found" /></head>'
+                b'<body><p>Page not found</p></body></html>')
+
+    def test_soft_404_on_primary_falls_through_to_variant(self):
+        from scripts.snapshot_nhl_lineups import acquire_game
+        def fetch(url, filename):
+            if 'roster' in url:
+                return self._roster(), {'retrieved_at_utc': 't'}
+            if 'december-27-2026' in url:
+                return self._soft_not_found(), {'retrieved_at_utc': 't'}
+            return self._article(), {'retrieved_at_utc': 't'}
+        rows, coverage, _ = acquire_game(self._game(), '2026-12-27', fetch,
+                                         sleep=lambda s: None)
+        self.assertTrue(rows)
+        self.assertTrue(all(c['status'] == 'projected_lineup_available'
+                            for c in coverage))
+        self.assertIn('december-27-2025', coverage[0]['source_url'])
+
+    def test_all_soft_404_reports_not_published_yet_not_parse_failed(self):
+        from scripts.snapshot_nhl_lineups import acquire_game
+        def fetch(url, filename):
+            return self._soft_not_found(), {'retrieved_at_utc': 't'}
+        rows, coverage, _ = acquire_game(self._game(), '2026-12-27', fetch,
+                                         sleep=lambda s: None)
+        self.assertEqual(rows, [])
+        self.assertEqual({c['status'] for c in coverage},
+                         {'not_published_yet'})
+        self.assertEqual({c['detail'] for c in coverage},
+                         {'soft 404: no lineup sections'})
+
+    def test_lineup_heading_without_rows_stays_parse_failed(self):
+        # A real article whose sections stop parsing is a parser break,
+        # not an unpublished preview: keep the parse_failed alarm.
+        from scripts.snapshot_nhl_lineups import acquire_game
+        def fetch(url, filename):
+            return (b'<article><p>Blues projected lineup</p>'
+                    b'<p>To be announced</p></article>',
+                    {'retrieved_at_utc': 't'})
+        rows, coverage, _ = acquire_game(self._game(), '2026-12-27', fetch,
+                                         sleep=lambda s: None)
+        self.assertEqual(rows, [])
+        self.assertEqual({c['status'] for c in coverage}, {'parse_failed'})
+        self.assertEqual({c['detail'] for c in coverage}, {'ValueError'})
+
     def test_transient_error_retried_once(self):
         from urllib.error import HTTPError
         from scripts.snapshot_nhl_lineups import acquire_game
