@@ -31,6 +31,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.fantasy.challenger_review import build_challenger_review  # noqa: E402
+from src.fantasy.model_scoreboard import render_model_scoreboard_html  # noqa: E402
 from src.fantasy.kalshi_benchmark import (  # noqa: E402
     discover_benchmark, paired_probabilities, promotion_gate_progress,
     benchmark_gate_exclusion, card_market_gate_exclusion,
@@ -42,6 +43,7 @@ ALLOWED_PREFIX = "docs/history/postgame_"
 ALLOWED_EXACT = {
     "docs/history/postgame_index.json",
     "docs/history/postgame_scoreboard.json",
+    "docs/model-scoreboard/index.html",
     "docs/surprise/index.html",
     "docs/surprise/review.json",
 }
@@ -869,6 +871,10 @@ def main(argv=None):
             json.dumps(index, indent=2) + "\n")
         (args.history_dir / "postgame_scoreboard.json").write_text(
             json.dumps(scoreboard, indent=2) + "\n")
+        # Presentation only: readable panel from the same aggregates.
+        panel = args.history_dir.parent / "model-scoreboard" / "index.html"
+        panel.parent.mkdir(parents=True, exist_ok=True)
+        panel.write_text(render_model_scoreboard_html(scoreboard))
         print(f"Scoreboard dates: {scoreboard['dates_scored']}")
     elif args.command == "preserve-vintage":
         print("Preserved vintage:",
