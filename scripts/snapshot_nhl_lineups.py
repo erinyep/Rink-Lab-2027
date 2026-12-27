@@ -113,6 +113,18 @@ def partition_ambiguous_teams(rows):
     return [row for row in rows if row['team'] not in ambiguous], ambiguous
 
 
+class ArticleNotPublishedError(Exception):
+    """NHL.com served its soft-404 page instead of the preview article.
+
+    A missing preview does not return HTTP 404: NHL.com redirects to
+    /errors/not-found with HTTP 200 and no <article> body (observed
+    2026-12-27, when the DAL@MTL and OTT@NYI previews published after
+    capture). Treating that page as a fetched article made the parser
+    raise ValueError, so both teams were misreported parse_failed and
+    the remaining slug variants were never tried.
+    """
+
+
 def classify_capture_error(error):
     """Map a capture failure to a safe, public status/detail pair.
 
@@ -126,6 +138,8 @@ def classify_capture_error(error):
         return 'source_http_error', f'HTTPError {error.code}'
     if isinstance(error, (URLError, TimeoutError, ConnectionError)):
         return 'source_unavailable', type(error).__name__
+    if isinstance(error, ArticleNotPublishedError):
+        return 'not_published_yet', 'soft 404: no lineup sections'
     if isinstance(error, ValueError):
         return 'parse_failed', 'ValueError'
     return 'source_unavailable', type(error).__name__
@@ -205,12 +219,40 @@ def acquire_game(game, date, fetch, sleep=time.sleep):
     urls = article_candidate_urls(team_parts, date)
     url = urls[0]
     try:
-        html, article_source, url = fetch_article(fetch, game['id'], urls, sleep=sleep)
-        article = ArticleParagraphs()
-        article.feed(html.decode())
-        parsed = parse_lineups(article.paragraphs, names)
+        # A fetched candidate with no lineup rows is not the article:
+        # NHL.com soft-404s unpublished previews (HTTP 200, no <article>),
+        # so fall through the slug variants exactly as for a real 404.
+        # A page that does carry a projected-lineup heading but parses to
+        # nothing is a genuine parser break and stays parse_failed.
+        parsed, article_source = [], None
+        last_error, hard_error, saw_lineup_heading = None, None, False
+        for candidate in urls:
+            try:
+                html, source, fetched_url = fetch_article(
+                    fetch, game['id'], [candidate], sleep=sleep)
+            except Exception as error:
+                last_error = error
+                # A transient/HTTP failure on any variant means publication
+                # state is unknown; it outranks soft-404s on other variants.
+                if hard_error is None and not (
+                        isinstance(error, HTTPError) and error.code == 404):
+                    hard_error = error
+                continue
+            article = ArticleParagraphs()
+            article.feed(html.decode())
+            rows = parse_lineups(article.paragraphs, names)
+            if rows:
+                parsed, article_source, url = rows, source, fetched_url
+                break
+            if any(text.lower().endswith(' projected lineup')
+                   for text in article.paragraphs):
+                saw_lineup_heading = True
+                url = fetched_url
+            last_error = ArticleNotPublishedError(candidate)
         if not parsed:
-            raise ValueError('No lineup sections parsed from article')
+            if saw_lineup_heading:
+                raise ValueError('No lineup sections parsed from article')
+            raise hard_error or last_error
     except Exception as error:
         status, detail = classify_capture_error(error)
         return [], [dict(game_id=game['id'], team=team, status=status,
