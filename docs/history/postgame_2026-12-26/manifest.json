@@ -2,7 +2,7 @@
   "date": "2026-12-26",
   "inputs": {
     "bundle": "daily_2026-12-26_20261226T165455Z",
-    "actuals": "fantasy_game_details_20261227T182854Z",
+    "actuals": "fantasy_game_details_20261227T193642Z",
     "boxscores": "boxscores",
     "team": "team-model-recovered"
   },
@@ -15,11 +15,11 @@
   },
   "source_manifest_hashes": {
     "/home/runner/work/Rink-Lab-2027/Rink-Lab-2027/outputs/per_game_forecast/frozen/daily_2026-12-26_20261226T165455Z/manifest.json": "4fefbee45d7b7599aeb450c8e3f4ecb70713721e69c07d46180495778e211722",
-    "/home/runner/work/_temp/rink-lab-postgame-52152504173-1/team-model-recovered/manifest.json": "08a9b56897313b00833e3bf03c91b4a43b44216544231da50b0d7a898531a0c9",
-    "data/processed/forecasts/fantasy_game_details_20261227T182854Z/manifest.json": "da549b66d5f026c3a59685e3b5c415586c1b099624fe2e3a71816ebe48513ade"
+    "/home/runner/work/_temp/rink-lab-postgame-52160704594-1/team-model-recovered/manifest.json": "08a9b56897313b00833e3bf03c91b4a43b44216544231da50b0d7a898531a0c9",
+    "data/processed/forecasts/fantasy_game_details_20261227T193642Z/manifest.json": "7c01f9146dfc81fed1a540b48251565984c0c1e504dbf8b6bf8d3015b70ac983"
   },
   "team_model_included": true,
-  "boxscore_metadata_sha256": "9286ce2d35a71374579805a1da983f9885860e141074e1810206cc20e9af88da",
+  "boxscore_metadata_sha256": "e54393f7a8e02d779fb76b34ec557288dcd5c5270c6a96eee310064c67a3ab92",
   "model_policy": {
     "primary_sog_model": "calibrated_opponent_sog_trial",
     "primary_toi_model": "usage_toi_only_trial",
@@ -49,5 +49,5 @@
     "winner_metrics.csv": "a35109cc35c5da27af51ee0cdda4922cedd95184dee483ce89d6a8766b9477a1",
     "winner_scores.csv": "1ac3012ca2eeaa0204cc399f400a328ded11907340cd47545b49ef34726c841e"
   },
-  "postgame_scoring_code_sha256": "1fa1e5d7f46369df3d1a341106912a976738b78d376682d3a66dc5da3b2d2ca3"
+  "postgame_scoring_code_sha256": "0e31a25a3a78e0ea5c29fac426d17845840a96ace02d37bbb7d23286c84c177c"
 }
