@@ -129,6 +129,8 @@ jobs:
         id: lineups
         if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true'
         continue-on-error: true
+        env:
+          PUCKAPI_API_KEY: ${{ secrets.PUCKAPI_API_KEY }}
         shell: bash
         run: |
           set -uo pipefail
