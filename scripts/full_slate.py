@@ -569,6 +569,76 @@ def refresh_fantasy_surface(status, report_manifest, target_date, run_url=None):
     return status
 
 
+def safe_failure_summary(stage, log_text, exit_code):
+    """One-line ::error:: summary for a failed full-slate stage log.
+
+    Extends the postgame (PR #4) and lineup-capture (PR #27) pattern to
+    the full-slate workflow: stage, exit code, exception class, and
+    source basename:line only. Raw log lines, messages, values, and
+    directory paths are never emitted, so nothing private (ESPN data,
+    credentials, URLs) can leak into the public workflow log from a
+    suppressed stage log. Every emitted token is either a literal, a
+    sanitized identifier, or digits, so log content cannot inject a
+    second workflow annotation.
+
+    A subprocess wrapper traceback (CalledProcessError) is unwrapped to
+    the inner exception and its deepest frame when the inner traceback
+    is in the log; when only the forecast subprocess marker survives
+    (issue_daily_forecasts.py captures its child's output), the marker's
+    script and exception class are reported without a line number
+    rather than blaming the wrapper's frame.
+    """
+    stage = re.sub(r"[^A-Za-z0-9_.-]", "-", str(stage)).strip("-.") \
+        or "full-slate"
+    try:
+        exit_code = int(exit_code)
+    except (TypeError, ValueError):
+        exit_code = 1
+    text = log_text or ""
+
+    kind = None
+    location = "unknown source line"
+    marker = re.search(
+        r"Forecast subprocess failed: ([A-Za-z0-9_.-]+\.py) "
+        r"\(exit code \d+; ([A-Za-z_][A-Za-z0-9]*)\)", text)
+    exceptions = list(re.finditer(
+        r"(?m)^(?:[A-Za-z_][A-Za-z0-9_]*\.)*"
+        r"([A-Za-z_][A-Za-z0-9]*(?:Error|Exception)"
+        r"|KeyboardInterrupt|SystemExit|StopIteration)(?::|\s|$)", text))
+    # Prefer the root exception over a trailing subprocess wrapper.
+    root = next((m for m in reversed(exceptions)
+                 if m.group(1) != "CalledProcessError"), None)
+    if root is not None:
+        kind = root.group(1)
+        frames = re.findall(r'File "([^"]+)", line (\d+)',
+                             text[:root.start()])
+        for path, line in reversed(frames):
+            name = re.sub(r"[^A-Za-z0-9_.-]", "-", Path(path).name)
+            if name.endswith(".py"):
+                location = f"{name}:{line}"
+                break
+    elif marker is not None:
+        kind = marker.group(2)
+        location = f"in {marker.group(1)}"
+    elif exceptions:
+        kind = exceptions[-1].group(1)
+    else:
+        kind = "UnknownError"
+
+    where = location if location.startswith("in ") else f"at {location}"
+    summary = (f"::error::Full-slate {stage} failed "
+               f"({kind} {where}; exit code {exit_code}); "
+               f"detailed log suppressed.")
+    # Aggregate fantasy coverage counts were already public in the
+    # report-build annotation; keep them ahead of the summary.
+    coverage = re.search(
+        r"Fantasy forecast coverage: skaters \d+/\d+; goalies \d+/\d+; "
+        r"NHL identity source (?:present|missing)", text)
+    if coverage:
+        summary = coverage.group(0) + "\n" + summary
+    return summary
+
+
 def _emit_outputs(values):
     for key, value in values.items():
         print(f"{key}={str(value).lower() if isinstance(value, bool) else value}")
@@ -630,6 +700,11 @@ def main(argv=None):
     p.add_argument("--fantasy-manifest", type=Path, required=True)
     p.add_argument("--date", required=True)
     p.add_argument("--workflow-run-url")
+
+    p = sub.add_parser("safe-failure-summary")
+    p.add_argument("--stage", required=True)
+    p.add_argument("--log", required=True, type=Path)
+    p.add_argument("--exit-code", required=True, type=int)
 
     p = sub.add_parser("build-status")
     p.add_argument("--date", required=True)
@@ -699,6 +774,14 @@ def main(argv=None):
                                          args.date, args.workflow_run_url)
         if status is not None:
             args.status_json.write_text(json.dumps(status, indent=2) + "\n")
+    elif args.command == "safe-failure-summary":
+        # Never fail: a missing/unreadable log still yields a summary,
+        # and the workflow exits with the stage's own exit code.
+        try:
+            log_text = args.log.read_text(errors="replace")
+        except OSError:
+            log_text = ""
+        print(safe_failure_summary(args.stage, log_text, args.exit_code))
     elif args.command == "build-status":
         coverage = None
         if args.fantasy_log and args.fantasy_log.is_file():
