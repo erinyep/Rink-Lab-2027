@@ -13,6 +13,7 @@ from scripts.full_slate import (
     parse_schedule,
     resolve_mode,
     refresh_fantasy_surface,
+    safe_failure_summary,
     status_published_for,
     scan_public_paths,
     sync_directory,
@@ -457,6 +458,104 @@ class StatusTests(unittest.TestCase):
         )
         self.assertTrue(status["slate"]["empty"])
         self.assertEqual(status["surfaces"]["public"]["status"], "skipped_no_games")
+
+
+class SafeFailureSummaryTests(unittest.TestCase):
+    def test_summary_names_stage_kind_location_without_leaking_log(self):
+        log = (
+            "Traceback (most recent call last):\n"
+            '  File "/home/runner/work/Rink-Lab-2027/scripts/'
+            'finalize_daily_bundle.py", line 88, in <module>\n'
+            "ValueError: stale data espn_s2=SECRET123 "
+            "https://example.invalid/private\n")
+        summary = safe_failure_summary("public-issue", log, 1)
+        self.assertEqual(
+            summary,
+            "::error::Full-slate public-issue failed "
+            "(ValueError at finalize_daily_bundle.py:88; exit code 1); "
+            "detailed log suppressed.")
+        self.assertNotIn("SECRET123", summary)
+        self.assertNotIn("/home/runner", summary)
+
+    def test_subprocess_wrapper_unwraps_to_inner_exception(self):
+        # run_daily_forecasts.py check=True shape (runs #44/#69): the
+        # inner traceback precedes the CalledProcessError wrapper, whose
+        # message embeds the full command line.
+        log = (
+            "Traceback (most recent call last):\n"
+            '  File "/home/runner/work/scripts/finalize_daily_bundle.py",'
+            " line 88, in main\n"
+            "ValueError: freshness guard tripped\n"
+            "Traceback (most recent call last):\n"
+            '  File "/home/runner/work/scripts/run_daily_forecasts.py",'
+            " line 20, in run\n"
+            "subprocess.CalledProcessError: Command "
+            "'[python, finalize, --token SECRET123]' returned non-zero "
+            "exit status 1.\n")
+        summary = safe_failure_summary("public-issue", log, 1)
+        self.assertIn("ValueError at finalize_daily_bundle.py:88", summary)
+        self.assertNotIn("CalledProcessError", summary)
+        self.assertNotIn("SECRET123", summary)
+
+    def test_forecast_subprocess_marker_names_script_and_kind(self):
+        # issue_daily_forecasts.py captures child output; only its
+        # marker plus the wrapper traceback reach the stage log.
+        log = (
+            "Forecast subprocess failed: acquire_game_toi.py "
+            "(exit code 1; UnknownError)\n"
+            "Traceback (most recent call last):\n"
+            '  File "/home/runner/work/scripts/issue_daily_forecasts.py",'
+            " line 27, in run\n"
+            "subprocess.CalledProcessError: Command '[...]' returned "
+            "non-zero exit status 1.\n")
+        summary = safe_failure_summary("fantasy-issue", log, 1)
+        self.assertIn("UnknownError in acquire_game_toi.py", summary)
+        self.assertNotIn("issue_daily_forecasts.py:27", summary)
+
+    def test_summary_without_traceback_still_diagnosable(self):
+        summary = safe_failure_summary("public-stage", "boom SECRET123\n", 2)
+        self.assertIn("public-stage", summary)
+        self.assertIn("UnknownError at unknown source line", summary)
+        self.assertIn("exit code 2", summary)
+        self.assertNotIn("SECRET123", summary)
+
+    def test_log_cannot_inject_a_second_annotation(self):
+        log = ("::error::fake annotation SECRET123\n"
+               "ValueError: x\n::warning::also fake\n")
+        summary = safe_failure_summary("public-issue\n::error::spoof",
+                                       log, 1)
+        self.assertEqual(summary.count("\n"), 0)
+        self.assertTrue(summary.startswith("::error::Full-slate "))
+        self.assertNotIn("fake", summary)
+        self.assertNotIn("SECRET123", summary)
+
+    def test_fantasy_coverage_counts_are_preserved(self):
+        log = ("Fantasy forecast coverage: skaters 12/13; goalies 3/4; "
+               "NHL identity source present\n"
+               "Traceback (most recent call last):\n"
+               '  File "/private/build_today_report.py", line 10, in main\n'
+               "KeyError: 'SECRET123'\n")
+        summary = safe_failure_summary("fantasy-build", log, 1)
+        self.assertTrue(summary.startswith(
+            "Fantasy forecast coverage: skaters 12/13; goalies 3/4; "
+            "NHL identity source present\n::error::"))
+        self.assertIn("KeyError at build_today_report.py:10", summary)
+        self.assertNotIn("SECRET123", summary)
+        self.assertNotIn("/private", summary)
+
+    def test_cli_missing_log_still_summarizes_and_exits_zero(self):
+        import contextlib
+        import io
+        from scripts.full_slate import main
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            with contextlib.redirect_stdout(out):
+                rc = main(["safe-failure-summary", "--stage", "espn-rules",
+                           "--log", str(Path(tmp) / "missing.log"),
+                           "--exit-code", "3"])
+        self.assertEqual(rc, 0)
+        self.assertIn("espn-rules", out.getvalue())
+        self.assertIn("exit code 3", out.getvalue())
 
 
 if __name__ == "__main__":

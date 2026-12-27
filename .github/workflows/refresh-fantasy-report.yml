@@ -129,6 +129,8 @@ jobs:
         id: lineups
         if: steps.target.outputs.proceed == 'true' && steps.target.outputs.full_slate == 'true' && steps.schedule.outputs.empty != 'true'
         continue-on-error: true
+        env:
+          PUCKAPI_API_KEY: ${{ secrets.PUCKAPI_API_KEY }}
         shell: bash
         run: |
           set -uo pipefail
@@ -164,13 +166,17 @@ jobs:
           if [ -n "${PROJECTED_LINEUPS:-}" ]; then
             lineup_args+=(--projected-lineups "$PROJECTED_LINEUPS")
           fi
-          if ! python scripts/run_daily_forecasts.py \
+          rc=0
+          python scripts/run_daily_forecasts.py \
             --date "${{ steps.target.outputs.date }}" \
             --template-forecast outputs/per_game_forecast/daily_model_template_2026-11-18 \
             --without-espn "${lineup_args[@]}" \
-            >"$private_temp/public-issue.log" 2>&1; then
-            echo "::error::Public full-slate issue failed; detailed log suppressed."
-            exit 1
+            >"$private_temp/public-issue.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage public-issue --log "$private_temp/public-issue.log" \
+              --exit-code "$rc" || true
+            exit "$rc"
           fi
           python - "$private_temp/public-issue.log" "$GITHUB_ENV" <<'PY'
           import pathlib, sys
@@ -245,13 +251,30 @@ jobs:
           private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           staging="$private_temp/staging"
           mkdir -p "$staging/games" "$staging/team-model" "$private_temp/frozen"
+          rc=0
           python scripts/validate_daily_bundle.py --bundle "$PUBLIC_BUNDLE" \
-            >"$private_temp/public-validation.log" 2>&1
+            >"$private_temp/public-validation.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage public-validate \
+              --log "$private_temp/public-validation.log" --exit-code "$rc" || true
+            exit "$rc"
+          fi
+          rc=0
           python scripts/export_public_daily_bundle.py \
             --bundle "$PUBLIC_BUNDLE" --out-root "$private_temp/frozen" \
-            >"$private_temp/public-export.log" 2>&1
+            >"$private_temp/public-export.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage public-export --log "$private_temp/public-export.log" \
+              --exit-code "$rc" || true
+            exit "$rc"
+          fi
           frozen=$(sed -n 's/^Public frozen release: //p' "$private_temp/public-export.log")
-          test -n "$frozen" && test -f "$frozen/manifest.json"
+          if [ -z "$frozen" ] || [ ! -f "$frozen/manifest.json" ]; then
+            echo "::error::Frozen public bundle is unavailable." >&2
+            exit 1
+          fi
           outlook_args=(--bundle "$PUBLIC_BUNDLE" --out "$staging/games" --team-model-dir "$TEAM_RELEASE")
           if [ -n "${MARKET_ODDS_CSV:-}" ] && [ -f "$MARKET_ODDS_CSV" ]; then
             outlook_args+=(--market-odds-csv "$MARKET_ODDS_CSV")
@@ -265,11 +288,26 @@ jobs:
               "$model_review/summary.json" "${{ steps.target.outputs.date }}"; then
             outlook_args+=(--model-review "$model_review")
           fi
+          rc=0
           python scripts/build_nhl_outlook.py "${outlook_args[@]}" \
-            >"$private_temp/public-outlook.log" 2>&1
+            >"$private_temp/public-outlook.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage public-outlook \
+              --log "$private_temp/public-outlook.log" --exit-code "$rc" || true
+            exit "$rc"
+          fi
           cp -R "$TEAM_RELEASE/." "$staging/team-model/"
+          rc=0
           python scripts/full_slate.py scan-public \
-            "$staging/games" "$staging/team-model" "$frozen"
+            "$staging/games" "$staging/team-model" "$frozen" \
+            >"$private_temp/public-scan.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage public-scan --log "$private_temp/public-scan.log" \
+              --exit-code "$rc" || true
+            exit "$rc"
+          fi
           {
             echo "FROZEN_STAGED=$frozen"
             echo "FROZEN_DEST=outputs/per_game_forecast/frozen/$(basename "$frozen")"
@@ -291,28 +329,17 @@ jobs:
           if [ -n "${PROJECTED_LINEUPS:-}" ]; then
             lineup_args+=(--projected-lineups "$PROJECTED_LINEUPS")
           fi
-          if ! python scripts/issue_daily_forecasts.py \
+          rc=0
+          python scripts/issue_daily_forecasts.py \
             --date "${{ steps.target.outputs.date }}" \
             --template-forecast outputs/per_game_forecast/daily_model_template_2026-11-18 \
             --skip-team-context "${lineup_args[@]}" \
-            >"$private_temp/forecast-issue.log" 2>&1; then
-            python - "$private_temp/forecast-issue.log" <<'PY'
-          import pathlib, re, sys
-          log = pathlib.Path(sys.argv[1]).read_text(errors='replace')
-          frames = re.findall(r'File "([^\"]+)", line (\d+)', log)
-          last = next((line.strip() for line in reversed(log.splitlines()) if line.strip()), '')
-          match = re.search(r'([A-Za-z_][A-Za-z0-9]*(?:Error|Exception))', last)
-          stage_match = re.search(r'Forecast subprocess failed: ([A-Za-z0-9_.-]+\.py) \(exit code \d+; ([A-Za-z_][A-Za-z0-9]*)\)', log)
-          location = 'unknown source line'
-          for path, line in reversed(frames):
-              name = pathlib.Path(path).name
-              location = f'{name}:{line}'
-              break
-          kind = match.group(1) if match else 'ForecastIssueError'
-          stage = f' in {stage_match.group(1)} ({stage_match.group(2)})' if stage_match else ''
-          print(f'::error::NHL forecast issue failed{stage} ({kind} at {location}); source and ESPN details were suppressed.')
-          PY
-            exit 1
+            >"$private_temp/forecast-issue.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage fantasy-issue \
+              --log "$private_temp/forecast-issue.log" --exit-code "$rc" || true
+            exit "$rc"
           fi
           python - "$private_temp/forecast-issue.log" "$GITHUB_ENV" <<'PY'
           import pathlib, sys
@@ -332,10 +359,14 @@ jobs:
         run: |
           set -euo pipefail
           private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          if ! python scripts/validate_daily_bundle.py --bundle "$FORECAST_BUNDLE" \
-            >"$private_temp/forecast-validation.log" 2>&1; then
-            echo "::error::Today's NHL forecast failed release validation; detailed logs were suppressed."
-            exit 1
+          rc=0
+          python scripts/validate_daily_bundle.py --bundle "$FORECAST_BUNDLE" \
+            >"$private_temp/forecast-validation.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage fantasy-validate --log "$private_temp/forecast-validation.log" \
+              --exit-code "$rc" || true
+            exit "$rc"
           fi
       - name: Refresh private ESPN snapshot for no-games day
         id: offday_espn
@@ -350,9 +381,14 @@ jobs:
         run: |
           set -euo pipefail
           private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          if ! python scripts/refresh_espn_snapshot.py >"$private_temp/offday-espn.log" 2>&1; then
-            echo "::error::Off-day ESPN snapshot failed; private details suppressed."
-            exit 1
+          rc=0
+          python scripts/refresh_espn_snapshot.py \
+            >"$private_temp/offday-espn.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage offday-espn-snapshot \
+              --log "$private_temp/offday-espn.log" --exit-code "$rc" || true
+            exit "$rc"
           fi
       - name: Refresh private ESPN rules and future roster
         id: fantasy_espn
@@ -367,13 +403,23 @@ jobs:
         run: |
           set -euo pipefail
           private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          if ! python scripts/acquire_fantasy_rules.py >"$private_temp/espn-rules.log" 2>&1; then
-            echo "::error::ESPN rules refresh failed; private league details were suppressed from public logs."
-            exit 1
+          rc=0
+          python scripts/acquire_fantasy_rules.py \
+            >"$private_temp/espn-rules.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage espn-rules --log "$private_temp/espn-rules.log" \
+              --exit-code "$rc" || true
+            exit "$rc"
           fi
-          if ! python scripts/acquire_future_roster.py >"$private_temp/espn-future-roster.log" 2>&1; then
-            echo "::error::Next-period roster refresh failed; private response details were suppressed from public logs."
-            exit 1
+          rc=0
+          python scripts/acquire_future_roster.py \
+            >"$private_temp/espn-future-roster.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage espn-future-roster \
+              --log "$private_temp/espn-future-roster.log" --exit-code "$rc" || true
+            exit "$rc"
           fi
           python - "$GITHUB_ENV" "$ESPN_SEASON_ID" <<'PY'
           import json, os, pathlib, sys
@@ -462,39 +508,20 @@ jobs:
           if [ -n "${MARKET_ODDS_CSV:-}" ] && [ -f "$MARKET_ODDS_CSV" ]; then
             context_args+=(--market-odds-csv "$MARKET_ODDS_CSV")
           fi
-          if ! python scripts/build_today_report.py \
+          rc=0
+          python scripts/build_today_report.py \
             --bundle "$FORECAST_BUNDLE" "${context_args[@]}" \
             --rules "$ESPN_RULES" \
             --future-roster "$ESPN_FUTURE_ROSTER" \
             --espn-snapshot "$ESPN_SNAPSHOT" \
             --team-id "$(python -c 'import json; print(json.load(open("config/fantasy_report.json"))["team_id"])')" \
             --out "reports/today/${{ steps.target.outputs.date }}_github_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}" \
-            >"$private_temp/private-report-build.log" 2>&1; then
-            python - "$private_temp/private-report-build.log" <<'PY'
-          import pathlib, re, sys
-          log = pathlib.Path(sys.argv[1]).read_text(errors='replace')
-          frames = re.findall(r'File "([^"]+)", line (\d+)', log)
-          last = next((line.strip() for line in reversed(log.splitlines()) if line.strip()), '')
-          error_match = re.match(r'(?:[A-Za-z_][A-Za-z0-9_]*\.)*([A-Za-z_][A-Za-z0-9]*(?:Error|Exception))(?:[:(]|\b)', last)
-          error_types = re.findall(r'(?m)^\s*([A-Za-z_][A-Za-z0-9_.]*(?:Error|Exception))(?=:|\b)', log)
-          coverage = re.search(r'Fantasy forecast coverage: skaters \d+/\d+; goalies \d+/\d+; NHL identity source (?:present|missing)', log)
-          location = 'unknown source line'
-          for path, line in reversed(frames):
-              try:
-                  location = f'{pathlib.Path(path).resolve().relative_to(pathlib.Path.cwd().resolve())}:{line}'
-                  break
-              except ValueError:
-                  continue
-          if location == 'unknown source line' and frames:
-              path, line = frames[-1]
-              location = f'{pathlib.Path(path).name}:{line}'
-          kind = (error_types[-1].rsplit('.', 1)[-1] if error_types else
-                  error_match.group(1) if error_match else 'UnknownError')
-          if coverage:
-              print(coverage.group(0))
-          print(f'::error::Fantasy report build failed ({kind} at {location}); private details were suppressed.')
-          PY
-            exit 1
+            >"$private_temp/private-report-build.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage fantasy-build \
+              --log "$private_temp/private-report-build.log" --exit-code "$rc" || true
+            exit "$rc"
           fi
           python - "$private_temp/private-report-build.log" <<'PY'
           import pathlib, re, sys
@@ -512,14 +539,18 @@ jobs:
         run: |
           set -euo pipefail
           private_temp="$RUNNER_TEMP/rink-lab-fantasy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          if ! python scripts/build_offday_report.py \
+          rc=0
+          python scripts/build_offday_report.py \
             --date "${{ steps.target.outputs.date }}" \
             --rules "$ESPN_RULES" --future-roster "$ESPN_FUTURE_ROSTER" --espn-snapshot "$ESPN_SNAPSHOT" \
             --team-id "$(python -c 'import json; print(json.load(open("config/fantasy_report.json"))["team_id"])')" \
             --out "reports/today/${{ steps.target.outputs.date }}_github_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}" \
-            >"$private_temp/offday-report.log" 2>&1; then
-            echo "::error::Off-day report build failed; private details suppressed."
-            exit 1
+            >"$private_temp/offday-report.log" 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            python scripts/full_slate.py safe-failure-summary \
+              --stage offday-report-build \
+              --log "$private_temp/offday-report.log" --exit-code "$rc" || true
+            exit "$rc"
           fi
       - name: Export and verify the public report fields
         id: fantasy_export
