@@ -1,0 +1,44 @@
+{
+  "status": "published_shadow",
+  "date": "2026-12-26",
+  "issue_at_utc": "2026-12-27T01:54:24.723305+00:00",
+  "public_bundle": "outputs/per_game_forecast/frozen/daily_2026-12-26_20261226T165455Z",
+  "public_bundle_manifest_sha256": "4fefbee45d7b7599aeb450c8e3f4ecb70713721e69c07d46180495778e211722",
+  "public_bundle_issue_utc": "2026-12-26T16:55:44.838011+00:00",
+  "history_rows": 97,
+  "history_rows_sha256": "e7e755b3b297ae42599743ebb55db4a9fc32770d533651d9ac39d236f4b4dc25",
+  "game_count": 3,
+  "available_team_rows": 0,
+  "team_rows": 6,
+  "player_rows": 108,
+  "missing_fixture_ids": [],
+  "capture_gaps": [
+    {
+      "game_id": 2026020609,
+      "game_date": "2026-12-26",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020610,
+      "game_date": "2026-12-26",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020611,
+      "game_date": "2026-12-26",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    }
+  ],
+  "history_gaps": [],
+  "player_gaps": [],
+  "model_policy": "shadow_only_no_selected_policy_change",
+  "signature": "9372d0cb4477754c5bc773d4e620acac94681b51cdda664deb6c560b9cf362b7",
+  "files": {
+    "assignments.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "player_context.json": "5118145037f657c8d4f38e00727a9e5e0e42c9a01f254ce2e2c3c380f46ae01b",
+    "team_context.json": "35e2ef94559293ef58729e493c0cbc79163f8db81ba08e8748fd981a64981652"
+  }
+}
