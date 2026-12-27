@@ -2622,8 +2622,8 @@
     }
   ],
   "rows_sha256": "e7e755b3b297ae42599743ebb55db4a9fc32770d533651d9ac39d236f4b4dc25",
-  "last_attempt_et": "2026-12-26",
-  "newly_captured_games": 11,
+  "last_attempt_et": "2026-12-27",
+  "newly_captured_games": 0,
   "missing_games": [],
   "provenance": "Official NHL right-rail, realized postgame crew and team counts; per-row source hashes preserved"
 }

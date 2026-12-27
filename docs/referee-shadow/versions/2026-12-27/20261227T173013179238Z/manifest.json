@@ -1,0 +1,68 @@
+{
+  "status": "published_shadow",
+  "date": "2026-12-27",
+  "issue_at_utc": "2026-12-27T17:30:13.179238+00:00",
+  "public_bundle": "outputs/per_game_forecast/frozen/daily_2026-12-27_20261227T172641Z",
+  "public_bundle_manifest_sha256": "96d981a618a740431860b3d9888f54ad0876dce004e4f507d2586a1c2f0bbea4",
+  "public_bundle_issue_utc": "2026-12-27T17:26:55.467194+00:00",
+  "history_rows": 97,
+  "history_rows_sha256": "e7e755b3b297ae42599743ebb55db4a9fc32770d533651d9ac39d236f4b4dc25",
+  "game_count": 7,
+  "available_team_rows": 0,
+  "team_rows": 14,
+  "player_rows": 252,
+  "missing_fixture_ids": [],
+  "capture_gaps": [
+    {
+      "game_id": 2026020612,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020613,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020614,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020615,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020616,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020617,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020618,
+      "game_date": "2026-12-27",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    }
+  ],
+  "history_gaps": [],
+  "player_gaps": [],
+  "model_policy": "shadow_only_no_selected_policy_change",
+  "signature": "6c2d60526aa58a20ed989a6ce414efcc3aa101b0e7cf169a8b6ba1f0a3251d96",
+  "files": {
+    "assignments.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "player_context.json": "f88c599a45258b32e302d254cd2c0e8811dcbb9f1e8210cf875e4e231534bfc4",
+    "team_context.json": "43ff19f67d96e6f6d6d0142986cc58a6458234b9966edd4e3de5c8ecf4cc176f"
+  }
+}
