@@ -1,0 +1,134 @@
+[
+  {
+    "game_id": 2026020620,
+    "team": "BUF",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020620,
+    "team": "DET",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020621,
+    "team": "FLA",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020621,
+    "team": "NSH",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020622,
+    "team": "WSH",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020622,
+    "team": "EDM",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020623,
+    "team": "CAR",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020623,
+    "team": "TBL",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020624,
+    "team": "WPG",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020624,
+    "team": "SJS",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020625,
+    "team": "VAN",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020625,
+    "team": "LAK",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+    "training_games": 108,
+    "training_before_date": "2026-12-28",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  }
+]

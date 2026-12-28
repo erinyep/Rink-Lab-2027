@@ -1,0 +1,62 @@
+{
+  "status": "published_shadow",
+  "date": "2026-12-28",
+  "issue_at_utc": "2026-12-28T21:41:40.988235+00:00",
+  "public_bundle": "outputs/per_game_forecast/frozen/daily_2026-12-28_20261228T213451Z",
+  "public_bundle_manifest_sha256": "efe7af707b3a03eaff55d283251030fc2ac11c52bb61698ce1872520c35fb74f",
+  "public_bundle_issue_utc": "2026-12-28T21:35:06.228969+00:00",
+  "history_rows": 108,
+  "history_rows_sha256": "73a7e0ae81d3ee32a50a938e4178e1e4602c5355a47ffd765a8276515763510d",
+  "game_count": 6,
+  "available_team_rows": 0,
+  "team_rows": 12,
+  "player_rows": 216,
+  "missing_fixture_ids": [],
+  "capture_gaps": [
+    {
+      "game_id": 2026020620,
+      "game_date": "2026-12-28",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020621,
+      "game_date": "2026-12-28",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020622,
+      "game_date": "2026-12-28",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020623,
+      "game_date": "2026-12-28",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020624,
+      "game_date": "2026-12-28",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020625,
+      "game_date": "2026-12-28",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    }
+  ],
+  "history_gaps": [],
+  "player_gaps": [],
+  "model_policy": "shadow_only_no_selected_policy_change",
+  "signature": "1559956d67efbea16c7fbf6d7ab6200a6f9b726d2f86436cacb5ba7a05aca2bc",
+  "files": {
+    "assignments.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "player_context.json": "efc2580b59cf78278f58f0bbab085df49022e2f06b2d489978522bcea95158cc",
+    "team_context.json": "d9c0b64d6054095d1ad53d94be064701d022e9bdd3dd1d8d91b01b4c09c98454"
+  }
+}

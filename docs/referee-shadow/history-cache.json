@@ -2619,11 +2619,308 @@
       "home_pim": 13,
       "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020600/right-rail",
       "source_sha256": "0ebc5d1f3ec69f9212880af3e54c64d816e233d127d17864d00bf0c06e8fdd60"
+    },
+    {
+      "game_id": 2026020601,
+      "season": 20262027,
+      "game_date": "2026-12-26",
+      "start_time_utc": "2026-12-26T23:00:00+00:00",
+      "home": "FLA",
+      "away": "TBL",
+      "state": "OFF",
+      "refs": [
+        "jean hebert",
+        "thomas john luxmore"
+      ],
+      "ref_numbers": [
+        15,
+        21
+      ],
+      "retrieved_at_utc": "2026-12-28T21:41:39.911924+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 1,
+      "away_pp_opportunities": 8,
+      "away_pim": 95,
+      "home_pp_goals": 3,
+      "home_pp_opportunities": 12,
+      "home_pim": 46,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020601/right-rail",
+      "source_sha256": "7a92d241d5e71e161524ead9b40535ab7c196f93dec54ec42f81fd6a6e3017d9"
+    },
+    {
+      "game_id": 2026020602,
+      "season": 20262027,
+      "game_date": "2026-12-26",
+      "start_time_utc": "2026-12-27T00:00:00+00:00",
+      "home": "BOS",
+      "away": "NYI",
+      "state": "OFF",
+      "refs": [
+        "chris rooney",
+        "jake brenk"
+      ],
+      "ref_numbers": [
+        5,
+        26
+      ],
+      "retrieved_at_utc": "2026-12-28T21:41:39.873139+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 1,
+      "away_pp_opportunities": 2,
+      "away_pim": 14,
+      "home_pp_goals": 1,
+      "home_pp_opportunities": 2,
+      "home_pim": 14,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020602/right-rail",
+      "source_sha256": "ac5ac957751e754980a10ae1b0a2226cfbbd6671c567e42efb31f16456736f38"
+    },
+    {
+      "game_id": 2026020603,
+      "season": 20262027,
+      "game_date": "2026-12-26",
+      "start_time_utc": "2026-12-27T00:00:00+00:00",
+      "home": "BUF",
+      "away": "NJD",
+      "state": "OFF",
+      "refs": [
+        "alex lepkowski",
+        "peter macdougall"
+      ],
+      "ref_numbers": [
+        44,
+        38
+      ],
+      "retrieved_at_utc": "2026-12-28T21:41:39.907447+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 0,
+      "away_pp_opportunities": 2,
+      "away_pim": 2,
+      "home_pp_goals": 0,
+      "home_pp_opportunities": 1,
+      "home_pim": 4,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020603/right-rail",
+      "source_sha256": "eca874bec78f0f92f25e27eefa40222197e01e5a8c3a294c802ecd5eb13668c9"
+    },
+    {
+      "game_id": 2026020604,
+      "season": 20262027,
+      "game_date": "2026-12-26",
+      "start_time_utc": "2026-12-27T00:00:00+00:00",
+      "home": "MTL",
+      "away": "TOR",
+      "state": "OFF",
+      "refs": [
+        "garrett rank",
+        "pierre lambert"
+      ],
+      "ref_numbers": [
+        7,
+        25
+      ],
+      "retrieved_at_utc": "2026-12-28T21:41:39.674920+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 0,
+      "away_pp_opportunities": 1,
+      "away_pim": 4,
+      "home_pp_goals": 0,
+      "home_pp_opportunities": 2,
+      "home_pim": 2,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020604/right-rail",
+      "source_sha256": "5b686fabe04ffb6f0f76c9d6a1c08b0462e63dbeda25259a18e7abd7346de360"
+    },
+    {
+      "game_id": 2026020605,
+      "season": 20262027,
+      "game_date": "2026-12-26",
+      "start_time_utc": "2026-12-27T01:00:00+00:00",
+      "home": "WSH",
+      "away": "CBJ",
+      "state": "OFF",
+      "refs": [
+        "jon mcisaac",
+        "kelly sutherland"
+      ],
+      "ref_numbers": [
+        2,
+        11
+      ],
+      "retrieved_at_utc": "2026-12-28T21:41:40.061222+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 0,
+      "away_pp_opportunities": 3,
+      "away_pim": 6,
+      "home_pp_goals": 1,
+      "home_pp_opportunities": 2,
+      "home_pim": 8,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020605/right-rail",
+      "source_sha256": "c317391ae456bed85a1d205e1f0b34d01fbaa5cbab78b5719d350e28f92f6f6b"
+    },
+    {
+      "game_id": 2026020606,
+      "season": 20262027,
+      "game_date": "2026-12-26",
+      "start_time_utc": "2026-12-27T00:00:00+00:00",
+      "home": "CAR",
+      "away": "PIT",
+      "state": "OFF",
+      "refs": [
+        "beau halkidis",
+        "frederick l'ecuyer"
+      ],
+      "ref_numbers": [
+        22,
+        17
+      ],
+      "retrieved_at_utc": "2026-12-28T21:41:40.007911+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 1,
+      "away_pp_opportunities": 2,
+      "away_pim": 8,
+      "home_pp_goals": 2,
+      "home_pp_opportunities": 4,
+      "home_pim": 4,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020606/right-rail",
+      "source_sha256": "796304ac36820e459dffac3523bd76f0f54610838927656117efd913b4dc4678"
+    },
+    {
+      "game_id": 2026020607,
+      "season": 20262027,
+      "game_date": "2026-12-26",
+      "start_time_utc": "2026-12-27T00:00:00+00:00",
+      "home": "NSH",
+      "away": "DET",
+      "state": "OFF",
+      "refs": [
+        "stephen hiff",
+        "wes mccauley"
+      ],
+      "ref_numbers": [
+        33,
+        4
+      ],
+      "retrieved_at_utc": "2026-12-28T21:41:40.315432+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 0,
+      "away_pp_opportunities": 3,
+      "away_pim": 14,
+      "home_pp_goals": 1,
+      "home_pp_opportunities": 7,
+      "home_pim": 6,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020607/right-rail",
+      "source_sha256": "4d104928740b978d2cb2cfed47752a3b68923c93d6f77122a0b1de55e476132d"
+    },
+    {
+      "game_id": 2026020608,
+      "season": 20262027,
+      "game_date": "2026-12-26",
+      "start_time_utc": "2026-12-27T00:00:00+00:00",
+      "home": "MIN",
+      "away": "WPG",
+      "state": "OFF",
+      "refs": [
+        "carter sandlak",
+        "morgan macphee"
+      ],
+      "ref_numbers": [
+        29,
+        43
+      ],
+      "retrieved_at_utc": "2026-12-28T21:41:40.179915+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 0,
+      "away_pp_opportunities": 2,
+      "away_pim": 14,
+      "home_pp_goals": 0,
+      "home_pp_opportunities": 2,
+      "home_pim": 14,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020608/right-rail",
+      "source_sha256": "9a48fce8459c9b879accfa1527a269133728fa3427780214b38e8b784fbbd0a9"
+    },
+    {
+      "game_id": 2026020609,
+      "season": 20262027,
+      "game_date": "2026-12-26",
+      "start_time_utc": "2026-12-27T03:00:00+00:00",
+      "home": "CGY",
+      "away": "VAN",
+      "state": "OFF",
+      "refs": [
+        "chris schlenker",
+        "cody beach"
+      ],
+      "ref_numbers": [
+        3,
+        12
+      ],
+      "retrieved_at_utc": "2026-12-28T21:41:40.275020+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 0,
+      "away_pp_opportunities": 2,
+      "away_pim": 11,
+      "home_pp_goals": 1,
+      "home_pp_opportunities": 3,
+      "home_pim": 9,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020609/right-rail",
+      "source_sha256": "48ca93c81d2d32c26e61a5e7515d5f02386b8c3bf347cc605973e2066ff7ecb1"
+    },
+    {
+      "game_id": 2026020610,
+      "season": 20262027,
+      "game_date": "2026-12-26",
+      "start_time_utc": "2026-12-27T03:00:00+00:00",
+      "home": "LAK",
+      "away": "UTA",
+      "state": "OFF",
+      "refs": [
+        "brandon schrader",
+        "trevor hanson"
+      ],
+      "ref_numbers": [
+        34,
+        14
+      ],
+      "retrieved_at_utc": "2026-12-28T21:41:40.458352+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 0,
+      "away_pp_opportunities": 1,
+      "away_pim": 13,
+      "home_pp_goals": 1,
+      "home_pp_opportunities": 3,
+      "home_pim": 9,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020610/right-rail",
+      "source_sha256": "5e37e0015742a602c7daa530dcdab97f5911fa197b020b59ca213f2601dcde9a"
+    },
+    {
+      "game_id": 2026020611,
+      "season": 20262027,
+      "game_date": "2026-12-26",
+      "start_time_utc": "2026-12-27T03:00:00+00:00",
+      "home": "SJS",
+      "away": "VGK",
+      "state": "OFF",
+      "refs": [
+        "jordan samuels thomas",
+        "kyle rehman"
+      ],
+      "ref_numbers": [
+        37,
+        10
+      ],
+      "retrieved_at_utc": "2026-12-28T21:41:40.431054+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 0,
+      "away_pp_opportunities": 1,
+      "away_pim": 6,
+      "home_pp_goals": 0,
+      "home_pp_opportunities": 3,
+      "home_pim": 2,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020611/right-rail",
+      "source_sha256": "2eef3ae6db9dc8e20fe5e3b6c502270e1f7983b08da925ac2b271b69dbc3c0d2"
     }
   ],
-  "rows_sha256": "e7e755b3b297ae42599743ebb55db4a9fc32770d533651d9ac39d236f4b4dc25",
-  "last_attempt_et": "2026-12-27",
-  "newly_captured_games": 0,
+  "rows_sha256": "73a7e0ae81d3ee32a50a938e4178e1e4602c5355a47ffd765a8276515763510d",
+  "last_attempt_et": "2026-12-28",
+  "newly_captured_games": 11,
   "missing_games": [],
   "provenance": "Official NHL right-rail, realized postgame crew and team counts; per-row source hashes preserved"
 }
