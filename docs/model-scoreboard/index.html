@@ -11,26 +11,26 @@ th,td{border-bottom:1px solid #d5e1e5;padding:8px;text-align:left;vertical-align
 thead th{background:#f7fafb}
 .verdict{border:1px solid #d5e1e5;border-radius:8px;padding:12px;background:#f7fafb}
 .progress{height:10px;background:#e3edf0;border-radius:5px;overflow:hidden;max-width:420px}
-.progress div{height:100%;background:#08777c;width:83.3%}
+.progress div{height:100%;background:#08777c;width:95.0%}
 .tablewrap{overflow-x:auto}
 </style>
 <nav><a href="../">Rink Lab home</a> · <a href="../games/">All NHL game predictions</a> · <a href="../report/">Fantasy report</a> · <strong>Model scoreboard</strong></nav>
 <h1>Model scoreboard</h1>
-<p>Win-probability models scored only on saved pregame issues. Last scored date: <strong>2026-12-26</strong>. Lower Brier and log loss are better; favorites is how often the model's favored team won.</p>
+<p>Win-probability models scored only on saved pregame issues. Last scored date: <strong>2026-12-27</strong>. Lower Brier and log loss are better; favorites is how often the model's favored team won.</p>
 <p class="verdict"><strong>Keep direct-team — no challenger meets its promotion rule on the scored sample.</strong></p>
 <div class="tablewrap">
 <table>
 <thead><tr><th>Model</th><th>Role</th><th>Games</th><th>Brier</th><th>Log loss</th><th>Favorites</th><th>Prospective Brier</th><th>Gate / verdict</th></tr></thead>
 <tbody>
-<tr><th scope="row">Direct-team</th><td>Selected</td><td>108</td><td>0.2369</td><td>0.6659</td><td>61.1%</td><td>0.2545 (27g)</td><td>Selected — keep</td></tr>
-<tr><th scope="row">Calibrated</th><td>Challenger</td><td>108</td><td>0.2374</td><td>0.6668</td><td>55.6%</td><td>0.2613 (27g)</td><td>Challenger only — no promotion</td></tr>
-<tr><th scope="row">Player-sum</th><td>Challenger</td><td>108</td><td>0.2450</td><td>0.6828</td><td>55.6%</td><td>0.2701 (27g)</td><td>Challenger only — no promotion</td></tr>
-<tr><th scope="row">Goal-history</th><td>Challenger / baseline</td><td>108</td><td>0.2455</td><td>0.6840</td><td>52.8%</td><td>0.2600 (27g)</td><td>Challenger only — no promotion</td></tr>
-<tr><th scope="row">Walk-forward refit</th><td>Challenger</td><td>36</td><td>0.2425</td><td>0.6776</td><td>58.3%</td><td>0.2564 (27g)</td><td>≥0.005 Brier + no log-loss regression: not met</td></tr>
-<tr><th scope="row">Market (de-vigged)</th><td>Benchmark only</td><td>50</td><td>0.2477</td><td>0.6888</td><td>58.0%</td><td>0.2477 (50g)</td><td>Benchmark only — paired 50/60, gate not met</td></tr>
-<tr><th scope="row">Blend 75/25 (direct/market)</th><td>Challenger, benchmark-gated</td><td>50</td><td>0.2380</td><td>0.6685</td><td>58.0%</td><td>0.2380 (50g)</td><td>Paired 50/60 — gate not met, margin not met</td></tr>
-<tr><th scope="row">Blend 50/50 (direct/market)</th><td>Challenger, benchmark-gated</td><td>50</td><td>0.2409</td><td>0.6745</td><td>58.0%</td><td>0.2409 (50g)</td><td>Paired 50/60 — gate not met, margin not met</td></tr>
-<tr><th scope="row">Coin flip</th><td>Reference</td><td>108</td><td>0.2500</td><td>0.6931</td><td>—</td><td>0.2500 (27g)</td><td>Reference only</td></tr>
+<tr><th scope="row">Direct-team</th><td>Selected</td><td>115</td><td>0.2427</td><td>0.6778</td><td>58.3%</td><td>0.2707 (34g)</td><td>Selected — keep</td></tr>
+<tr><th scope="row">Calibrated</th><td>Challenger</td><td>115</td><td>0.2440</td><td>0.6805</td><td>53.0%</td><td>0.2788 (34g)</td><td>Challenger only — no promotion</td></tr>
+<tr><th scope="row">Player-sum</th><td>Challenger</td><td>115</td><td>0.2461</td><td>0.6850</td><td>54.8%</td><td>0.2687 (34g)</td><td>Challenger only — no promotion</td></tr>
+<tr><th scope="row">Goal-history</th><td>Challenger / baseline</td><td>115</td><td>0.2490</td><td>0.6911</td><td>50.4%</td><td>0.2688 (34g)</td><td>Challenger only — no promotion</td></tr>
+<tr><th scope="row">Walk-forward refit</th><td>Challenger</td><td>43</td><td>0.2579</td><td>0.7092</td><td>51.2%</td><td>0.2730 (34g)</td><td>≥0.005 Brier + no log-loss regression: not met</td></tr>
+<tr><th scope="row">Market (de-vigged)</th><td>Benchmark only</td><td>57</td><td>0.2569</td><td>0.7077</td><td>52.6%</td><td>0.2569 (57g)</td><td>Benchmark only — paired 57/60, gate not met</td></tr>
+<tr><th scope="row">Blend 75/25 (direct/market)</th><td>Challenger, benchmark-gated</td><td>57</td><td>0.2493</td><td>0.6916</td><td>52.6%</td><td>0.2493 (57g)</td><td>Paired 57/60 — gate not met, margin not met</td></tr>
+<tr><th scope="row">Blend 50/50 (direct/market)</th><td>Challenger, benchmark-gated</td><td>57</td><td>0.2515</td><td>0.6963</td><td>52.6%</td><td>0.2515 (57g)</td><td>Paired 57/60 — gate not met, margin not met</td></tr>
+<tr><th scope="row">Coin flip</th><td>Reference</td><td>115</td><td>0.2500</td><td>0.6931</td><td>—</td><td>0.2500 (34g)</td><td>Reference only</td></tr>
 </tbody>
 </table>
 </div>
@@ -38,9 +38,9 @@ thead th{background:#f7fafb}
 <ul>
 <li><strong>Games / Brier / log loss / favorites</strong> are the full scored sample for team models. Market and blend rows use the paired market sample (identical games where a market capture exists), so their game counts differ.</li>
 <li><strong>Prospective Brier</strong> is the challenger-tracking window from 2026-12-21; historical results before that are descriptive only. Market and blend prospective windows start 2026-12-16 (the market trial's preserved start), so their prospective Brier is not on identical games with the other challengers.</li>
-<li><strong>Kalshi/market paired progress:</strong> 50 of 60 paired games toward the promotion gate. Market odds are benchmark-only and are not model inputs.</li>
+<li><strong>Kalshi/market paired progress:</strong> 57 of 60 paired games toward the promotion gate. Market odds are benchmark-only and are not model inputs.</li>
 </ul>
-<div class="progress" role="img" aria-label="Kalshi paired games 50 of 60"><div></div></div>
-<p>50/60 paired games — gate not met. Blend promotion also requires Brier better than direct-team by at least 0.005 with no log-loss regression. Walk-forward promotion requires the same margin on a paired sample the owner approves. No promotion is automatic; every challenger stays challenger-only until human review.</p>
+<div class="progress" role="img" aria-label="Kalshi paired games 57 of 60"><div></div></div>
+<p>57/60 paired games — gate not met. Blend promotion also requires Brier better than direct-team by at least 0.005 with no log-loss regression. Walk-forward promotion requires the same margin on a paired sample the owner approves. No promotion is automatic; every challenger stays challenger-only until human review.</p>
 <p>Source: <a href="../history/postgame_scoreboard.json">postgame_scoreboard.json</a>, regenerated by postgame scoring. This page is presentation only — it changes no model or scoring logic.</p>
 </html>

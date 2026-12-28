@@ -3,35 +3,35 @@
   "selected_policy_unchanged": true,
   "cohort": "current scored direct-team pregame archives only",
   "summary": {
-    "games": 108,
+    "games": 115,
     "ties_50_50": 0,
-    "observed_upsets": 42,
-    "expected_upsets": 45.810856528377634,
-    "observed_rate": 0.3888888888888889,
-    "expected_rate": 0.4241745974849781
+    "observed_upsets": 48,
+    "expected_upsets": 48.58465837606208,
+    "observed_rate": 0.41739130434782606,
+    "expected_rate": 0.4224752902266268
   },
   "favorite_bins": [
     {
       "favorite_min": 0.5,
       "favorite_max": 0.6,
       "max_inclusive": false,
-      "games": 75,
+      "games": 78,
       "ties_50_50": 0,
-      "observed_upsets": 30,
-      "expected_upsets": 33.945673812783845,
-      "observed_rate": 0.4,
-      "expected_rate": 0.45260898417045126
+      "observed_upsets": 33,
+      "expected_upsets": 35.20975088314878,
+      "observed_rate": 0.4230769230769231,
+      "expected_rate": 0.4514070626044715
     },
     {
       "favorite_min": 0.6,
       "favorite_max": 0.7,
       "max_inclusive": false,
-      "games": 30,
+      "games": 34,
       "ties_50_50": 0,
-      "observed_upsets": 12,
-      "expected_upsets": 11.066568204693608,
-      "observed_rate": 0.4,
-      "expected_rate": 0.36888560682312027
+      "observed_upsets": 15,
+      "expected_upsets": 12.576292982013127,
+      "observed_rate": 0.4411764705882353,
+      "expected_rate": 0.3698909700592096
     },
     {
       "favorite_min": 0.7,
@@ -221,6 +221,17 @@
       "expected_rate": 0.44576892360681425,
       "p_at_least_observed_under_independence": 0.9321191407795395,
       "mean_surprise_nats": 0.6493232599165155
+    },
+    {
+      "date": "2026-12-27",
+      "games": 7,
+      "ties_50_50": 0,
+      "observed_upsets": 6,
+      "expected_upsets": 2.7738018476844477,
+      "observed_rate": 0.8571428571428571,
+      "expected_rate": 0.39625740681206395,
+      "p_at_least_observed_under_independence": 0.01771295427695709,
+      "mean_surprise_nats": 0.86221505122865
     }
   ],
   "coverage_gaps": [
@@ -269,10 +280,10 @@
       "feature": "near_christmas",
       "groups": {
         "exposed": {
-          "games": 22,
-          "mean_surprise_nats": 0.6851088527948704,
-          "total_goal_mae": 1.922447344567842,
-          "home_margin_mae": 2.2084125600338327
+          "games": 29,
+          "mean_surprise_nats": 0.7278586248306105,
+          "total_goal_mae": 1.760529495745317,
+          "home_margin_mae": 2.1647191886160893
         },
         "not_exposed": {
           "games": 86,
@@ -305,10 +316,10 @@
           "home_margin_mae": null
         },
         "unknown": {
-          "games": 108,
-          "mean_surprise_nats": 0.6658904448424517,
-          "total_goal_mae": 1.8454930152167452,
-          "home_margin_mae": 2.134486962827011
+          "games": 115,
+          "mean_surprise_nats": 0.6778406382746551,
+          "total_goal_mae": 1.809345734256784,
+          "home_margin_mae": 2.1279684533429517
         }
       },
       "interpretation": "descriptive_only"
@@ -329,10 +340,10 @@
           "home_margin_mae": null
         },
         "unknown": {
-          "games": 108,
-          "mean_surprise_nats": 0.6658904448424517,
-          "total_goal_mae": 1.8454930152167452,
-          "home_margin_mae": 2.134486962827011
+          "games": 115,
+          "mean_surprise_nats": 0.6778406382746551,
+          "total_goal_mae": 1.809345734256784,
+          "home_margin_mae": 2.1279684533429517
         }
       },
       "interpretation": "descriptive_only"
@@ -353,10 +364,10 @@
           "home_margin_mae": null
         },
         "unknown": {
-          "games": 108,
-          "mean_surprise_nats": 0.6658904448424517,
-          "total_goal_mae": 1.8454930152167452,
-          "home_margin_mae": 2.134486962827011
+          "games": 115,
+          "mean_surprise_nats": 0.6778406382746551,
+          "total_goal_mae": 1.809345734256784,
+          "home_margin_mae": 2.1279684533429517
         }
       },
       "interpretation": "descriptive_only"
@@ -377,10 +388,10 @@
           "home_margin_mae": null
         },
         "unknown": {
-          "games": 108,
-          "mean_surprise_nats": 0.6658904448424517,
-          "total_goal_mae": 1.8454930152167452,
-          "home_margin_mae": 2.134486962827011
+          "games": 115,
+          "mean_surprise_nats": 0.6778406382746551,
+          "total_goal_mae": 1.809345734256784,
+          "home_margin_mae": 2.1279684533429517
         }
       },
       "interpretation": "descriptive_only"
@@ -401,10 +412,10 @@
           "home_margin_mae": null
         },
         "unknown": {
-          "games": 108,
-          "mean_surprise_nats": 0.6658904448424517,
-          "total_goal_mae": 1.8454930152167452,
-          "home_margin_mae": 2.134486962827011
+          "games": 115,
+          "mean_surprise_nats": 0.6778406382746551,
+          "total_goal_mae": 1.809345734256784,
+          "home_margin_mae": 2.1279684533429517
         }
       },
       "interpretation": "descriptive_only"
@@ -425,10 +436,10 @@
           "home_margin_mae": null
         },
         "unknown": {
-          "games": 108,
-          "mean_surprise_nats": 0.6658904448424517,
-          "total_goal_mae": 1.8454930152167452,
-          "home_margin_mae": 2.134486962827011
+          "games": 115,
+          "mean_surprise_nats": 0.6778406382746551,
+          "total_goal_mae": 1.809345734256784,
+          "home_margin_mae": 2.1279684533429517
         }
       },
       "interpretation": "descriptive_only"
@@ -449,10 +460,10 @@
           "home_margin_mae": null
         },
         "unknown": {
-          "games": 108,
-          "mean_surprise_nats": 0.6658904448424517,
-          "total_goal_mae": 1.8454930152167452,
-          "home_margin_mae": 2.134486962827011
+          "games": 115,
+          "mean_surprise_nats": 0.6778406382746551,
+          "total_goal_mae": 1.809345734256784,
+          "home_margin_mae": 2.1279684533429517
         }
       },
       "interpretation": "descriptive_only"
@@ -473,10 +484,10 @@
           "home_margin_mae": null
         },
         "unknown": {
-          "games": 108,
-          "mean_surprise_nats": 0.6658904448424517,
-          "total_goal_mae": 1.8454930152167452,
-          "home_margin_mae": 2.134486962827011
+          "games": 115,
+          "mean_surprise_nats": 0.6778406382746551,
+          "total_goal_mae": 1.809345734256784,
+          "home_margin_mae": 2.1279684533429517
         }
       },
       "interpretation": "descriptive_only"
@@ -497,10 +508,10 @@
           "home_margin_mae": null
         },
         "unknown": {
-          "games": 108,
-          "mean_surprise_nats": 0.6658904448424517,
-          "total_goal_mae": 1.8454930152167452,
-          "home_margin_mae": 2.134486962827011
+          "games": 115,
+          "mean_surprise_nats": 0.6778406382746551,
+          "total_goal_mae": 1.809345734256784,
+          "home_margin_mae": 2.1279684533429517
         }
       },
       "interpretation": "descriptive_only"
@@ -535,6 +546,42 @@
           "canadian_thanksgiving": 67,
           "us_thanksgiving": 22,
           "new_years_day": -14
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game_id": "2026020617",
+      "home": "NYI",
+      "away": "OTT",
+      "issued_at_utc": "2026-12-27T19:11:33.105439+00:00",
+      "home_probability": 0.3457987855001893,
+      "home_win": 1,
+      "actual_winner_probability": 0.3457987855001893,
+      "favorite_probability": 0.6542012144998107,
+      "upset_probability": 0.3457987855001893,
+      "upset": 1,
+      "surprise_nats": 1.0618982178843162,
+      "predicted_total": 5.8315976191842385,
+      "actual_total": 3.0,
+      "predicted_home_margin": -0.9765022859428591,
+      "actual_home_margin": 1.0,
+      "goal_total_error": -2.831597619184239,
+      "goal_margin_error": 1.9765022859428591,
+      "ending": "REG",
+      "context": {
+        "days_from_christmas": 2,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 2,
+          "canadian_thanksgiving": 76,
+          "us_thanksgiving": 31,
+          "new_years_day": -5
         },
         "calendar_only_not_verified_break": true,
         "events": [],
@@ -760,6 +807,42 @@
       }
     },
     {
+      "date": "2026-12-27",
+      "game_id": "2026020616",
+      "home": "NJD",
+      "away": "BOS",
+      "issued_at_utc": "2026-12-27T19:11:33.105439+00:00",
+      "home_probability": 0.6158840063923248,
+      "home_win": 0,
+      "actual_winner_probability": 0.38411599360767523,
+      "favorite_probability": 0.6158840063923248,
+      "upset_probability": 0.38411599360767523,
+      "upset": 1,
+      "surprise_nats": 0.9568107053207123,
+      "predicted_total": 6.350125097042815,
+      "actual_total": 5.0,
+      "predicted_home_margin": 0.7567505353254602,
+      "actual_home_margin": -3.0,
+      "goal_total_error": -1.3501250970428145,
+      "goal_margin_error": -3.7567505353254607,
+      "ending": "REG",
+      "context": {
+        "days_from_christmas": 2,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 2,
+          "canadian_thanksgiving": 76,
+          "us_thanksgiving": 31,
+          "new_years_day": -5
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
       "date": "2026-12-15",
       "game_id": "2026020543",
       "home": "NSH",
@@ -904,6 +987,42 @@
       }
     },
     {
+      "date": "2026-12-27",
+      "game_id": "2026020615",
+      "home": "MTL",
+      "away": "DAL",
+      "issued_at_utc": "2026-12-27T19:11:33.105439+00:00",
+      "home_probability": 0.3934017423197525,
+      "home_win": 1,
+      "actual_winner_probability": 0.3934017423197525,
+      "favorite_probability": 0.6065982576802476,
+      "upset_probability": 0.3934017423197525,
+      "upset": 1,
+      "surprise_nats": 0.9329239441611533,
+      "predicted_total": 6.037575981464071,
+      "actual_total": 5.0,
+      "predicted_home_margin": -0.6781223979190054,
+      "actual_home_margin": 1.0,
+      "goal_total_error": -1.0375759814640713,
+      "goal_margin_error": 1.6781223979190054,
+      "ending": "OT",
+      "context": {
+        "days_from_christmas": 2,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 2,
+          "canadian_thanksgiving": 76,
+          "us_thanksgiving": 31,
+          "new_years_day": -5
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
       "date": "2026-12-07",
       "game_id": "2026020483",
       "home": "TBL",
@@ -931,6 +1050,42 @@
           "canadian_thanksgiving": 56,
           "us_thanksgiving": 11,
           "new_years_day": -25
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game_id": "2026020618",
+      "home": "ANA",
+      "away": "COL",
+      "issued_at_utc": "2026-12-27T19:11:33.105439+00:00",
+      "home_probability": 0.4024035994113307,
+      "home_win": 1,
+      "actual_winner_probability": 0.4024035994113307,
+      "favorite_probability": 0.5975964005886694,
+      "upset_probability": 0.4024035994113307,
+      "upset": 1,
+      "surprise_nats": 0.9102997153774409,
+      "predicted_total": 6.383797950486033,
+      "actual_total": 7.0,
+      "predicted_home_margin": -0.6365510460770967,
+      "actual_home_margin": 1.0,
+      "goal_total_error": 0.6162020495139671,
+      "goal_margin_error": 1.6365510460770967,
+      "ending": "REG",
+      "context": {
+        "days_from_christmas": 2,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 2,
+          "canadian_thanksgiving": 76,
+          "us_thanksgiving": 31,
+          "new_years_day": -5
         },
         "calendar_only_not_verified_break": true,
         "events": [],
@@ -1075,6 +1230,42 @@
           "canadian_thanksgiving": 61,
           "us_thanksgiving": 16,
           "new_years_day": -20
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game_id": "2026020612",
+      "home": "CHI",
+      "away": "PHI",
+      "issued_at_utc": "2026-12-27T19:11:33.105439+00:00",
+      "home_probability": 0.416582853585255,
+      "home_win": 1,
+      "actual_winner_probability": 0.416582853585255,
+      "favorite_probability": 0.5834171464147451,
+      "upset_probability": 0.416582853585255,
+      "upset": 1,
+      "surprise_nats": 0.8756699089829433,
+      "predicted_total": 5.783620167073085,
+      "actual_total": 4.0,
+      "predicted_home_margin": -0.5177092209192811,
+      "actual_home_margin": 2.0,
+      "goal_total_error": -1.7836201670730851,
+      "goal_margin_error": 2.517709220919281,
+      "ending": "REG",
+      "context": {
+        "days_from_christmas": 2,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 2,
+          "canadian_thanksgiving": 76,
+          "us_thanksgiving": 31,
+          "new_years_day": -5
         },
         "calendar_only_not_verified_break": true,
         "events": [],
@@ -1327,6 +1518,42 @@
           "canadian_thanksgiving": 57,
           "us_thanksgiving": 12,
           "new_years_day": -24
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "game_id": "2026020614",
+      "home": "STL",
+      "away": "NYR",
+      "issued_at_utc": "2026-12-27T19:11:33.105439+00:00",
+      "home_probability": 0.5549093826316563,
+      "home_win": 0,
+      "actual_winner_probability": 0.44509061736834366,
+      "favorite_probability": 0.5549093826316563,
+      "upset_probability": 0.44509061736834366,
+      "upset": 1,
+      "surprise_nats": 0.8094773830109909,
+      "predicted_total": 6.200689009957065,
+      "actual_total": 6.0,
+      "predicted_home_margin": 0.35101111347183966,
+      "actual_home_margin": -2.0,
+      "goal_total_error": -0.20068900995706507,
+      "goal_margin_error": -2.3510111134718397,
+      "ending": "REG",
+      "context": {
+        "days_from_christmas": 2,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 2,
+          "canadian_thanksgiving": 76,
+          "us_thanksgiving": 31,
+          "new_years_day": -5
         },
         "calendar_only_not_verified_break": true,
         "events": [],
@@ -3784,6 +4011,42 @@
       }
     },
     {
+      "date": "2026-12-27",
+      "game_id": "2026020613",
+      "home": "CBJ",
+      "away": "EDM",
+      "issued_at_utc": "2026-12-27T19:11:33.105439+00:00",
+      "home_probability": 0.3864082558919015,
+      "home_win": 0,
+      "actual_winner_probability": 0.6135917441080985,
+      "favorite_probability": 0.6135917441080985,
+      "upset_probability": 0.3864082558919015,
+      "upset": 0,
+      "surprise_nats": 0.48842548386299367,
+      "predicted_total": 6.058296128113571,
+      "actual_total": 7.0,
+      "predicted_home_margin": -0.7248664505332796,
+      "actual_home_margin": -1.0,
+      "goal_total_error": 0.9417038718864292,
+      "goal_margin_error": -0.2751335494667204,
+      "ending": "OT",
+      "context": {
+        "days_from_christmas": 2,
+        "near_christmas": true,
+        "holiday_offsets_days": {
+          "christmas": 2,
+          "canadian_thanksgiving": 76,
+          "us_thanksgiving": 31,
+          "new_years_day": -5
+        },
+        "calendar_only_not_verified_break": true,
+        "events": [],
+        "rejected_after_cutoff": 0,
+        "missing_or_unknown": true,
+        "causal_attribution": "unknown"
+      }
+    },
+    {
       "date": "2026-12-14",
       "game_id": "2026020535",
       "home": "SJS",
@@ -4398,23 +4661,23 @@
   ],
   "shadow": {
     "label": "retrospective_date_blocked_shadow_not_prospective_validation",
-    "games": 71,
+    "games": 78,
     "min_train_games": 30,
     "min_train_dates": 5,
     "interval_level": 0.8,
     "metrics": {
-      "base_brier": 0.24445001157284602,
-      "shadow_brier": 0.24445001157284602,
-      "base_log_loss": 0.6816736820203333,
-      "shadow_log_loss": 0.6816736820203333,
-      "total_poisson_approx_covered": 0.8169014084507042,
-      "total_poisson_approx_width": 6.3498193555703795,
-      "total_residual_shadow_covered": 0.8591549295774648,
-      "total_residual_shadow_width": 6.929918530895324,
-      "margin_poisson_approx_covered": 0.8028169014084507,
-      "margin_poisson_approx_width": 6.3498193555703795,
-      "margin_residual_shadow_covered": 0.8309859154929577,
-      "margin_residual_shadow_width": 7.055615817799375
+      "base_brier": 0.2523838127456025,
+      "shadow_brier": 0.2523838127456025,
+      "base_log_loss": 0.6978761125903105,
+      "shadow_log_loss": 0.6978761125903105,
+      "total_poisson_approx_covered": 0.8333333333333334,
+      "total_poisson_approx_width": 6.347624610440957,
+      "total_residual_shadow_covered": 0.8717948717948718,
+      "total_residual_shadow_width": 6.864696767980874,
+      "margin_poisson_approx_covered": 0.8076923076923077,
+      "margin_poisson_approx_width": 6.347624610440957,
+      "margin_residual_shadow_covered": 0.8333333333333334,
+      "margin_residual_shadow_width": 7.0305480723693226
     },
     "rows": [
       {
@@ -5907,6 +6170,153 @@
         "margin_poisson_approx_width": 6.428937316608169,
         "margin_residual_shadow_covered": 1,
         "margin_residual_shadow_width": 6.776289511578791
+      },
+      {
+        "date": "2026-12-27",
+        "game_id": "2026020612",
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956,
+        "base_brier": 0.3403755667307241,
+        "shadow_brier": 0.3403755667307241,
+        "base_log_loss": 0.8756699089829433,
+        "shadow_log_loss": 0.8756699089829433,
+        "total_poisson_approx_covered": 1,
+        "total_poisson_approx_width": 6.164047303304977,
+        "total_residual_shadow_covered": 1,
+        "total_residual_shadow_width": 6.203161744134309,
+        "margin_poisson_approx_covered": 1,
+        "margin_poisson_approx_width": 6.164047303304978,
+        "margin_residual_shadow_covered": 1,
+        "margin_residual_shadow_width": 6.776289511578791
+      },
+      {
+        "date": "2026-12-27",
+        "game_id": "2026020613",
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956,
+        "base_brier": 0.1493113402214212,
+        "shadow_brier": 0.1493113402214212,
+        "base_log_loss": 0.48842548386299367,
+        "shadow_log_loss": 0.48842548386299367,
+        "total_poisson_approx_covered": 1,
+        "total_poisson_approx_width": 6.308721125621235,
+        "total_residual_shadow_covered": 1,
+        "total_residual_shadow_width": 6.203161744134308,
+        "margin_poisson_approx_covered": 1,
+        "margin_poisson_approx_width": 6.308721125621236,
+        "margin_residual_shadow_covered": 1,
+        "margin_residual_shadow_width": 6.77628951157879
+      },
+      {
+        "date": "2026-12-27",
+        "game_id": "2026020614",
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956,
+        "base_brier": 0.307924422932646,
+        "shadow_brier": 0.307924422932646,
+        "base_log_loss": 0.8094773830109909,
+        "shadow_log_loss": 0.8094773830109909,
+        "total_poisson_approx_covered": 1,
+        "total_poisson_approx_width": 6.382429940470676,
+        "total_residual_shadow_covered": 1,
+        "total_residual_shadow_width": 6.203161744134309,
+        "margin_poisson_approx_covered": 1,
+        "margin_poisson_approx_width": 6.382429940470675,
+        "margin_residual_shadow_covered": 1,
+        "margin_residual_shadow_width": 6.776289511578791
+      },
+      {
+        "date": "2026-12-27",
+        "game_id": "2026020615",
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956,
+        "base_brier": 0.36796144622071203,
+        "shadow_brier": 0.36796144622071203,
+        "base_log_loss": 0.9329239441611533,
+        "shadow_log_loss": 0.9329239441611533,
+        "total_poisson_approx_covered": 1,
+        "total_poisson_approx_width": 6.29792356939321,
+        "total_residual_shadow_covered": 1,
+        "total_residual_shadow_width": 6.203161744134309,
+        "margin_poisson_approx_covered": 1,
+        "margin_poisson_approx_width": 6.297923569393211,
+        "margin_residual_shadow_covered": 1,
+        "margin_residual_shadow_width": 6.77628951157879
+      },
+      {
+        "date": "2026-12-27",
+        "game_id": "2026020616",
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956,
+        "base_brier": 0.3793131093298611,
+        "shadow_brier": 0.3793131093298611,
+        "base_log_loss": 0.9568107053207123,
+        "shadow_log_loss": 0.9568107053207123,
+        "total_poisson_approx_covered": 1,
+        "total_poisson_approx_width": 6.45888008632576,
+        "total_residual_shadow_covered": 1,
+        "total_residual_shadow_width": 6.203161744134309,
+        "margin_poisson_approx_covered": 0,
+        "margin_poisson_approx_width": 6.45888008632576,
+        "margin_residual_shadow_covered": 0,
+        "margin_residual_shadow_width": 6.776289511578791
+      },
+      {
+        "date": "2026-12-27",
+        "game_id": "2026020617",
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956,
+        "base_brier": 0.4279792290530274,
+        "shadow_brier": 0.4279792290530274,
+        "base_log_loss": 1.0618982178843162,
+        "shadow_log_loss": 1.0618982178843162,
+        "total_poisson_approx_covered": 1,
+        "total_poisson_approx_width": 6.189561124731469,
+        "total_residual_shadow_covered": 1,
+        "total_residual_shadow_width": 6.203161744134309,
+        "margin_poisson_approx_covered": 1,
+        "margin_poisson_approx_width": 6.18956112473147,
+        "margin_residual_shadow_covered": 1,
+        "margin_residual_shadow_width": 6.776289511578791
+      },
+      {
+        "date": "2026-12-27",
+        "game_id": "2026020618",
+        "train_games": 97,
+        "train_through": "2026-12-22",
+        "alpha": 0.0,
+        "total_radius": 3.1015808720671543,
+        "margin_radius": 3.3881447557893956,
+        "base_brier": 0.3571214579965334,
+        "shadow_brier": 0.3571214579965334,
+        "base_log_loss": 0.9102997153774409,
+        "shadow_log_loss": 0.9102997153774409,
+        "total_poisson_approx_covered": 1,
+        "total_poisson_approx_width": 6.475982219050357,
+        "total_residual_shadow_covered": 1,
+        "total_residual_shadow_width": 6.203161744134308,
+        "margin_poisson_approx_covered": 1,
+        "margin_poisson_approx_width": 6.475982219050356,
+        "margin_residual_shadow_covered": 1,
+        "margin_residual_shadow_width": 6.776289511578792
       }
     ],
     "no_policy_promotion": true
