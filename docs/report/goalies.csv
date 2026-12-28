@@ -1,2 +1,5 @@
 player_name,lineup_slot,injury_status,start_local,start_share_provisional,saves_if_full_start,goals_against_if_full_start,save_percentage_projection
-Jake Allen,Goalie,ACTIVE,7:00 PM,0.3783783784,25.5949598118,3.2057475857,0.8886920539
+Filip Gustavsson,Goalie,ACTIVE,2:00 PM,0.1538461538,26.0313537028,2.8004391014,0.9028697549
+Jesper Wallstedt,Bench,ACTIVE,2:00 PM,0.8461538462,23.4186255773,2.5770821675,0.9008650892
+Brandon Bussi,Bench,ACTIVE,7:00 PM,0.4102564103,24.0475729907,2.5688467876,0.9034863889
+Pyotr Kochetkov,Goalie,ACTIVE,7:00 PM,0.5897435897,21.3552164896,2.1986458645,0.9066545507
