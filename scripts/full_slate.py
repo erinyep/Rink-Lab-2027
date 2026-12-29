@@ -89,6 +89,16 @@ EARLIEST_CATCHUP_ET_HOUR = 6
 # 06:00 floor publish as scheduled_early_slate instead of skipping
 # as wrong-season. Ordinary evening slates keep 10:15 timing.
 EARLY_SLATE_FIRST_PUCK_ET_HOUR = 12
+# Dec. 28, 2026: a 14:00 ET first puck was treated as ordinary, so the
+# first attempt was the 10:15 primary and a delayed GitHub delivery
+# published at 16:37, after puck drop. Tier the guard: first puck
+# noon-16:00 ET (afternoon slate) publishes from the 09:15 ET cron
+# already registered in the workflow (14:15 UTC EST / 13:15 UTC EDT),
+# giving a 14:00 slate a 4h45m buffer plus hourly backups for about
+# one hour of lineup freshness. First puck at/after 16:00 keeps the
+# 10:15 primary.
+AFTERNOON_SLATE_FIRST_PUCK_ET_HOUR = 16
+AFTERNOON_SLATE_PUBLISH_ET_HOUR = 9
 DEFAULT_WARNING_LEAD_MINUTES = 90
 # Primary plus five hourly status-gated backups.
 LEGITIMATE_CRON_COUNT = 6
@@ -160,6 +170,23 @@ def is_early_slate(first_puck_drop, now=None,
         first - primary <= timedelta(minutes=warning_lead_minutes)
 
 
+def is_afternoon_slate(first_puck_drop):
+    """True when first puck is noon-16:00 ET (the 09:15 publish tier).
+
+    Unknown schedule is not an afternoon slate: ordinary guard
+    behaviour is preserved and a schedule-source failure never
+    moves publication earlier.
+    """
+    first = _parse_first_puck(first_puck_drop)
+    if first is None:
+        return False
+    noon = first.replace(hour=EARLY_SLATE_FIRST_PUCK_ET_HOUR, minute=0,
+                         second=0, microsecond=0)
+    cutoff = first.replace(hour=AFTERNOON_SLATE_FIRST_PUCK_ET_HOUR,
+                           minute=0, second=0, microsecond=0)
+    return noon <= first < cutoff
+
+
 def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
                  today=None, now=None, status=None, schedule_cron="",
                  first_puck_drop="", warning_lead_minutes=DEFAULT_WARNING_LEAD_MINUTES,
@@ -201,6 +228,15 @@ def resolve_mode(event_name, date_input="", full_slate="", include_fantasy="",
                 return {"date": today.isoformat(), "full_slate": True,
                         "include_fantasy": True, "proceed": True,
                         "trigger": "scheduled_early_slate"}
+            if (is_afternoon_slate(first_puck_drop)
+                    and now.hour >= AFTERNOON_SLATE_PUBLISH_ET_HOUR):
+                # Afternoon slate: publish from the 09:15 ET cron
+                # instead of waiting for the 10:15 primary, so a
+                # delayed delivery still lands pregame. Missing
+                # lineups degrade downstream; they never block.
+                return {"date": today.isoformat(), "full_slate": True,
+                        "include_fantasy": True, "proceed": True,
+                        "trigger": "scheduled_afternoon_slate"}
             if _is_legitimate_cron(schedule_cron, now):
                 if now.hour < EARLIEST_CATCHUP_ET_HOUR:
                     # Too early: prior-day boxscores may still be

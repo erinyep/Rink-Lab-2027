@@ -85,6 +85,53 @@ class ResolveModeTests(unittest.TestCase):
         self.assertFalse(mode["proceed"])
         self.assertEqual(mode["trigger"], "scheduled_skip_wrong_season_cron")
 
+    def test_afternoon_slate_publishes_from_0915_eastern(self):
+        # Dec. 28, 2026: 14:00 ET first puck, ordinary guard waited
+        # for 10:15 and a delayed delivery published after puck drop.
+        # Noon-16:00 first puck now publishes at 09:15 ET, in both
+        # EST (14:15 UTC cron) and EDT (13:15 UTC cron).
+        for now, cron, puck in (
+                (eastern(2026, 12, 28, 9), "15 14 * * *",
+                 "2026-12-28T14:00:00-05:00"),
+                (eastern(2027, 6, 28, 9), "15 13 * * *",
+                 "2027-06-28T14:00:00-04:00"),
+                (eastern(2026, 12, 28, 9), "15 14 * * *",
+                 "2026-12-28T12:00:00-05:00"),
+                (eastern(2026, 12, 28, 9), "15 14 * * *",
+                 "2026-12-28T15:59:00-05:00")):
+            mode = resolve_mode("schedule", now=now,
+                                status=published_status("2026-12-27"),
+                                schedule_cron=cron,
+                                first_puck_drop=puck)
+            self.assertTrue(mode["proceed"], (now, puck))
+            self.assertEqual(mode["trigger"], "scheduled_afternoon_slate")
+
+    def test_afternoon_slate_waits_before_0915_and_evening_keeps_primary(self):
+        # Before 09:15 the wrong-season cron still skips for an
+        # afternoon slate; a 16:00+ first puck keeps 10:15 timing;
+        # unknown schedule never moves publication earlier.
+        for puck in ("2026-12-28T14:00:00-05:00",
+                     "2026-12-28T16:00:00-05:00",
+                     "2026-12-28T19:00:00-05:00", "", "garbage"):
+            mode = resolve_mode("schedule",
+                                now=eastern(2026, 12, 28, 8),
+                                status=published_status("2026-12-27"),
+                                schedule_cron="15 13 * * *",
+                                first_puck_drop=puck)
+            self.assertFalse(mode["proceed"], puck)
+            self.assertEqual(mode["trigger"],
+                             "scheduled_skip_wrong_season_cron")
+        for puck in ("2026-12-28T16:00:00-05:00",
+                     "2026-12-28T19:00:00-05:00", "", "garbage"):
+            mode = resolve_mode("schedule",
+                                now=eastern(2026, 12, 28, 9),
+                                status=published_status("2026-12-27"),
+                                schedule_cron="15 14 * * *",
+                                first_puck_drop=puck)
+            self.assertFalse(mode["proceed"], puck)
+            self.assertEqual(mode["trigger"],
+                             "scheduled_skip_wrong_season_cron")
+
     def test_delayed_backup_cron_catches_up_at_0915_eastern(self):
         mode = resolve_mode("schedule", now=eastern(2026, 12, 14, 9),
                             status=published_status("2026-12-13"),
