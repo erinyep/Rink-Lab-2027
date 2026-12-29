@@ -21,4 +21,4 @@ jobs:
       - name: Audit schedule and publication freshness
         run: |
           today_et=$(TZ=America/New_York date +%F)
-          python scripts/publication_watchdog.py --date "$today_et" --status-json docs/status.json --fantasy-manifest docs/report/manifest.json --fail-on-alert
+          python scripts/publication_watchdog.py --date "$today_et" --status-json docs/status.json --fantasy-manifest docs/report/manifest.json --postgame-index docs/history/postgame_index.json --fail-on-alert
