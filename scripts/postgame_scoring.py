@@ -77,23 +77,70 @@ def sha256_file(path):
     return sha256_bytes(Path(path).read_bytes())
 
 
-def resolve_target_date(event_name, date_input="", today=None):
-    """Manual dispatch may name a date; blank/schedule means yesterday ET.
+TERMINAL_POSTGAME_STATUSES = {
+    "scored", "skipped_no_games", "no_saved_forecast"}
 
-    Postgame scoring only makes sense for a completed Eastern date, so a
-    target date that is today or in the future is rejected rather than
-    scoring unfinished games as finals.
+
+def _index_entries(index):
+    """{date: status} from a postgame_index list, ignoring bad rows."""
+    entries = {}
+    if isinstance(index, list):
+        for row in index:
+            if isinstance(row, dict) and row.get("date"):
+                try:
+                    entries[date.fromisoformat(str(row["date"]))] = \
+                        row.get("status")
+                except ValueError:
+                    continue
+    return entries
+
+
+def resolve_target(event_name, date_input="", today=None, index=None):
+    """Resolve {date, proceed, reason} for a postgame run.
+
+    A manual dispatch naming a date scores exactly that date. A
+    scheduled (or blank manual) run catches up the oldest missing
+    date after the latest indexed date, through yesterday Eastern:
+    with a single daily cron, a run delayed past midnight used to
+    target the new yesterday and skip the missed date permanently
+    (Dec. 27, 2026). Gaps before the latest indexed date are left
+    alone (e.g. Dec. 13 was never issued). When yesterday is already
+    indexed terminal, proceed is False so backup crons no-op instead
+    of re-scoring. A pending_games yesterday is retried. Missing or
+    unreadable index falls back to yesterday, as before.
+
+    Postgame scoring only makes sense for a completed Eastern date,
+    so a target date that is today or in the future is rejected
+    rather than scoring unfinished games as finals.
     """
     today = today or datetime.now(EASTERN).date()
+    yesterday = today - timedelta(days=1)
     if event_name == "workflow_dispatch" and str(date_input).strip():
         target = date.fromisoformat(str(date_input).strip())
-    else:
-        target = today - timedelta(days=1)
-    if target >= today:
-        raise ValueError(
-            f"Postgame target {target} is not a completed Eastern date "
-            f"(today is {today})")
-    return target.isoformat()
+        if target >= today:
+            raise ValueError(
+                f"Postgame target {target} is not a completed Eastern "
+                f"date (today is {today})")
+        return {"date": target.isoformat(), "proceed": True,
+                "reason": "manual_date"}
+    entries = _index_entries(index)
+    if not entries:
+        return {"date": yesterday.isoformat(), "proceed": True,
+                "reason": "yesterday_no_index"}
+    latest = max(entries)
+    if latest < yesterday:
+        return {"date": (latest + timedelta(days=1)).isoformat(),
+                "proceed": True, "reason": "catchup_oldest_missing"}
+    if entries.get(yesterday) in TERMINAL_POSTGAME_STATUSES:
+        return {"date": yesterday.isoformat(), "proceed": False,
+                "reason": "already_indexed"}
+    return {"date": yesterday.isoformat(), "proceed": True,
+            "reason": "yesterday_pending_or_unindexed"}
+
+
+def resolve_target_date(event_name, date_input="", today=None, index=None):
+    """Target date only; see resolve_target for catch-up semantics."""
+    return resolve_target(event_name, date_input, today, index)["date"]
 
 
 def discover_bundles(frozen_root, target_date):
@@ -753,6 +800,9 @@ def main(argv=None):
     p = sub.add_parser("resolve-date")
     p.add_argument("--event", required=True)
     p.add_argument("--date-input", default="")
+    p.add_argument("--index", type=Path,
+                   default=ROOT / "docs/history/postgame_index.json",
+                   help="postgame index for oldest-missing catch-up")
 
     p = sub.add_parser("plan")
     p.add_argument("--date", required=True)
@@ -799,7 +849,12 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
     if args.command == "resolve-date":
-        _emit({"date": resolve_target_date(args.event, args.date_input)})
+        index = None
+        try:
+            index = json.loads(args.index.read_text())
+        except (OSError, ValueError):
+            index = None
+        _emit(resolve_target(args.event, args.date_input, index=index))
     elif args.command == "plan":
         bundles = discover_bundles(args.frozen_root, args.date)
         team_dir = team_model_for_date(args.team_model_dir, args.date)
