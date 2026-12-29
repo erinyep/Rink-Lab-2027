@@ -20,12 +20,18 @@ reconstructing forecasts:
   is distinguished from a confirmed missing publication.
 - ``stale_status``: status.json is for another date and first puck is
   inside the warning window (reported alongside missing_*).
+- ``postgame_stale``: yesterday's postgame scorecard is not indexed
+  terminal by noon ET (checked when a postgame index is supplied).
+
+``late_games`` alerts only on the first hourly audit after the status
+was generated; later audits keep the state but alert ``none``, so one
+late publication does not fail the watchdog every hour all evening.
 
 The audit is read-only and public-safe: it reads only docs/status.json
 and the public schedule summary produced by full_slate check-schedule.
 """
 import argparse
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 import sys
@@ -37,9 +43,64 @@ from full_slate import (  # noqa: E402
 )
 
 
+TERMINAL_POSTGAME_STATUSES = {
+    "scored", "skipped_no_games", "no_saved_forecast"}
+POSTGAME_FRESH_BY_ET_HOUR = 12
+
+
+def _postgame_stale(postgame_index, target_date, now):
+    """Yesterday not indexed terminal by noon ET; None if unchecked."""
+    if postgame_index is None:
+        return None
+    try:
+        yesterday = date.fromisoformat(str(target_date)) - timedelta(days=1)
+    except ValueError:
+        return None
+    if now.astimezone(EASTERN).hour < POSTGAME_FRESH_BY_ET_HOUR:
+        return False
+    entries = {}
+    if isinstance(postgame_index, list):
+        for row in postgame_index:
+            if isinstance(row, dict) and row.get("date"):
+                entries[str(row["date"])] = row.get("status")
+    return entries.get(yesterday.isoformat()) not in \
+        TERMINAL_POSTGAME_STATUSES
+
+
+def _late_games_alert_due(status, now):
+    """First hourly audit after generation alerts; later ones dedupe.
+
+    No parseable generated timestamp fails visible (alerts), matching
+    the pre-dedupe behaviour for hand-built status files.
+    """
+    generated = _parse_first_puck(
+        (status or {}).get("generated_at_et")
+        or (status or {}).get("generated_at_utc"))
+    if generated is None:
+        return True
+    return generated > now - timedelta(minutes=70)
+
+
+def _with_postgame(result):
+    """Overlay postgame freshness without masking a worse slate state."""
+    if not result.get("postgame_stale"):
+        return result
+    note = "Yesterday's postgame scorecard is not indexed by noon ET."
+    if result.get("alert") == "none" and result.get("state") in {
+            "published", "no_games", "late_games"}:
+        result.update(state="postgame_stale", alert="warning",
+                      message=note)
+    elif note not in result.get("message", ""):
+        result["message"] = (result.get("message", "") + " " + note).strip()
+        if result.get("alert") == "none":
+            result["alert"] = "warning"
+    return result
+
+
 def audit_publication(status, schedule, now=None,
                       warning_lead_minutes=DEFAULT_WARNING_LEAD_MINUTES,
-                      schedule_source_failed=False, fantasy_manifest=None):
+                      schedule_source_failed=False, fantasy_manifest=None,
+                      postgame_index=None):
     now = now or datetime.now(EASTERN)
     schedule = schedule or {}
     target_date = schedule.get("date") or now.date().isoformat()
@@ -63,12 +124,14 @@ def audit_publication(status, schedule, now=None,
         "public_status": None, "fantasy_status": None,
         "pregame_games": None, "late_games": None,
         "fantasy_current": None,
+        "postgame_stale": _postgame_stale(postgame_index, target_date,
+                                          now),
     }
     if schedule_source_failed:
         result.update(state="source_failure", alert="warning",
                       message="Schedule source failed; publication health "
                               "unknown, not confirmed missing.")
-        return result
+        return _with_postgame(result)
     if schedule.get("empty") or games == 0:
         result.update(state="no_games", alert="none",
                       message="No games scheduled; public release not required.")
@@ -77,7 +140,7 @@ def audit_publication(status, schedule, now=None,
             if not result["fantasy_current"] and now.astimezone(EASTERN).hour >= 12:
                 result.update(state="no_games_fantasy_stale", alert="warning",
                               message="No games scheduled; fantasy roster/matchup report is stale.")
-        return result
+        return _with_postgame(result)
 
     surfaces = (status or {}).get("surfaces") or {}
     public = surfaces.get("public") or {}
@@ -100,11 +163,15 @@ def audit_publication(status, schedule, now=None,
             result.update(state="no_games", alert="none",
                           message="Empty slate recorded as skipped_no_games.")
         elif public.get("late_games"):
+            due = _late_games_alert_due(status, now)
             result.update(
-                state="late_games", alert="warning",
+                state="late_games",
+                alert="warning" if due else "none",
                 message=f"Published with {len(public['late_games'])} "
                         f"late game(s); pregame "
-                        f"{public.get('pregame_games')}/{games}.")
+                        f"{public.get('pregame_games')}/{games}."
+                        + ("" if due else
+                           " Already alerted on an earlier audit."))
         elif not result["fantasy_current"]:
             result.update(
                 state="partial_public_fantasy_stale", alert="warning",
@@ -114,7 +181,7 @@ def audit_publication(status, schedule, now=None,
         else:
             result.update(state="published", alert="none",
                           message="Public and fantasy surfaces current.")
-        return result
+        return _with_postgame(result)
 
     # Unpublished for the target date.
     if first_puck is not None and now >= first_puck:
@@ -131,7 +198,7 @@ def audit_publication(status, schedule, now=None,
                       message="Unpublished, outside the warning window.")
     if result["stale_status"]:
         result["message"] += " status.json is stale (other date)."
-    return result
+    return _with_postgame(result)
 
 
 def main(argv=None):
@@ -140,6 +207,8 @@ def main(argv=None):
                         default=Path("docs/status.json"))
     parser.add_argument("--fantasy-manifest", type=Path,
                         help="Check actual fantasy artifact freshness, including no-game days")
+    parser.add_argument("--postgame-index", type=Path,
+                        help="Check yesterday's postgame scorecard is indexed by noon ET")
     parser.add_argument("--schedule-json", type=Path,
                         help="check-schedule output JSON")
     parser.add_argument("--date", help="Target date; fetches schedule "
@@ -171,11 +240,18 @@ def main(argv=None):
             fantasy_manifest = json.loads(args.fantasy_manifest.read_text())
         except (OSError, ValueError):
             fantasy_manifest = {}
+    postgame_index = None
+    if args.postgame_index:
+        try:
+            postgame_index = json.loads(args.postgame_index.read_text())
+        except (OSError, ValueError):
+            postgame_index = []
     now = _parse_first_puck(args.now_et) if args.now_et else None
     result = audit_publication(
         status, schedule, now=now,
         warning_lead_minutes=args.warning_lead_minutes,
-        schedule_source_failed=source_failed, fantasy_manifest=fantasy_manifest)
+        schedule_source_failed=source_failed, fantasy_manifest=fantasy_manifest,
+        postgame_index=postgame_index)
     text = json.dumps(result, indent=2)
     print(text)
     # GitHub Actions outputs / annotations when run in CI.

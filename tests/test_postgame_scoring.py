@@ -12,7 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.postgame_scoring import (
     acquire_actuals, actuals_only_scorecard, blend_starter_brier,
     build_scoreboard, discover_bundles, parse_schedule_games,
-    preserve_previous_vintage, render_summary_markdown, resolve_target_date,
+    preserve_previous_vintage, render_summary_markdown, resolve_target,
+    resolve_target_date,
     market_paired_scoring, safe_failure_summary, summarize_scorecard, finalize_scorecard_manifest,
     team_model_for_date,
     validate_allowlisted,
@@ -36,6 +37,46 @@ class ResolveDateTest(unittest.TestCase):
         self.assertEqual(
             resolve_target_date("workflow_dispatch", "2026-12-01", today),
             "2026-12-01")
+
+    def test_schedule_catches_up_oldest_missing_after_latest_indexed(self):
+        # Dec. 27, 2026 was skipped when the single cron was delayed
+        # past midnight: index ended Dec. 26, yesterday was Dec. 28.
+        index = [{"date": "2026-12-26", "status": "scored"}]
+        got = resolve_target("schedule", "", date(2026, 12, 29), index)
+        self.assertEqual(got, {"date": "2026-12-27", "proceed": True,
+                               "reason": "catchup_oldest_missing"})
+        # Next run catches up the following day, not the same one.
+        index.append({"date": "2026-12-27", "status": "scored"})
+        got = resolve_target("schedule", "", date(2026, 12, 29), index)
+        self.assertEqual(got["date"], "2026-12-28")
+
+    def test_backup_noops_when_yesterday_already_indexed(self):
+        index = [{"date": "2026-12-27", "status": "scored"}]
+        got = resolve_target("schedule", "", date(2026, 12, 28), index)
+        self.assertEqual(got, {"date": "2026-12-27", "proceed": False,
+                               "reason": "already_indexed"})
+        for status in ("skipped_no_games", "no_saved_forecast"):
+            got = resolve_target(
+                "schedule", "", date(2026, 12, 28),
+                [{"date": "2026-12-27", "status": status}])
+            self.assertFalse(got["proceed"], status)
+
+    def test_pending_yesterday_retried_and_manual_date_exact(self):
+        index = [{"date": "2026-12-27", "status": "pending_games"}]
+        got = resolve_target("schedule", "", date(2026, 12, 28), index)
+        self.assertTrue(got["proceed"])
+        self.assertEqual(got["date"], "2026-12-27")
+        got = resolve_target("workflow_dispatch", "2026-12-20",
+                             date(2026, 12, 28), index)
+        self.assertEqual(got, {"date": "2026-12-20", "proceed": True,
+                               "reason": "manual_date"})
+
+    def test_missing_index_falls_back_to_yesterday(self):
+        for index in (None, [], "garbage", [{"date": "bad"}]):
+            got = resolve_target("schedule", "", date(2026, 12, 28),
+                                 index)
+            self.assertEqual(got["date"], "2026-12-27")
+            self.assertTrue(got["proceed"])
 
     def test_future_or_today_rejected(self):
         with self.assertRaises(ValueError):

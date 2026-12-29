@@ -122,6 +122,38 @@ class WatchdogAuditTests(unittest.TestCase):
                               schedule(), now=eastern(2026, 12, 20, 13, 0))
         self.assertEqual(r["state"], "late_games")
 
+    def test_late_games_alerts_once_then_dedupes(self):
+        st = status(late=[{"game_id": 1}], pregame=8)
+        st["generated_at_et"] = "2026-12-20T16:37:00-05:00"
+        first = audit_publication(st, schedule(),
+                                  now=eastern(2026, 12, 20, 17, 37))
+        self.assertEqual(first["state"], "late_games")
+        self.assertEqual(first["alert"], "warning")
+        later = audit_publication(st, schedule(),
+                                  now=eastern(2026, 12, 20, 18, 37))
+        self.assertEqual(later["state"], "late_games")
+        self.assertEqual(later["alert"], "none")
+
+    def test_postgame_stale_after_noon_when_yesterday_unindexed(self):
+        index = [{"date": "2026-12-18", "status": "scored"}]
+        r = audit_publication(status(), schedule(),
+                              now=eastern(2026, 12, 20, 13, 0),
+                              postgame_index=index)
+        self.assertTrue(r["postgame_stale"])
+        self.assertEqual(r["state"], "postgame_stale")
+        self.assertEqual(r["alert"], "warning")
+        # Before noon, and when yesterday is indexed, no alert.
+        early = audit_publication(status(), schedule(),
+                                  now=eastern(2026, 12, 20, 11, 0),
+                                  postgame_index=index)
+        self.assertFalse(early["postgame_stale"])
+        done = audit_publication(
+            status(), schedule(), now=eastern(2026, 12, 20, 13, 0),
+            postgame_index=index + [{"date": "2026-12-19",
+                                     "status": "scored"}])
+        self.assertFalse(done["postgame_stale"])
+        self.assertEqual(done["state"], "published")
+
     def test_source_failure_distinguished_from_missing(self):
         r = audit_publication(None, {"date": "2026-12-20"},
                               now=eastern(2026, 12, 20, 8, 30),
