@@ -18,6 +18,8 @@ from src.fantasy.per_game import require
 from src.fantasy.team_probability import scoring_win_probability
 from src.fantasy.model_policy import (SOG_EFFECTIVE_FROM, TOI_EFFECTIVE_FROM,
     validate_current_model_policy, validate_frozen_model_policy)
+from src.fantasy.participation_logging import (
+    summarize_selected_nonparticipants)
 
 
 def metrics(frame, groups):
@@ -80,6 +82,11 @@ def write_scorecard(out, date, frames, policy):
         ('Coverage', coverage_table),
         ('Model policy in force', policy_table),
     ]
+    nonparticipant_reasons = frames.get('selected_nonparticipant_reasons')
+    if nonparticipant_reasons is not None and len(nonparticipant_reasons):
+        sections.insert(-1, (
+            'Selected nonparticipants by pregame context',
+            scorecard_table(nonparticipant_reasons)))
     section_html = '\n'.join(f'<section><h2>{escape(title)}</h2>{table}</section>'
                              for title, table in sections)
     html = f'''<!doctype html>
@@ -270,7 +277,8 @@ def main():
         player_shots_by_game=metrics(long[long.category.eq('shots')],['game_id','model']),
         team_category_scores=teams,team_metrics=metrics(teams,['model','category']),goalie_scores=gs,
         goalie_metrics=gm,goalie_starter_scores=starts,coverage=coverage,unmodeled_actual_skaters=missing,
-        excluded_late_games=excluded,team_games=pd.DataFrame(games),winner_scores=scores,winner_metrics=win_metrics)
+        excluded_late_games=excluded,team_games=pd.DataFrame(games),winner_scores=scores,winner_metrics=win_metrics,
+        selected_nonparticipant_reasons=summarize_selected_nonparticipants(selected))
     for name, frame in frames.items():
         frame.to_csv(a.out/(name+'.csv'),index=False)
     write_scorecard(a.out, bm['date'], frames, active_policy)
@@ -279,6 +287,7 @@ def main():
             Path(__file__).resolve().parents[1]/'scripts/evaluate_daily_forecasts.py',
             Path(__file__).resolve().parents[1]/'scripts/validate_daily_bundle.py',
             Path(__file__).resolve().parents[1]/'src/fantasy/model_policy.py',
+            Path(__file__).resolve().parents[1]/'src/fantasy/participation_logging.py',
             Path(__file__).resolve().parents[1]/'src/fantasy/team_probability.py']},
         source_manifest_hashes={str(folder/'manifest.json'):digest(folder/'manifest.json')
             for folder in [a.bundle,a.team,a.actuals] if folder},
