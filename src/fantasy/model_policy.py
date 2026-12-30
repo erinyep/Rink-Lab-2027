@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+from .sog_bias_shadow import SHADOW_FACTOR, validate_shadow_config
+
 
 ROOT = Path(__file__).resolve().parents[2]
 SOG_EFFECTIVE_FROM = '2026-11-04'
@@ -52,6 +54,17 @@ def validate_current_model_policy(target_date):
                 f'Missing primary NHL TOI model: {PRIMARY_TOI_MODEL}')
         validate_fantasy_policy(target_date, fantasy)
 
+    # The SOG bias challenger is shadow-only: its pre-registered spec
+    # must not drift, and it must never become the selected SOG model.
+    shadow = daily.get('sog_bias_shadow')
+    if shadow is not None:
+        try:
+            validate_shadow_config(shadow)
+        except ValueError as error:
+            raise ValueError(str(error)) from error
+        require(daily.get('primary_sog_model') != 'sog_bias_shadow',
+                'SOG bias shadow must not be selected')
+
     require(team.get('selected_probability_model') == 'raw_direct_team',
             'Raw direct-team probabilities must remain selected')
     require(team.get('probability_calibration_status') == 'challenger_only',
@@ -64,7 +77,11 @@ def validate_current_model_policy(target_date):
                                                                           fantasy.get('baseline')),
                 fantasy_toi_model=fantasy.get('category_models', {}).get('toi_minutes'),
                 selected_probability_model=team['selected_probability_model'],
-                probability_calibration_status=team['probability_calibration_status'])
+                probability_calibration_status=team['probability_calibration_status'],
+                sog_bias_shadow_factor=(SHADOW_FACTOR
+                                        if shadow is not None else None),
+                sog_bias_shadow_status=(shadow.get('status')
+                                        if shadow is not None else None))
 
 
 def validate_frozen_model_policy(target_date, issue_config):

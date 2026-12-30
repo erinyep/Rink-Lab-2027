@@ -18,6 +18,7 @@ from src.fantasy.per_game import require
 from src.fantasy.team_probability import scoring_win_probability
 from src.fantasy.model_policy import (SOG_EFFECTIVE_FROM, TOI_EFFECTIVE_FROM,
     validate_current_model_policy, validate_frozen_model_policy)
+from src.fantasy.sog_bias_shadow import paired_game_rows, summarize_paired
 from src.fantasy.participation_logging import (
     summarize_selected_nonparticipants)
 
@@ -82,6 +83,11 @@ def write_scorecard(out, date, frames, policy):
         ('Coverage', coverage_table),
         ('Model policy in force', policy_table),
     ]
+    shadow_paired = frames.get('sog_bias_shadow_paired')
+    if shadow_paired is not None and len(shadow_paired):
+        sections.insert(-1, (
+            'SOG bias shadow challenger (paired, shadow only)',
+            scorecard_table(pd.DataFrame([summarize_paired(shadow_paired)]))))
     nonparticipant_reasons = frames.get('selected_nonparticipant_reasons')
     if nonparticipant_reasons is not None and len(nonparticipant_reasons):
         sections.insert(-1, (
@@ -278,6 +284,7 @@ def main():
         team_category_scores=teams,team_metrics=metrics(teams,['model','category']),goalie_scores=gs,
         goalie_metrics=gm,goalie_starter_scores=starts,coverage=coverage,unmodeled_actual_skaters=missing,
         excluded_late_games=excluded,team_games=pd.DataFrame(games),winner_scores=scores,winner_metrics=win_metrics,
+        sog_bias_shadow_paired=paired_game_rows(p),
         selected_nonparticipant_reasons=summarize_selected_nonparticipants(selected))
     for name, frame in frames.items():
         frame.to_csv(a.out/(name+'.csv'),index=False)
@@ -287,6 +294,7 @@ def main():
             Path(__file__).resolve().parents[1]/'scripts/evaluate_daily_forecasts.py',
             Path(__file__).resolve().parents[1]/'scripts/validate_daily_bundle.py',
             Path(__file__).resolve().parents[1]/'src/fantasy/model_policy.py',
+            Path(__file__).resolve().parents[1]/'src/fantasy/sog_bias_shadow.py',
             Path(__file__).resolve().parents[1]/'src/fantasy/participation_logging.py',
             Path(__file__).resolve().parents[1]/'src/fantasy/team_probability.py']},
         source_manifest_hashes={str(folder/'manifest.json'):digest(folder/'manifest.json')
