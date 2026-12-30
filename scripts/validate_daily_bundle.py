@@ -8,6 +8,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.fantasy.model_policy import validate_frozen_model_policy
+from src.fantasy.participation_logging import (
+    PARTICIPATION_CONTEXT_FIELD, validate_participation_context)
 
 import numpy as np
 import pandas as pd
@@ -50,6 +52,16 @@ def validate(bundle):
     expected_means = ['expected_'+c+'_if_plays' for c in
         ['goals','assists','shots','hits','points','pp_points','penalty_minutes','plus_minus','toi_minutes']]
     require(np.isfinite(players[expected_means]).all().all(), 'Missing/nonfinite player means')
+    # Legacy bundles predate participation-context logging and remain
+    # valid; bundles that carry the label must carry it consistently.
+    if PARTICIPATION_CONTEXT_FIELD in players:
+        try:
+            validate_participation_context(players)
+        except ValueError as error:
+            raise ValueError(str(error)) from error
+        for field in ['played_last_team_game', 'published_lineup_applied']:
+            require(field in players,
+                    f'Participation logging omits {field}')
     require(set(zip(coverage.game_id,coverage.team)) == set(zip(teams.game_id,teams.team)), 'Team coverage differs')
     lookup = teams.set_index(['game_id','team','model']).expected_shots
     for row in teams.itertuples():

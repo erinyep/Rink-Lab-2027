@@ -14,6 +14,9 @@ from src.fantasy.issuance import validate_release
 from src.fantasy.per_game import require
 from scripts.evaluate_daily_forecasts import verify_manifest_files
 from src.fantasy.model_policy import validate_frozen_model_policy
+from src.fantasy.participation_logging import (
+    PARTICIPATION_CONTEXT_FIELDS, PARTICIPATION_CONTEXT_REASONS,
+    add_participation_context, validate_participation_context)
 
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -62,7 +65,18 @@ def main():
     identity=['player_name','team','opponent','fantasy_team_name','injury_status','roster_source','fallback','issue_timing','start_time_utc']
     wide=s[keys+identity].drop_duplicates(keys).merge(wide,on=keys,validate='one_to_one')
     lineup=pd.read_csv(p/'inputs/lineup_audit.csv')
-    wide=wide.merge(lineup[['game_id','player_id','selected_for_trial','selection_reason']],on=['game_id','player_id'],validate='many_to_one')
+    # Freeze the lineup-audit context with the projections so selected
+    # nonparticipants can be classified postgame by pregame-known context
+    # (published lineup vs heuristic, played last game or not) instead of
+    # only counted. Older audits without a field degrade to False.
+    audit_fields=['game_id','player_id','selected_for_trial','selection_reason',
+        'played_last_team_game','eligible_for_trial',
+        'heuristic_selected_for_trial','published_lineup_applied']
+    for field in audit_fields:
+        if field not in lineup: lineup[field]=False
+    wide=wide.merge(lineup[audit_fields],on=['game_id','player_id'],validate='many_to_one')
+    wide=add_participation_context(wide)
+    validate_participation_context(wide)
     pc=pd.read_csv(p/'player_context.csv')
     context_fields=['game_id','player_id','recent_pp_toi_minutes_per_game','recent_ev_toi_minutes_per_game','espn_projected_sog_per_game']
     context_fields += [c for c in ['expected_pp_minutes','expected_non_pp_minutes','pp_points_per_minute',
@@ -93,6 +107,10 @@ def main():
     m['release_validation']=validation
     m['statistical_history_last_game_date']=hist.game_date.max()
     m['goalie_source']=str(a.goalies);m['goalie_manifest_sha256']=sha(a.goalies/'manifest.json')
+    m['participation_context_logging']=dict(
+        status='pregame_context_not_actual_scratch_reason',
+        fields=list(PARTICIPATION_CONTEXT_FIELDS),
+        reasons=list(PARTICIPATION_CONTEXT_REASONS))
     m['files']={f.name:sha(f) for f in p.glob('*.csv')}
     (p/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')
     replacements=tw[tw.model.eq('default') & tw.unidentified_replacement_skaters.gt(0)][['team','unidentified_replacement_skaters']]
@@ -105,7 +123,9 @@ def main():
         f"Fantasy shots remain {model_policy['fantasy_shots_model']}; team probabilities remain {model_policy['team_probability_model']} "
         "with calibrated probabilities challenger-only. Saved model variants remain available for comparison. "
         "Late-issued rows are marked and are not prospective predictions.\n\n"
-        f"Availability: {m.get('availability_status','timestamped_espn_labels')}. Public-only mode has unknown injuries and no ownership.\n\n"
+        f"Availability: {m.get('availability_status','timestamped_espn_labels')}. Public-only mode has unknown injuries and no ownership. "
+        "participation_context_reason logs pregame-known lineup context (published projected lineup vs heuristic, played last game or not) "
+        "so selected nonparticipants can be classified postgame; it is not an actual scratch reason.\n\n"
         "## Unidentified lineup replacements\n\n"+(table(replacements) if len(replacements) else "None.")+"\n\n"
         "Source coverage/discrepancies: team_context.csv. Release checks: manifest.json. Actuals remain blank. "
         "Evaluate results separately and preserve this bundle.\n")
