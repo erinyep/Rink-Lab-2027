@@ -1,3 +1,1 @@
-player_name,lineup_slot,injury_status,start_local,start_share_provisional,saves_if_full_start,goals_against_if_full_start,save_percentage_projection
-Brandon Bussi,Goalie,ACTIVE,7:00 PM,0.4,24.0475729907,2.5688467876,0.9034863889
-Pyotr Kochetkov,Goalie,ACTIVE,7:00 PM,0.6,21.2302615824,2.19533068,0.9062849445
+player_name
