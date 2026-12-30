@@ -1,0 +1,46 @@
+[
+  {
+    "game_id": 2026020633,
+    "season": 20262027,
+    "game_date": "2026-12-29",
+    "start_time_utc": "2026-12-30T02:00:00+00:00",
+    "home": "COL",
+    "away": "STL",
+    "state": "PRE",
+    "refs": [
+      "cody beach",
+      "jean hebert"
+    ],
+    "ref_numbers": [
+      12,
+      15
+    ],
+    "retrieved_at_utc": "2026-12-30T01:36:34.704386+00:00",
+    "crew_status": "pregame_observed",
+    "source": "NHL right-rail",
+    "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020633/right-rail",
+    "source_sha256": "27dbb53507c6539d20889631e267f4fd2c7f623d1e28cb6891b415cf56bb6ae6"
+  },
+  {
+    "game_id": 2026020634,
+    "season": 20262027,
+    "game_date": "2026-12-29",
+    "start_time_utc": "2026-12-30T02:00:00+00:00",
+    "home": "UTA",
+    "away": "NJD",
+    "state": "PRE",
+    "refs": [
+      "liam maaskant",
+      "tom chmielewski"
+    ],
+    "ref_numbers": [
+      45,
+      18
+    ],
+    "retrieved_at_utc": "2026-12-30T01:36:34.624621+00:00",
+    "crew_status": "pregame_observed",
+    "source": "NHL right-rail",
+    "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020634/right-rail",
+    "source_sha256": "1d104a8661d9d4b6abf74dd6e13c8b2fca7999c4e70df63093f88c8e9f3516bb"
+  }
+]
