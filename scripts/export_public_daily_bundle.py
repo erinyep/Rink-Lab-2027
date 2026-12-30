@@ -11,6 +11,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.validate_daily_bundle import validate
+from src.fantasy.sog_bias_shadow import add_sog_bias_shadow, validate_shadow_config
 
 
 def sha(path):
@@ -32,6 +33,16 @@ def main():
     stamp = bundle.name.rsplit('_', 1)[-1]
     out = args.out_root / f"daily_{source['date']}_{stamp}"
     out.mkdir(parents=True, exist_ok=False)
+    # Use the issue-time config snapshot so later policy updates cannot rewrite
+    # what a historical frozen release says was selected.
+    current_config = json.loads((ROOT / 'config/daily_forecast_trial.json').read_text())
+    model_config = source.get('config') or current_config
+    # SOG bias shadow: derived only when the issue-time config registered
+    # it, from that snapshot's factor. Legacy bundles get no column and
+    # are never backfilled; selected means are untouched either way.
+    shadow_config = model_config.get('sog_bias_shadow')
+    if shadow_config is not None:
+        validate_shadow_config(shadow_config)
     private_fields = {'fantasy_team_name', 'fantasy_team_id', 'espn_player_id'}
     source_files = {}
     rows = {}
@@ -39,13 +50,10 @@ def main():
         frame = pd.read_csv(bundle / name)
         source_files[name] = sha(bundle / name)
         frame = frame.drop(columns=[c for c in private_fields if c in frame], errors='ignore')
+        if name == 'player_projections.csv' and shadow_config is not None:
+            frame = add_sog_bias_shadow(frame, shadow_config)
         frame.to_csv(out / name, index=False)
         rows[name] = len(frame)
-
-    # Use the issue-time config snapshot so later policy updates cannot rewrite
-    # what a historical frozen release says was selected.
-    current_config = json.loads((ROOT / 'config/daily_forecast_trial.json').read_text())
-    model_config = source.get('config') or current_config
     primary_sog_model = model_config.get('primary_sog_model', current_config.get('primary_sog_model', 'default'))
     primary_toi_model = (model_config.get('primary_toi_model', 'default')
                          if source['date'] >= model_config.get('primary_toi_effective_from', '9999-12-31')
@@ -80,11 +88,18 @@ def main():
     context_note = ('A lag in MoneyPuck coverage was explicitly accepted in release validation.'
                     if source['release_validation']['context_lag_explicitly_accepted']
                     else 'MoneyPuck coverage passed the release freshness checks.')
+    shadow_note = (
+        f" `{shadow_config['field']}` is a shadow-only SOG bias challenger "
+        f"(selected calibrated shots x{shadow_config['factor']}) on "
+        "calibrated-model rows, scored prospectively against a paired "
+        f"{shadow_config['gate_paired_games']}-game gate; it is not "
+        "selected, not used for fantasy, and not in team totals."
+        if shadow_config is not None else '')
     guide = f"""# Frozen daily projections — {source['date']}
 
 Issued {source['created_at_utc']}. Official statistical history ends {source['statistical_history_last_game_date']} ({boxscores['final_games']} completed games). The slate contains {release['pregame_games']} pregame game forecasts and {release['late_games']} late-issued game scenario(s).
 
-Start with `player_projections.csv`, `team_projections.csv`, and `goalie_projections.csv`. Player means are conditional on playing; assumed lineups and goalie start shares are not confirmed. Selected all-player models: `{primary_sog_model}` for shots and `{primary_toi_model}` for conditional ATOI. Fantasy category selection is separately recorded in its policy; alternative rows are preserved for comparison.
+Start with `player_projections.csv`, `team_projections.csv`, and `goalie_projections.csv`. Player means are conditional on playing; assumed lineups and goalie start shares are not confirmed. Selected all-player models: `{primary_sog_model}` for shots and `{primary_toi_model}` for conditional ATOI. Fantasy category selection is separately recorded in its policy; alternative rows are preserved for comparison.{shadow_note}
 
 Late-issued scenario(s), excluded from prospective scoring: {late_matchups}.
 
@@ -107,6 +122,8 @@ Late-issued scenario(s), excluded from prospective scoring: {late_matchups}.
         primary_toi_effective_from=model_config.get(
             'primary_toi_effective_from',
             current_config.get('primary_toi_effective_from')),
+        sog_bias_shadow=(shadow_config if shadow_config is not None
+                         else {'status': 'not_in_issue_config'}),
         availability=source.get('availability_status'),
         injuries_as_of_utc=source.get('injuries_as_of_utc'),
         moneypuck_latest_game_date=mp_last,
