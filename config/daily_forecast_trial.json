@@ -1,5 +1,5 @@
 {
-  "version": "daily_usage_context_v3_selected_toi",
+  "version": "daily_usage_context_v4_sog_bias_shadow",
   "models": ["default", "candidate", "opponent_form_sog_trial", "calibrated_opponent_sog_trial", "usage_shot_context_trial", "usage_toi_only_trial", "pp_opportunity_trial"],
   "draws": 10000,
   "recent_window_games": 5,
@@ -10,10 +10,21 @@
   "pp_rate_prior_minutes": 120,
   "status": "calibrated_sog_and_isolated_usage_toi_selected; other_challengers_retained",
   "challenger_evidence": "outputs/per_game_forecast/model_challengers_2026-11-08",
-  "new_model_scope": "Existing models unchanged. usage_toi_only_trial retains calibrated SOG and changes only conditional TOI. pp_opportunity_trial additionally changes PPP using prior-season event rates and recent pre-date PP exposure; no participation or opponent PP coefficient.",
+  "new_model_scope": "Existing models unchanged. usage_toi_only_trial retains calibrated SOG and changes only conditional TOI. pp_opportunity_trial additionally changes PPP using prior-season event rates and recent pre-date PP exposure; no participation or opponent PP coefficient. sog_bias_shadow is a derived shadow column (calibrated SOG x1.04) frozen in the public bundle only; not a selectable model, not fantasy, not in team totals.",
   "primary_sog_model": "calibrated_opponent_sog_trial",
   "primary_sog_effective_from": "2026-11-04",
   "primary_toi_model": "usage_toi_only_trial",
   "primary_toi_effective_from": "2026-11-14",
-  "promotion": "calibrated_opponent_sog_trial_primary_for_all_player_sog_from_2026-11-04; usage_toi_only_trial_primary_for_nhl_wide_conditional_toi_from_2026-11-14; fantasy_shots_remain_default"
+  "promotion": "calibrated_opponent_sog_trial_primary_for_all_player_sog_from_2026-11-04; usage_toi_only_trial_primary_for_nhl_wide_conditional_toi_from_2026-11-14; fantasy_shots_remain_default",
+  "sog_bias_shadow": {
+    "status": "shadow_only_not_selected_not_fantasy",
+    "base_model": "calibrated_opponent_sog_trial",
+    "field": "expected_shots_sog_bias_shadow_if_plays",
+    "factor": 1.04,
+    "gate_paired_games": 60,
+    "gate_poisson_nll_delta_max": -0.001,
+    "gate_requires_smaller_absolute_bias": true,
+    "promotion": "human_review_only_no_automatic_promotion",
+    "factor_derivation": "Conservative shrinkage of actual/predicted=1.054 for the selected calibrated SOG model over scored frozen releases 2026-12-07..2026-12-28 (121 games, 4343 player-games, predicted 6365.2 vs actual 6710). Retrospective rationale only; prospective paired games are the validation."
+  }
 }
