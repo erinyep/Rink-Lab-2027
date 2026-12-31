@@ -1,17 +1,58 @@
 {
-  "created_at_utc": "2026-12-30T18:32:36.932627+00:00",
-  "date": "2026-12-30",
+  "created_at_utc": "2026-12-31T20:36:38.500207+00:00",
+  "date": "2026-12-31",
   "method": "team_goal_context_v2",
-  "scheduled_games": 5,
-  "excluded_games": [],
+  "scheduled_games": 8,
+  "excluded_games": [
+    {
+      "game_id": 2026020642,
+      "away": "PIT",
+      "home": "OTT",
+      "start_time_utc": "2026-12-31T19:00:00Z",
+      "game_state": "LIVE",
+      "reason": "started_or_within_10_minute_lead"
+    },
+    {
+      "game_id": 2026020643,
+      "away": "CAR",
+      "home": "DET",
+      "start_time_utc": "2026-12-31T19:00:00Z",
+      "game_state": "LIVE",
+      "reason": "started_or_within_10_minute_lead"
+    },
+    {
+      "game_id": 2026020644,
+      "away": "MTL",
+      "home": "TBL",
+      "start_time_utc": "2026-12-31T19:00:00Z",
+      "game_state": "LIVE",
+      "reason": "started_or_within_10_minute_lead"
+    },
+    {
+      "game_id": 2026020645,
+      "away": "WSH",
+      "home": "CBJ",
+      "start_time_utc": "2026-12-31T19:00:00Z",
+      "game_state": "LIVE",
+      "reason": "started_or_within_10_minute_lead"
+    },
+    {
+      "game_id": 2026020646,
+      "away": "STL",
+      "home": "VGK",
+      "start_time_utc": "2026-12-31T20:00:00Z",
+      "game_state": "LIVE",
+      "reason": "started_or_within_10_minute_lead"
+    }
+  ],
   "model_release": "outputs/per_game_forecast/team_model_update_through_2026-10-26",
   "model_release_sha256": "872d85803e972e98369907cd7d39e7125ff74ce740f038cf374b27114c4bc521",
-  "moneypuck": "data/raw/moneypuck/snapshots/team_games_20261230T183124653616Z",
-  "moneypuck_sha256": "d30d587f1d2732d1039961ff60015e034eb2cf34100bca0618f404288b56b0f2",
-  "boxscores": "data/raw/nhl/snapshots/current_game_history_20262027_20261230T183020Z",
-  "boxscores_sha256": "2b1e702af44b09a7ecedcd4bfb8573b0f193b76091c7afc62dac2f0716966485",
-  "schedule_snapshot": "data/raw/nhl/snapshots/team_model_schedule_20261230T183236932627Z",
-  "schedule_sha256": "4a53c0a21512774bea7cb3695aedceef40569496b337aa98faefe5c677143ea2",
+  "moneypuck": "data/raw/moneypuck/snapshots/team_games_20261231T203517036893Z",
+  "moneypuck_sha256": "c844bf9548c51e21f28620b877e0d67d071ffbbcfc2f5524a427b2007f333501",
+  "boxscores": "data/raw/nhl/snapshots/current_game_history_20262027_20261231T203404Z",
+  "boxscores_sha256": "13217793a2fd9fb9c440a8fad6fc10611f0a0ebf4c2c09420cdcaa934d5b55af",
+  "schedule_snapshot": "data/raw/nhl/snapshots/team_model_schedule_20261231T203638500207Z",
+  "schedule_sha256": "754ceed48eeded48b2d5881524a46e6fd520fc317ce273970baaa8afdff2ab51",
   "probability_calibration_release": "outputs/per_game_forecast/model_challengers_2026-11-08",
   "probability_calibration_manifest_sha256": "2c9ab26cfec36921d7a2089622ecab5c43c4a51b03c3fe5dd5bfde313cdafdbd",
   "probability_calibration_code_sha256": "488b6fc73842ac69037317cbf1ef5cf45c61b45a3b2cc1b57e7ed16dfc768ab9",
@@ -20,16 +61,16 @@
   "volatility_shadow_status": "shadow_only",
   "code_sha256": {
     "scripts/issue_team_context_forecasts.py": "782e35b372e801d1cb4ed93ea1b274d9a2924693625d6a454f60f19be6d8071e",
-    "src/fantasy/model_policy.py": "b34632c519591da9907ade78d886bafad65ee6517000320f5e164483f767983e",
+    "src/fantasy/model_policy.py": "e80ac33c9a86a1cd3e557282ca1cd4f9e364e6e40e19d9c4babf681cf12b339a",
     "src/fantasy/team_probability.py": "5e69d43071076a5145f81fd99fdc2821b2035e4bbf6dc18618ab29a205f947e0",
     "config/team_goal_model_active.json": "93d2431ee9218854c5601c45f492e993446fbdb6245f1c3e7d7dc80cdf0ebce6"
   },
   "files": {
-    "index.html": "871f26882cecbb3771a8118901e706d9939a9fb9e7c367b4ab5a48d1b37eb35e",
-    "input_reconciliation.csv": "5ef7a40dc4cd7e0da0c2d2c06da0ac135c696501983b726bf51c368ded7f250a",
-    "README.md": "396ba87afa51d913e4694a0e7882887463bf605318d159243303ab58b7ed32be",
-    "team_goal_forecasts.csv": "515752ca6ba0ecc0c15334d9b760f96c47137c82224ca9964c4b044e088462ff",
-    "team_win_probabilities.csv": "ca8feb704edb23b314ce52706f701710308da7c6c44216ba199218ed6da51fe7",
-    "volatility_shadow.json": "b879ee809e2073e9f0798a846815acf3b086e0ff66fdc3ce0a8a60ad75e0398a"
+    "team_win_probabilities.csv": "cfb96a47b52b951ae11381c460f9d460947208dead1ee7f9ffe05c59b5053618",
+    "volatility_shadow.json": "334d737c6ae0a30f83f13224818423e05654c8cd7e19cd7dd715c8f5455e1d68",
+    "index.html": "2fd6cc9f0e7263066bc55d76101397968cf8bc840c8c9576bafe22682dc06677",
+    "team_goal_forecasts.csv": "00cd7e9ce38506cdebd9eefd63382e10e8754f7abbd018f83144b91722d5c3bf",
+    "input_reconciliation.csv": "3ae8fba64db6fa935426e6b2e3465638d2a981f6bb83c67f3e691d86eaf29acd",
+    "README.md": "a93eefd23831b0bfa31bde7fe98aa8df1c3b99c7c1ddb23e3921c99337224aa9"
   }
 }

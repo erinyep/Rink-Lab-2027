@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-31",
+  "released_at_utc": "2026-12-31T20:36:36.046677+00:00",
+  "statistical_history_last_game_date": "2026-12-30",
+  "games": 8,
+  "pregame_games": 3,
+  "late_games": [
+    {
+      "game_id": 2026020642,
+      "away": "PIT",
+      "home": "OTT"
+    },
+    {
+      "game_id": 2026020643,
+      "away": "CAR",
+      "home": "DET"
+    },
+    {
+      "game_id": 2026020644,
+      "away": "MTL",
+      "home": "TBL"
+    },
+    {
+      "game_id": 2026020645,
+      "away": "WSH",
+      "home": "CBJ"
+    },
+    {
+      "game_id": 2026020646,
+      "away": "STL",
+      "home": "VGK"
+    }
+  ],
+  "models": [
+    "default",
+    "candidate",
+    "opponent_form_sog_trial",
+    "calibrated_opponent_sog_trial",
+    "usage_shot_context_trial",
+    "usage_toi_only_trial",
+    "pp_opportunity_trial"
+  ],
+  "primary_sog_model": "calibrated_opponent_sog_trial",
+  "primary_sog_effective_from": "2026-11-04",
+  "primary_toi_model": "usage_toi_only_trial",
+  "primary_toi_effective_from": "2026-11-14",
+  "sog_bias_shadow": {
+    "status": "shadow_only_not_selected_not_fantasy",
+    "base_model": "calibrated_opponent_sog_trial",
+    "field": "expected_shots_sog_bias_shadow_if_plays",
+    "factor": 1.04,
+    "gate_paired_games": 60,
+    "gate_poisson_nll_delta_max": -0.001,
+    "gate_requires_smaller_absolute_bias": true,
+    "promotion": "human_review_only_no_automatic_promotion",
+    "factor_derivation": "Conservative shrinkage of actual/predicted=1.054 for the selected calibrated SOG model over scored frozen releases 2026-12-07..2026-12-28 (121 games, 4343 player-games, predicted 6365.2 vs actual 6710). Retrospective rationale only; prospective paired games are the validation."
+  },
+  "availability": "disabled_public_data_only",
+  "injuries_as_of_utc": null,
+  "moneypuck_latest_game_date": "2026-12-30",
+  "moneypuck_retrieved_at_utc": "2026-12-31T20:35:19.211758+00:00",
+  "moneypuck_context_lag_explicitly_accepted": false,
+  "source_bundle_manifest_sha256": "5c0a210e9eae653f68f12829969b0218a8ba06858838be21cbe1eef828a3d7bf",
+  "source_files_sha256": {
+    "player_projections.csv": "46c7132a0e801cbb4b8f316f51630e582a49fe71ad99001b5e8c948e64787f44",
+    "team_projections.csv": "30c8fe9ccd66c3b02316aa9446921418afd54bb61041a6da787e89ae1cfa103f",
+    "goalie_projections.csv": "a3b96dd5d46513e4a1ad5625346377753d9ca9bfa6a41d0eee0d5c206c445b5a",
+    "game_team_coverage.csv": "cf2470fb73aa7aca5a0af3416a96e7afa7f76674c0e6f20b2c3a6a4a22750e58"
+  },
+  "privacy_note": "Public projection files omit fantasy-team names and ESPN player IDs. Raw snapshots, credentials and league ownership remain local.",
+  "rows": {
+    "player_projections.csv": 2541,
+    "team_projections.csv": 112,
+    "goalie_projections.csv": 74,
+    "game_team_coverage.csv": 16
+  },
+  "files": {
+    "game_team_coverage.csv": "cf2470fb73aa7aca5a0af3416a96e7afa7f76674c0e6f20b2c3a6a4a22750e58",
+    "goalie_projections.csv": "c378575d720868985b18bf08c76976e02454a0c0f97c09ae1b8703a2a798080a",
+    "team_projections.csv": "518724bbbfe4950d45da0874afa2eaf6601643965a2a024f5f94f49c1ba882e1",
+    "player_projections.csv": "049acc2dd68ae7b2c2902975ad1dec621fcdad226b726b00671e10261d9d5e36",
+    "README.md": "a19ba58b528e34675010751fba97147ff8b56108a7ddbb455cfb739c163dfde2"
+  }
+}
