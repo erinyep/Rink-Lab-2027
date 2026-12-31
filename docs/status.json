@@ -2,9 +2,9 @@
   "schema_version": 2,
   "mode": "full_slate_scheduled_backup",
   "target_date": "2026-12-31",
-  "generated_at_utc": "2026-12-31T18:57:12.660409+00:00",
-  "generated_at_et": "2026-12-31T13:57:12.660409-05:00",
-  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/53020204199",
+  "generated_at_utc": "2026-12-31T19:56:56.634395+00:00",
+  "generated_at_et": "2026-12-31T14:56:56.634395-05:00",
+  "workflow_run_url": "https://github.com/erinyep/Rink-Lab-2027/actions/runs/53028433636",
   "slate": {
     "games": 8,
     "empty": false,
@@ -17,35 +17,29 @@
       "lineup_inputs": {
         "source": "NHL.com projected lineup articles via scripts/snapshot_nhl_lineups.py",
         "capture_status": "partial_degraded",
-        "captured_at_utc": "2026-12-31T18:51:13.090951+00:00",
+        "captured_at_utc": "2026-12-31T19:51:46.292771+00:00",
         "teams_total": 16,
-        "teams_with_projected_lineup": 10,
+        "teams_with_projected_lineup": 12,
         "teams_with_projected_goalie": 16,
-        "teams_with_fallback_goalie": 6,
-        "teams_with_carry_forward_lines": 6,
+        "teams_with_fallback_goalie": 4,
+        "teams_with_carry_forward_lines": 4,
         "fallback_goalie_sources": {
           "MTL": "puckapi_confirmed",
           "TBL": "puckapi_confirmed",
           "COL": "puckapi_confirmed",
-          "UTA": "puckapi_confirmed",
-          "WPG": "puckapi_confirmed",
-          "CGY": "puckapi_confirmed"
+          "UTA": "puckapi_confirmed"
         },
         "degraded_teams": {
           "MTL": "not_published_yet",
           "TBL": "not_published_yet",
           "COL": "not_published_yet",
-          "UTA": "not_published_yet",
-          "WPG": "not_published_yet",
-          "CGY": "not_published_yet"
+          "UTA": "not_published_yet"
         },
         "degraded_team_details": {
           "MTL": "soft 404: no lineup sections",
           "TBL": "soft 404: no lineup sections",
           "COL": "soft 404: no lineup sections",
-          "UTA": "soft 404: no lineup sections",
-          "WPG": "soft 404: no lineup sections",
-          "CGY": "soft 404: no lineup sections"
+          "UTA": "soft 404: no lineup sections"
         },
         "capture_failure": null,
         "goalie_status": "projected_not_confirmed"
