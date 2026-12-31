@@ -1,36 +1,18 @@
 {
   "status": "published_shadow",
   "date": "2026-12-30",
-  "issue_at_utc": "2026-12-30T18:42:31.909025+00:00",
+  "issue_at_utc": "2026-12-31T01:19:48.643615+00:00",
   "public_bundle": "outputs/per_game_forecast/frozen/daily_2026-12-30_20261230T183204Z",
   "public_bundle_manifest_sha256": "60f3a3f89f5598b1e3f46988b07308fe31a098511b8157258963b3f06a8fe400",
   "public_bundle_issue_utc": "2026-12-30T18:32:34.325934+00:00",
   "history_rows": 121,
   "history_rows_sha256": "492df91fbb3221e1d9a887657e8b03fe4593ccc0070a8e11429bae1410a7d34d",
-  "game_count": 5,
+  "game_count": 2,
   "available_team_rows": 0,
-  "team_rows": 10,
-  "player_rows": 180,
+  "team_rows": 4,
+  "player_rows": 72,
   "missing_fixture_ids": [],
   "capture_gaps": [
-    {
-      "game_id": 2026020637,
-      "game_date": "2026-12-30",
-      "error": "ValueError",
-      "detail": "Expected exactly two referees"
-    },
-    {
-      "game_id": 2026020638,
-      "game_date": "2026-12-30",
-      "error": "ValueError",
-      "detail": "Expected exactly two referees"
-    },
-    {
-      "game_id": 2026020639,
-      "game_date": "2026-12-30",
-      "error": "ValueError",
-      "detail": "Expected exactly two referees"
-    },
     {
       "game_id": 2026020640,
       "game_date": "2026-12-30",
@@ -47,12 +29,12 @@
   "history_gaps": [],
   "player_gaps": [],
   "model_policy": "shadow_only_no_selected_policy_change",
-  "signature": "3e4ed9b71a14e6a37d47aa991832750c1fe066d8e7a40986fbe00990e9edddec",
+  "signature": "ac627664f169ac2500fad02d3bfea5e64b4032fc1630493475474297bf619540",
   "files": {
     "assignments.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "team_context.json": "1b4ff7f531a4f3e105607f28aace9148946a5bd49562b2c455775c84bcef0e55",
-    "player_context.json": "2c4450ee2b619ad5fe483cfef32dd50a5f1e12a6fdcfbe14f467d7bded186264"
+    "team_context.json": "616988e4a48c723af48a3d38fd9baf617d8b13de262d7fe219072b64864c5a27",
+    "player_context.json": "6904523c6582c833521a46e070a4ff74456b8029113eeb0072bdb94ef78eaa3a"
   },
-  "version_path": "docs/referee-shadow/versions/2026-12-30/20261230T184231909025Z",
-  "manifest_sha256": "8673622df8d1ec25bfbeb6d88e0b3cbbc520437f66e3732271474d24be30dd60"
+  "version_path": "docs/referee-shadow/versions/2026-12-30/20261231T011948643615Z",
+  "manifest_sha256": "255df334e3ba17643720b967a6d938fac75754735ca99e3cbaa520525f83dd58"
 }
