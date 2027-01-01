@@ -1,27 +1,52 @@
 {
   "status": "published_shadow",
-  "date": "2026-12-31",
-  "issue_at_utc": "2027-01-01T01:39:53.931258+00:00",
-  "public_bundle": "outputs/per_game_forecast/frozen/daily_2026-12-31_20261231T203615Z",
-  "public_bundle_manifest_sha256": "593d6cc77f4af2795c8072678a2311364ecd48126dee1c18611ad37cc8ded477",
-  "public_bundle_issue_utc": "2026-12-31T20:36:36.046677+00:00",
+  "date": "2027-01-01",
+  "issue_at_utc": "2027-01-01T19:01:50.895001+00:00",
+  "public_bundle": "outputs/per_game_forecast/frozen/daily_2027-01-01_20270101T180624Z",
+  "public_bundle_manifest_sha256": "2bb844d67eb67fa46dd09b37d4709da8e6d4584616176495d945f36114ef51df",
+  "public_bundle_issue_utc": "2027-01-01T18:06:39.727111+00:00",
   "history_rows": 137,
   "history_rows_sha256": "1ebd5dd070a841bc9f12d7dd6b3d3da97419cf3245894802e19efb3d53afa33f",
-  "game_count": 1,
-  "available_team_rows": 2,
-  "team_rows": 2,
-  "player_rows": 36,
+  "game_count": 4,
+  "available_team_rows": 0,
+  "team_rows": 8,
+  "player_rows": 144,
   "missing_fixture_ids": [],
-  "capture_gaps": [],
+  "capture_gaps": [
+    {
+      "game_id": 2026020651,
+      "game_date": "2027-01-01",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020652,
+      "game_date": "2027-01-01",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020653,
+      "game_date": "2027-01-01",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    },
+    {
+      "game_id": 2026020654,
+      "game_date": "2027-01-01",
+      "error": "ValueError",
+      "detail": "Expected exactly two referees"
+    }
+  ],
   "history_gaps": [],
   "player_gaps": [],
   "model_policy": "shadow_only_no_selected_policy_change",
-  "signature": "d746a4d52cda407848fceb53a8cc2f6932cc4f806b37af497d031743f30ec969",
+  "signature": "25cafa7d1b56e901b171db261bb87e713afbc1e19dfd2b2530d13405594ad5fb",
   "files": {
-    "team_context.json": "70b9381478d89c645a741a7e12be17ef2ab9cecdc5a7c6847ffb577594d6407d",
-    "assignments.json": "d6545f294d0cbd46e1d93c3a5c58239a53ae07abdcdde6be66c69d86f487fbae",
-    "player_context.json": "cf0f4580a532ad8c920eba5e5aff59a66b0102c04f9b14c95d9c99f9e88859cc"
+    "team_context.json": "076ab9d3396d3239cb02cc2a9eeedb24831f3e385479c1f26ce33a033cc45f8c",
+    "assignments.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "player_context.json": "de9d7a3ba1bc2da4bbaae2c58314dba6b74efa9c450dffa9b06d717b91f65049"
   },
-  "version_path": "docs/referee-shadow/versions/2026-12-31/20270101T013953931258Z",
-  "manifest_sha256": "41a4fbd4e319826127c1e05a2e72a91ae20db679d37647b8e500efedeff8a371"
+  "version_path": "docs/referee-shadow/versions/2027-01-01/20270101T190150895001Z",
+  "manifest_sha256": "d3b9e23762b819627b9795f19e4e03cd992fab57cf4c9d52906057eaaad57672"
 }

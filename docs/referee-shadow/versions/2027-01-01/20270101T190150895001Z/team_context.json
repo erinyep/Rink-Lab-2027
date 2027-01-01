@@ -1,0 +1,90 @@
+[
+  {
+    "game_id": 2026020651,
+    "team": "CHI",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2027-01-01T19:01:50.895001+00:00",
+    "training_games": 137,
+    "training_before_date": "2027-01-01",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020651,
+    "team": "BOS",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2027-01-01T19:01:50.895001+00:00",
+    "training_games": 137,
+    "training_before_date": "2027-01-01",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020652,
+    "team": "ANA",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2027-01-01T19:01:50.895001+00:00",
+    "training_games": 137,
+    "training_before_date": "2027-01-01",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020652,
+    "team": "NJD",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2027-01-01T19:01:50.895001+00:00",
+    "training_games": 137,
+    "training_before_date": "2027-01-01",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020653,
+    "team": "SJS",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2027-01-01T19:01:50.895001+00:00",
+    "training_games": 137,
+    "training_before_date": "2027-01-01",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020653,
+    "team": "PHI",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2027-01-01T19:01:50.895001+00:00",
+    "training_games": 137,
+    "training_before_date": "2027-01-01",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020654,
+    "team": "PIT",
+    "side": "home",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2027-01-01T19:01:50.895001+00:00",
+    "training_games": 137,
+    "training_before_date": "2027-01-01",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  },
+  {
+    "game_id": 2026020654,
+    "team": "MIN",
+    "side": "away",
+    "status": "unavailable_neutral",
+    "issue_at_utc": "2027-01-01T19:01:50.895001+00:00",
+    "training_games": 137,
+    "training_before_date": "2027-01-01",
+    "ref_pp_factor": 1.0,
+    "ref_pim_factor": 1.0
+  }
+]
