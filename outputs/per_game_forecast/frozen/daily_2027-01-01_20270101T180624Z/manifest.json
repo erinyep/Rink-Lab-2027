@@ -1,0 +1,58 @@
+{
+  "date": "2027-01-01",
+  "released_at_utc": "2027-01-01T18:06:39.727111+00:00",
+  "statistical_history_last_game_date": "2026-12-31",
+  "games": 5,
+  "pregame_games": 5,
+  "late_games": [],
+  "models": [
+    "default",
+    "candidate",
+    "opponent_form_sog_trial",
+    "calibrated_opponent_sog_trial",
+    "usage_shot_context_trial",
+    "usage_toi_only_trial",
+    "pp_opportunity_trial"
+  ],
+  "primary_sog_model": "calibrated_opponent_sog_trial",
+  "primary_sog_effective_from": "2026-11-04",
+  "primary_toi_model": "usage_toi_only_trial",
+  "primary_toi_effective_from": "2026-11-14",
+  "sog_bias_shadow": {
+    "status": "shadow_only_not_selected_not_fantasy",
+    "base_model": "calibrated_opponent_sog_trial",
+    "field": "expected_shots_sog_bias_shadow_if_plays",
+    "factor": 1.04,
+    "gate_paired_games": 60,
+    "gate_poisson_nll_delta_max": -0.001,
+    "gate_requires_smaller_absolute_bias": true,
+    "promotion": "human_review_only_no_automatic_promotion",
+    "factor_derivation": "Conservative shrinkage of actual/predicted=1.054 for the selected calibrated SOG model over scored frozen releases 2026-12-07..2026-12-28 (121 games, 4343 player-games, predicted 6365.2 vs actual 6710). Retrospective rationale only; prospective paired games are the validation."
+  },
+  "availability": "disabled_public_data_only",
+  "injuries_as_of_utc": null,
+  "moneypuck_latest_game_date": "2026-12-31",
+  "moneypuck_retrieved_at_utc": "2027-01-01T18:05:39.401192+00:00",
+  "moneypuck_context_lag_explicitly_accepted": false,
+  "source_bundle_manifest_sha256": "2b3d4b0da0e16dfa7b23be54e2bb5d29e9915cf30221e19bb76c8394adccdb6e",
+  "source_files_sha256": {
+    "player_projections.csv": "2613214445e3a1fc2a6bdb1ca2176821cc7d325e92226e0d918235ee3bd3f3a1",
+    "team_projections.csv": "303cd5463a2fd42353e8439ca344ca7cc0db7105873f4fd25bd0a86f0a8af06b",
+    "goalie_projections.csv": "448551f7aa55783c9ad0dacd3df2b55b3b09101a63cdd33db71f21afa2013c65",
+    "game_team_coverage.csv": "a4a0bbd12f4487f630ed494d7dadc65929d845473ee3c0249da8669e28324a3d"
+  },
+  "privacy_note": "Public projection files omit fantasy-team names and ESPN player IDs. Raw snapshots, credentials and league ownership remain local.",
+  "rows": {
+    "player_projections.csv": 1589,
+    "team_projections.csv": 70,
+    "goalie_projections.csv": 44,
+    "game_team_coverage.csv": 10
+  },
+  "files": {
+    "game_team_coverage.csv": "a4a0bbd12f4487f630ed494d7dadc65929d845473ee3c0249da8669e28324a3d",
+    "goalie_projections.csv": "4ad85806a6f85380939fbf66effac639b3e899e9decdf8a1d4539d2c55c67484",
+    "team_projections.csv": "21e7bdf207338780667a2da149264980bb2c6ddddf35842b731b610ab844d436",
+    "player_projections.csv": "668bd59413d948bf4ba23d8af3dc951f918b765cb266d331df0170e0c78d9187",
+    "README.md": "f4026e1897c57668124c2c6c914b00a7cf6d00525ef819efdb29d5a5f659f833"
+  }
+}
