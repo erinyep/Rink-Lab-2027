@@ -1,0 +1,24 @@
+[
+  {
+    "game_id": 2026020649,
+    "season": 20262027,
+    "game_date": "2026-12-31",
+    "start_time_utc": "2027-01-01T02:00:00+00:00",
+    "home": "DAL",
+    "away": "NYR",
+    "state": "PRE",
+    "refs": [
+      "brandon schrader",
+      "francis charron"
+    ],
+    "ref_numbers": [
+      34,
+      6
+    ],
+    "retrieved_at_utc": "2027-01-01T01:39:53.930235+00:00",
+    "crew_status": "pregame_observed",
+    "source": "NHL right-rail",
+    "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020649/right-rail",
+    "source_sha256": "875875d006d452e64682ac6bebe90d773423ec022fca1a8f7aee10909de47b5e"
+  }
+]

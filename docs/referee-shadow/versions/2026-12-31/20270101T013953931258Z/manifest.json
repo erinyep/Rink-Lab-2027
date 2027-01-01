@@ -1,0 +1,25 @@
+{
+  "status": "published_shadow",
+  "date": "2026-12-31",
+  "issue_at_utc": "2027-01-01T01:39:53.931258+00:00",
+  "public_bundle": "outputs/per_game_forecast/frozen/daily_2026-12-31_20261231T203615Z",
+  "public_bundle_manifest_sha256": "593d6cc77f4af2795c8072678a2311364ecd48126dee1c18611ad37cc8ded477",
+  "public_bundle_issue_utc": "2026-12-31T20:36:36.046677+00:00",
+  "history_rows": 137,
+  "history_rows_sha256": "1ebd5dd070a841bc9f12d7dd6b3d3da97419cf3245894802e19efb3d53afa33f",
+  "game_count": 1,
+  "available_team_rows": 2,
+  "team_rows": 2,
+  "player_rows": 36,
+  "missing_fixture_ids": [],
+  "capture_gaps": [],
+  "history_gaps": [],
+  "player_gaps": [],
+  "model_policy": "shadow_only_no_selected_policy_change",
+  "signature": "d746a4d52cda407848fceb53a8cc2f6932cc4f806b37af497d031743f30ec969",
+  "files": {
+    "team_context.json": "70b9381478d89c645a741a7e12be17ef2ab9cecdc5a7c6847ffb577594d6407d",
+    "assignments.json": "d6545f294d0cbd46e1d93c3a5c58239a53ae07abdcdde6be66c69d86f487fbae",
+    "player_context.json": "cf0f4580a532ad8c920eba5e5aff59a66b0102c04f9b14c95d9c99f9e88859cc"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "game_id": 2026020649,
+    "team": "DAL",
+    "side": "home",
+    "status": "pregame_crew_shadow",
+    "issue_at_utc": "2027-01-01T01:39:53.931258+00:00",
+    "training_games": 137,
+    "training_before_date": "2026-12-31",
+    "ref_pp_factor": 0.9548354165397115,
+    "ref_pim_factor": 0.9553179457961194,
+    "pp_opportunities_baseline": 3.3853785466638877,
+    "pp_opportunities_crew": 3.232479334748416,
+    "pim_baseline": 8.235604592310377,
+    "pim_crew": 7.867620861515037
+  },
+  {
+    "game_id": 2026020649,
+    "team": "NYR",
+    "side": "away",
+    "status": "pregame_crew_shadow",
+    "issue_at_utc": "2027-01-01T01:39:53.931258+00:00",
+    "training_games": 137,
+    "training_before_date": "2026-12-31",
+    "ref_pp_factor": 0.9469850343654277,
+    "ref_pim_factor": 0.9621903932034713,
+    "pp_opportunities_baseline": 2.8840764128641134,
+    "pp_opportunities_crew": 2.731177200948642,
+    "pim_baseline": 9.73254582560529,
+    "pim_crew": 9.364562094809958
+  }
+]
