@@ -3699,11 +3699,92 @@
       "home_pim": 6,
       "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020641/right-rail",
       "source_sha256": "26a1f3bcfec38495e4ff3f0b566ea333d4d407dd039900fd16b57a9134324249"
+    },
+    {
+      "game_id": 2026020647,
+      "season": 20262027,
+      "game_date": "2026-12-31",
+      "start_time_utc": "2026-12-31T23:00:00+00:00",
+      "home": "UTA",
+      "away": "COL",
+      "state": "OFF",
+      "refs": [
+        "kendrick nicholson",
+        "wes mccauley"
+      ],
+      "ref_numbers": [
+        30,
+        4
+      ],
+      "retrieved_at_utc": "2027-01-02T17:32:47.221595+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 1,
+      "away_pp_opportunities": 1,
+      "away_pim": 2,
+      "home_pp_goals": 0,
+      "home_pp_opportunities": 1,
+      "home_pim": 2,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020647/right-rail",
+      "source_sha256": "c74d3b4b8a20af04e8c4201ef16491540b1c0ec87b026af87dc34d9bf4b9196e"
+    },
+    {
+      "game_id": 2026020648,
+      "season": 20262027,
+      "game_date": "2026-12-31",
+      "start_time_utc": "2027-01-01T01:00:00+00:00",
+      "home": "CGY",
+      "away": "WPG",
+      "state": "OFF",
+      "refs": [
+        "garrett rank",
+        "justin kea"
+      ],
+      "ref_numbers": [
+        7,
+        36
+      ],
+      "retrieved_at_utc": "2027-01-02T17:32:47.366700+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 0,
+      "away_pp_opportunities": 2,
+      "away_pim": 12,
+      "home_pp_goals": 0,
+      "home_pp_opportunities": 1,
+      "home_pim": 14,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020648/right-rail",
+      "source_sha256": "bf8fcbc67c57a7a828553ccf653416705dbfbfef8d3818d67c21a04a5b659e10"
+    },
+    {
+      "game_id": 2026020649,
+      "season": 20262027,
+      "game_date": "2026-12-31",
+      "start_time_utc": "2027-01-01T02:00:00+00:00",
+      "home": "DAL",
+      "away": "NYR",
+      "state": "OFF",
+      "refs": [
+        "brandon schrader",
+        "francis charron"
+      ],
+      "ref_numbers": [
+        34,
+        6
+      ],
+      "retrieved_at_utc": "2027-01-02T17:32:47.216933+00:00",
+      "crew_status": "realized_postgame",
+      "away_pp_goals": 2,
+      "away_pp_opportunities": 4,
+      "away_pim": 8,
+      "home_pp_goals": 3,
+      "home_pp_opportunities": 4,
+      "home_pim": 8,
+      "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020649/right-rail",
+      "source_sha256": "1cb99bb3ad6ebf320d480d3f7e8d14c818555c4662b34a369b89be091a5c9040"
     }
   ],
-  "rows_sha256": "1ebd5dd070a841bc9f12d7dd6b3d3da97419cf3245894802e19efb3d53afa33f",
-  "last_attempt_et": "2027-01-01",
-  "newly_captured_games": 0,
+  "rows_sha256": "a52099aac0c2817b752690582618a4f22208ad69745da716d5fb9efb0caceba4",
+  "last_attempt_et": "2027-01-02",
+  "newly_captured_games": 3,
   "missing_games": [],
   "provenance": "Official NHL right-rail, realized postgame crew and team counts; per-row source hashes preserved"
 }

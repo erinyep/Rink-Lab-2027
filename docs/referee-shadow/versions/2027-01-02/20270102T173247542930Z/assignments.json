@@ -1,0 +1,24 @@
+[
+  {
+    "game_id": 2026020656,
+    "season": 20262027,
+    "game_date": "2027-01-02",
+    "start_time_utc": "2027-01-02T18:00:00+00:00",
+    "home": "FLA",
+    "away": "MTL",
+    "state": "PRE",
+    "refs": [
+      "francis charron",
+      "jordan samuels thomas"
+    ],
+    "ref_numbers": [
+      6,
+      37
+    ],
+    "retrieved_at_utc": "2027-01-02T17:32:47.420241+00:00",
+    "crew_status": "pregame_observed",
+    "source": "NHL right-rail",
+    "source_url": "https://api-web.nhle.com/v1/gamecenter/2026020656/right-rail",
+    "source_sha256": "7a3a26fa945a5df36250239345fc23063444411dd5126239d0ced25353c397b5"
+  }
+]
