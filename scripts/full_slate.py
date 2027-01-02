@@ -120,7 +120,7 @@ def _is_legitimate_cron(schedule_cron, now):
     if len(parts) != 5:
         return False
     minute, hour = parts[0], parts[1]
-    return minute == "15" and hour.isdigit() and \
+    return minute in {"15", "45"} and hour.isdigit() and \
         int(hour) in _legitimate_cron_hours(now)
 
 
