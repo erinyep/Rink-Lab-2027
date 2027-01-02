@@ -1,2 +1,5 @@
 player_name,lineup_slot,injury_status,start_local,start_share_provisional,saves_if_full_start,goals_against_if_full_start,save_percentage_projection
-Jesper Wallstedt,Goalie,ACTIVE,6:00 PM,0.825,23.4186255773,2.5770821675,0.9008650892
+Brandon Bussi,Bench,ACTIVE,7:00 PM,0.4047619048,23.768623331,2.6337327047,0.9002462999
+Pyotr Kochetkov,Goalie,ACTIVE,7:00 PM,0.5952380952,21.3222432182,2.211233672,0.9060388024
+Filip Gustavsson,Goalie,ACTIVE,7:00 PM,0.1707317073,25.8613577181,2.8046487074,0.9021611638
+Jesper Wallstedt,Bench,ACTIVE,7:00 PM,0.8292682927,23.4770035847,2.5630694707,0.9015721091

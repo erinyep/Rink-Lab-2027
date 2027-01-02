@@ -1,8 +1,8 @@
-# NHL game outlook — 2027-01-01
+# NHL game outlook — 2027-01-02
 
 [Interactive matchups](index.html) · [Game predictions CSV](game_predictions.csv)
 
-There are 5 games: 5 pregame forecasts and 0 late-issued.
+There are 14 games: 14 pregame forecasts and 0 late-issued.
 The goal numbers are projected means, not exact final scores. The side with the
 higher goal mean is the model scoring lean; no calibrated win odds are supplied.
 Simulation ranges and goalie start shares remain provisional. All saved
