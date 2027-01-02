@@ -175,6 +175,62 @@ class ResolveModeTests(unittest.TestCase):
         self.assertFalse(mode["proceed"])
         self.assertEqual(mode["trigger"], "scheduled_skip_wrong_season_cron")
 
+    def test_offset_45_crons_catch_up_est_and_edt(self):
+        # Offset backups share the legitimate UTC hours: EST
+        # 15:45-17:45 UTC, EDT 14:45-17:45 UTC in the registered set.
+        for now, crons, prior in (
+                (eastern(2026, 12, 14, 7, 0),
+                 ("45 15 * * *", "45 16 * * *", "45 17 * * *"),
+                 "2026-12-13"),
+                (eastern(2027, 6, 14, 7, 0),
+                 ("45 14 * * *", "45 15 * * *", "45 16 * * *",
+                  "45 17 * * *"),
+                 "2027-06-13")):
+            for cron in crons:
+                mode = resolve_mode("schedule", now=now,
+                                    status=published_status(prior),
+                                    schedule_cron=cron)
+                self.assertTrue(mode["proceed"], cron)
+                self.assertEqual(mode["trigger"], "scheduled_catchup")
+
+    def test_offset_45_wrong_season_crons_skip(self):
+        # EST 13:45/14:45 UTC and EDT 13:45 UTC are outside the
+        # legitimate hours, so ordinary slates still skip pre-10.
+        for now, cron, prior in (
+                (eastern(2026, 12, 14, 8, 45), "45 13 * * *",
+                 "2026-12-13"),
+                (eastern(2026, 12, 14, 9, 45), "45 14 * * *",
+                 "2026-12-13"),
+                (eastern(2027, 6, 14, 9, 45), "45 13 * * *",
+                 "2027-06-13")):
+            mode = resolve_mode("schedule", now=now,
+                                status=published_status(prior),
+                                schedule_cron=cron)
+            self.assertFalse(mode["proceed"], cron)
+            self.assertEqual(mode["trigger"],
+                             "scheduled_skip_wrong_season_cron")
+
+    def test_afternoon_slate_publishes_at_0945_offset_cron(self):
+        mode = resolve_mode(
+            "schedule", now=eastern(2026, 12, 28, 9, 45),
+            status=published_status("2026-12-27"),
+            schedule_cron="45 14 * * *",
+            first_puck_drop="2026-12-28T14:00:00-05:00")
+        self.assertTrue(mode["proceed"])
+        self.assertEqual(mode["trigger"], "scheduled_afternoon_slate")
+
+    def test_offset_cron_noops_when_today_already_published(self):
+        for now, cron in ((eastern(2026, 12, 14, 9, 45),
+                           "45 15 * * *"),
+                          (eastern(2026, 12, 14, 11, 45),
+                           "45 16 * * *")):
+            mode = resolve_mode(
+                "schedule", now=now,
+                status=published_status("2026-12-14"),
+                schedule_cron=cron)
+            self.assertFalse(mode["proceed"], cron)
+            self.assertIn("noop_already_published", mode["trigger"])
+
     def test_catchup_before_6_eastern_skips_too_early(self):
         # Dec. 16: catch-ups at 02:22/02:41 ET failed on incomplete
         # prior-day boxscores. Before 06:00 ET a legitimate cron skips
