@@ -118,5 +118,10 @@
     "date": "2026-12-31",
     "status": "scored",
     "path": "postgame_2026-12-31/"
+  },
+  {
+    "date": "2027-01-01",
+    "status": "scored",
+    "path": "postgame_2027-01-01/"
   }
 ]
